@@ -1,0 +1,56 @@
+# Web Design Skill
+
+![mylo-2001 workspace banner](photo/web-design-skill-photo.png)
+
+`agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
+direction, build it, then inspect the rendered page before calling it done.
+
+## Install
+
+```
+npx skills add https://github.com/mylo-2001/web-design-skill --skill agent-design
+```
+
+Then ask for what you need:
+
+> Use agent-design to redesign the homepage of my dental clinic.
+
+> Use agent-design to review this landing page and fix what looks AI-made.
+
+## What is inside
+
+| Module | Covers |
+|---|---|
+| Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
+| `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
+| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, UI styles |
+| `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |
+| `scroll-effects` | Ten scroll effects, CSS first |
+| `web-backgrounds` | 21 backgrounds and the cheapest way to build each |
+| `motion-effects-catalog` | 29 named motion effects with values |
+| `ui-animation-principles` | Animation principles applied to UI |
+| `animation-styles` | Ten drawn looks, from claymation to pixel art |
+| `signature-web-experiences` | Ten showpiece concepts with effort, risk and a cheaper substitute |
+| `ux-laws` | UX laws with sources and target sizes |
+| `animated-icons` | Choosing animated icons, with licence checks |
+| `design-sources` | Where to find components, shaders and templates |
+
+The agent reads `SKILL.md` first and opens a module only when a step needs it.
+
+## Good to know
+
+- **Language:** the instructions are in English. Several libraries (layouts, sections, sector briefs, navigation and
+  footers by sector) are in Greek. The agent answers in your language.
+- **Python 3** is needed only for the optional lookup script, which reads single entries by code.
+- **Other skills:** the modules mention skills by other authors, such as GSAP's. They are optional and not bundled.
+  [design-tree.md](skills/agent-design/references/design-tree.md) shows how the whole set connects, and
+  [companions.md](skills/agent-design/references/companions.md) lists sources and licences.
+
+## Credits
+
+Short definitions in `ux-laws` are quoted from [Laws of UX](https://lawsofux.com) by Jon Yablonski, with attribution next
+to each. Product names and logos belong to their owners; this project is not affiliated with them.
+
+## License
+
+[MIT](LICENSE). Quoted material and the logos in the banner are not covered.
