@@ -23,14 +23,18 @@ each folder. Copies were taken on 2026-12-15. Apart from the files listed as lef
 | `brand-intake` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `brandkit` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `building-components` | [vercel/components.build](https://github.com/vercel/components.build) | Apache-2.0 | none |
+| `clarify` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
+| `data-viz` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
 | `design-dna` | [zanwei/design-dna](https://github.com/zanwei/design-dna) | MIT | .gitignore, README.es.md, README.ja.md, README.ko.md, README.md, README.zh-CN.md, README.zh-TW.md, docs/ |
+| `design-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `design-system` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
 | `design-taste-frontend` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `design-taste-frontend-v1` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `dimensional-drawing` | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | examples/ |
 | `dimensional-drawing-motion` | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | none |
 | `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `enhance-prompt` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `find-animation-opportunities` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
 | `frontend-a11y` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
 | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
@@ -71,20 +75,36 @@ each folder. Copies were taken on 2026-12-15. Apart from the files listed as lef
 | `newsletter-promo` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `oil-motion-effect` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | none |
 | `oil-ui` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
-| `prototype` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `prototype` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
 | `react-view-transitions` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
+| `react-vite-dashboard` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `reanimate` | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | MIT | none |
 | `redesign-existing-projects` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `reel-export` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `reference-to-motion` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `refero-design` | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | MIT | none |
+| `remotion` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `remotion-motion-graphics` | [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | MIT | none |
 | `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
+| `shadcn-ui` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `site-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `slack-gif-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `slides` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
 | `stack-diagram` | [caru-ini/stack-diagram](https://github.com/caru-ini/stack-diagram) | MIT | none |
+| `stitch-code-to-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-design` | [google-labs-code/stitch-skills (commit 01daeeb)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-design-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `stitch-extract-design-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `stitch-extract-static-html` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `stitch-generate-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-loop` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-manage-design-system` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-react-components` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `stitch-react-native` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-upload-to-stitch` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `taste-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `theme-factory` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `threejs-animation` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-fundamentals` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
@@ -100,9 +120,11 @@ each folder. Copies were taken on 2026-12-15. Apart from the files listed as lef
 | `ui-styling` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | .coverage, canvas-fonts/, tests/ |
 | `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | none |
 | `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | MIT | none |
+| `usability` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `vercel-composition-patterns` | [kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | MIT | none |
 | `vox-explainer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `web-artifacts-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
 
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.

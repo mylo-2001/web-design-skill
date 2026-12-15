@@ -1,6 +1,9 @@
 MIT License
 
-Copyright (c) 2026 Emil Kowalski
+Copyright (c) ryanthedev (https://github.com/ryanthedev)
+
+The upstream repository (https://github.com/ryanthedev/design-for-ai) declares the MIT licence in its README and
+plugin.json without shipping its text; the standard text follows.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

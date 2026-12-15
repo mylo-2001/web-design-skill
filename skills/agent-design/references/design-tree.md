@@ -1,13 +1,13 @@
 # Design tree: every skill by step
 
-The whole set, in working order. `agent-design` is the trunk. **Module** branches were written for this skill.
-**Bundled** branches are complete skills by other authors, each with its own licence. The few marked otherwise are used
-only when they are installed. For a new site walk the steps in order; for a small change go straight to its step.
+The whole set, in working order. `agent-design` is the trunk. **Module** branches belong to this skill. **Bundled**
+branches are complete skills by other authors, each with its own licence. The few marked otherwise are used only when
+they are installed. For a new site walk the steps in order; for a small change go straight to its step.
 
 ## 1 Direction and references
 
 - `site-style-director` - the style choice: directions scored, palette, fonts, sections, build plan; sector briefs. **Module:** `references/site-style-director/guide.md`
-- `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. Not bundled: origin or licence unknown.
+- `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. **Bundled:** `companions/clarify/SKILL.md`
 - `design-sources` - verified places to get components, shaders, templates, theme generators. **Module:** `references/design-sources/guide.md`
 - `refero-design` - study real product screens before designing. **Bundled:** `companions/refero-design/SKILL.md`
 - `design-dna` - extract tokens, style and effects from a reference image or site. **Bundled:** `companions/design-dna/SKILL.md`
@@ -40,8 +40,8 @@ only when they are installed. For a new site walk the steps in order; for a smal
 - `ux-laws` - Fitts, Hick, Miller, Doherty, Postel, Jakob, with target sizes. **Module:** `references/ux-laws/guide.md`
 - `ui-ux-pro-max` - searchable styles, palettes, font pairs, chart types, UX rules. Separate install: `nextlevelbuilder/ui-ux-pro-max-skill`
 - `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. **Bundled:** `companions/make-interfaces-feel-better/SKILL.md`
-- `web-design-guidelines` - review UI code against interface guidelines. Separate install: `kokonut-labs/kokonutui`
-- `usability` - can people operate it; heuristic evaluation (runs only when called by name). Not bundled: origin or licence unknown.
+- `web-design-guidelines` - review UI code against interface guidelines. **Bundled:** `companions/web-design-guidelines/SKILL.md`
+- `usability` - can people operate it; heuristic evaluation. **Bundled:** `companions/usability/SKILL.md`
 
 ## 4 Hero, scroll and backgrounds
 
@@ -60,7 +60,7 @@ only when they are installed. For a new site walk the steps in order; for a smal
 - `animate` - build one animation, decisions in the right order. **Bundled:** `companions/animate/SKILL.md`
 - `find-animation-opportunities` - where motion is missing, and where it should stay out. **Bundled:** `companions/find-animation-opportunities/SKILL.md`
 - `improve-animations` - audit existing motion and plan the fixes. **Bundled:** `companions/improve-animations/SKILL.md`
-- `review-animations` - strict review of motion code (runs only when called by name). **Bundled:** `companions/review-animations/SKILL.md`
+- `review-animations` - strict review of motion code. **Bundled:** `companions/review-animations/SKILL.md`
 - `oil-motion-effect` - press, switch, overlay and page motion; finds jank frame by frame. **Bundled:** `companions/oil-motion-effect/SKILL.md`
 - `animated-icons` - choose, license-check and wire animated icons. **Module:** `references/animated-icons/guide.md`
 - `motion-foundations` - React: tokens, springs, reduced motion. **Bundled:** `companions/motion-foundations/SKILL.md`
@@ -96,23 +96,27 @@ only when they are installed. For a new site walk the steps in order; for a smal
 
 ## 8 Build and components
 
-- `tailwind-design` - Tailwind patterns. Not bundled: origin or licence unknown.
+- `tailwind-design` - Tailwind patterns. **Module:** `references/tailwind-design/guide.md`
 - `shadcn` - shadcn components and registries. **Bundled:** `companions/shadcn/SKILL.md`
 - `ui-styling` - shadcn plus Tailwind styling. **Bundled:** `companions/ui-styling/SKILL.md`
-- `react-bits` - ready animated React components. Not bundled: origin or licence unknown.
+- `react-bits` - ready animated React components. **Module:** `references/react-bits/guide.md`
 - `building-components` - reusable component APIs. **Bundled:** `companions/building-components/SKILL.md`
 - `design-system` - token architecture and component specs. **Bundled:** `companions/design-system/SKILL.md`
 - `astryx` - only in projects that already use it. **Bundled:** `companions/astryx/SKILL.md`
-- `bulletproof-react` - structure of a React app. Not bundled: origin or licence unknown.
+- `bulletproof-react` - structure of a React app. **Module:** `references/bulletproof-react/guide.md`
 - `react-best-practices` - React and Next.js performance. **Bundled:** `companions/react-best-practices/SKILL.md`
 - `vercel-composition-patterns` - component composition. **Bundled:** `companions/vercel-composition-patterns/SKILL.md`
 - `migrate-radix-to-base` - Radix to Base UI. **Bundled:** `companions/migrate-radix-to-base/SKILL.md`
 - `web-artifacts-builder` - multi-component single-file artifacts. **Bundled:** `companions/web-artifacts-builder/SKILL.md`
+- `stitch-react-components` - Stitch screens to modular React components. **Bundled:** `companions/stitch-react-components/SKILL.md`
+- `stitch-react-native` - Stitch screens to React Native. **Bundled:** `companions/stitch-react-native/SKILL.md`
+- `react-vite-dashboard` - Stitch designs to a React and Vite dashboard. **Bundled:** `companions/react-vite-dashboard/SKILL.md`
+- `shadcn-ui` - building with shadcn/ui from Stitch designs; `shadcn` is the official skill. **Bundled:** `companions/shadcn-ui/SKILL.md`
 
 ## 9 Product UI, data and accessibility
 
 - `interface-design` - dashboards, admin, settings, tools. **Bundled:** `companions/interface-design/SKILL.md`
-- `data-viz` - chart choice and honest encoding (runs only when called by name). Not bundled: origin or licence unknown.
+- `data-viz` - chart choice and honest encoding. **Bundled:** `companions/data-viz/SKILL.md`
 - `frontend-a11y` - semantic HTML, ARIA, focus, forms in React. **Bundled:** `companions/frontend-a11y/SKILL.md`
 
 ## 10 Brand and graphics
@@ -140,7 +144,8 @@ only when they are installed. For a new site walk the steps in order; for a smal
 - `motion-effects` - 16 branded 8-second effects. **Bundled:** `companions/motion-effects/SKILL.md`
 - `animated-chart` - looping chart with exact values. **Bundled:** `companions/animated-chart/SKILL.md`
 - `bang-motion` - cinematic openers and explainers with GSAP. **Bundled:** `companions/bang-motion/SKILL.md`
-- `remotion-motion-graphics` - video in React. Not bundled: origin or licence unknown.
+- `remotion-motion-graphics` - video in React. **Bundled:** `companions/remotion-motion-graphics/SKILL.md`
+- `remotion` - walkthrough video of a Stitch project. **Bundled:** `companions/remotion/SKILL.md`
 - `launch-video` - 30-45 second product launch. **Bundled:** `companions/launch-video/SKILL.md`
 - `apple-launch-film` - Apple-style Mac launch film. **Bundled:** `companions/apple-launch-film/SKILL.md`
 - `title-sequence-3d` - 3D title sequence. **Bundled:** `companions/title-sequence-3d/SKILL.md`
@@ -157,9 +162,20 @@ only when they are installed. For a new site walk the steps in order; for a smal
 
 ## 12 Images and mockups
 
-- `prototype` - several live versions of a UI piece behind a picker. **Bundled:** `companions/prototype/SKILL.md`
+- `prototype` - viewable HTML mockup or wireframe before code. **Bundled:** `companions/prototype/SKILL.md`
 - `image-to-code` - design image first, then matching code. **Bundled:** `companions/image-to-code/SKILL.md`
-- `stitch-design` - screens with Google Stitch. Not bundled: origin or licence unknown.
+- `stitch-design` - older single entry point for Google Stitch, replaced upstream by the skills below. **Bundled:** `companions/stitch-design/SKILL.md`
+- `stitch-generate-design` - START HERE for Stitch: screens from text or images, edits and variants. **Bundled:** `companions/stitch-generate-design/SKILL.md`
+- `enhance-prompt` - vague UI idea to a Stitch-ready prompt. **Bundled:** `companions/enhance-prompt/SKILL.md`
+- `stitch-manage-design-system` - create, upload and apply design systems in Stitch. **Bundled:** `companions/stitch-manage-design-system/SKILL.md`
+- `stitch-extract-design-md` - DESIGN.md from existing source code. **Bundled:** `companions/stitch-extract-design-md/SKILL.md`
+- `design-md` - DESIGN.md from a Stitch project. **Bundled:** `companions/design-md/SKILL.md`
+- `taste-design` - DESIGN.md with strict anti-generic rules. **Bundled:** `companions/taste-design/SKILL.md`
+- `stitch-extract-static-html` - self-contained HTML snapshot of a running app. **Bundled:** `companions/stitch-extract-static-html/SKILL.md`
+- `stitch-code-to-design` - existing frontend code into Stitch. **Bundled:** `companions/stitch-code-to-design/SKILL.md`
+- `stitch-upload-to-stitch` - upload images, HTML or DESIGN.md to Stitch. **Bundled:** `companions/stitch-upload-to-stitch/SKILL.md`
+- `site-md` - SITE.md, the project constitution for the Stitch loop. **Bundled:** `companions/site-md/SKILL.md`
+- `stitch-loop` - build a whole site with Stitch, page after page. **Bundled:** `companions/stitch-loop/SKILL.md`
 - `stitch-design-taste` - DESIGN.md for Stitch. **Bundled:** `companions/stitch-design-taste/SKILL.md`
 - `imagegen-frontend-web` - website section images as design references. **Bundled:** `companions/imagegen-frontend-web/SKILL.md`
 - `imagegen-frontend-mobile` - mobile screen images. **Bundled:** `companions/imagegen-frontend-mobile/SKILL.md`

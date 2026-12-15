@@ -3,7 +3,7 @@
 ![mylo-2001 workspace banner](photo/web-design-skill-photo.png)
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 14 original parts and 98
+direction, build it, then inspect the rendered page before calling it done. It connects 17 original parts and 120
 open-source design skills in one tree.
 
 ## Install
@@ -35,12 +35,15 @@ Then ask for what you need:
 | `signature-web-experiences` | Ten showpiece concepts with effort, risk and a cheaper substitute |
 | `ux-laws` | UX laws with sources and target sizes |
 | `animated-icons` | Choosing animated icons, with licence checks |
+| `react-bits` | Catalogue of ready animated React components |
+| `tailwind-design` | Tailwind CSS patterns |
+| `bulletproof-react` | Structure of a React app |
 | `design-sources` | Where to find components, shaders and templates |
 
 ### Bundled companion skills
 
-98 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and review
-skills, brand and slides, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
+120 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+review skills, Google Stitch, brand and slides, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
 The agent reads `SKILL.md` first and opens a module or companion only when a step needs it.
@@ -50,6 +53,8 @@ The agent reads `SKILL.md` first and opens a module or companion only when a ste
 - **Language:** the instructions are in English. Several libraries (layouts, sections, sector briefs, navigation and
   footers by sector) are in Greek. The agent answers in your language.
 - **Python 3** is needed only for the optional lookup script, which reads single entries by code.
+- **Google Stitch:** the Stitch skills need the Stitch MCP server and your own API key. See the
+  [setup guide](https://github.com/google-labs-code/stitch-skills).
 - **Size:** about 12 MB on disk. Only the files a step needs are read.
 - **Review before use:** some companions contain scripts. The skill tells the agent to ask before running one that installs
   software, uses an API key or sends files out.
@@ -58,6 +63,8 @@ The agent reads `SKILL.md` first and opens a module or companion only when a ste
 
 The authors of the bundled skills are listed in
 [THIRD-PARTY-NOTICES.md](skills/agent-design/THIRD-PARTY-NOTICES.md).
+
+`bulletproof-react` summarises the architecture of [alan2207/bulletproof-react](https://github.com/alan2207/bulletproof-react).
 
 Short definitions in `ux-laws` are quoted from [Laws of UX](https://lawsofux.com) by Jon Yablonski, with attribution next
 to each. Product names and logos belong to their owners; this project is not affiliated with them.
