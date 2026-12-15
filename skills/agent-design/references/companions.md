@@ -14,9 +14,13 @@ Complete skills by other authors live in `companions/<name>/`. Each folder keeps
 - Ask the user before running a companion's script that installs software, uses an API key or sends project files out.
 - The `stitch-*` skills, `design-md`, `enhance-prompt`, `site-md` and `taste-design` need the Google Stitch MCP server
   and the user's own Stitch API key. Never write the key into a project file.
-- Two bundled scripts trust the project they run on. `companions/oil-ui/scripts/build_explorer.py` embeds any local file its HTML
-  points to, and `companions/impeccable/scripts/live-browser.js` renders component HTML from the project as it is. Run them only on
-  a project whose files the user trusts, and check the built page for unexpected embedded files before sharing it.
+- Three bundled scripts trust the project or page they run on. Run them only on files and sites the user trusts, and
+  check the output before sharing it:
+  - `companions/oil-ui/scripts/build_explorer.py` embeds any local file its HTML points to.
+  - `companions/impeccable/scripts/live-browser.js` renders component HTML from the project as it is.
+  - `companions/stitch-extract-static-html/scripts/extract_inline_html.ts` downloads the assets a page links to. Its
+    block on private addresses checks the name only, so a hostile page could make it read an internal address. Do not
+    run it on an unknown site from a company network or a cloud server.
 
 ## Not bundled
 
