@@ -1,0 +1,112 @@
+# Third-party notices
+
+The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
+each folder. Copies were taken on 2026-12-15. Apart from the files listed as left out, they are unmodified.
+
+| Skill | Source | Licence | Left out |
+|---|---|---|---|
+| `algorithmic-art` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `animate` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `animated-chart` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `anti-ui-slop` | UIZZE <business@uizze.com> (copy from a local install) | Apache-2.0 | none |
+| `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `apple-launch-film` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `astryx` | [facebook/astryx](https://github.com/facebook/astryx) | MIT | none |
+| `awwwards` | [Ga14ctic/awwwards-skill](https://github.com/Ga14ctic/awwwards-skill) | MIT | none |
+| `bang-motion` | [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) | MIT | .claude-plugin/, CHANGELOG.md, README.md, docs/, icon.png |
+| `banner-design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
+| `blender-car-film` | [mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills) | MIT | none |
+| `blender-film` | [mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills) | MIT | none |
+| `blender-forest` | [mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills) | MIT | none |
+| `brand` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
+| `brand-guidelines` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `brand-intake` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `brandkit` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `building-components` | [vercel/components.build](https://github.com/vercel/components.build) | Apache-2.0 | none |
+| `design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
+| `design-dna` | [zanwei/design-dna](https://github.com/zanwei/design-dna) | MIT | .gitignore, README.es.md, README.ja.md, README.ko.md, README.md, README.zh-CN.md, README.zh-TW.md, docs/ |
+| `design-system` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
+| `design-taste-frontend` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `design-taste-frontend-v1` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `dimensional-drawing` | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | examples/ |
+| `dimensional-drawing-motion` | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | none |
+| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `find-animation-opportunities` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `frontend-a11y` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `gpt-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `gsap-core` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-frameworks` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-performance` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-plugins` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-react` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-scrolltrigger` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-timeline` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `high-end-visual-design` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `image` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | none |
+| `image-to-code` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `imagegen-frontend-mobile` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `imagegen-frontend-web` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | none |
+| `improve-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `industrial-brutalist-ui` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `interface-design` | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | MIT | none |
+| `launch-video` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `lenis` | [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | MIT | none |
+| `loop-cover` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `make-interfaces-feel-better` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `migrate-radix-to-base` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
+| `milestone-reveal` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `minimalist-ui` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `model-showdown` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motion-advanced` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `motion-brief-writer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motion-design` | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT | none |
+| `motion-effects` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motion-foundations` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `motion-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `motion-prompt-writer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motionsites-web-builder` | [Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill) | MIT | examples/, media/ |
+| `newsletter-promo` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `oil-motion-effect` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | none |
+| `oil-ui` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
+| `prototype` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
+| `react-view-transitions` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
+| `reanimate` | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | MIT | none |
+| `redesign-existing-projects` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `reel-export` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `reference-to-motion` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `refero-design` | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | MIT | none |
+| `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
+| `slack-gif-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `slides` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
+| `stack-diagram` | [caru-ini/stack-diagram](https://github.com/caru-ini/stack-diagram) | MIT | none |
+| `stitch-design-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `theme-factory` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `threejs-animation` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-fundamentals` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-geometry` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-interaction` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-lighting` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-loaders` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-materials` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-postprocessing` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-shaders` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-textures` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `title-sequence-3d` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `ui-styling` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | .coverage, canvas-fonts/, tests/ |
+| `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | none |
+| `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | MIT | none |
+| `vercel-composition-patterns` | [kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | MIT | none |
+| `vox-explainer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `web-artifacts-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+
+- `anti-ui-slop` was copied from a local install; its original repository was not located.
+- `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
+- `make-interfaces-feel-better` and the `motion-*` React skills were copied from a community collection.
+- `unslop` is by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+If you are an author and want a copy changed or removed, open an issue.

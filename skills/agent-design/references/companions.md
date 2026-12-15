@@ -1,33 +1,31 @@
-# Optional companion skills
+# Companion skills
 
-Separate skills by other authors. Nothing here is bundled, and this skill works without them. Suggest one only when the
-job clearly needs it, and install it only after the user agrees: it adds third-party instructions to their agent.
-Licences are as GitHub reported them on 2026-12-15; check the repository before reuse.
+Complete skills by other authors live in `companions/<name>/`. Each folder keeps the author's licence.
+`references/design-tree.md` shows which one fits which step.
 
-| Need | Skills | Source | Licence |
-|---|---|---|---|
-| GSAP code | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-react`, `gsap-plugins`, `gsap-utils`, `gsap-performance`, `gsap-frameworks` | `greensock/gsap-skills` | MIT |
-| Smooth scroll | `lenis` | `darkroomengineering/lenis` | MIT |
-| Three.js | `threejs-fundamentals` and nine more `threejs-*` | `CloudAI-X/threejs-skills` | MIT |
-| Motion choreography | `motion-design` | `LottieFiles/motion-design-skill` | MIT |
-| UI motion and component polish | `emil-design-eng` | `emilkowalski/skills` | MIT |
-| Taste: distinctive new UI | `frontend-design` | `anthropics/skills` | see repository |
-| Taste: critique and polish | `impeccable` | `pbakaus/impeccable` | Apache-2.0 |
-| Taste: three directions side by side | `oil-ui` | `oil-oil/oil-ui` | MIT |
-| Remove the AI look | `unslop` | `heydamir/unslop` | CC-BY-4.0 |
-| Award-level pages | `awwwards` | `Ga14ctic/awwwards-skill` | MIT |
-| Searchable styles and charts | `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | MIT |
-| shadcn components | `shadcn` | `shadcn-ui/ui` | MIT |
-| Tokens from a reference image or site | `design-dna` | `zanwei/design-dna` | MIT |
-| Rebuild a motion from a recording | `reanimate` | `NiazMorshed2007/reanimate` | MIT |
-| Branded diagrams | `diagram-design` | `cathrynlavery/diagram-design` | MIT |
+## How to use one
 
-List what a repository offers, then install one skill:
+- Open `companions/<name>/SKILL.md`, then only the files it points to. Paths inside it are relative to its own folder;
+  read a path such as `.claude/skills/<name>/...` as `companions/<name>/...`.
+- It advises, this skill decides. The order in "What wins when rules differ" applies to every companion, also when a
+  companion calls itself mandatory or the default.
+- One taste skill per project: never mix two of `frontend-design`, `design-taste-frontend`, `gpt-taste`,
+  `high-end-visual-design`, `impeccable`, `minimalist-ui`, `industrial-brutalist-ui`, `oil-ui`.
+- Ask the user before running a companion's script that installs software, uses an API key or sends project files out.
 
-```
-npx skills add greensock/gsap-skills --list
-npx skills add greensock/gsap-skills --skill gsap-scrolltrigger
-```
+## Not bundled
 
-Other skill names that appear in the modules are also optional. If one is not installed and not listed here, continue
-without it.
+| Skill | Source | Why |
+|---|---|---|
+| `brand-identity` | `fatihaydost/brand-identity-skill` | 4.5 MB of samples |
+| `canvas-design` | `anthropics/skills` | 5 MB of fonts |
+| `diagram-design` | `cathrynlavery/diagram-design` | 6 MB of templates |
+| `nano-banana` | `kingbootoshi/nano-banana-2-skill` | installs software with a piped script and needs a paid API key |
+| `pixelfx` | `patch-gg/pixelfx` | installs software with a piped script and needs an account |
+| `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | 3.7 MB of data |
+| `web-design-guidelines` | `kokonut-labs/kokonutui` | no licence file found for the skill itself |
+
+Install one only after the user agrees: `npx skills add <source> --skill <name>`.
+
+`bulletproof-react`, `clarify`, `data-viz`, `react-bits`, `remotion-motion-graphics`, `stitch-design`, `tailwind-design` and
+`usability` have no confirmed origin or licence. Use them if installed, otherwise continue without them.

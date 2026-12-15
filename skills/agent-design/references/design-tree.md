@@ -1,167 +1,167 @@
 # Design tree: every skill by step
 
-The whole set this skill grew from, in working order. `agent-design` is the trunk. **Included** branches are modules in
-`references/`. The others are separate skills by other authors: use one when it is installed, skip it when it is not.
-Where a source is known it is shown; `companions.md` has the install commands.
+The whole set, in working order. `agent-design` is the trunk. **Module** branches were written for this skill.
+**Bundled** branches are complete skills by other authors, each with its own licence. The few marked otherwise are used
+only when they are installed. For a new site walk the steps in order; for a small change go straight to its step.
 
 ## 1 Direction and references
 
-- `site-style-director` - the style choice: directions scored, palette, fonts, sections, build plan; sector briefs. **Included:** `references/site-style-director/guide.md`
-- `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. Optional, source not recorded.
-- `design-sources` - verified places to get components, shaders, templates, theme generators. **Included:** `references/design-sources/guide.md`
-- `refero-design` - study real product screens before designing. Optional, source not recorded.
-- `design-dna` - extract tokens, style and effects from a reference image or site. Source: `zanwei/design-dna`
-- `signature-web-experiences` - ten ambitious scene concepts with effort, risk and a cheaper substitute. **Included:** `references/signature-web-experiences/guide.md`
-- `awwwards` - award-tier pages; a source of scenes; not for admin UI. Source: `Ga14ctic/awwwards-skill`
-- `motionsites-web-builder` - cinematic landing pages from section references. Source: `Motionsites-AI/claude-skill`
-- `reanimate` - rebuild a section or motion from a site or recording. Source: `NiazMorshed2007/reanimate`
+- `site-style-director` - the style choice: directions scored, palette, fonts, sections, build plan; sector briefs. **Module:** `references/site-style-director/guide.md`
+- `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. Not bundled: origin or licence unknown.
+- `design-sources` - verified places to get components, shaders, templates, theme generators. **Module:** `references/design-sources/guide.md`
+- `refero-design` - study real product screens before designing. **Bundled:** `companions/refero-design/SKILL.md`
+- `design-dna` - extract tokens, style and effects from a reference image or site. **Bundled:** `companions/design-dna/SKILL.md`
+- `signature-web-experiences` - ten ambitious scene concepts with effort, risk and a cheaper substitute. **Module:** `references/signature-web-experiences/guide.md`
+- `awwwards` - award-tier pages; a source of scenes; not for admin UI. **Bundled:** `companions/awwwards/SKILL.md`
+- `motionsites-web-builder` - cinematic landing pages from section references. **Bundled:** `companions/motionsites-web-builder/SKILL.md`
+- `reanimate` - rebuild a section or motion from a site or recording. **Bundled:** `companions/reanimate/SKILL.md`
 
 ## 2 Taste and character
 
-- `frontend-design` - distinctive new UI. Source: `anthropics/skills`
-- `design-taste-frontend` - landing pages and portfolios without template habits. Optional, source not recorded.
-- `design-taste-frontend-v1` - older version, only for projects already built on it. Optional, source not recorded.
-- `gpt-taste` - editorial layouts with strong GSAP scroll work. Optional, source not recorded.
-- `high-end-visual-design` - agency-level fonts, spacing, shadows, cards. Optional, source not recorded.
-- `impeccable` - shape, critique and polish an interface. Source: `pbakaus/impeccable`
-- `emil-design-eng` - owner of UI motion timing and easing; component polish. Source: `emilkowalski/skills`
-- `apple-design` - gesture-driven, springy, translucent interfaces. Optional, source not recorded.
-- `minimalist-ui` - warm, quiet editorial look. Optional, source not recorded.
-- `industrial-brutalist-ui` - raw Swiss and terminal look. Optional, source not recorded.
-- `oil-ui` - three directions side by side, then browser review. Source: `oil-oil/oil-ui`
-- `redesign-existing-projects` - audit and lift an existing site. Optional, source not recorded.
-- `anti-ui-slop` - design contract and finish gate against generic UI. Optional, source not recorded.
-- `unslop` - give an AI-looking UI its own character. Source: `heydamir/unslop`
-- `unslop-anything` - the same for mobile apps and other frameworks. Optional, source not recorded.
+- `frontend-design` - distinctive new UI. **Bundled:** `companions/frontend-design/SKILL.md`
+- `design-taste-frontend` - landing pages and portfolios without template habits. **Bundled:** `companions/design-taste-frontend/SKILL.md`
+- `design-taste-frontend-v1` - older version, only for projects already built on it. **Bundled:** `companions/design-taste-frontend-v1/SKILL.md`
+- `gpt-taste` - editorial layouts with strong GSAP scroll work. **Bundled:** `companions/gpt-taste/SKILL.md`
+- `high-end-visual-design` - agency-level fonts, spacing, shadows, cards. **Bundled:** `companions/high-end-visual-design/SKILL.md`
+- `impeccable` - shape, critique and polish an interface. **Bundled:** `companions/impeccable/SKILL.md`
+- `emil-design-eng` - owner of UI motion timing and easing; component polish. **Bundled:** `companions/emil-design-eng/SKILL.md`
+- `apple-design` - gesture-driven, springy, translucent interfaces. **Bundled:** `companions/apple-design/SKILL.md`
+- `minimalist-ui` - warm, quiet editorial look. **Bundled:** `companions/minimalist-ui/SKILL.md`
+- `industrial-brutalist-ui` - raw Swiss and terminal look. **Bundled:** `companions/industrial-brutalist-ui/SKILL.md`
+- `oil-ui` - three directions side by side, then browser review. **Bundled:** `companions/oil-ui/SKILL.md`
+- `redesign-existing-projects` - audit and lift an existing site. **Bundled:** `companions/redesign-existing-projects/SKILL.md`
+- `anti-ui-slop` - design contract and finish gate against generic UI. **Bundled:** `companions/anti-ui-slop/SKILL.md`
+- `unslop` - give an AI-looking UI its own character. **Bundled:** `companions/unslop/SKILL.md`
+- `unslop-anything` - the same for mobile apps and other frameworks. **Bundled:** `companions/unslop-anything/SKILL.md`
 
 ## 3 Craft library and UX rules
 
-- `design-terms` - named rules with values, 220 palettes, fonts with Greek support, footers, navigation, loading states, effects catalogues. **Included:** `references/design-terms/guide.md`
-- `ux-laws` - Fitts, Hick, Miller, Doherty, Postel, Jakob, with target sizes. **Included:** `references/ux-laws/guide.md`
-- `ui-ux-pro-max` - searchable styles, palettes, font pairs, chart types, UX rules. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. Optional, source not recorded.
-- `web-design-guidelines` - review UI code against interface guidelines. Source: `kokonut-labs/kokonutui`
-- `usability` - can people operate it; heuristic evaluation (runs only when called by name). Optional, source not recorded.
+- `design-terms` - named rules with values, 220 palettes, fonts with Greek support, footers, navigation, loading states, effects catalogues. **Module:** `references/design-terms/guide.md`
+- `ux-laws` - Fitts, Hick, Miller, Doherty, Postel, Jakob, with target sizes. **Module:** `references/ux-laws/guide.md`
+- `ui-ux-pro-max` - searchable styles, palettes, font pairs, chart types, UX rules. Separate install: `nextlevelbuilder/ui-ux-pro-max-skill`
+- `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. **Bundled:** `companions/make-interfaces-feel-better/SKILL.md`
+- `web-design-guidelines` - review UI code against interface guidelines. Separate install: `kokonut-labs/kokonutui`
+- `usability` - can people operate it; heuristic evaluation (runs only when called by name). Not bundled: origin or licence unknown.
 
 ## 4 Hero, scroll and backgrounds
 
-- `hero-and-scroll-scenes` - hero anatomy, 100 heroes by job, pinned scenes. **Included:** `references/hero-and-scroll-scenes/guide.md`
-- `scroll-effects` - ten scroll recipes, CSS first. **Included:** `references/scroll-effects/guide.md`
-- `lenis` - smooth scroll setup and debugging. Source: `darkroomengineering/lenis`
-- `web-backgrounds` - 21 backgrounds with the cheapest technique for each. **Included:** `references/web-backgrounds/guide.md`
-- `vanta` - 14 ready animated WebGL backgrounds, public sites only. Optional, source not recorded.
-- `motion-effects-catalog` - 29 named effects with brand fit and values. **Included:** `references/motion-effects-catalog/guide.md`
-- `animation-styles` - clay, anime, pixel, comic, low-poly and similar looks. **Included:** `references/animation-styles/guide.md`
+- `hero-and-scroll-scenes` - hero anatomy, 100 heroes by job, pinned scenes. **Module:** `references/hero-and-scroll-scenes/guide.md`
+- `scroll-effects` - ten scroll recipes, CSS first. **Module:** `references/scroll-effects/guide.md`
+- `lenis` - smooth scroll setup and debugging. **Bundled:** `companions/lenis/SKILL.md`
+- `web-backgrounds` - 21 backgrounds with the cheapest technique for each. **Module:** `references/web-backgrounds/guide.md`
+- `vanta` - 14 ready animated WebGL backgrounds, public sites only. **Module:** `references/vanta/guide.md`
+- `motion-effects-catalog` - 29 named effects with brand fit and values. **Module:** `references/motion-effects-catalog/guide.md`
+- `animation-styles` - clay, anime, pixel, comic, low-poly and similar looks. **Module:** `references/animation-styles/guide.md`
 
 ## 5 Interface motion
 
-- `motion-design` - purpose, timing and choreography. Source: `LottieFiles/motion-design-skill`
-- `ui-animation-principles` - Disney's principles with UI values. **Included:** `references/ui-animation-principles/guide.md`
-- `animate` - build one animation, decisions in the right order. Optional, source not recorded.
-- `find-animation-opportunities` - where motion is missing, and where it should stay out. Optional, source not recorded.
-- `improve-animations` - audit existing motion and plan the fixes. Optional, source not recorded.
-- `review-animations` - strict review of motion code (runs only when called by name). Optional, source not recorded.
-- `oil-motion-effect` - press, switch, overlay and page motion; finds jank frame by frame. Optional, source not recorded.
-- `animated-icons` - choose, license-check and wire animated icons. **Included:** `references/animated-icons/guide.md`
-- `motion-foundations` - React: tokens, springs, reduced motion. Optional, source not recorded.
-- `motion-patterns` - React: modal, toast, stagger, page patterns. Optional, source not recorded.
-- `motion-advanced` - React: drag, gestures, text, SVG. Optional, source not recorded.
-- `react-view-transitions` - React: shared elements and route transitions. Optional, source not recorded.
+- `motion-design` - purpose, timing and choreography. **Bundled:** `companions/motion-design/SKILL.md`
+- `ui-animation-principles` - Disney's principles with UI values. **Module:** `references/ui-animation-principles/guide.md`
+- `animate` - build one animation, decisions in the right order. **Bundled:** `companions/animate/SKILL.md`
+- `find-animation-opportunities` - where motion is missing, and where it should stay out. **Bundled:** `companions/find-animation-opportunities/SKILL.md`
+- `improve-animations` - audit existing motion and plan the fixes. **Bundled:** `companions/improve-animations/SKILL.md`
+- `review-animations` - strict review of motion code (runs only when called by name). **Bundled:** `companions/review-animations/SKILL.md`
+- `oil-motion-effect` - press, switch, overlay and page motion; finds jank frame by frame. **Bundled:** `companions/oil-motion-effect/SKILL.md`
+- `animated-icons` - choose, license-check and wire animated icons. **Module:** `references/animated-icons/guide.md`
+- `motion-foundations` - React: tokens, springs, reduced motion. **Bundled:** `companions/motion-foundations/SKILL.md`
+- `motion-patterns` - React: modal, toast, stagger, page patterns. **Bundled:** `companions/motion-patterns/SKILL.md`
+- `motion-advanced` - React: drag, gestures, text, SVG. **Bundled:** `companions/motion-advanced/SKILL.md`
+- `react-view-transitions` - React: shared elements and route transitions. **Bundled:** `companions/react-view-transitions/SKILL.md`
 
 ## 6 GSAP
 
-- `gsap-core` - tweens, easing, defaults. Source: `greensock/gsap-skills`
-- `gsap-scrolltrigger` - scroll-linked, pinned, scrubbed. Source: `greensock/gsap-skills`
-- `gsap-timeline` - sequences. Source: `greensock/gsap-skills`
-- `gsap-react` - useGSAP and cleanup. Source: `greensock/gsap-skills`
-- `gsap-plugins` - Flip, SplitText, Draggable and others. Source: `greensock/gsap-skills`
-- `gsap-utils` - clamp, mapRange, snap. Source: `greensock/gsap-skills`
-- `gsap-performance` - smoothness. Source: `greensock/gsap-skills`
-- `gsap-frameworks` - Vue, Svelte. Source: `greensock/gsap-skills`
+- `gsap-core` - tweens, easing, defaults. **Bundled:** `companions/gsap-core/SKILL.md`
+- `gsap-scrolltrigger` - scroll-linked, pinned, scrubbed. **Bundled:** `companions/gsap-scrolltrigger/SKILL.md`
+- `gsap-timeline` - sequences. **Bundled:** `companions/gsap-timeline/SKILL.md`
+- `gsap-react` - useGSAP and cleanup. **Bundled:** `companions/gsap-react/SKILL.md`
+- `gsap-plugins` - Flip, SplitText, Draggable and others. **Bundled:** `companions/gsap-plugins/SKILL.md`
+- `gsap-utils` - clamp, mapRange, snap. **Bundled:** `companions/gsap-utils/SKILL.md`
+- `gsap-performance` - smoothness. **Bundled:** `companions/gsap-performance/SKILL.md`
+- `gsap-frameworks` - Vue, Svelte. **Bundled:** `companions/gsap-frameworks/SKILL.md`
 
 ## 7 3D and generative
 
-- `threejs-fundamentals` - scene, camera, renderer. Source: `CloudAI-X/threejs-skills`
-- `threejs-geometry` - shapes, instancing. Source: `CloudAI-X/threejs-skills`
-- `threejs-materials` - surfaces. Source: `CloudAI-X/threejs-skills`
-- `threejs-lighting` - lights and shadows. Source: `CloudAI-X/threejs-skills`
-- `threejs-textures` - maps and environments. Source: `CloudAI-X/threejs-skills`
-- `threejs-loaders` - GLTF and assets. Source: `CloudAI-X/threejs-skills`
-- `threejs-animation` - clips, morphs, skeletons. Source: `CloudAI-X/threejs-skills`
-- `threejs-interaction` - raycasting, controls. Source: `CloudAI-X/threejs-skills`
-- `threejs-shaders` - GLSL. Source: `CloudAI-X/threejs-skills`
-- `threejs-postprocessing` - bloom, depth of field. Source: `CloudAI-X/threejs-skills`
-- `algorithmic-art` - seeded p5.js art. Source: `anthropics/skills`
-- `pixelfx` - pixel-art effects and sprites. Source: `patch-gg/pixelfx`
+- `threejs-fundamentals` - scene, camera, renderer. **Bundled:** `companions/threejs-fundamentals/SKILL.md`
+- `threejs-geometry` - shapes, instancing. **Bundled:** `companions/threejs-geometry/SKILL.md`
+- `threejs-materials` - surfaces. **Bundled:** `companions/threejs-materials/SKILL.md`
+- `threejs-lighting` - lights and shadows. **Bundled:** `companions/threejs-lighting/SKILL.md`
+- `threejs-textures` - maps and environments. **Bundled:** `companions/threejs-textures/SKILL.md`
+- `threejs-loaders` - GLTF and assets. **Bundled:** `companions/threejs-loaders/SKILL.md`
+- `threejs-animation` - clips, morphs, skeletons. **Bundled:** `companions/threejs-animation/SKILL.md`
+- `threejs-interaction` - raycasting, controls. **Bundled:** `companions/threejs-interaction/SKILL.md`
+- `threejs-shaders` - GLSL. **Bundled:** `companions/threejs-shaders/SKILL.md`
+- `threejs-postprocessing` - bloom, depth of field. **Bundled:** `companions/threejs-postprocessing/SKILL.md`
+- `algorithmic-art` - seeded p5.js art. **Bundled:** `companions/algorithmic-art/SKILL.md`
+- `pixelfx` - pixel-art effects and sprites. Separate install: `patch-gg/pixelfx`
 
 ## 8 Build and components
 
-- `tailwind-design` - Tailwind patterns. Optional, source not recorded.
-- `shadcn` - shadcn components and registries. Source: `shadcn-ui/ui`
-- `ui-styling` - shadcn plus Tailwind styling. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `react-bits` - ready animated React components. Optional, source not recorded.
-- `building-components` - reusable component APIs. Source: `kokonut-labs/kokonutui`
-- `design-system` - token architecture and component specs. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `astryx` - only in projects that already use it. Optional, source not recorded.
-- `bulletproof-react` - structure of a React app. Optional, source not recorded.
-- `react-best-practices` - React and Next.js performance. Optional, source not recorded.
-- `vercel-composition-patterns` - component composition. Source: `kokonut-labs/kokonutui`
-- `migrate-radix-to-base` - Radix to Base UI. Source: `shadcn-ui/ui`
-- `web-artifacts-builder` - multi-component single-file artifacts. Source: `anthropics/skills`
+- `tailwind-design` - Tailwind patterns. Not bundled: origin or licence unknown.
+- `shadcn` - shadcn components and registries. **Bundled:** `companions/shadcn/SKILL.md`
+- `ui-styling` - shadcn plus Tailwind styling. **Bundled:** `companions/ui-styling/SKILL.md`
+- `react-bits` - ready animated React components. Not bundled: origin or licence unknown.
+- `building-components` - reusable component APIs. **Bundled:** `companions/building-components/SKILL.md`
+- `design-system` - token architecture and component specs. **Bundled:** `companions/design-system/SKILL.md`
+- `astryx` - only in projects that already use it. **Bundled:** `companions/astryx/SKILL.md`
+- `bulletproof-react` - structure of a React app. Not bundled: origin or licence unknown.
+- `react-best-practices` - React and Next.js performance. **Bundled:** `companions/react-best-practices/SKILL.md`
+- `vercel-composition-patterns` - component composition. **Bundled:** `companions/vercel-composition-patterns/SKILL.md`
+- `migrate-radix-to-base` - Radix to Base UI. **Bundled:** `companions/migrate-radix-to-base/SKILL.md`
+- `web-artifacts-builder` - multi-component single-file artifacts. **Bundled:** `companions/web-artifacts-builder/SKILL.md`
 
 ## 9 Product UI, data and accessibility
 
-- `interface-design` - dashboards, admin, settings, tools. Optional, source not recorded.
-- `data-viz` - chart choice and honest encoding (runs only when called by name). Optional, source not recorded.
-- `frontend-a11y` - semantic HTML, ARIA, focus, forms in React. Optional, source not recorded.
+- `interface-design` - dashboards, admin, settings, tools. **Bundled:** `companions/interface-design/SKILL.md`
+- `data-viz` - chart choice and honest encoding (runs only when called by name). Not bundled: origin or licence unknown.
+- `frontend-a11y` - semantic HTML, ARIA, focus, forms in React. **Bundled:** `companions/frontend-a11y/SKILL.md`
 
 ## 10 Brand and graphics
 
-- `brand-identity` - logo, type and colour sets, measured and compared. Optional, source not recorded.
-- `brand` - voice, messaging, asset rules. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `brandkit` - generated brand boards and logo systems. Optional, source not recorded.
-- `brand-guidelines` - Anthropic's own brand colours and type only. Source: `anthropics/skills`
-- `brand-intake` - brand.md and MOTION.md before any motion graphic. Optional, source not recorded.
-- `design` - logo, corporate identity, banners, icons, social images. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `banner-design` - banners for web, ads, social, print. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `canvas-design` - posters and art as PNG or PDF. Source: `anthropics/skills`
-- `theme-factory` - themes for slides, documents, pages. Source: `anthropics/skills`
-- `slides` - HTML presentations. Source: `nextlevelbuilder/ui-ux-pro-max-skill`
-- `diagram-design` - branded diagrams. Source: `cathrynlavery/diagram-design`
-- `stack-diagram` - architecture diagrams with real logos. Source: `caru-ini/stack-diagram`
-- `dimensional-drawing` - technical drawing sheet of a component or product. Optional, source not recorded.
-- `dimensional-drawing-motion` - the same sheet as a short film. Optional, source not recorded.
+- `brand-identity` - logo, type and colour sets, measured and compared. Separate install: `fatihaydost/brand-identity-skill`
+- `brand` - voice, messaging, asset rules. **Bundled:** `companions/brand/SKILL.md`
+- `brandkit` - generated brand boards and logo systems. **Bundled:** `companions/brandkit/SKILL.md`
+- `brand-guidelines` - Anthropic's own brand colours and type only. **Bundled:** `companions/brand-guidelines/SKILL.md`
+- `brand-intake` - brand.md and MOTION.md before any motion graphic. **Bundled:** `companions/brand-intake/SKILL.md`
+- `design` - logo, corporate identity, banners, icons, social images. **Bundled:** `companions/design/SKILL.md`
+- `banner-design` - banners for web, ads, social, print. **Bundled:** `companions/banner-design/SKILL.md`
+- `canvas-design` - posters and art as PNG or PDF. Separate install: `anthropics/skills`
+- `theme-factory` - themes for slides, documents, pages. **Bundled:** `companions/theme-factory/SKILL.md`
+- `slides` - HTML presentations. **Bundled:** `companions/slides/SKILL.md`
+- `diagram-design` - branded diagrams. Separate install: `cathrynlavery/diagram-design`
+- `stack-diagram` - architecture diagrams with real logos. **Bundled:** `companions/stack-diagram/SKILL.md`
+- `dimensional-drawing` - technical drawing sheet of a component or product. **Bundled:** `companions/dimensional-drawing/SKILL.md`
+- `dimensional-drawing-motion` - the same sheet as a short film. **Bundled:** `companions/dimensional-drawing-motion/SKILL.md`
 
 ## 11 Motion graphics and video
 
-- `motion-brief-writer` - rough idea to exact build brief. Optional, source not recorded.
-- `motion-prompt-writer` - an 8-part prompt for one looping graphic. Optional, source not recorded.
-- `reference-to-motion` - references to a scene-by-scene prompt. Optional, source not recorded.
-- `motion-effects` - 16 branded 8-second effects. Optional, source not recorded.
-- `animated-chart` - looping chart with exact values. Optional, source not recorded.
-- `bang-motion` - cinematic openers and explainers with GSAP. Source: `bangtutorial/bang-motion`
-- `remotion-motion-graphics` - video in React. Optional, source not recorded.
-- `launch-video` - 30-45 second product launch. Optional, source not recorded.
-- `apple-launch-film` - Apple-style Mac launch film. Optional, source not recorded.
-- `title-sequence-3d` - 3D title sequence. Optional, source not recorded.
-- `milestone-reveal` - points gather into your number. Optional, source not recorded.
-- `vox-explainer` - paper-collage documentary explainer. Optional, source not recorded.
-- `loop-cover` - article cover to looping GIF. Optional, source not recorded.
-- `newsletter-promo` - newsletter edition to short promo. Optional, source not recorded.
-- `reel-export` - any motion video to a clean vertical reel. Optional, source not recorded.
-- `model-showdown` - one brief, three models, side by side. Optional, source not recorded.
-- `slack-gif-creator` - GIFs within Slack's limits. Source: `anthropics/skills`
-- `blender-film` - realistic short shot in Blender. Optional, source not recorded.
-- `blender-car-film` - multi-shot car story in Blender. Optional, source not recorded.
-- `blender-forest` - realistic environment in Blender. Optional, source not recorded.
+- `motion-brief-writer` - rough idea to exact build brief. **Bundled:** `companions/motion-brief-writer/SKILL.md`
+- `motion-prompt-writer` - an 8-part prompt for one looping graphic. **Bundled:** `companions/motion-prompt-writer/SKILL.md`
+- `reference-to-motion` - references to a scene-by-scene prompt. **Bundled:** `companions/reference-to-motion/SKILL.md`
+- `motion-effects` - 16 branded 8-second effects. **Bundled:** `companions/motion-effects/SKILL.md`
+- `animated-chart` - looping chart with exact values. **Bundled:** `companions/animated-chart/SKILL.md`
+- `bang-motion` - cinematic openers and explainers with GSAP. **Bundled:** `companions/bang-motion/SKILL.md`
+- `remotion-motion-graphics` - video in React. Not bundled: origin or licence unknown.
+- `launch-video` - 30-45 second product launch. **Bundled:** `companions/launch-video/SKILL.md`
+- `apple-launch-film` - Apple-style Mac launch film. **Bundled:** `companions/apple-launch-film/SKILL.md`
+- `title-sequence-3d` - 3D title sequence. **Bundled:** `companions/title-sequence-3d/SKILL.md`
+- `milestone-reveal` - points gather into your number. **Bundled:** `companions/milestone-reveal/SKILL.md`
+- `vox-explainer` - paper-collage documentary explainer. **Bundled:** `companions/vox-explainer/SKILL.md`
+- `loop-cover` - article cover to looping GIF. **Bundled:** `companions/loop-cover/SKILL.md`
+- `newsletter-promo` - newsletter edition to short promo. **Bundled:** `companions/newsletter-promo/SKILL.md`
+- `reel-export` - any motion video to a clean vertical reel. **Bundled:** `companions/reel-export/SKILL.md`
+- `model-showdown` - one brief, three models, side by side. **Bundled:** `companions/model-showdown/SKILL.md`
+- `slack-gif-creator` - GIFs within Slack's limits. **Bundled:** `companions/slack-gif-creator/SKILL.md`
+- `blender-film` - realistic short shot in Blender. **Bundled:** `companions/blender-film/SKILL.md`
+- `blender-car-film` - multi-shot car story in Blender. **Bundled:** `companions/blender-car-film/SKILL.md`
+- `blender-forest` - realistic environment in Blender. **Bundled:** `companions/blender-forest/SKILL.md`
 
 ## 12 Images and mockups
 
-- `prototype` - viewable HTML mockup or wireframe before code. Optional, source not recorded.
-- `image-to-code` - design image first, then matching code. Optional, source not recorded.
-- `stitch-design` - screens with Google Stitch. Source: `google-labs-code/stitch-skills`
-- `stitch-design-taste` - DESIGN.md for Stitch. Optional, source not recorded.
-- `imagegen-frontend-web` - website section images as design references. Optional, source not recorded.
-- `imagegen-frontend-mobile` - mobile screen images. Optional, source not recorded.
-- `image` - marketing images. Optional, source not recorded.
-- `nano-banana` - image generation from the command line. Source: `kingbootoshi/nano-banana-2-skill`
+- `prototype` - several live versions of a UI piece behind a picker. **Bundled:** `companions/prototype/SKILL.md`
+- `image-to-code` - design image first, then matching code. **Bundled:** `companions/image-to-code/SKILL.md`
+- `stitch-design` - screens with Google Stitch. Not bundled: origin or licence unknown.
+- `stitch-design-taste` - DESIGN.md for Stitch. **Bundled:** `companions/stitch-design-taste/SKILL.md`
+- `imagegen-frontend-web` - website section images as design references. **Bundled:** `companions/imagegen-frontend-web/SKILL.md`
+- `imagegen-frontend-mobile` - mobile screen images. **Bundled:** `companions/imagegen-frontend-mobile/SKILL.md`
+- `image` - marketing images. **Bundled:** `companions/image/SKILL.md`
+- `nano-banana` - image generation from the command line. Separate install: `kingbootoshi/nano-banana-2-skill`

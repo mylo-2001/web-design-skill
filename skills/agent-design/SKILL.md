@@ -1,7 +1,7 @@
 ---
 name: agent-design
-description: "One coordinator and library for web design work: websites, landing pages, redesigns, dashboards, sections, components, motion and design reviews. Reads the business, audience and brand first, scores several directions, builds the strongest in the project's own stack, then inspects the rendered page for AI-looking design and runs a quality check. Includes 100 page layouts, 320+ colour palettes, 29 fonts with Greek support, heroes, navigation, footers and loading states by sector, scroll scenes, backgrounds, motion effects, UI styles and UX laws, each with rules and values. Use when building, redesigning, restyling or reviewing any web page or UI, when choosing a style, palette, font, hero, layout or animation, or when a site looks generic or AI-made. Greek: σχεδιασμός ιστοσελίδας, ανασχεδιασμός, παλέτα, animation, έλεγχος design."
-license: MIT
+description: "One coordinator and library for web design work: websites, landing pages, redesigns, dashboards, sections, components, motion and design reviews. Reads the business, audience and brand first, scores several directions, builds the strongest in the project's own stack, then inspects the rendered page for AI-looking design and runs a quality check. Includes 100 page layouts, 320+ colour palettes, 29 fonts with Greek support, heroes, navigation, footers and loading states by sector, scroll scenes, backgrounds, motion effects, UI styles and UX laws, each with rules and values, plus 98 bundled companion skills (GSAP, Three.js, shadcn, brand, motion graphics). Use when building, redesigning, restyling or reviewing any web page or UI, when choosing a style, palette, font, hero, layout or animation, or when a site looks generic or AI-made. Greek: σχεδιασμός ιστοσελίδας, ανασχεδιασμός, παλέτα, animation, έλεγχος design."
+license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
   version: "1.0.0"
@@ -18,9 +18,10 @@ user to choose tokens, plugins or effects that the project itself can settle.
 - **Paths** are relative to the folder of this file.
 - **Open only what the step needs**, two or three files at a time. Never load a whole module folder.
 - **A name in backticks that is in the module table below** (for example `design-terms`) means that module: open its
-  `guide.md`. **Any other skill name** (for example `gsap-scrolltrigger`, `emil-design-eng`) is an optional companion:
-  use it if it is installed, otherwise continue with the module you are in. Never stop because one is missing.
-  The full tree, by step of the work, is in `references/design-tree.md`; install commands in `references/companions.md`.
+  `guide.md`. **Any other skill name** (for example `gsap-scrolltrigger`, `impeccable`) is a companion: open
+  `companions/<name>/SKILL.md`. If that folder does not exist, use the skill if it is installed, otherwise continue.
+- `references/design-tree.md` lists every module and companion by step of the work. Read `references/companions.md`
+  before opening the first companion.
 - `references/design-terms/guide.md` is about 100 KB. Search it by number or word (`**68.`, `focus ring`) and read
   that part.
 - **app UI** in a rule means dashboards, admin panels and business software, as opposed to public pages.
@@ -35,6 +36,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | `hero-and-scroll-scenes` | building a hero, page intro or pinned scroll scene |
 | `scroll-effects` | adding one scroll effect, CSS first |
 | `web-backgrounds` | the page needs a background texture, pattern or shader |
+| `vanta` | a ready animated WebGL background fits a public page |
 | `motion-effects-catalog` | picking a named motion effect and its values |
 | `ui-animation-principles` | deciding timing, easing and weight of UI motion |
 | `animation-styles` | a drawn look is wanted: clay, anime, pixel, comic, low-poly |
@@ -76,11 +78,11 @@ it are offered in one line, not built.
 1. The user's explicit request and the project's own instructions and locked decisions.
 2. Approved content, the visitor's task, accessibility, the real stack.
 3. Brand tokens and the design system already in place.
-4. The owner of a subject: motion timing and easing `ui-animation-principles` (or `emil-design-eng` if installed);
+4. The owner of a subject: motion timing and easing `emil-design-eng`;
    contrast, palettes and fonts `design-terms`; style choice `site-style-director`.
 5. The catalogues. They are starting points, never a reason to replace what is approved.
 
-If other design skills are installed and disagree, pick one taste skill for the project and keep it. One library per
+If companions disagree, pick one taste skill for the project and keep it. One library per
 job: one scroll engine, one animation library, one icon set, one component library.
 
 ## Process

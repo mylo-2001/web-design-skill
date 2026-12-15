@@ -1,2 +1,3 @@
 *.py text eol=lf
 *.md text eol=lf
+skills/agent-design/companions/** -text
