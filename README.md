@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 17 original parts and 120
+direction, build it, then inspect the rendered page before calling it done. It connects 18 original parts and 120
 open-source design skills in one tree.
 
 <p>
@@ -141,6 +141,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `scroll-effects` | Ten scroll effects, CSS first |
 | `web-backgrounds` | 21 backgrounds and the cheapest way to build each |
 | `vanta` | 14 ready animated WebGL backgrounds |
+| `react-three-fiber` | 3D in React: a tested starter that draws only when needed, models, keyboard access |
 | `motion-effects-catalog` | 29 named motion effects with values |
 | `ui-animation-principles` | Animation principles applied to UI |
 | `animation-styles` | Ten drawn looks, from claymation to pixel art |
@@ -150,7 +151,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `react-bits` | Catalogue of ready animated React components |
 | `tailwind-design` | Tailwind CSS patterns |
 | `bulletproof-react` | Structure of a React app |
-| `design-sources` | Where to find components, shaders and templates |
+| `design-sources` | Where to find components, shaders and templates, with tested code for liquid metal logos, liquid glass and shader gradients |
 
 ### Bundled companion skills
 

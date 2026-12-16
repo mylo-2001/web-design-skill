@@ -37,6 +37,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | `scroll-effects` | adding one scroll effect, CSS first |
 | `web-backgrounds` | the page needs a background texture, pattern or shader |
 | `vanta` | a ready animated WebGL background fits a public page |
+| `react-three-fiber` | a 3D object or scene inside a React page |
 | `motion-effects-catalog` | picking a named motion effect and its values |
 | `ui-animation-principles` | deciding timing, easing and weight of UI motion |
 | `animation-styles` | a drawn look is wanted: clay, anime, pixel, comic, low-poly |

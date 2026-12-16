@@ -22,7 +22,7 @@ than frosted blur.
   SVG filter (`feDisplacementMap` with a rim-shaped map) on the backdrop layer or a WebGL lens.
 - Text sits on a near-solid inner layer when the background is busy.
 - Fallback `@supports not (backdrop-filter: blur(1px))` → an opaque surface.
-- See #311 (rules) and #324 (control dock).
+- See #311 (rules) and #324 (control dock). The WebGL library liquid-glass-js and its limits: `references/design-sources/glass-metal-gradient.md`.
 
 **345. Neumorphism (soft UI extrusion)**: shapes pushed out of (or pressed into) a background of the same colour
 using a light and a dark shadow.

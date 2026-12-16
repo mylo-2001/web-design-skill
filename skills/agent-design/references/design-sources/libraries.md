@@ -35,7 +35,8 @@ Re-check before adoption — licences and maintenance status change.
   without accepting GPL-3.0.
 - **ShaderGradient:** take the editor to find a gradient, then decide whether it must move at all; often a static
   or video export is the right ship (`design-sources` SKILL.md, "Need a background"). Swap its colours for the
-  brand palette; pause it off-screen and give it a static poster under reduced motion.
+  brand palette; pause it off-screen and give it a static poster under reduced motion. Empty with three 0.187: pin 0.186.0
+  (`references/design-sources/glass-metal-gradient.md`).
 
 ## Not verified
 
@@ -58,6 +59,9 @@ Checked 2026-12-16 through the GitHub API, the LICENSE files, the npm registry a
 | React effects | **React Bits** — reactbits.dev | its own skill: `react-bits` | MIT + Commons Clause; Pro is separate and paid | |
 | To **see** how real sites solve one part | **details.so/inspo** | 3,700+ short recordings filed by part: hero 462, footer 387, preloader 263, navigation 272, page transition 152… | a few free; Pro from $9, code "Vault" from $19 a month | reference only |
 | The same, by kind of interaction | **maxibestof.one** — /interactions | 1,700 recordings (page load, scroll, hover, click, cursor), sites by sector, fonts in use, font pairs | some free, the rest Pro | refuses automated downloads (403): open it in a normal browser, do not work round it |
+| 3D in React | **React Three Fiber** — github.com/pmndrs/react-three-fiber (npm `@react-three/fiber` 9.8.2, `@react-three/drei` 10.7.9) | its own skill: `react-three-fiber` | MIT | 335 KB with React and three |
+| A logo in moving liquid metal | **Paper Shaders**, `LiquidMetal` — github.com/paper-design/shaders; export tool: github.com/collidingScopes/liquid-logo | React and plain versions; the tool exports PNG or MP4 | library Apache-2.0 with NOTICE; tool MIT; the app paper-design/liquid-logo is PolyForm Shield: do not copy it | code in `references/design-sources/glass-metal-gradient.md` |
+| Glass that bends the page behind it | **liquid-glass-js** — github.com/dashersw/liquid-glass-js | WebGL button and container | MIT; the npm package of this name is by **another author** | works on one still picture of the page; limits in the same file |
 | Finished GSAP components | **annnimate.com** | 187 components for React, Vue and HTML; every one has a free live preview | **paid**: €29 a month billed quarterly or €240 a year; ~22 free | its robots file allows visits made for a user and forbids `/api/sandbox/` |
 
 **Which animation engine:** CSS or WAAPI first. Then the one the project already has: never two. New project: Motion in

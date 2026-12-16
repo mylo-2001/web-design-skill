@@ -81,6 +81,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 ## 7 3D and generative
 
+- `react-three-fiber` - three.js inside React: tested starter, render on demand, models, access. **Module:** `references/react-three-fiber/guide.md`
 - `threejs-fundamentals` - scene, camera, renderer. **Bundled:** `companions/threejs-fundamentals/SKILL.md`
 - `threejs-geometry` - shapes, instancing. **Bundled:** `companions/threejs-geometry/SKILL.md`
 - `threejs-materials` - surfaces. **Bundled:** `companions/threejs-materials/SKILL.md`

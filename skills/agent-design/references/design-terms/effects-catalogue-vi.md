@@ -140,6 +140,7 @@ Reduced motion keeps the state change and drops the travel. Web builds use CSS s
 - Cheapest: a multi-stop grey-and-white `linear-gradient` with `background-clip: text`, its position animated slowly.
 - Better: SVG `feTurbulence` → `feDisplacementMap` → `feSpecularLighting`, or a matcap or environment-mapped shader on a mesh.
 - Use it for one wordmark or object, never body text. Keep contrast on the darkest reflection.
+- Ready shader that takes your SVG logo, 11 KB, with tested code: `references/design-sources/glass-metal-gradient.md`.
 
 **433. Scrollytelling (sticky graphic + steps)** (the general form of #184):
 - One `position: sticky` graphic (chart, map, image) stays while text steps scroll past it.
