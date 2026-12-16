@@ -9,7 +9,7 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/shadcn-ui/scripts/verify-setup.sh`
 - `companions/stitch-code-to-design/SKILL.md`
 - `companions/stitch-extract-design-md/`: `SKILL.md`, `scripts/extract-live-url.mjs`
-- `companions/stitch-extract-static-html/scripts/`: `extract_inline_html.ts`, `snapshot.ts`, `snapshot_security.ts`
+- `companions/stitch-extract-static-html/scripts/`: `extract_inline_html.ts`, `snapshot.ts`, `snapshot_security.ts`, `sanitize_markup.ts` (added)
 - `companions/stitch-manage-design-system/`: `SKILL.md`, `reference/tool-schema.md`
 - `companions/stitch-upload-to-stitch/`: `SKILL.md`, `scripts/upload_to_stitch.py`
 

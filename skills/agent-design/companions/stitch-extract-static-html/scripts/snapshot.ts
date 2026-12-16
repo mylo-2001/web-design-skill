@@ -31,10 +31,11 @@
  *   --json          Output machine-readable JSON stats to stdout
  */
 
-import puppeteer, { type Browser, type Frame } from 'puppeteer';
+import puppeteer, { type Browser, type Frame, type Page } from 'puppeteer';
 import path from 'node:path';
 import fs from 'node:fs';
 import { shouldInlineFrame } from './frame_policy.ts';
+import { SANITIZE_SOURCE } from './sanitize_markup.ts';
 import {
   launchBrowserWithSandboxFallback,
   validateSnapshotUrl,
@@ -92,18 +93,22 @@ function frameChain(frame: Frame | null): string[] {
 
 /**
  * A sandboxed frame has an opaque origin even when its URL matches the parent's.
- * The sandbox attribute is read from the parent side, where the child cannot
- * change the answer; self.origin also covers a sandbox set by a CSP header.
+ * The browser is asked from the parent side: contentDocument is null for every
+ * opaque child, whether the sandbox comes from the attribute or a CSP header,
+ * and the child's scripts cannot change that answer.
  */
 async function hasOpaqueOrigin(frame: Frame): Promise<boolean> {
   const owner = await frame.frameElement();
   if (!owner) return true;
-  const sandboxed = await owner.evaluate((el) => {
-    const value = el.getAttribute('sandbox');
-    return value !== null && !value.toLowerCase().split(/\s+/).includes('allow-same-origin');
-  });
+  const readable = await owner.evaluate((el) => (el as HTMLIFrameElement).contentDocument !== null);
   await owner.dispose();
-  return sandboxed || (await frame.evaluate(() => self.origin)) === 'null';
+  return !readable;
+}
+
+/** Clean markup in a blank page that no captured script can reach. */
+async function sanitize(cleanRoom: Page, html: unknown, fullDocument: boolean): Promise<string> {
+  const args = `${JSON.stringify(String(html))}, ${fullDocument}`;
+  return (await cleanRoom.evaluate(`${SANITIZE_SOURCE}(${args})`)) as string;
 }
 
 function parseArgs(): Opts {
@@ -335,6 +340,7 @@ async function snapshot(opts: Opts): Promise<void> {
     );
 
     const page = await browser.newPage();
+    const cleanRoom = await (await browser.createBrowserContext()).newPage();
     await page.setViewport({ width, height });
 
     // Forward browser console logs to Node.js
@@ -703,7 +709,11 @@ async function snapshot(opts: Opts): Promise<void> {
 
       // First, recursively inline all same-origin and srcDoc iframes browser-side
       console.log('🔍 Inlining same-origin and srcDoc iframes recursively...');
+      // Markup is cleaned before it enters the parent: handlers that were inert in a
+      // sandboxed child would otherwise run with the parent's rights.
+      await page.evaluate(`window.__snapshotClean = ${SANITIZE_SOURCE}`);
       await page.evaluate(() => {
+        const cleanMarkup = (window as any).__snapshotClean as (html: string, full: boolean) => string;
         const inlineSameOriginIframes = (root: Document | HTMLElement) => {
           const iframes = Array.from(root.querySelectorAll('iframe'));
           for (const iframe of iframes) {
@@ -723,7 +733,7 @@ async function snapshot(opts: Opts): Promise<void> {
                 // Recursively inline same-origin iframes inside this child frame first
                 inlineSameOriginIframes(doc);
 
-                const bodyHtml = doc.body.innerHTML;
+                const bodyHtml = cleanMarkup(doc.body.innerHTML, false);
 
                 const styles: string[] = [];
                 doc.querySelectorAll('style').forEach(s => styles.push(s.outerHTML));
@@ -731,8 +741,8 @@ async function snapshot(opts: Opts): Promise<void> {
 
                 styles.forEach(styleHtml => {
                   const temp = document.createElement('div');
-                  temp.innerHTML = styleHtml;
-                  document.head.appendChild(temp.firstChild!);
+                  temp.innerHTML = cleanMarkup(styleHtml, false);
+                  if (temp.firstChild) document.head.appendChild(temp.firstChild);
                 });
 
                 const wrapper = document.createElement('div');
@@ -742,7 +752,7 @@ async function snapshot(opts: Opts): Promise<void> {
                 for (const attr of Array.from(doc.body.attributes)) {
                   if (attr.name === 'class') {
                     wrapper.classList.add(...attr.value.split(/\s+/).filter(Boolean));
-                  } else if (attr.name !== 'style') {
+                  } else if (attr.name !== 'style' && !/^on/i.test(attr.name)) {
                     wrapper.setAttribute(attr.name, attr.value);
                   }
                 }
@@ -841,14 +851,16 @@ async function snapshot(opts: Opts): Promise<void> {
             });
           }, frameUrl);
 
-          const frameStyles = await frame.evaluate(() => {
+          const rawStyles = await frame.evaluate(() => {
             const stylesList: string[] = [];
             document.querySelectorAll('style').forEach(s => stylesList.push(s.outerHTML));
             document.querySelectorAll('link[rel="stylesheet"]').forEach(l => stylesList.push((l as HTMLLinkElement).outerHTML));
             return stylesList;
           });
+          const frameStyles: string[] = [];
+          for (const s of Array.from(rawStyles)) frameStyles.push(await sanitize(cleanRoom, s, false));
 
-          const frameBodyHtml = await frame.evaluate(() => document.body.innerHTML);
+          const frameBodyHtml = await sanitize(cleanRoom, await frame.evaluate(() => document.body.innerHTML), false);
           const frameBodyAttrs = await frame.evaluate(() => {
             const attrs: Record<string, string> = {};
             for (const attr of Array.from(document.body.attributes)) {
@@ -870,12 +882,12 @@ async function snapshot(opts: Opts): Promise<void> {
               styles.forEach(styleHtml => {
                 const temp = document.createElement('div');
                 temp.innerHTML = styleHtml;
-                document.head.appendChild(temp.firstChild!);
+                if (temp.firstChild) document.head.appendChild(temp.firstChild);
               });
 
               // Apply child html attributes to parent documentElement (e.g., data-theme)
               for (const [name, val] of Object.entries(htmlAttrs)) {
-                if (name !== 'style') {
+                if (name !== 'style' && !/^on/i.test(name)) {
                   document.documentElement.setAttribute(name, val);
                 }
               }
@@ -900,7 +912,7 @@ async function snapshot(opts: Opts): Promise<void> {
                   for (const [name, val] of Object.entries(bodyAttrs)) {
                     if (name === 'class') {
                       wrapper.classList.add(...val.split(/\s+/).filter(Boolean));
-                    } else if (name !== 'style') {
+                    } else if (name !== 'style' && !/^on/i.test(name)) {
                       wrapper.setAttribute(name, val);
                     }
                   }
@@ -1461,39 +1473,14 @@ async function snapshot(opts: Opts): Promise<void> {
       delete (window as any).__snapshot;
     });
 
-    // The snapshot is static: drop everything that could still run when it is opened.
-    await page.evaluate(() => {
-      const clean = (root: Document | DocumentFragment) => {
-        root.querySelectorAll('script, iframe, frame, object, embed, base, meta[http-equiv="refresh" i]')
-          .forEach((el) => el.remove());
-        root.querySelectorAll('*').forEach((el) => {
-          for (const attr of Array.from(el.attributes)) {
-            const name = attr.name.toLowerCase();
-            // eslint-disable-next-line no-control-regex
-            const value = attr.value.replace(/[\u0000-\u0020]/g, '').toLowerCase();
-            const isUrl = ['href', 'src', 'action', 'formaction', 'xlink:href', 'data'].includes(name);
-            if (name.startsWith('on') || name === 'srcdoc' ||
-                (isUrl && /^(?:javascript|vbscript|data:text\/html)/.test(value))) {
-              el.removeAttribute(attr.name);
-            }
-          }
-          if (el instanceof HTMLTemplateElement) clean(el.content);
-        });
-      };
-      clean(document);
-      const csp = document.createElement('meta');
-      csp.httpEquiv = 'Content-Security-Policy';
-      csp.content = "script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'";
-      document.head.prepend(csp);
-    });
-
     // -----------------------------------------------------------------------
     // 7. Extract the final HTML and write output
     // -----------------------------------------------------------------------
     console.log('📦 Extracting final HTML...');
-    const html = await page.evaluate(
-      () => '<!DOCTYPE html>\n' + document.documentElement.outerHTML,
-    );
+    // The snapshot is static. Its markup is untrusted until it has been cleaned
+    // outside the captured page.
+    const captured = await page.evaluate(() => document.documentElement.outerHTML);
+    const html = await sanitize(cleanRoom, captured, true);
 
     // Write output
     const outputPath = path.resolve(opts.output!);
