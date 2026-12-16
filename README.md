@@ -65,6 +65,60 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## New: buttons, first screens and sections
+
+### Eleven button hovers
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/buttons-poster.png">
+  <img src="media/buttons.webp" width="100%" alt="A pointer visits eleven buttons in turn: an arrow stretches, arrows run through, label and icon change places, pixels fill a button, letters roll, corners close in, a dock grows, glass lights up and a dot becomes an arrow.">
+</picture>
+
+Ready to copy: [button-hovers.html](skills/agent-design/references/design-terms/demos/button-hovers.html). They work with a mouse, a keyboard and touch, and stay calm for
+visitors who ask for less motion.
+
+### First screens and sections
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ink-poster.png"><img src="media/ink.webp" width="100%" alt="Two words, Villas and Homes. The one under the pointer opens its picture inside a rough ink shape"></picture><br><b>Two doors with an ink shape</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xv.md">688</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/stair-poster.png"><img src="media/stair.webp" width="100%" alt="A stepped opening shows a tomato field, then the next section arrives with the same stepped edge"></picture><br><b>One stepped shape everywhere</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xv.md">685</a></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/chapters-poster.png"><img src="media/chapters.webp" width="100%" alt="Coffee plant, roasting drum and cup follow each other while three lines fill up"></picture><br><b>Hero in chapters</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xv.md">691</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/product-poster.png"><img src="media/product.webp" width="100%" alt="A product window shows an oven alarm, the orders that depend on it, the cause and the repair"></picture><br><b>The product shows its own work</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xv.md">690</a></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/number-poster.png"><img src="media/number.webp" width="100%" alt="Leaves blow in, settle into 49 percent and blow away"></picture><br><b>Number built from what it counts</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiv.md">668</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/hello-poster.png"><img src="media/hello.webp" width="100%" alt="The words Say hello move apart and the contact details stand between them, above three office clocks"></picture><br><b>Headline that opens for the answer</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiv.md">665, 666</a></td>
+</tr>
+</table>
+
+### Small parts
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ribbons-poster.png"><img src="media/ribbons.webp" width="100%" alt="Two ribbons with running words cross under a striped awning"></picture><br><b>Crossed ribbons and awning</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xv.md">686, 687</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/years-poster.png"><img src="media/years.webp" width="100%" alt="A marker is pulled along a ruler and cards with years pass by"></picture><br><b>Year ruler</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiv.md">667</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/jars-poster.png"><img src="media/jars.webp" width="100%" alt="A rough shape in the colour of the product opens behind each jar"></picture><br><b>Ingredient behind the product</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiv.md">674</a></td>
+</tr>
+<tr>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/receipt-poster.png"><img src="media/receipt.webp" width="100%" alt="A receipt comes out of a printer line by line and falls"></picture><br><b>Printed receipt</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiii.md">648</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/slider-poster.png"><img src="media/slider.webp" width="100%" alt="A slider bends up under the finger and shows the minutes"></picture><br><b>Bending slider</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiii.md">638</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/envelope-poster.png"><img src="media/envelope.webp" width="100%" alt="The email address being typed appears on an envelope, which then flies off"></picture><br><b>The drawing writes what you type</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-xiv.md">670</a></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/sprite-poster.png"><img src="media/sprite.webp" width="100%" alt="A pixel-art delivery van turns slowly on a round road"></picture><br><b>Sprite stacking</b> <a href="skills/agent-design/companions/sprite-stacking/SKILL.md">guide</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/metal-poster.png"><img src="media/metal.webp" width="100%" alt="A drop-shaped logo in moving liquid metal"></picture><br><b>Liquid metal logo</b> <a href="skills/agent-design/references/design-sources/glass-metal-gradient.md">tested code</a></td>
+</tr>
+</table>
+
+[Code for all of them](media/source/new.html). The businesses and numbers are invented. The metal uses
+[Paper Shaders](https://github.com/paper-design/shaders) (Apache-2.0).
+
 ## Sections it knows how to build
 
 Nine examples for nine invented businesses, each from a recipe in the skill.
@@ -151,7 +205,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `react-bits` | Catalogue of ready animated React components |
 | `tailwind-design` | Tailwind CSS patterns |
 | `bulletproof-react` | Structure of a React app |
-| `design-sources` | Where to find components, shaders and templates, with tested code for liquid metal logos, liquid glass and shader gradients |
+| `design-sources` | Where to find components, maps, data grids, charts, shaders and templates, with tested code for liquid metal logos, liquid glass and shader gradients |
 
 ### Bundled companion skills
 

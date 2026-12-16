@@ -118,6 +118,49 @@ and description. Watermelon UI: all 131 animated components, the blocks by categ
 details.so: the roughly 8 public examples in each of 48 categories, of more than 3,700. MaxiBestOf: the interactions page
 and four of its section pages. The rest is behind payment and was not opened.
 
+## Added 2026-12-16 (second pass): maps, node editors, data grids, chart and section libraries
+
+Checked 2026-12-16 through the GitHub API, the LICENSE files, the npm registry and each site's docs. Nothing here was
+installed or run: the commands are the ones the docs give, **UNTESTED**. All but React Flow are copy-in code for React with
+Tailwind and shadcn/ui, so what you paste is yours to maintain.
+
+| Need | Source | What it actually gives you | Licence / price | Note |
+|---|---|---|---|---|
+| A map in a React app | **mapcn** — mapcn.dev · github.com/AnmolSaini16/mapcn | map, controls, markers, popups, routes, arcs, GeoJSON, dot map, clusters on MapLibre GL; follows light and dark | MIT; the **map tiles** have their own terms, see below | `npx shadcn@latest add @mapcn/map`; own skill: `npx skills add AnmolSaini16/mapcn` |
+| A node editor, flow or diagram people can edit | **React Flow** — reactflow.dev · github.com/xyflow/xyflow (npm `@xyflow/react` 13.1.0) | draggable nodes, edges, zoom, minimap, selection; keyboard focus and arrow keys by default, texts through `ariaLabelConfig` | MIT; Pro examples and support from $169 a month, not needed | `npm install @xyflow/react`, then import its CSS **after** Tailwind |
+| Data grid, filters and other heavy app parts | **ReUI** — reui.io · github.com/keenthemes/reui | 1,265 free components; data grid, filters, Gantt, kanban, event calendar, sortable, stepper | MIT; Pro blocks $249, Ultimate $499, once | free hosted MCP server and agent skills: reui.io/docs/claude |
+| Kanban, Gantt, calendar and more, with blocks | **Kibo UI** — kibo-ui.com · github.com/shadcnblocks/kibo | 41 components, 28 blocks, about 1,100 patterns | MIT | `npx kibo-ui add <name>`; last push May 2026 |
+| Charts with movement and polish | **EvilCharts** — evilcharts.com · github.com/legions-developer/evilcharts | area, bar, line, pie, radar, radial, sankey, heatmap, composed, brush; on Recharts or ECharts | MIT | `npx shadcn@latest add @evilcharts/<name>` |
+| Plain dashboard charts and KPI parts | **Tremor** — tremor.so · github.com/tremorlabs/tremor | 35+ chart and dashboard components, 300+ free blocks | Apache-2.0, blocks MIT | joined Vercel; last push October 2025, blocks January 2025: check before a new project. Use the copy-in version; the old npm package `@tremor/react` stops at React 18 |
+| Small motion parts for text, cards, dialogs | **Motion-Primitives** — motion-primitives.com · github.com/ibelick/motion-primitives | text effects, morphing dialog, dock, infinite slider and similar, on Motion | MIT, marked beta | pin what you copy |
+| Many animated components | **SmoothUI** — smoothui.dev · github.com/educlopez/smoothui | 183 components on Motion, `llms.txt` | MIT | `npx shadcn@latest add https://smoothui.dev/r/<name>.json` |
+| Marketing sections | **Tailark** — tailark.com · github.com/tailark/blocks | free kits Mist, Dusk and Veil; heroes, features, pricing, footers, pages | free kits MIT; Quartz is paid, $249 or $299 once at list price | free registry `@tailark-oss`, no account |
+| Form fields and app parts | **coss ui** — coss.com/ui · github.com/cosscom/ui | the successor of **Origin UI** (originui.com leads here): components on Base UI, 500+ ready combinations | MIT | on Base UI, not Radix: do not mix the two in one project without a plan |
+
+**Which one first**
+
+| Job | First | If that does not fit |
+|---|---|---|
+| Find a shop, a project, a route | mapcn | a still map picture with a link, when nothing has to move |
+| Table with sorting, filters and many rows | ReUI data grid | TanStack Table with the project's own parts |
+| Workflow or organisation the user edits | React Flow | a drawn SVG, when it is only looked at (`diagram-design`) |
+| Chart inside a shadcn app | shadcn charts or EvilCharts | ECharts above a few thousand points |
+| Board, Gantt | Kibo UI or ReUI, whichever is already there | — |
+| Landing section | the project's own parts, then Tailark free kits as structure | 21st search |
+
+**Maps: before going live**
+- mapcn's default tiles come from CARTO. Commercial use is free up to 1 million tile requests a month, other use up to 5 million; above that a commercial site needs a paid plan. Raster tiles need a (free) API key since 25 September 2026, and vector tiles may follow.
+- The credit "CARTO, OpenStreetMap" must stay visible on every map.
+- When the data is the map (sales by country), use the `blank` map with GeoJSON: no tiles, no key.
+- MapLibre loads a web worker, by default from a public CDN: a strict Content-Security-Policy has to allow it or the worker is served by the site itself.
+- Load the map when it comes near the screen. Beside it always stands the address as text, with a link to directions: the map is not the only way to the information.
+
+**React Flow: the three that cost time** — the parent needs a fixed height, or nothing shows; `nodeTypes` is defined outside
+the component, or everything is drawn again at each change; custom nodes are wrapped in `memo`.
+
+**One library per job.** These sets overlap. Choose one as the base and take single
+parts from another only when it is missing there. Restyle everything with the project's tokens.
+
 ## Paid library, public preview: what is allowed
 
 Looking at a public preview and building something with the same **idea** is normal design work. Copying is not.

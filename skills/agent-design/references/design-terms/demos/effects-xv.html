@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Effects 685 to 692</title>
+<!-- Own code, MIT. Numbers in the comments are the entries of effects-catalogue-xv.md. -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:1.05rem/1.55 system-ui,sans-serif;color:#17201c;background:#f3f5f2}h2{font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+section{padding:90px clamp(20px,6vw,90px);position:relative}.dark{background:#173f30;color:#f3f5f2}a{color:inherit}
+/* 685 */
+.steps{--s:44px;--w:9%;padding-top:calc(90px + 2*var(--s));clip-path:polygon(0 calc(2*var(--s)),var(--w) calc(2*var(--s)),var(--w) var(--s),calc(2*var(--w)) var(--s),calc(2*var(--w)) 0,calc(100% - 2*var(--w)) 0,calc(100% - 2*var(--w)) var(--s),calc(100% - var(--w)) var(--s),calc(100% - var(--w)) calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
+.stair{height:420px;overflow:hidden;background:#173f30;color:#fff;padding:0}
+.stair .ph{position:absolute;inset:0;background:radial-gradient(circle at 70% 40%,#f6b56b,transparent 45%),linear-gradient(120deg,#2f6f9a,#8fbf6a);clip-path:polygon(22% 0,100% 0,100% 100%,66% 100%,66% 66%,44% 66%,44% 33%,22% 33%);animation:st 900ms cubic-bezier(.22,1,.36,1) both}
+@keyframes st{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%,100% 66%,100% 66%,100% 33%,100% 33%)}}
+.stair h2{position:absolute;left:5%;bottom:6%;width:38%;margin:0}
+/* 686 */
+.awning{--r:26px;height:calc(2.4*var(--r));background:repeating-linear-gradient(90deg,#c8452f 0 calc(2*var(--r)),#fff6e9 0 calc(4*var(--r)));
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--r) + .5px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(2*var(--r)) var(--r) repeat-x}
+/* 687 */
+.cross{height:340px;padding:0;overflow:clip;display:grid;align-items:center}
+.cross div{grid-area:1/1;width:110vw;margin-left:-5vw;overflow:hidden;background:#f0c34e;rotate:-5deg}.cross div+div{rotate:4deg;background:#173f30;color:#fff}
+.cross p{display:flex;width:max-content;margin:0;font-weight:700;font-size:1.5rem;animation:run 26s linear infinite}.cross div+div p{animation-direction:reverse}
+.cross span{padding:.55em 1.1em;white-space:nowrap}@keyframes run{to{transform:translateX(-50%)}}
+.cross button{position:absolute;right:20px;bottom:16px;min-height:44px;padding:0 1em;z-index:2}.cross.off p{animation-play-state:paused}
+/* 688 */
+.choice{--ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .02' numOctaves='3' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='70'/%3E%3C/filter%3E%3Cellipse cx='215' cy='215' rx='140' ry='150' filter='url(%23f)'/%3E%3C/svg%3E");
+ padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.choice a{position:relative;isolation:isolate;display:grid;place-items:center;font-size:clamp(1.6rem,5vw,3.6rem);text-decoration:none;overflow:hidden;transition:color 200ms}
+.choice a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--p);mask:var(--ink) center/0% 0% no-repeat;transition:mask-size 700ms cubic-bezier(.22,1,.36,1)}
+.choice a:is(:hover,:focus-visible,.open){color:#fff}.choice a:is(:hover,:focus-visible,.open)::before{mask-size:100% 100%}
+/* 689 */
+.nav{position:sticky;top:12px;z-index:9;height:0;display:flex;justify-content:space-between;padding:0 16px}
+.nav>*{height:46px;display:flex;align-items:center;gap:18px;padding:0 16px;border-radius:12px;background:#ffffffd9;color:#17201c;backdrop-filter:blur(8px);transition:background-color 220ms,color 220ms}
+.nav[data-on=dark]>*{background:#0e1713d9;color:#fff}.nav a{text-decoration:none}
+/* 690 */
+.demo{max-width:640px;border-radius:16px;background:#fff;border:1px solid #c9d1cb;padding:22px}
+.demo ol{margin:0 0 18px;padding:0;list-style:none}.demo li{padding:12px 0;border-bottom:1px solid #e3e8e4;opacity:0;transform:translateY(10px);transition:opacity 260ms,transform 260ms cubic-bezier(.22,1,.36,1)}
+.demo li.in{opacity:1;transform:none}.demo button{min-height:44px;padding:0 1em}
+/* 691 */
+.film{min-height:560px;display:grid;align-content:end;color:#fff;padding-bottom:26px;overflow:hidden;isolation:isolate}
+.film .f{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 500ms}.film .f.on{opacity:1}.film .f::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#000a)}
+.tabs{display:flex;gap:12px;margin:20px 0 12px}.tabs button{flex:1;min-height:56px;background:none;border:0;color:#fff;font:600 1rem system-ui;text-align:left;padding:12px 0 0;position:relative;cursor:pointer}
+.tabs button::before,.tabs button::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:#fff6}.tabs button::after{background:#fff;transform-origin:0;transform:scaleX(var(--p,0))}
+.film .pause{justify-self:end;min-height:44px;padding:0 1em}
+/* 692 */
+.ul{position:relative;display:inline-block;text-decoration:none;font-size:1.5rem;font-weight:600;padding-bottom:14px}
+.ul svg{position:absolute;left:0;bottom:0;width:100%;height:14px;overflow:visible;fill:none;stroke:#c8452f;stroke-width:3;stroke-linecap:round}
+.ul path{stroke-dasharray:1}.ul:is(:hover,:focus-visible) path{animation:dr 600ms cubic-bezier(.65,0,.35,1)}@keyframes dr{from{stroke-dashoffset:1}}
+:focus-visible{outline:3px solid #2a6df4;outline-offset:3px}.choice a:focus-visible{outline-offset:-8px;outline-color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+@media(max-width:600px){.steps{--s:20px;--w:7%}.stair h2{font-size:1.5rem}.choice{grid-template-columns:1fr;grid-auto-rows:300px}}
+</style>
+<div class="nav" data-on="dark"><b>Nordhal</b><nav><a href="#a">Work</a><a href="#b">Contact</a></nav></div>
+<section class="stair" data-ground="dark"><div class="ph"></div><h2>Grown on the spot</h2></section>
+<section data-ground="light" id="a"><h2>From the field to the jar</h2><p>Everything within one hour.</p><a class="ul" href="#x">Read how<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8C40 2 80 12 118 6S178 3 198 8"/></svg></a></section>
+<section class="steps dark" data-ground="dark"><h2>Three lines of business</h2><p>Preserves, frozen, fresh.</p></section>
+<div data-ground="light" style="padding-top:60px"><div class="awning"></div></div><section data-ground="light"><h2>Come in</h2></section>
+<section class="cross" data-ground="light"><div><p><span>Cakes to order</span></p></div><div><p><span>Open from seven</span></p></div><button>Pause</button></section>
+<section class="choice" data-ground="light"><a href="#v" style="--p:linear-gradient(120deg,#234f78,#3d7355)"><span>Villas</span></a><a href="#r" style="--p:linear-gradient(120deg,#7a3a2a,#8a5a1e)"><span>Homes</span></a></section>
+<section data-ground="light"><h2>Watch it work</h2><div class="demo"><ol><li>08:02 The oven reports 12° above plan</li><li>08:02 Three orders depend on it</li><li>08:03 Door seal found as the cause</li><li>08:04 Repair booked for 09:30</li></ol><button>Play again</button></div></section>
+<section class="film" data-ground="dark" id="b"><div class="f on" style="background:linear-gradient(120deg,#513a2a,#b06a35)"></div><div class="f" style="background:linear-gradient(120deg,#1f4a3a,#6a8f3a)"></div><div class="f" style="background:linear-gradient(120deg,#2a3b63,#8a4a6a)"></div><h2>From seed to cup</h2><div class="tabs"><button>Grow</button><button>Roast</button><button>Serve</button></div><button class="pause">Pause</button></section>
+<section data-ground="light" style="height:500px"></section>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 687
+$$('.cross p').forEach(p=>{const one=p.firstElementChild;for(let i=1;i<16;i++){const c=one.cloneNode(true);c.setAttribute('aria-hidden','true');p.append(c)}});
+$('.cross button').onclick=e=>{const off=$('.cross').classList.toggle('off');e.target.textContent=off?'Play':'Pause'};
+// 689: a 2px line at the nav's middle decides
+const nav=$('.nav');let io;function watch(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.dataset.on=e.target.dataset.ground}),{rootMargin:`-34px 0px -${innerHeight-36}px`});$$('[data-ground]').forEach(s=>io.observe(s))}watch();addEventListener('resize',watch);
+// 688 on touch: the side in view is open
+if(matchMedia('(hover:none)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('open',e.isIntersecting)),{rootMargin:'-45% 0px -45%'});$$('.choice a').forEach(a=>o.observe(a))}
+// 690
+const demo=$('.demo'),li=$$('li',demo);let tm=[];
+function play(){tm.forEach(clearTimeout);li.forEach(l=>l.classList.toggle('in',still));if(!still)tm=li.map((l,i)=>setTimeout(()=>l.classList.add('in'),400+i*900))}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){play();o.disconnect()}},{threshold:.5}).observe(demo);$('button',demo).onclick=play;
+// 691
+const fs=$$('.film .f'),tb=$$('.tabs button'),len=5000,pb=$('.film .pause');let cur=0,t=0,last=0,run=!still,vis=false;
+function show(i){cur=i;t=0;fs.forEach((f,k)=>f.classList.toggle('on',k===i));tb.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.style.setProperty('--p',k<i||(still&&k===i)?1:0)})}
+function tick(n){if(run&&vis){t+=Math.min(n-last,50);tb[cur].style.setProperty('--p',Math.min(t/len,1));if(t>=len)show((cur+1)%fs.length)}last=n;requestAnimationFrame(tick)}
+const lab=()=>pb.textContent=run?'Pause':'Play';tb.forEach((b,i)=>b.onclick=()=>show(i));pb.onclick=()=>{run=!run;lab()};lab();show(0);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('.film'));requestAnimationFrame(tick);
+</script></html>

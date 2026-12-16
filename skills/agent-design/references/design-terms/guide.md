@@ -682,6 +682,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xiv.md` when** designing a contact section (headline that opens for the answer, offices with their own clock, one question at a time), a sign-up field whose drawing writes what is typed, a history with a year ruler, numbers (number built from the thing it counts, a share you can count, number with its proof), a dashed route through steps, a menu that fills as you read, letters that settle into a line, a shape opening behind a product, a portrait that opens its facts, two products side by side or a scene that follows the plan. It also says which section asks for which pattern.
 
+## Effects catalogue XV (#685–#699): eleven button hovers, edges, ribbons and living demos
+
+**Load `references/design-terms/effects-catalogue-xv.md` when** building a button hover (liquid arrow, fast forward, arrow shift, bouncy, side swap, pixel dissolve, rollover, viewfinder, dock, liquid glass, arrow reveal: **ready tested code** in `references/design-terms/demos/button-hovers.html`), a stepped or awning edge, crossed ribbons, a first screen with two doors, a menu that changes over dark sections, a product window that shows its own work, a hero in chapters or a hand-drawn link line (ready code in `references/design-terms/demos/effects-xv.html`).
+
 **Load `references/design-terms/palettes.md` when** choosing or reviewing a colour palette: 220 palettes (bg/text/accent, 60·30·10, and one per sector, P-C01–P-C20) with measured contrast, named trios, construction-fit picks, token roles, states and dark mode; ✗ marks a pair that fails contrast.
 
 **Load `references/design-terms/typography-library.md` when** choosing fonts or a pairing: 29 fonts and 20 pairings with Greek support checked (Lato, Space Grotesk, Sora, Outfit, Rubik and IBM Plex Mono have no Greek), picks by site type, size scale (mobile to desktop) and bilingual rules.

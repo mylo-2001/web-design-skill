@@ -129,6 +129,8 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 - Clicking the field's clear (×) button makes the typed text dissolve into particles or blur out instead of vanishing.
 - Build: copy the text to a span over the input, clear the input at once, animate the span `filter: blur(4px)` + `opacity 0` + small `translateY` per letter, 250 ms. Focus stays in the input; the clear is instant for the value, the animation is only the ghost.
 
+(Ready tested code for #523–#526: `references/design-terms/demos/button-hovers.html`.)
+
 **523. Liquid arrow button** †:
 - The arrow in a button stretches like liquid toward the direction of travel on hover and snaps back with a little overshoot.
 - Build: an SVG arrow whose shaft path morphs longer (or `scaleX` with `transform-origin` at the tail) with a spring; the head moves with the tip. Goo between parts is #398.

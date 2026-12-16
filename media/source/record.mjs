@@ -8,25 +8,28 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const [out, ...only] = process.argv.slice(2);
 const loaders = ['sliced', 'water', 'columns'];
 const sections = [...loaders, 'expand', 'circle', 'morph', 'diagonal', 'curtain', 'stairs'];
-const names = only.length ? only : ['film', 'toggle', 'progress', 'heart', 'skeleton', 'tilted', 'tilt', ...sections];
+const small = ['ribbons', 'years', 'receipt', 'slider', 'envelope', 'jars', 'sprite', 'metal'];
+const newer = ['buttons', 'ink', 'stair', 'chapters', 'product', 'number', 'hello', ...small];
+const names = only.length ? only : ['film', 'toggle', 'progress', 'heart', 'skeleton', 'tilted', 'tilt', ...sections, ...newer];
 const browser = await puppeteer.launch({ headless: true });
 for (const name of names) {
-  const film = name === 'film', section = sections.includes(name), fps = film ? 24 : 25;
+  const film = name === 'film', fresh = newer.includes(name), section = sections.includes(name) || (fresh && !small.includes(name)), fps = film ? 24 : 25;
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.log(name, e.message));
   await page.setViewport(film ? { width: 1280, height: 720, deviceScaleFactor: 0.75 }
     : section ? { width: 960, height: 600, deviceScaleFactor: loaders.includes(name) ? 2 / 3 : 5 / 6 }
     : { width: 640, height: 400 });
-  const url = pathToFileURL(path.join(here, film ? 'film.html' : section ? 'sections.html' : 'tiles.html'));
-  if (!film) url.searchParams.set(section ? 'part' : 'tile', name);
+  const url = pathToFileURL(path.join(here, film ? 'film.html' : fresh ? 'new.html' : section ? 'sections.html' : 'tiles.html'));
+  if (!film) url.searchParams.set(section || fresh ? 'part' : 'tile', name);
   await page.goto(url.href, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
+  if (fresh) await page.waitForFunction(() => window.READY, { timeout: 60000 });
   const dir = path.join(out, name);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const total = Math.round((await page.evaluate(() => window.DURATION)) * fps);
   // Two passes over the loop: the first only settles the state, so the last frame meets the first.
-  for (let i = film ? 0 : -total; i < total; i++) {
+  for (let i = film || (fresh && name !== 'buttons') ? 0 : -total; i < total; i++) {
     const t = ((i + total) % total) / fps;
     await page.evaluate(async (time, dt) => {
       window.frame(time, dt);

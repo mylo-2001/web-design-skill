@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eleven button hovers</title>
+<!-- Own code, MIT. Copy the shared part and one block. Each block works alone with the shared part. -->
+<style>
+/* ---------- shared: needed by every button ---------- */
+:root{--ink:#17201c;--paper:#f3f5f2;--accent:#1f5f46;--on-accent:#fff;--out:cubic-bezier(.22,1,.36,1)}
+.b{--t:280ms;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;
+  padding:0 1.4em;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:600 1rem/1.2 system-ui,sans-serif;
+  text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b:active{scale:.97}
+.b svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 1 liquid arrow: the shaft stretches, the head leads, small overshoot ---------- */
+.liquid-arrow svg{width:1.8em;overflow:visible}
+.liquid-arrow .shaft{transform-origin:2px 12px;transition:transform 420ms cubic-bezier(.34,1.7,.5,1)}
+.liquid-arrow .head{transition:transform 420ms cubic-bezier(.34,1.7,.5,1)}
+
+/* ---------- 2 fast forward: arrows run through a clipped box ---------- */
+.fast-forward .box{display:inline-flex;width:1.15em;overflow:hidden}
+.fast-forward .box svg{margin-left:-1.15em;transition:transform var(--t) var(--out)}
+.fast-forward .box svg+svg{margin-left:0;transition-delay:40ms}
+
+/* ---------- 3 arrow shift: leaves on the left, arrives on the right, the label makes room ---------- */
+.arrow-shift{overflow:hidden;padding:0 2em}
+.arrow-shift span{transform:translateX(.85em);transition:transform var(--t) var(--out)}
+.arrow-shift svg{position:absolute;transition:transform var(--t) var(--out),opacity var(--t)}
+.arrow-shift svg:first-child{left:1.1em}
+.arrow-shift svg:last-child{right:1.1em;transform:translateX(2.6em);opacity:0}
+
+/* ---------- 4 bouncy: squash, then settle ---------- */
+@keyframes bouncy{0%{transform:scale(1)}30%{transform:scale(1.09,.9)}50%{transform:scale(.95,1.06)}70%{transform:scale(1.03,.98)}100%{transform:scale(1)}}
+
+/* ---------- 5 side swap: icon and label change places ---------- */
+.side-swap span,.side-swap svg{transition:transform 320ms var(--out)}
+
+/* ---------- 6 pixel dissolve: square cells switch on in a mixed order (JS fills .cells) ---------- */
+.pixel{isolation:isolate;overflow:hidden}
+.pixel .cells{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(var(--cols,16),1fr)}
+.pixel .cells i{aspect-ratio:1;margin:-.6px;background:var(--ink);opacity:0;transition:opacity 1ms linear calc(var(--r)*260ms)}
+
+/* ---------- 7 rollover: the label rolls up, its copy follows, letter by letter (JS splits) ---------- */
+.rollover .roll{display:inline-flex;overflow:hidden;line-height:1.4}
+.rollover .roll b{font:inherit;line-height:1.4;white-space:pre;text-shadow:0 1.4em 0 currentColor;transition:transform 320ms var(--out) calc(var(--i)*18ms)}
+
+/* ---------- 8 viewfinder: four corners close in ---------- */
+.viewfinder{border-radius:2px}
+.viewfinder::before{content:"";position:absolute;inset:-13px;pointer-events:none;opacity:0;transition:inset 220ms var(--out),opacity 160ms;
+  --c:var(--ink);--l:12px;--w:2px;
+  background:
+   linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--w),linear-gradient(var(--c) 0 0) 0 0/var(--w) var(--l),
+   linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--w),linear-gradient(var(--c) 0 0) 100% 0/var(--w) var(--l),
+   linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--w),linear-gradient(var(--c) 0 0) 0 100%/var(--w) var(--l),
+   linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--w),linear-gradient(var(--c) 0 0) 100% 100%/var(--w) var(--l);
+  background-repeat:no-repeat}
+
+/* ---------- 9 dock: neighbours grow with the pointer (JS sets --s) ---------- */
+.dock{display:inline-flex;align-items:flex-end;gap:8px;height:84px;box-sizing:border-box;padding:0 10px 10px;margin:0;list-style:none;border-radius:18px;background:#dfe5e0}
+.dock .b{--s:1;width:calc(44px*var(--s));height:calc(44px*var(--s));min-height:0;padding:0;border-radius:calc(11px*var(--s));
+  background:#fff;color:var(--ink);font-size:calc(1rem*var(--s));transition:width 90ms linear,height 90ms linear,font-size 90ms linear}
+.dock .tip{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 0;padding:.3em .6em;border-radius:6px;background:var(--ink);color:#fff;
+  font:500 .8rem/1.2 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity 120ms}
+.dock .b:focus-visible .tip,.dock .b:hover .tip{opacity:1}
+
+/* ---------- 10 liquid glass: clear centre, bright rim, light that follows the pointer (JS sets --x --y) ---------- */
+.glass{border-radius:999px;color:#fff;background:rgb(12 22 18/.42);backdrop-filter:blur(7px) saturate(1.5);-webkit-backdrop-filter:blur(7px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.75),inset 1px 0 0 rgb(255 255 255/.25),inset 0 -1px 0 rgb(255 255 255/.18),inset 0 -10px 18px -12px rgb(255 255 255/.45),0 8px 22px rgb(0 0 0/.22)}
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 220ms;
+  background:radial-gradient(90px circle at var(--x,50%) var(--y,0%),rgb(255 255 255/.22),transparent 70%)}
+.glass:focus-visible{outline-color:#fff;outline-offset:2px}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* ---------- 11 arrow reveal: a dot grows into the arrow's own circle ---------- */
+.arrow-reveal{background:none;padding:0;gap:0;border-radius:999px}
+.arrow-reveal span{position:relative;z-index:1;display:flex;align-items:center;height:48px;padding:0 1.4em;border-radius:999px;background:var(--accent)}
+.arrow-reveal i{display:grid;place-items:center;width:48px;height:48px;margin-left:4px;border-radius:50%;background:var(--accent);
+  transform:translateX(-12px) scale(.17);transition:transform 360ms var(--out)}
+.arrow-reveal i svg{transform:rotate(-45deg);opacity:0;transition:transform 360ms var(--out),opacity 160ms}
+
+/* ---------- when they run: a real pointer, and motion is welcome ---------- */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .liquid-arrow:hover .shaft{transform:scaleX(1.5)} .liquid-arrow:hover .head{transform:translateX(16px)}
+  .fast-forward:hover .box svg{transform:translateX(1.15em)}
+  .arrow-shift:hover span{transform:translateX(-.85em)}
+  .arrow-shift:hover svg:first-child{transform:translateX(-2.6em);opacity:0} .arrow-shift:hover svg:last-child{transform:none;opacity:1}
+  .bouncy:hover{animation:bouncy 480ms var(--out)}
+  .side-swap:hover span{transform:translateX(calc(1.15em + .6em))} .side-swap:hover svg{transform:translateX(calc(-1*var(--label,0px) - .6em))}
+  .rollover:hover .roll b{transform:translateY(-1.4em)}
+}
+/* these say "you are here" without travel, so they also run on focus and with reduced motion */
+.pixel:hover .cells i,.pixel:focus-visible .cells i{opacity:1}
+.viewfinder:hover::before,.viewfinder:focus-visible::before{inset:-8px;opacity:1}
+.viewfinder:focus-visible::before{inset:-13px}
+.glass:hover::after{opacity:1}
+.arrow-reveal:hover i,.arrow-reveal:focus-visible i{transform:none}
+.arrow-reveal:hover i svg,.arrow-reveal:focus-visible i svg{transform:none;opacity:1}
+/* touch has no hover, so the arrow that says "this opens" is simply there */
+@media (hover:none){.arrow-reveal i,.arrow-reveal i svg{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.b,.b *,.b::before,.b::after{transition-duration:1ms!important;transition-delay:0s!important;animation:none!important}}
+
+/* ---------- this page only ---------- */
+body{margin:0;padding:clamp(20px,5vw,56px);background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin:32px 0 0;padding:0;list-style:none}
+.list>li{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 0 28px;border-top:1px solid #c9d1cb}
+.list p{margin:0}
+.photo{display:grid;place-items:center;width:100%;min-height:120px;border-radius:12px;
+  background:radial-gradient(circle at 20% 30%,#f6b56b,transparent 40%),radial-gradient(circle at 75% 60%,#2f8f7a,transparent 45%),linear-gradient(120deg,#334d6e,#a3563f)}
+</style>
+<h1>Eleven button hovers</h1>
+<p>Move the pointer over them, or use Tab.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol></svg>
+<ul class="list">
+<li><p>1. Liquid arrow</p><a class="b liquid-arrow" href="#1">See the work <svg viewBox="0 0 38 24" aria-hidden="true"><path class="shaft" vector-effect="non-scaling-stroke" d="M2 12h32"/><path class="head" d="M28 6l6 6-6 6"/></svg></a></li>
+<li><p>2. Fast forward</p><a class="b fast-forward" href="#2">Next project <span class="box" aria-hidden="true"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></li>
+<li><p>3. Arrow shift</p><a class="b arrow-shift" href="#3"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Book a visit</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><p>4. Bouncy</p><button class="b bouncy" type="button">Add to basket</button></li>
+<li><p>5. Side swap</p><button class="b side-swap" type="button"><span>Download</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button></li>
+<li><p>6. Pixel dissolve</p><button class="b pixel" type="button">Start the game</button></li>
+<li><p>7. Rollover</p><a class="b rollover" href="#7">Our services</a></li>
+<li><p>8. Viewfinder</p><a class="b viewfinder" href="#8">View the photos</a></li>
+<li><p>9. Dock</p><ul class="dock">
+ <li><button class="b" type="button" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span class="tip" aria-hidden="true">Home</span></button></li>
+ <li><button class="b" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><span class="tip" aria-hidden="true">Search</span></button></li>
+ <li><button class="b" type="button" aria-label="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg><span class="tip" aria-hidden="true">Files</span></button></li>
+ <li><button class="b" type="button" aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span class="tip" aria-hidden="true">Messages</span></button></li></ul></li>
+<li><p>10. Liquid glass</p><div class="photo"><a class="b glass" href="#10">Watch the film</a></div></li>
+<li><p>11. Arrow reveal</p><a class="b arrow-reveal" href="#11"><span>Plan your trip</span><i aria-hidden="true"><svg><use href="#arrow"/></svg></i></a></li>
+</ul>
+<script>
+// 5 side swap: the icon travels exactly the label's width, whatever the language
+const measure=()=>document.querySelectorAll('.side-swap').forEach(b=>b.style.setProperty('--label',b.querySelector('span').offsetWidth+'px'));
+measure(); document.fonts?.ready.then(measure);
+
+// 6 pixel dissolve: square cells, fixed mixed order
+document.querySelectorAll('.pixel').forEach(b=>{
+  const cols=16,size=b.offsetWidth/cols,n=cols*Math.ceil(b.offsetHeight/size),box=document.createElement('span');
+  box.className='cells'; box.setAttribute('aria-hidden','true'); box.style.setProperty('--cols',cols);
+  for(let i=0;i<n;i++){const c=document.createElement('i'); c.style.setProperty('--r',(Math.abs(Math.sin(i*127.1+11.7)*43758.5)%1).toFixed(2)); box.append(c)}
+  b.append(box);
+});
+
+// 7 rollover: a name for screen readers, loose letters for the eye
+document.querySelectorAll('.rollover').forEach(b=>{
+  const text=b.textContent.trim(),roll=document.createElement('span');
+  b.setAttribute('aria-label',text); roll.className='roll'; roll.setAttribute('aria-hidden','true');
+  [...text].forEach((ch,i)=>{const l=document.createElement('b'); l.textContent=ch; l.style.setProperty('--i',i); roll.append(l)});
+  b.replaceChildren(roll);
+});
+
+// 9 dock: distance to the pointer decides the size; centres are read at rest, so nothing trembles
+const still=matchMedia('(prefers-reduced-motion:reduce)'),max=1.55,reach=110;
+document.querySelectorAll('.dock').forEach(d=>{
+  const items=[...d.querySelectorAll('.b')]; let left=0,mid=[];
+  d.addEventListener('pointerenter',()=>{left=d.getBoundingClientRect().left; mid=items.map(i=>{const b=i.getBoundingClientRect(); return b.left+b.width/2-left})});
+  d.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||still.matches) return;
+    items.forEach((i,k)=>{const n=Math.min(Math.abs(e.clientX-left-mid[k])/reach,1); i.style.setProperty('--s',(1+(max-1)*Math.cos(n*Math.PI/2)).toFixed(3))})});
+  d.addEventListener('pointerleave',()=>items.forEach(i=>i.style.removeProperty('--s')));
+});
+
+// 10 liquid glass: the light follows the pointer
+document.querySelectorAll('.glass').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();
+  g.style.setProperty('--x',e.clientX-r.left+'px'); g.style.setProperty('--y',e.clientY-r.top+'px')}));
+</script>
+</html>
