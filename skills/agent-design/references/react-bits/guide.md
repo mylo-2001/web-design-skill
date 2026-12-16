@@ -1,6 +1,6 @@
 # React Bits
 
-An open-source library of **165 animated React components**. Not a design system — a collection of self-contained effects you copy into a project and own outright.
+An open-source library of **237 animated React components**. Not a design system — a collection of self-contained effects you copy into a project and own outright.
 
 Docs: <https://reactbits.dev> · Repo: `DavidHDev/react-bits`
 
@@ -74,6 +74,27 @@ Names are exact and case-sensitive.
 `PixelBlast` `PixelSnow` `Plasma` `PlasmaWave` `Prism` `PrismaticBurst` `Radar`
 `RippleGrid` `Scanner` `ShapeGrid` `SideRays` `Silk` `SlicedWaves` `SoftAurora`
 `Threads` `Topography` `Waves` `WebThreads`
+
+### Added since the first list (checked 2026-12-16)
+Text (1): `TechText`
+Animations & cursors (6): `CrystalizedBall` `DitherVeil` `ElectricLogo` `GlowCursor` `NeonLogo` `PixelSwap`
+UI components (4): `CircularCarousel` `FlexCarousel` `HoloCard` `InfiniteSpiral`
+Backgrounds (12): `AeroShards` `CRTWarp` `FluxLines` `GhostFibers` `GradientASCII` `Heatwave` `HoloMosaic` `LineSpiral` `MicroSlats` `NeonGlyphs` `PatternWaves` `ShapeWaves`
+
+**Micro — a new category of small controls (50):**
+`ActivityRibbon` `AgentGate` `AgentRelay` `BellToggle` `BranchedMenu` `CallChip` `ChapterRail`
+`CodeSlots` `CometDial` `ContextMeter` `DodgeField` `FlipCard` `FocusLens` `FolderFloat`
+`FoldSend` `FuseButton` `GhostComplete` `GlideSelect` `HoldButton` `JellyRadio` `KeyReveal`
+`LatticeLoader` `MentionDeck` `PaperCrumple` `PeekRating` `PinCluster` `PromptBar` `PulseHeart`
+`RefineFrame` `RewriteDiff` `RubberSegment` `ScrubField` `Shredder` `SignalOrb` `SlideCommit`
+`SlingButton` `SloshGauge` `SourceStack` `SpringCheck` `SquishSwitch` `StatusMark` `SwipeRow`
+`SwipeToast` `TearTicket` `ThoughtLine` `TimeWheel` `TrimRange` `VoicePill` `WakeSlider`
+`WarmTooltip`
+
+Micro parts by job: forms `CodeSlots` `ScrubField` `TimeWheel` `SpringCheck` `GlideSelect`; safe actions `HoldButton`
+`SlideCommit` `FuseButton` `SwipeRow`; chat and agents `PromptBar` `ThoughtLine` `CallChip` `AgentGate` `RewriteDiff`
+`SourceStack` `ContextMeter`. Rules for those patterns: `design-terms` catalogue XIII. **React Bits Pro** is a separate
+paid library (blocks, app screens, templates): never present its names as free.
 
 ## Choosing well
 

@@ -1,7 +1,7 @@
-# UX laws 25-33 — grouping, attention, memory, choice, priorities
+# UX laws 25-35 — grouping, attention, memory, choice, priorities
 
 Same format and number space as laws 1-24. Statements in quotes are from lawsofux.com (Jon Yablonski), fetched
-2026-12-16. Paper and book citations are bibliographic and were not re-fetched. Some of these are laws, others are
+2026-12-16; entries 34 and 35 are not on that site and are paraphrased. Paper and book citations are bibliographic and were not re-fetched. Some of these are laws, others are
 concepts (cognitive load, mental model, flow): use the concepts to explain a problem, and the rules to fix it.
 
 | # | Entry | Open it when |
@@ -15,6 +15,8 @@ concepts (cognitive load, mental model, flow): use the concepts to explain a pro
 | 31 | Cognitive bias | defaults, prices, social proof, and judging our own work |
 | 32 | Flow | editors, dashboards, tools used for hours |
 | 33 | Pareto principle | deciding what to build, fix or show first |
+| 34 | Default effect | anything preselected: plans, settings, quantities, consent |
+| 35 | Decoy effect | pricing tables and sets of three options |
 
 Already covered elsewhere: chunking is in law 4 (Miller), banner and change blindness meet in 14 and 30.
 
@@ -101,7 +103,7 @@ Already covered elsewhere: chunking is in law 4 (Miller), banner and change blin
 **Source:** A. Tversky & D. Kahneman (1974), "Judgment under Uncertainty: Heuristics and Biases", *Science* 185.
 **In practice:** it works in two places: in the people who use the design, and in the team that judges it.
 **Rules for the interface:**
-- Default effect: most people keep the default, so choose the one that serves them. Consent is never pre-ticked.
+- Default effect (#34): most people keep the default, so choose the one that serves them. Consent is never pre-ticked.
 - Anchoring: the first number sets the scale. An old price must be a real one.
 - Framing and loss: say the same fact without alarm. No false countdowns, invented stock levels or guilt in the "no" button.
 - Social proof: real reviews with their source, or none.
@@ -138,6 +140,31 @@ Already covered elsewhere: chunking is in law 4 (Miller), banner and change blin
 **Audit:** sort analytics or support requests by count. Does the design effort follow the same order?
 **Pitfalls:** quoting 80/20 without data; dropping rare but critical tasks. Accessibility, data export, account deletion and safety stay, however few use them.
 
+## 34. Default effect
+**Statement:** people tend to stay with the option that is already chosen for them. (Paraphrased; not a lawsofux entry.)
+**Source:** E. Johnson & D. Goldstein (2003), "Do Defaults Save Lives?", *Science* 302.
+**In practice:** many never change a setting. The default is therefore the design for most people, not a detail.
+**Rules:**
+- Choose the default most people would pick if they thought about it: the usual size, the nearest shop, the private setting.
+- Show it as a choice: the selected state is visible and changing it takes one press.
+- Fill in only what is known or very likely. A wrong guess that goes unnoticed (country, date, quantity) is worse than an empty field.
+- Consent, marketing e-mails and paid extras are never selected in advance. EU law does not accept a pre-ticked box as consent or as agreement to an extra payment.
+**Bad → good:** travel insurance already ticked at checkout → not ticked, with its price and one line on what it covers.
+**Audit:** list every preselected value. For each: whom does it serve, and does the person see it before paying or sending?
+**Pitfalls:** no default where there is a clear usual answer (more work for everybody); a default that serves only the business. Related: #20, #31.
+
+## 35. Decoy effect (asymmetric dominance)
+**Statement:** adding a third option that is clearly worse than one of the other two, but not than both, moves choices towards the one that beats it. (Paraphrased; not a lawsofux entry.)
+**Source:** J. Huber, J. Payne & C. Puto (1982), *Journal of Consumer Research* 9. S. Frederick, L. Lee & E. Baskin (2014), "The Limits of Attraction", found it mostly with options shown as numbers and weak or absent with real descriptions and pictures. Do not promise a result from it.
+**In practice:** know it mainly to read a pricing table: each plan changes how the others look. Popcorn is the usual example: small 3, medium 6.50, large 7 makes the large look cheap.
+**Rules:**
+- Every option must be a real one that somebody has a good reason to choose. If nobody should buy it, remove it.
+- Help the comparison honestly: same rows, same units, price per unit, what the next plan adds.
+- Recommend by need ("for teams of 5 or more"), not by making a neighbour look bad.
+**Bad → good:** a middle plan with fewer features at almost the top price → two plans, or a middle plan with its own use.
+**Audit:** for each plan ask who it is for. An option nobody picks and nobody can explain is a decoy or clutter.
+**Pitfalls:** using it as pressure: people who notice lose trust in the other prices too. Related: #26, #31.
+
 ## Conflicts between these laws
 
 | Tension | Resolve by |
@@ -148,7 +175,7 @@ Already covered elsewhere: chunking is in law 4 (Miller), banner and change blin
 | **Selective attention vs flow** | Interrupt only for what cannot wait; everything else waits for a pause. |
 | **Pareto vs access for everyone** | Order the work by use, never the right to complete a task. |
 
-## Audit checklist (laws 25-33)
+## Audit checklist (laws 25-35)
 
 - [ ] Gaps between groups are larger than gaps inside them, also on phones (Proximity).
 - [ ] Long lists can be narrowed and compared; a recommendation has a true reason (Choice overload).
@@ -159,3 +186,5 @@ Already covered elsewhere: chunking is in law 4 (Miller), banner and change blin
 - [ ] Defaults serve the user; no false urgency, stock, prices or reviews (Cognitive bias).
 - [ ] No interruption in the middle of a task; return keeps the place (Flow).
 - [ ] Effort follows measured use and damage; rare critical tasks still work (Pareto).
+- [ ] Every preselected value serves the user and is visible; consent and paid extras start empty (Default effect).
+- [ ] Every plan has a real buyer; none exists only to make another look good (Decoy effect).

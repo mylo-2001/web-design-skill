@@ -670,6 +670,18 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xi.md` when** designing a process, steps or "how it works" section (dial with progress ring, stacking step cards, spotlight steps, sticky list with a moving dot, staircase, behind the scenes footage, tilted cards) or a micro-transition: toggle squash, skeleton handoff, button to progress, velocity tilt, liquid heart. It also maps hold to confirm, magnetic button, tap pill glide, origin-aware menu and search expand to their entries. Rules: steps are a real ordered list, one pinned section per page, progress is real.
 
+## Effects catalogue XII (#618–#632): text, portfolio ideas, website scenes, styles, copy tells
+
+**Load `references/design-terms/effects-catalogue-xii.md` when** building a variable weight wave, text on a path or an image inside letters; a portfolio that is more than a grid (carousel that unfolds into a gallery, throwable cards, fabric sheets, story in episodes); a showpiece scene (spine with projects, directing hand, dust hologram, zero gravity, room whose objects are buttons); the styles retro-futurism, neo-Swiss, kinetic type or mesh gradient; or when checking copy for AI-made figures of speech (chiasmus, asyndetic tricolon, parataxis, the -ing tail, negative parallelism). It also maps 18 text animations to their entries.
+
+## Effects catalogue XIII (#633–#664): scroll ideas, form and photo tools, live status, AI chat and agents
+
+**Load `references/design-terms/effects-catalogue-xiii.md` when** building text that parts around an image, a match-cut slider, a headline that changes colour over photos, dappled leaf light, an elastic divider; a bending slider, marking menu, price histogram, signature field, focal point picker, photo straightening; a toast that follows a task, save status, undo fuse, characters that roll only when changed, printed receipt, day rail, smart empty state or alert; or **any AI chat or agent screen** (thread that keeps your place, folding reasoning, plan, tool calls, approval, diff review, sources, context meter, queue, checkpoints, drafts, handover).
+
+## Effects catalogue XIV (#665–#684): sections that answer with a movement
+
+**Load `references/design-terms/effects-catalogue-xiv.md` when** designing a contact section (headline that opens for the answer, offices with their own clock, one question at a time), a sign-up field whose drawing writes what is typed, a history with a year ruler, numbers (number built from the thing it counts, a share you can count, number with its proof), a dashed route through steps, a menu that fills as you read, letters that settle into a line, a shape opening behind a product, a portrait that opens its facts, two products side by side or a scene that follows the plan. It also says which section asks for which pattern.
+
 **Load `references/design-terms/palettes.md` when** choosing or reviewing a colour palette: 220 palettes (bg/text/accent, 60·30·10, and one per sector, P-C01–P-C20) with measured contrast, named trios, construction-fit picks, token roles, states and dark mode; ✗ marks a pair that fails contrast.
 
 **Load `references/design-terms/typography-library.md` when** choosing fonts or a pairing: 29 fonts and 20 pairings with Greek support checked (Lato, Space Grotesk, Sora, Outfit, Rubik and IBM Plex Mono have no Greek), picks by site type, size scale (mobile to desktop) and bilingual rules.
@@ -678,7 +690,7 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 ## Quick review checklist
 
-- [ ] None of the AI-made tells (#326–#343) without a reason; one living hero moment, not five
+- [ ] None of the AI-made tells (#326–#343) without a reason, at most one figure of speech per page (catalogue XII, E); one living hero moment, not five
 - [ ] Body ≤ 75ch, line-height ~1.5, headings `text-wrap:balance`, no widows
 - [ ] Caps labels tracked out, big headings tracked in, numbers `tabular-nums` where they align/update
 - [ ] Colours/tints in OKLCH tokens; contrast checked

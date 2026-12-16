@@ -44,3 +44,80 @@ Re-check before adoption — licences and maintenance status change.
 - The licences of `simeydotme/hover-tilt` and of any third-party page-flip or splat assets used with these
   libraries.
 - Whether each library builds against the project's framework versions — check at adoption, per `verification.md`.
+
+## Added 2026-12-16: two engines, three component sets, three galleries
+
+Checked 2026-12-16 through the GitHub API, the LICENSE files, the npm registry and each site's `llms.txt` or pages in a browser.
+
+| Need | Source | What it actually gives you | Licence / price | Note |
+|---|---|---|---|---|
+| A small general animation engine without React | **anime.js** — animejs.com · github.com/juliangarnier/anime (npm `animejs`, 5.1.0) | timelines, stagger, scroll observer, draggable, layout changes, text split and scramble, SVG morph/draw/path, three.js adapter, WAAPI version | MIT, free; there is also a visual editor with its own account | `animate` alone ≈ 14.6 KB gzip, with stagger, timeline, scroll and split ≈ 26.6 KB (bundled and measured here) |
+| Charts with much data, many types, zoom, maps | **Apache ECharts** — echarts.apache.org · github.com/apache/echarts (npm `echarts`, 6.1.0) | canvas or SVG charts, themes, data zoom, large series, accessible description | Apache-2.0: keep the notice | whole file ≈ 369 KB gzip; one line chart from the modular imports ≈ 181 KB (measured here) |
+| Chat and agent interface parts in React | **KokonutUI** — kokonutui.com · github.com/kokonut-labs/kokonutui | 100+ Tailwind + Motion components: composer, reasoning, approvals, diffs, plus cards, pickers, media tools | MIT; some are marked Pro (paid) | `npx shadcn@latest add @kokonutui/<name>`; every page has a `.md` twin |
+| Small app widgets with motion | **Watermelon UI** — ui.watermelon.sh · github.com/WatermelonCorp/watermelon-platform | 849 entries at check: 516 components, 131 animated, 189 blocks, 12 dashboards | MIT | young project (a few hundred stars): read what you paste |
+| React effects | **React Bits** — reactbits.dev | its own skill: `react-bits` | MIT + Commons Clause; Pro is separate and paid | |
+| To **see** how real sites solve one part | **details.so/inspo** | 3,700+ short recordings filed by part: hero 462, footer 387, preloader 263, navigation 272, page transition 152… | a few free; Pro from $9, code "Vault" from $19 a month | reference only |
+| The same, by kind of interaction | **maxibestof.one** — /interactions | 1,700 recordings (page load, scroll, hover, click, cursor), sites by sector, fonts in use, font pairs | some free, the rest Pro | refuses automated downloads (403): open it in a normal browser, do not work round it |
+| Finished GSAP components | **annnimate.com** | 187 components for React, Vue and HTML; every one has a free live preview | **paid**: €29 a month billed quarterly or €240 a year; ~22 free | its robots file allows visits made for a user and forbids `/api/sandbox/` |
+
+**Which animation engine:** CSS or WAAPI first. Then the one the project already has: never two. New project: Motion in
+React apps, GSAP for long pinned scroll stories, anime.js for a plain site that needs timelines or SVG work in few KB.
+
+```js
+import { animate, stagger } from 'animejs';               // v5: targets first, then one object
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  await animate('.card', { y: [24, 0], opacity: [0, 1], delay: stagger(60), duration: 500, ease: 'out(3)' });
+```
+
+**When ECharts:** thousands of points, zoom, heatmap, map, sankey, or many chart types in one product. For a sparkline or
+three bars write SVG. Import only what is used, pick colours by the `data-viz` rules, and let it describe itself:
+
+```js
+import * as echarts from 'echarts/core';
+import { LineChart } from 'echarts/charts';
+import { GridComponent, TooltipComponent, AriaComponent } from 'echarts/components';
+import { SVGRenderer } from 'echarts/renderers';
+echarts.use([LineChart, GridComponent, TooltipComponent, AriaComponent, SVGRenderer]);
+
+const chart = echarts.init(el, null, { renderer: 'svg' });   // canvas above ~1,000 points
+chart.setOption({ aria: { enabled: true }, animation: !matchMedia('(prefers-reduced-motion: reduce)').matches, /* … */ });
+new ResizeObserver(() => chart.resize()).observe(el);        // and chart.dispose() when it leaves the page
+```
+
+Both snippets ran in Chrome with these versions; `aria.enabled` put a full sentence with the values on the chart. Still give the numbers in a table.
+
+**Which chart for which question** (the names are those of the ECharts examples; the form rules hold for any library):
+
+| Question | Chart | Not |
+|---|---|---|
+| Which is bigger | bars, sorted; horizontal with long names | pie with more than 4 parts |
+| How did it move in time | line; area only for one series; step line for prices and states | smoothed line that invents values |
+| What made the total change | waterfall | stacked bars |
+| What is it made of | stacked bar; treemap for a budget with levels | 3D pie, sunburst with small print |
+| Plan against actual, who is late | bars on a time axis (Gantt, a custom series) | gauge |
+| Which days or hours are busy | calendar heatmap; hour by weekday heatmap | 24 lines |
+| Where does it go | sankey from source to use | chord, except for two-way exchange |
+| How spread out is it | histogram, boxplot | average alone |
+| Do two things go together | scatter; above a few thousand points density bins | two y axes |
+| Who passed whom | bump chart of ranks | race animation in a report |
+| Where on the map or plan | choropleth for rates, dots for counts; a floor plan as SVG map | colour by raw totals |
+| How sure are we | line with a confidence band | a single forecast line |
+| One value against a target | number with a bar | speedometer gauge |
+
+**anime.js modules, take only what is needed:** `animate`, `createTimeline`, `stagger` (also from the centre or over a grid),
+`onScroll` (linked or triggered), `createDraggable` (snap, inertia), `createLayout` (cards, accordions and lists that change
+place), `splitText`, `svg` (draw a line, morph, follow a path), `createSpring`, `waapi` (lighter, runs on the browser's engine).
+Only `animate` and `stagger` were run here; check the others in the official documentation before use.
+
+**What was seen, so nobody thinks it was everything (2026-12-16):** React Bits, KokonutUI and Annnimate: every public name
+and description. Watermelon UI: all 131 animated components, the blocks by category only. ECharts: all example names.
+details.so: the roughly 8 public examples in each of 48 categories, of more than 3,700. MaxiBestOf: the interactions page
+and four of its section pages. The rest is behind payment and was not opened.
+
+## Paid library, public preview: what is allowed
+
+Looking at a public preview and building something with the same **idea** is normal design work. Copying is not.
+
+- **Do:** watch the preview, write down in your own words what moves, when, how far and why; then build it from that note with your own code, timing, pictures and texts. Compare with your note, not with their file.
+- **Do not:** open the locked code, take it out of the preview frame or the network, copy their pictures, names or texts, go round a login or a block, or resell a set of look-alikes.
+- If the project needs the finished thing quickly, buying one month is usually cheaper than rebuilding it. Say that to the user.

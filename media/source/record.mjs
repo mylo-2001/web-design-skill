@@ -1,20 +1,24 @@
 // Renders the README demos frame by frame. Needs puppeteer and ffmpeg.
-// node record.mjs <output folder> [film|toggle|progress|heart|skeleton|tilted|tilt ...]
+// node record.mjs <output folder> [film | a tile | a section ...]
 import puppeteer from 'puppeteer';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const [out, ...only] = process.argv.slice(2);
-const names = only.length ? only : ['film', 'toggle', 'progress', 'heart', 'skeleton', 'tilted', 'tilt'];
+const loaders = ['sliced', 'water', 'columns'];
+const sections = [...loaders, 'expand', 'circle', 'morph', 'diagonal', 'curtain', 'stairs'];
+const names = only.length ? only : ['film', 'toggle', 'progress', 'heart', 'skeleton', 'tilted', 'tilt', ...sections];
 const browser = await puppeteer.launch({ headless: true });
 for (const name of names) {
-  const film = name === 'film', fps = film ? 24 : 25;
+  const film = name === 'film', section = sections.includes(name), fps = film ? 24 : 25;
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.log(name, e.message));
-  await page.setViewport(film ? { width: 1280, height: 720, deviceScaleFactor: 0.75 } : { width: 640, height: 400 });
-  const url = pathToFileURL(path.join(here, film ? 'film.html' : 'tiles.html'));
-  if (!film) url.searchParams.set('tile', name);
+  await page.setViewport(film ? { width: 1280, height: 720, deviceScaleFactor: 0.75 }
+    : section ? { width: 960, height: 600, deviceScaleFactor: loaders.includes(name) ? 2 / 3 : 5 / 6 }
+    : { width: 640, height: 400 });
+  const url = pathToFileURL(path.join(here, film ? 'film.html' : section ? 'sections.html' : 'tiles.html'));
+  if (!film) url.searchParams.set(section ? 'part' : 'tile', name);
   await page.goto(url.href, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
   const dir = path.join(out, name);

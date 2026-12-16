@@ -65,6 +65,51 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Sections it knows how to build
+
+Nine examples for nine invented businesses, each from a recipe in the skill.
+
+### Preloaders
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/sliced-poster.png"><img src="media/sliced.webp" width="100%" alt="The name Nordhal slides in as five strips, locks together and becomes the page logo"></picture><br><b>Sliced letters</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-ix.md">500</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/water-poster.png"><img src="media/water.webp" width="100%" alt="The word onda fills with water until the wave covers the screen and leaves the page"></picture><br><b>Water fill logo</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-vii.md">449</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/columns-poster.png"><img src="media/columns.webp" width="100%" alt="A flower opens, then green columns part and the flower moves into the page"></picture><br><b>Column split</b> <a href="skills/agent-design/references/design-terms/effects-catalogue-vii.md">451</a></td>
+</tr>
+</table>
+
+The intro plays over a page that is already there, once per visit, and can be skipped.
+
+### Heroes
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/expand-poster.png"><img src="media/expand.webp" width="100%" alt="A framed view of misty mountains grows to fill the screen while the headline changes colour"></picture><br><b>Expanding hero</b> <a href="skills/agent-design/references/hero-and-scroll-scenes/heroes.md">recipe</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/circle-poster.png"><img src="media/circle.webp" width="100%" alt="Giant letters rise, a record rolls in, and a press on the button swaps the colours in a growing circle"></picture><br><b>Circular reveal</b> <a href="skills/agent-design/references/hero-and-scroll-scenes/heroes.md">recipe</a></td>
+</tr>
+</table>
+
+### Menus
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/morph-poster.png"><img src="media/morph.webp" width="100%" alt="A menu button grows into the menu panel and back"></picture><br><b>Morphing navigation</b> <a href="skills/agent-design/references/design-terms/guide.md">74</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/diagonal-poster.png"><img src="media/diagonal.webp" width="100%" alt="A green sheet crosses the page at an angle with large links while a bicycle rides off"></picture><br><b>Diagonal full screen</b> <a href="skills/agent-design/references/design-terms/guide.md">80</a></td>
+</tr>
+</table>
+
+### Footers
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/curtain-poster.png"><img src="media/curtain.webp" width="100%" alt="The page lifts like a curtain and the letters of the name stretch up underneath"></picture><br><b>Curtain and stretching letters</b> <a href="skills/agent-design/references/design-terms/footers.md">357, 358</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/stairs-poster.png"><img src="media/stairs.webp" width="100%" alt="Four coloured bands slide in, each one step further right"></picture><br><b>Staircase</b> <a href="skills/agent-design/references/design-terms/footers.md">361</a></td>
+</tr>
+</table>
+
+[Code for all nine](media/source/sections.html)
+
 ## Small things it knows how to build
 
 Each recipe comes with values, the mistakes to avoid and what to do for reduced motion. The numbers are
@@ -91,7 +136,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
-| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, "how it works" sections, micro-transitions, UI styles |
+| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles |
 | `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |
 | `scroll-effects` | Ten scroll effects, CSS first |
 | `web-backgrounds` | 21 backgrounds and the cheapest way to build each |
@@ -100,7 +145,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `ui-animation-principles` | Animation principles applied to UI |
 | `animation-styles` | Ten drawn looks, from claymation to pixel art |
 | `signature-web-experiences` | Ten showpiece concepts with effort, risk and a cheaper substitute |
-| `ux-laws` | 33 UX laws and concepts with sources, rules and an audit checklist |
+| `ux-laws` | 35 UX laws and concepts with sources, rules and an audit checklist |
 | `animated-icons` | Choosing animated icons, with licence checks |
 | `react-bits` | Catalogue of ready animated React components |
 | `tailwind-design` | Tailwind CSS patterns |

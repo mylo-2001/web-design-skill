@@ -29,6 +29,7 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 |---|---|---|---|---|
 | **Minimalism** | lots of space, 1-2 colours, few elements, strong type | premium products, portfolios, focused landing pages | content is dense or the brand needs energy | spacing scale on 8px, max 2 font weights per family |
 | **Swiss design** | strict grid, asymmetric layouts, big sans-serif type, flush-left, red/black/white | corporate, architecture, engineering, editorial data | brand wants warmth/playfulness; numbers and codes start to swallow the explanation | 12-col grid, Inter/Helvetica-like grotesk, numbered sections |
+| **Neo-Swiss** | Swiss grid with extreme scale jumps, tight tracking, one flat colour, cropped type | studios, architecture, culture | long reading; warm brands | captions ≥ 12 px; recipe: `references/design-terms/effects-catalogue-xii.md` #630 |
 | **Editorial** | magazine layout, serif headlines, pull quotes, varied column widths | content brands, reports, case studies, fashion, boutique hotels | short transactional flows; finding a product takes many steps | serif + sans pairing, generous line-height (1.6+), drop caps optional |
 | **Bento grid** | rounded tiles of different sizes, each one idea | product features, dashboards, "what we do" sections | linear storytelling | CSS grid with `grid-template-areas`; tiles 16-24px radius; one accent tile |
 | **Material design** | elevation, clear states, components with ripple | apps, admin panels, forms | luxury/editorial brands | follow a component library; elevation via shadow tokens |
@@ -52,6 +53,7 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | **Plasma glow** | dark surfaces lit by flowing luminous colour fields and glowing gradient borders | AI products, energy/tech launches | long reading; brands with muted palettes | glow never behind body text; recipe #348 |
 | **Skeuomorphic hardware** | UI as physical devices: knobs, switches, LED meters, brushed metal | audio/music tools, product configurators, playful dashboards | dense data or forms | real ARIA roles under every control; recipe #349 |
 | **Aurora** | soft blurred colour blobs drifting behind content | AI/tech products, modern SaaS heroes | when brand colours are strict and muted | CSS blurred radial gradients animated slowly, or shader (see effects.md); keep motion < 0.1 Hz |
+| **Mesh gradient** | brand colours melting into each other as a surface | product launches, covers, single calm heroes | it is violet-blue behind a centred headline (AI look) | 4-6 radial gradients in OKLCH + fine grain, contrast at the worst point; recipe #632 in `references/design-terms/effects-catalogue-xii.md` |
 
 ## 4. Expressive styles (agencies, fashion, music, events, campaigns)
 
@@ -68,12 +70,16 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | **Neo-brutalism** | flat bright fills, thick black outlines, hard offset shadows (no blur), chunky type | startups, creative tools, campaigns that want friendly-raw | luxury; trust-sensitive flows; when decoration looks like a button | press = move into the shadow; recipe #346 |
 | **CRT terminal** | phosphor green/amber mono text on black, scanlines, curvature, typing cursor | dev tools, status/system stories, events | long reading; general business | flicker < 3/s or none; recipe #354 |
 | **Surreal design** | dreamlike compositions, impossible objects, collage of scales | art direction, campaigns | data or forms | hero imagery does the work; UI stays simple |
+| **Dot matrix** | LED or printed-dot grid for headlines and figures, plain type for the rest | audio, hardware, transport, events | long text in dots | real text under the canvas; `design-terms` #429, #258 |
+| **Mascot-led** | one drawn character carries the brand, reacts and explains | food, kids, consumer apps | serious B2B, health, legal | a character the brand owns; `design-terms` #266–#287 |
+| **Kinetic type** | the words are the picture: one family, one moving behaviour | festivals, music, agencies, launches | reading-heavy pages | one behaviour everywhere, body text still, loops pause; recipe #631 |
 
 ## 5. Era and art styles (accents, campaigns, illustration-led brands)
 
 | Style | Signature | Notes |
 |---|---|---|
 | **Retro** | warm palettes, grain, rounded serif/display type, 60s-80s cues | grain via tiny noise texture overlay at 3-6 % opacity |
+| **Retro-futurism** | the 50s-70s idea of the future: streamlined curves, sunbursts, orbits, enamel colours | events, drinks, travel, energy; not the neon-grid synthwave template; recipe #629 in `references/design-terms/effects-catalogue-xii.md` |
 | **Pop art** | halftone dots, bold outlines, primary colours, comic captions | halftone via CSS radial-gradient pattern or SVG |
 | **Vector art** | clean illustrations, geometric shapes | SVG inline for animation; consistent stroke width |
 | **Collage art** | cut-out photos, paper textures, mixed media | layered absolutely-positioned images; mind LCP image size |
