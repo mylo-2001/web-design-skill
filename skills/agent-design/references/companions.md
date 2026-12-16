@@ -12,6 +12,16 @@ Complete skills by other authors live in `companions/<name>/`. Each folder keeps
 - One taste skill per project: never mix two of `frontend-design`, `design-taste-frontend`, `gpt-taste`,
   `high-end-visual-design`, `impeccable`, `minimalist-ui`, `industrial-brutalist-ui`, `oil-ui`.
 - Ask the user before running a companion's script that installs software, uses an API key or sends project files out.
+- The HyperFrames skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `slideshow`, `style-sampling`,
+  `reverse-any-video`, `remotion-to-hyperframes`) belong together and download the `hyperframes` program from npm. It sends
+  usage data and can send feedback reports to HeyGen: tell the user before the first run, and set
+  `HYPERFRAMES_NO_TELEMETRY=1` unless they agree. Music, voice and Figma import are in the author's full set.
+- `visualize` installs about 535 MB of npm packages on first use and needs Node 24. Copy it to a working folder first.
+  Its `scripts/publish.mjs` opens a public pull request to the author's repository from the user's GitHub account; run it only
+  when the user asks to publish there. `studio-usage` reads the user's Codex session logs; ask first.
+- `cartoon-3d-short` needs an ElevenLabs key for its voice script. `minecraft-story` needs the engine from
+  `fahniazz/claude-shorts-skills` and textures from the user's own copy of the game; its `scripts/install.mjs` adds agents and
+  hooks to `~/.claude`, so ask first.
 - The `stitch-*` skills, `design-md`, `enhance-prompt`, `site-md` and `taste-design` need the Google Stitch MCP server
   and the user's own Stitch API key. Never write the key into a project file.
 - Two bundled scripts trust the project they run on. Run them only on files the user trusts, and
@@ -28,7 +38,9 @@ Complete skills by other authors live in `companions/<name>/`. Each folder keeps
 | `brand-identity` | `fatihaydost/brand-identity-skill` | 4.5 MB of samples |
 | `canvas-design` | `anthropics/skills` | 5 MB of fonts |
 | `diagram-design` | `cathrynlavery/diagram-design` | 6 MB of templates |
+| `figma`, `media-use` | `heygen-com/hyperframes` | helpers for HyperFrames; 2.5 MB of sounds, a generic name that clashes with Figma's own skills |
 | `nano-banana` | `kingbootoshi/nano-banana-2-skill` | installs software with a piped script and needs a paid API key |
+| `naiade`, `selene` and seven more builds | `scrolltide/ai-studio-skill` | free to use in your sites, not to pass on |
 | `pixelfx` | `patch-gg/pixelfx` | installs software with a piped script and needs an account |
 | `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | 3.7 MB of data |
 

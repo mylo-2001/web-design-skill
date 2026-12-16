@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 18 original parts and 120
+direction, build it, then inspect the rendered page before calling it done. It connects 18 original parts and 138
 open-source design skills in one tree.
 
 <p>
@@ -155,8 +155,8 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-120 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
-review skills, Google Stitch, brand and slides, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
+138 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
 The agent reads `SKILL.md` first and opens a module or companion only when a step needs it.
@@ -168,7 +168,7 @@ The agent reads `SKILL.md` first and opens a module or companion only when a ste
 - **Python 3** is needed only for the optional lookup script, which reads single entries by code.
 - **Google Stitch:** the Stitch skills need the Stitch MCP server and your own API key. See the
   [setup guide](https://github.com/google-labs-code/stitch-skills).
-- **Size:** about 12 MB on disk. Only the files a step needs are read.
+- **Size:** about 23 MB on disk. Only the files a step needs are read.
 - **Review before use:** some companions contain scripts. The skill tells the agent to ask before running one that installs
   software, uses an API key or sends files out.
 

@@ -8,6 +8,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 - `site-style-director` - the style choice: directions scored, palette, fonts, sections, build plan; sector briefs. **Module:** `references/site-style-director/guide.md`
 - `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. **Bundled:** `companions/clarify/SKILL.md`
+- `grilling` - a round-by-round interview that settles every open decision of a plan before work starts. **Bundled:** `companions/grilling/SKILL.md`
+- `grill-me` - the same interview, started by the user by name. **Bundled:** `companions/grill-me/SKILL.md`
 - `design-sources` - verified places to get components, shaders, templates, theme generators. **Module:** `references/design-sources/guide.md`
 - `refero-design` - study real product screens before designing. **Bundled:** `companions/refero-design/SKILL.md`
 - `design-dna` - extract tokens, style and effects from a reference image or site. **Bundled:** `companions/design-dna/SKILL.md`
@@ -19,6 +21,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 ## 2 Taste and character
 
 - `frontend-design` - distinctive new UI. **Bundled:** `companions/frontend-design/SKILL.md`
+- `antialgorithm` - pushes an open creative choice past the first safe pick: ideas, names, look, layout, copy. **Bundled:** `companions/antialgorithm/SKILL.md`
 - `design-taste-frontend` - landing pages and portfolios without template habits. **Bundled:** `companions/design-taste-frontend/SKILL.md`
 - `design-taste-frontend-v1` - older version, only for projects already built on it. **Bundled:** `companions/design-taste-frontend-v1/SKILL.md`
 - `gpt-taste` - editorial layouts with strong GSAP scroll work. **Bundled:** `companions/gpt-taste/SKILL.md`
@@ -47,6 +50,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 - `hero-and-scroll-scenes` - hero anatomy, 100 heroes by job, pinned scenes. **Module:** `references/hero-and-scroll-scenes/guide.md`
 - `scroll-effects` - ten scroll recipes, CSS first. **Module:** `references/scroll-effects/guide.md`
+- `scrolltide-ai-studio` - pages built around one scroll moment: pinned film, layered parallax, drawn path, sideways reel; checkpoint screenshots. **Bundled:** `companions/scrolltide-ai-studio/SKILL.md`
 - `lenis` - smooth scroll setup and debugging. **Bundled:** `companions/lenis/SKILL.md`
 - `web-backgrounds` - 21 backgrounds with the cheapest technique for each. **Module:** `references/web-backgrounds/guide.md`
 - `vanta` - 14 ready animated WebGL backgrounds, public sites only. **Module:** `references/vanta/guide.md`
@@ -92,6 +96,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `threejs-interaction` - raycasting, controls. **Bundled:** `companions/threejs-interaction/SKILL.md`
 - `threejs-shaders` - GLSL. **Bundled:** `companions/threejs-shaders/SKILL.md`
 - `threejs-postprocessing` - bloom, depth of field. **Bundled:** `companions/threejs-postprocessing/SKILL.md`
+- `sprite-stacking` - rotatable fake-3D pixel art from four views, for Canvas, Godot, Unity or Phaser. **Bundled:** `companions/sprite-stacking/SKILL.md`
 - `algorithmic-art` - seeded p5.js art. **Bundled:** `companions/algorithmic-art/SKILL.md`
 - `pixelfx` - pixel-art effects and sprites. Separate install: `patch-gg/pixelfx`
 
@@ -147,6 +152,13 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `bang-motion` - cinematic openers and explainers with GSAP. **Bundled:** `companions/bang-motion/SKILL.md`
 - `remotion-motion-graphics` - video in React. **Bundled:** `companions/remotion-motion-graphics/SKILL.md`
 - `remotion` - walkthrough video of a Stitch project. **Bundled:** `companions/remotion/SKILL.md`
+- `hyperframes` - video from HTML: launch films, explainers, charts, maps, captions, overlays. **Bundled:** `companions/hyperframes/SKILL.md`
+- `hyperframes-cli` - scaffold, check, preview and render a HyperFrames project. **Bundled:** `companions/hyperframes-cli/SKILL.md`
+- `hyperframes-registry` - ready blocks for HyperFrames: transitions, titles, captions, charts, camera moves. **Bundled:** `companions/hyperframes-registry/SKILL.md`
+- `slideshow` - a HyperFrames deck to present live, with branching and speaker notes. **Bundled:** `companions/slideshow/SKILL.md`
+- `style-sampling` - a new episode in a proven video style. **Bundled:** `companions/style-sampling/SKILL.md`
+- `reverse-any-video` - rebuild a video file as an editable HyperFrames project. **Bundled:** `companions/reverse-any-video/SKILL.md`
+- `remotion-to-hyperframes` - port Remotion, Lottie, Three.js or CSS animation to HyperFrames. **Bundled:** `companions/remotion-to-hyperframes/SKILL.md`
 - `launch-video` - 30-45 second product launch. **Bundled:** `companions/launch-video/SKILL.md`
 - `apple-launch-film` - Apple-style Mac launch film. **Bundled:** `companions/apple-launch-film/SKILL.md`
 - `title-sequence-3d` - 3D title sequence. **Bundled:** `companions/title-sequence-3d/SKILL.md`
@@ -155,6 +167,10 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `loop-cover` - article cover to looping GIF. **Bundled:** `companions/loop-cover/SKILL.md`
 - `newsletter-promo` - newsletter edition to short promo. **Bundled:** `companions/newsletter-promo/SKILL.md`
 - `reel-export` - any motion video to a clean vertical reel. **Bundled:** `companions/reel-export/SKILL.md`
+- `captions` - word-synced captions for a short, as a separate green-screen or alpha clip. **Bundled:** `companions/captions/SKILL.md`
+- `cartoon-3d-short` - 55-70 second vertical cartoon story with three.js in Remotion. **Bundled:** `companions/cartoon-3d-short/SKILL.md`
+- `minecraft-shorts` - scripts for 30-60 second Minecraft shorts. **Bundled:** `companions/minecraft-shorts/SKILL.md`
+- `minecraft-story` - full Minecraft story video without opening the game; instructions in Indonesian; needs the engine of its source repository. **Bundled:** `companions/minecraft-story/SKILL.md`
 - `model-showdown` - one brief, three models, side by side. **Bundled:** `companions/model-showdown/SKILL.md`
 - `slack-gif-creator` - GIFs within Slack's limits. **Bundled:** `companions/slack-gif-creator/SKILL.md`
 - `blender-film` - realistic short shot in Blender. **Bundled:** `companions/blender-film/SKILL.md`
@@ -164,7 +180,9 @@ they are installed. For a new site walk the steps in order; for a small change g
 ## 12 Images and mockups
 
 - `prototype` - viewable HTML mockup or wireframe before code. **Bundled:** `companions/prototype/SKILL.md`
+- `prototype-variants` - three radically different UI variants inside the real project, or a single-file logic demo. **Bundled:** `companions/prototype-variants/SKILL.md`
 - `image-to-code` - design image first, then matching code. **Bundled:** `companions/image-to-code/SKILL.md`
+- `visualize` - interactive offline model or lesson that shows how something works; needs Node 24. **Bundled:** `companions/visualize/SKILL.md`
 - `stitch-design` - older single entry point for Google Stitch, replaced upstream by the skills below. **Bundled:** `companions/stitch-design/SKILL.md`
 - `stitch-generate-design` - START HERE for Stitch: screens from text or images, edits and variants. **Bundled:** `companions/stitch-generate-design/SKILL.md`
 - `enhance-prompt` - vague UI idea to a Stitch-ready prompt. **Bundled:** `companions/enhance-prompt/SKILL.md`

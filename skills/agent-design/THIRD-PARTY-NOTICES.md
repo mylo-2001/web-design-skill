@@ -1,7 +1,8 @@
 # Third-party notices
 
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
-each folder. Copies were taken on 2026-12-15. Apart from the files listed as left out and
+each folder. Copies were taken on 2026-12-15; `frontend-design` and the rows below that name one of
+the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16. Apart from the files listed as left out and
 the ones below, they are unmodified.
 
 Modified by mylo-2001 to close security problems; each file carries a note:
@@ -13,12 +14,19 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/stitch-manage-design-system/`: `SKILL.md`, `reference/tool-schema.md`
 - `companions/stitch-upload-to-stitch/`: `SKILL.md`, `scripts/upload_to_stitch.py`
 
+Modified by mylo-2001 for use in this set:
+
+- `companions/prototype-variants/`: `SKILL.md`, `agents/openai.yaml` (renamed from `prototype`, which is another skill here)
+- `companions/scrolltide-ai-studio/`: `SKILL.md`, `handoff.md`, `library/INDEX.md` (notes on the missing builds; the section that
+  adds promotional links to the agent's replies removed)
+
 | Skill | Source | Licence | Left out |
 |---|---|---|---|
 | `algorithmic-art` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `animate` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
 | `animated-chart` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `anti-ui-slop` | UIZZE <business@uizze.com> (copy from a local install) | Apache-2.0 | none |
+| `antialgorithm` | [mankidev/antialgorithm (commit 8e00a8e)](https://github.com/mankidev/antialgorithm) | MIT | .claude-plugin/, CONTRIBUTING.md, README.md, docs/, images/ |
 | `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
 | `apple-launch-film` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `astryx` | [facebook/astryx](https://github.com/facebook/astryx) | MIT | none |
@@ -33,6 +41,8 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `brand-intake` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `brandkit` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `building-components` | [vercel/components.build](https://github.com/vercel/components.build) | Apache-2.0 | none |
+| `captions` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
+| `cartoon-3d-short` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
 | `clarify` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `data-viz` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
@@ -49,6 +59,8 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `frontend-a11y` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
 | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `gpt-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `grill-me` | [mattpocock/skills (commit 0cf239c)](https://github.com/mattpocock/skills) | MIT | none |
+| `grilling` | [mattpocock/skills (commit 0cf239c)](https://github.com/mattpocock/skills) | MIT | none |
 | `gsap-core` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
 | `gsap-frameworks` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
 | `gsap-performance` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
@@ -58,6 +70,9 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `gsap-timeline` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
 | `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
 | `high-end-visual-design` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
+| `hyperframes` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0, fonts OFL-1.1 | none |
+| `hyperframes-cli` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `hyperframes-registry` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `image` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | none |
 | `image-to-code` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `imagegen-frontend-mobile` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
@@ -72,6 +87,8 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `make-interfaces-feel-better` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
 | `migrate-radix-to-base` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
 | `milestone-reveal` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `minecraft-shorts` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
+| `minecraft-story` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | engines/minecraft (2.5 MB) |
 | `minimalist-ui` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `model-showdown` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `motion-advanced` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
@@ -86,6 +103,7 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `oil-motion-effect` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | none |
 | `oil-ui` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
 | `prototype` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
+| `prototype-variants` | [mattpocock/skills (commit 0cf239c)](https://github.com/mattpocock/skills) | MIT | none |
 | `react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
 | `react-view-transitions` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
 | `react-vite-dashboard` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
@@ -96,12 +114,17 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `refero-design` | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | MIT | none |
 | `remotion` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `remotion-motion-graphics` | [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | MIT | none |
+| `remotion-to-hyperframes` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `reverse-any-video` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8f31ea)](https://github.com/scrolltide/ai-studio-skill) | MIT | the nine builds in library/ (all rights reserved by Scrolltide) |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
 | `shadcn-ui` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `site-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `slack-gif-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `slides` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
+| `slideshow` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `sprite-stacking` | [danielwh2/sprite-stacking (commit 4293ace)](https://github.com/danielwh2/sprite-stacking) | MIT | repository files outside the skill folder |
 | `stack-diagram` | [caru-ini/stack-diagram](https://github.com/caru-ini/stack-diagram) | MIT | none |
 | `stitch-code-to-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-design` | [google-labs-code/stitch-skills (commit 01daeeb)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
@@ -114,6 +137,7 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `stitch-react-components` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `stitch-react-native` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-upload-to-stitch` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `style-sampling` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `taste-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `theme-factory` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `threejs-animation` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
@@ -132,6 +156,7 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 | `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | MIT | none |
 | `usability` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `vercel-composition-patterns` | [kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | MIT | none |
+| `visualize` | [Aaryan1524/Visualize (commit b4811cf)](https://github.com/Aaryan1524/Visualize) | MIT, fonts OFL-1.1 | .github/, docs/, evals/, gallery previews, media, loops and lessons, example voice files |
 | `vox-explainer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `web-artifacts-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
