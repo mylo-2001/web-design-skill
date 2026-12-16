@@ -37,7 +37,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 ## 3 Craft library and UX rules
 
 - `design-terms` - named rules with values, 220 palettes, fonts with Greek support, footers, navigation, loading states, effects catalogues. **Module:** `references/design-terms/guide.md`
-- `ux-laws` - Fitts, Hick, Miller, Doherty, Postel, Jakob, with target sizes. **Module:** `references/ux-laws/guide.md`
+- `ux-laws` - 33 laws and concepts: Fitts, Hick, Miller, Doherty, Postel, Jakob, Gestalt grouping, memory, attention, choice, with target sizes. **Module:** `references/ux-laws/guide.md`
 - `ui-ux-pro-max` - searchable styles, palettes, font pairs, chart types, UX rules. Separate install: `nextlevelbuilder/ui-ux-pro-max-skill`
 - `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. **Bundled:** `companions/make-interfaces-feel-better/SKILL.md`
 - `web-design-guidelines` - review UI code against interface guidelines. **Bundled:** `companions/web-design-guidelines/SKILL.md`

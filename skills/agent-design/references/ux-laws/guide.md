@@ -6,6 +6,8 @@ Empirical regularities, not physics. Use them to **predict where users will stru
 
 **More laws — load `references/ux-laws/more-laws.md` when** the question is about visual grouping or emphasis (Prägnanz, similarity, common region, uniform connectedness, Von Restorff), users missing an update (change blindness), list or nav order (serial position), polish vs usability in tests (aesthetic-usability), progress, onboarding, drafts or long waits (Zeigarnik, goal-gradient, Parkinson, labor illusion), who carries complexity or what to remove (Tesler, Occam), in-context help (paradox of the active user), or when running a full audit (its checklist covers laws 9-24).
 
+**Laws 25-33 — load `references/ux-laws/mind-laws.md` when** the question is about spacing and what belongs together (proximity), too many options (choice overload), a heavy or tiring screen (cognitive load), things the user must remember (working memory), expectations that do not match (mental model), something on screen nobody sees (selective attention), defaults, prices and persuasion or our own judgement (cognitive bias), tools used for hours (flow), or what to do first (Pareto). A full audit uses its checklist too.
+
 ---
 
 ## 1. Fitts's law

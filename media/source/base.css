@@ -1,0 +1,15 @@
+/* Shared by the README demos. Effects follow skills/agent-design/references/design-terms/effects-catalogue-xi.md */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=block");
+:root{--ink:#0e2322;--pine:#1d4a46;--sun:#ffc531;--coral:#ff6244;--chalk:#eef3f1;--sky:#b9dfe6;--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-width:none}
+body{font:500 22px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:.95;letter-spacing:-.035em;font-stretch:88%}
+ol,ul{list-style:none;padding:0}
+.lamp{overflow:visible;display:block}
+.lamp g{transform-box:view-box}
+.lamp .a1,.lamp .a2,.lamp .a3{transition:transform .8s var(--inout)}
+.lamp .a1{transform:rotate(var(--a,-18deg))}
+.lamp .a2{transform:translateY(-180px) rotate(var(--b,-44deg))}
+.lamp .a3{transform:translateY(-165px) rotate(var(--c,104deg))}
+.lamp .beam,.lamp .bulb{opacity:var(--on,1);transition:opacity .25s}
