@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # shadcn/ui Setup Verification Script
+# Modified by mylo-2001 for the agent-design bundle (2026-12-15): a CSS
+# path that starts with a dash is read as a file, never as an option.
 # Validates that a project is correctly configured for shadcn/ui
 
 set -e
@@ -39,6 +41,8 @@ if [ -z "$CSS_FILE" ]; then
         fi
     done
 fi
+
+case "$CSS_FILE" in -*) CSS_FILE="./$CSS_FILE" ;; esac
 
 TAILWIND_V4=false
 if [ -f "$CSS_FILE" ] && node -e '

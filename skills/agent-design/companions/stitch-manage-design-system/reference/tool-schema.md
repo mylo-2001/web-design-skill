@@ -77,8 +77,7 @@ This is the first step in creating a design system from a markdown file.
 ```bash
 python3 <UPLOAD_TO_STITCH_SKILL_DIR>/scripts/upload_to_stitch.py \
   --project-id <PROJECT_ID> \
-  --file-path /path/to/DESIGN.md \
-  --api-key <API_KEY>
+  --file-path /path/to/DESIGN.md
 ```
 
 Replace `<UPLOAD_TO_STITCH_SKILL_DIR>` with the absolute path to the installed
@@ -278,3 +277,5 @@ Applies a design system to one or more screens in a project.
    `assets/{assetId}`) — use the part after `assets/` as the `assetId`.
 3. Filter out any instances with `type: "DESIGN_SYSTEM_INSTANCE"` — only pass
    real screens.
+
+<!-- Modified by mylo-2001 for the agent-design bundle (2026-12-15): the API key is read from STITCH_API_KEY, not from an argument. -->

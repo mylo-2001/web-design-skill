@@ -78,7 +78,9 @@ detailed instructions:
   (`sourceUri`, `title` set to the route path such as `'/dashboard'`,
   `sourceType: "SCREEN"`, and `deviceType: "DESKTOP"` or `"MOBILE"`).
 - **Large HTML files or V1 (`/mcp/v1`):** Use `upload-to-stitch`'s
-  Python script with `--file-path`, `--project-id`, `--api-key`,
+  Python script with `--file-path`, `--project-id`,
   `--generated-by 'stitch::extract-static-html'`, and `--title` set to the
   **route path** of the page (e.g., `'/dashboard'`, `'/settings/profile'`,
   `'/inbox'`).
+
+<!-- Modified by mylo-2001 for the agent-design bundle (2026-12-15): the API key is read from STITCH_API_KEY, not from an argument. -->

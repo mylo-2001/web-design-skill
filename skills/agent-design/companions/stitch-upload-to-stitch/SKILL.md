@@ -66,7 +66,6 @@ Use `run_command` to execute the Python script:
 python3 <SKILL_DIR>/scripts/upload_to_stitch.py \
   --project-id <PROJECT_ID> \
   --file-path <PATH_TO_FILE> \
-  --api-key <API_KEY> \
   [--api-url <STITCH_API_URL>] \
   [--title <SCREEN_TITLE>] \
   [--generated-by <GENERATED_BY>] \
@@ -82,7 +81,6 @@ python3 <SKILL_DIR>/scripts/upload_to_stitch.py \
 > SSL_CERT_FILE=$(python3 -c "import certifi; print(certifi.where())") python3 <SKILL_DIR>/scripts/upload_to_stitch.py \
 >   --project-id <PROJECT_ID> \
 >   --file-path <PATH_TO_FILE> \
->   --api-key <API_KEY> \
 >   [--api-url <STITCH_API_URL>] \
 >   [--title <SCREEN_TITLE>] \
 >   [--generated-by <GENERATED_BY>]
@@ -104,8 +102,10 @@ The script auto-detects MIME type from the file extension.
 
 - `--project-id`: **Required**. The Stitch project ID.
 - `--file-path`: **Required**. Path to the local file to upload.
-- `--api-key`: **Required**. API key for Stitch authorization.
+- `STITCH_API_KEY` (environment variable): **Required**. API key for Stitch authorization. Never pass it as an argument.
 - `--api-url`: Optional. Base URL of the Stitch API. Defaults to `https://stitch.googleapis.com`.
 - `--title`: Optional. Title for the uploaded screen. When uploading extracted HTML from a web app, set this to the **route path** of the page (e.g., `'/dashboard'`, `'/settings/profile'`, `'/inbox'`) so that the screen name/title in Stitch clearly identifies the route.
 - `--generated-by`: Optional. Specify how the uploaded file was generated (e.g., 'stitch::extract-static-html' skill, 'Claude Code', 'Codex', 'Gemini' etc.).
 - `--create-screen-instances` / `--no-create-screen-instances`: Optional. Whether to create screen instances for canvas display (defaults to true).
+
+<!-- Modified by mylo-2001 for the agent-design bundle (2026-12-15): the API key is read from STITCH_API_KEY, not from an argument. -->

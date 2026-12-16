@@ -1,7 +1,17 @@
 # Third-party notices
 
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
-each folder. Copies were taken on 2026-12-15. Apart from the files listed as left out, they are unmodified.
+each folder. Copies were taken on 2026-12-15. Apart from the files listed as left out and
+the ones below, they are unmodified.
+
+Modified by mylo-2001 to close security problems; each file carries a note:
+
+- `companions/shadcn-ui/scripts/verify-setup.sh`
+- `companions/stitch-code-to-design/SKILL.md`
+- `companions/stitch-extract-design-md/`: `SKILL.md`, `scripts/extract-live-url.mjs`
+- `companions/stitch-extract-static-html/scripts/`: `extract_inline_html.ts`, `snapshot.ts`, `snapshot_security.ts`
+- `companions/stitch-manage-design-system/`: `SKILL.md`, `reference/tool-schema.md`
+- `companions/stitch-upload-to-stitch/`: `SKILL.md`, `scripts/upload_to_stitch.py`
 
 | Skill | Source | Licence | Left out |
 |---|---|---|---|

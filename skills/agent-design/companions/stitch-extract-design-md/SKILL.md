@@ -171,8 +171,8 @@ rm -rf "$WORK_DIR"
 ```
 
 The script only accepts `http:` and `https:` URLs, launches Chrome with
-its sandbox enabled (falling back to `--no-sandbox` only if the sandboxed
-launch fails, e.g. in a container), always closes the browser, and
+its sandbox enabled (if the sandbox cannot start, e.g. in a container, it
+stops; add `--allow-no-sandbox` only for a site the user trusts), always closes the browser, and
 normalizes every color to `#rrggbb` hex, including modern `oklch()` and
 `color()` values. The screenshot at `.stitch/live-url-screenshot.png` is a
 working artifact for Phase 2: delete it once the DESIGN.md is written if
@@ -467,3 +467,5 @@ Before delivering the DESIGN.md, verify:
   then spot-check components for overrides.
 - **CSS custom properties are intentional.** If a developer defined
   `--brand-primary`, they're telling you this is a design token. Respect that.
+
+<!-- Modified by mylo-2001 for the agent-design bundle (2026-12-15): running without the Chrome sandbox is opt-in. -->

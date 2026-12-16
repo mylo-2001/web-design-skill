@@ -1,11 +1,14 @@
 /**
  * Security helpers for snapshot.ts.
  *
+ * Modified by mylo-2001 for the agent-design bundle (2026-12-15): the
+ * --no-sandbox retry needs an explicit opt-in.
+ *
  * - validateSnapshotUrl restricts --url to http:/https: so headless Chrome
  *   cannot be directed at file:// or other local/opaque schemes.
  * - launchBrowserWithSandboxFallback starts Chromium with its sandbox enabled
- *   and only retries with --no-sandbox when launch fails due to host sandbox
- *   constraints (e.g. unprivileged container / root without user namespaces).
+ *   and stops when the host cannot provide it. It retries with --no-sandbox only
+ *   when the user passed --allow-no-sandbox (trusted pages only).
  */
 
 export function validateSnapshotUrl(raw: string): URL {
@@ -33,12 +36,20 @@ export function isSandboxLaunchError(err: unknown): boolean {
 export async function launchBrowserWithSandboxFallback<T>(
   launch: (args: string[]) => Promise<T>,
   extraArgs: string[] = [],
+  allowNoSandbox = false,
 ): Promise<T> {
   const baseArgs = ['--disable-dev-shm-usage', ...extraArgs];
   try {
     return await launch(baseArgs);
   } catch (err) {
     if (!isSandboxLaunchError(err)) throw err;
+    if (!allowNoSandbox) {
+      throw new Error(
+        'Chromium could not start its sandbox. Fix the sandbox on this host, or pass ' +
+          `--allow-no-sandbox for a page you trust. Cause: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+    console.warn('WARNING: running Chromium without its sandbox. Use this on trusted pages only.');
     return launch(['--no-sandbox', '--disable-setuid-sandbox', ...baseArgs]);
   }
 }

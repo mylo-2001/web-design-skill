@@ -18,6 +18,7 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--url') opts.url = argv[++i] ?? null;
     else if (argv[i] === '--screenshot') opts.screenshot = argv[++i] ?? null;
+    else if (argv[i] === '--allow-no-sandbox') opts.allowNoSandbox = true;
     else throw new Error(`Unknown argument: ${argv[i]}`);
   }
   if (!opts.url) throw new Error('--url is required');
@@ -212,11 +213,19 @@ export function isSandboxLaunchError(err) {
   return /no-sandbox|sandbox|zygote|namespace|running as root/i.test(err?.message ?? '');
 }
 
-export async function launchBrowser(launch) {
+// Modified by mylo-2001 for the agent-design bundle (2026-12-15): the
+// --no-sandbox retry needs an explicit opt-in.
+export async function launchBrowser(launch, allowNoSandbox = false) {
   try {
     return await launch(['--disable-dev-shm-usage']);
   } catch (err) {
     if (!isSandboxLaunchError(err)) throw err;
+    if (!allowNoSandbox) {
+      throw new Error(
+        `Chromium could not start its sandbox. Fix it on this host, or pass --allow-no-sandbox for a site you trust. Cause: ${err?.message ?? err}`,
+      );
+    }
+    console.error('WARNING: running Chromium without its sandbox. Use this on trusted sites only.');
     return launch(['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']);
   }
 }
@@ -341,7 +350,7 @@ async function main() {
     throw new Error("Cannot find package 'puppeteer'. Install it in a temporary directory and run this script from there.");
   }
 
-  const browser = await launchBrowser((args) => puppeteer.launch({ headless: true, args }));
+  const browser = await launchBrowser((args) => puppeteer.launch({ headless: true, args }), opts.allowNoSandbox);
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1920, height: 1080 });

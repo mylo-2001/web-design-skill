@@ -32,7 +32,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | Module | Open its `references/<module>/guide.md` when |
 |---|---|
 | `site-style-director` | choosing the visual direction, style and motion level; briefs for 20 sectors |
-| `design-terms` | any craft rule, palette, font, navigation, footer, loading state, button, transition or UI style recipe |
+| `design-terms` | any craft rule, palette, font, navigation, footer, loading state, "how it works" section, button, transition or UI style recipe |
 | `hero-and-scroll-scenes` | building a hero, page intro or pinned scroll scene |
 | `scroll-effects` | adding one scroll effect, CSS first |
 | `web-backgrounds` | the page needs a background texture, pattern or shader |

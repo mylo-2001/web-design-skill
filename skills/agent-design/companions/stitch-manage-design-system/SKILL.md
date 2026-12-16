@@ -104,7 +104,6 @@ design system in Stitch.
      python3 <UPLOAD_TO_STITCH_SKILL_DIR>/scripts/upload_to_stitch.py \
        --project-id <PROJECT_ID> \
        --file-path /path/to/DESIGN.md \
-       --api-key <API_KEY> \
        --generated-by <GENERATED_BY>
      ```
      Replace `<UPLOAD_TO_STITCH_SKILL_DIR>` with the absolute path to the
@@ -187,3 +186,5 @@ See [reference/tool-schema.md](reference/tool-schema.md) for the full
 ## 💡 Best Practices
 
 Refer to the `design-md` skill (in the `stitch-utilities` plugin) for best practices on describing design elements.
+
+<!-- Modified by mylo-2001 for the agent-design bundle (2026-12-15): the API key is read from STITCH_API_KEY, not from an argument. -->

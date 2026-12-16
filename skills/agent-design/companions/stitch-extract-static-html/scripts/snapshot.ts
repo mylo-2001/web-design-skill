@@ -2,6 +2,10 @@
 /**
  * snapshot.ts — Production-grade Puppeteer-based full-page HTML snapshot
  *
+ * Modified by mylo-2001 for the agent-design bundle (2026-12-15): sandboxed
+ * frames are not merged, active content is stripped from the output, and running
+ * without the Chromium sandbox needs --allow-no-sandbox.
+ *
  * Captures the fully rendered DOM from a running web application and produces
  * a self-contained HTML file with all CSS inlined and images converted to
  * base64 data URIs. Works with any framework (React, Vue, Svelte, Angular,
@@ -23,6 +27,7 @@
  *   --title         Override the page title
  *   --timeout       Global timeout in ms (default: 60000)
  *   --concurrency   Max concurrent resource fetches (default: 6)
+ *   --allow-no-sandbox  Run Chromium without its sandbox (trusted pages only)
  *   --json          Output machine-readable JSON stats to stdout
  */
 
@@ -56,6 +61,7 @@ interface Opts {
   removeSelectors: string | null;
   click: string | null;
   allowCrossOriginFrames: boolean;
+  allowNoSandbox: boolean;
 }
 
 interface Stats {
@@ -84,6 +90,22 @@ function frameChain(frame: Frame | null): string[] {
   return chain;
 }
 
+/**
+ * A sandboxed frame has an opaque origin even when its URL matches the parent's.
+ * The sandbox attribute is read from the parent side, where the child cannot
+ * change the answer; self.origin also covers a sandbox set by a CSP header.
+ */
+async function hasOpaqueOrigin(frame: Frame): Promise<boolean> {
+  const owner = await frame.frameElement();
+  if (!owner) return true;
+  const sandboxed = await owner.evaluate((el) => {
+    const value = el.getAttribute('sandbox');
+    return value !== null && !value.toLowerCase().split(/\s+/).includes('allow-same-origin');
+  });
+  await owner.dispose();
+  return sandboxed || (await frame.evaluate(() => self.origin)) === 'null';
+}
+
 function parseArgs(): Opts {
   const args = process.argv.slice(2);
   const opts: Opts = {
@@ -104,6 +126,7 @@ function parseArgs(): Opts {
     removeSelectors: null,
     click: null,
     allowCrossOriginFrames: false,
+    allowNoSandbox: false,
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -159,6 +182,9 @@ function parseArgs(): Opts {
       case '--allow-cross-origin-frames':
         opts.allowCrossOriginFrames = true;
         break;
+      case '--allow-no-sandbox':
+        opts.allowNoSandbox = true;
+        break;
       case '--help':
         console.log(`
 Usage: npx tsx snapshot.ts --url <URL> --output <FILE> [options]
@@ -177,6 +203,7 @@ Options:
   --timeout       Global timeout in ms (default: 60000)
   --concurrency   Max concurrent resource fetches (default: 6)
   --json          Output machine-readable JSON stats
+  --allow-no-sandbox     Run Chromium without its sandbox (trusted pages only)
   --allow-cross-origin-frames
                   Merge cross-origin iframe content into the parent page.
                   Only use on trusted pages: the parent page's scripts can
@@ -304,6 +331,7 @@ async function snapshot(opts: Opts): Promise<void> {
     browser = await launchBrowserWithSandboxFallback(
       (args) => puppeteer.launch({ headless: true, args }),
       [`--window-size=${width},${height}`],
+      opts.allowNoSandbox,
     );
 
     const page = await browser.newPage();
@@ -759,7 +787,10 @@ async function snapshot(opts: Opts): Promise<void> {
           // cross-origin child into its parent would expose the child's
           // content to the parent origin's running scripts.  Only merge
           // same-origin frames unless the user explicitly opted in.
-          if (!shouldInlineFrame(frameChain(frame), frameChain(frame.parentFrame()), opts.allowCrossOriginFrames)) {
+          if (
+            !shouldInlineFrame(frameChain(frame), frameChain(frame.parentFrame()), opts.allowCrossOriginFrames) ||
+            (!opts.allowCrossOriginFrames && (await hasOpaqueOrigin(frame)))
+          ) {
             const msg = `Skipped cross-origin iframe ${cleanUrl} (use --allow-cross-origin-frames on trusted pages only)`;
             console.warn(`⚠️  ${msg}`);
             stats.warnings.push(msg);
@@ -1428,6 +1459,32 @@ async function snapshot(opts: Opts): Promise<void> {
     // -----------------------------------------------------------------------
     await page.evaluate(() => {
       delete (window as any).__snapshot;
+    });
+
+    // The snapshot is static: drop everything that could still run when it is opened.
+    await page.evaluate(() => {
+      const clean = (root: Document | DocumentFragment) => {
+        root.querySelectorAll('script, iframe, frame, object, embed, base, meta[http-equiv="refresh" i]')
+          .forEach((el) => el.remove());
+        root.querySelectorAll('*').forEach((el) => {
+          for (const attr of Array.from(el.attributes)) {
+            const name = attr.name.toLowerCase();
+            // eslint-disable-next-line no-control-regex
+            const value = attr.value.replace(/[\u0000-\u0020]/g, '').toLowerCase();
+            const isUrl = ['href', 'src', 'action', 'formaction', 'xlink:href', 'data'].includes(name);
+            if (name.startsWith('on') || name === 'srcdoc' ||
+                (isUrl && /^(?:javascript|vbscript|data:text\/html)/.test(value))) {
+              el.removeAttribute(attr.name);
+            }
+          }
+          if (el instanceof HTMLTemplateElement) clean(el.content);
+        });
+      };
+      clean(document);
+      const csp = document.createElement('meta');
+      csp.httpEquiv = 'Content-Security-Policy';
+      csp.content = "script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'";
+      document.head.prepend(csp);
     });
 
     // -----------------------------------------------------------------------

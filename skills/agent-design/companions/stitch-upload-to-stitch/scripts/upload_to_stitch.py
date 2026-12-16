@@ -19,11 +19,14 @@ SUPPORTED FILE TYPES:
     - Markdown: .md
 
 Usage:
+    The API key is read from the STITCH_API_KEY environment variable.
+    Modified by mylo-2001 for the agent-design bundle (2026-12-15):
+    the --api-key argument was removed, because other users can read arguments.
+
     python3 upload_to_stitch.py \
         --project-id <PROJECT_ID> \
         --file-path <PATH_TO_FILE> \
         [--api-url <STITCH_API_BASE_URL>] \
-        [--api-key <API_KEY>] \
         [--title <SCREEN_TITLE>] \
         [--generated-by <GENERATED_BY>] \
         [--create-screen-instances]
@@ -316,11 +319,6 @@ def parse_args():
       help="Stitch API base URL. Defaults to https://stitch.googleapis.com.",
   )
   parser.add_argument(
-      "--api-key",
-      required=True,
-      help="API key for the Stitch API.",
-  )
-  parser.add_argument(
       "--title",
       default=None,
       help="Optional title for the created screen",
@@ -355,6 +353,9 @@ def main():
   args = parse_args()
 
   # Validate the destination before reading the file or sending the key.
+  api_key = os.environ.get("STITCH_API_KEY", "").strip()
+  if not api_key:
+    sys.exit("Error: set the STITCH_API_KEY environment variable.")
   normalized_api_url = _normalize_api_url(args.api_url)
   normalized_project_id = _normalize_project_id(args.project_id)
 
@@ -395,7 +396,7 @@ def main():
 
   result = call_batch_create_screens(
       api_url=normalized_api_url,
-      api_key=args.api_key,
+      api_key=api_key,
       project_id=normalized_project_id,
       requests=[screen_request],
       create_screen_instances=args.create_screen_instances,

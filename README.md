@@ -24,7 +24,7 @@ Then ask for what you need:
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
-| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, UI styles |
+| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, "how it works" sections, micro-transitions, UI styles |
 | `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |
 | `scroll-effects` | Ten scroll effects, CSS first |
 | `web-backgrounds` | 21 backgrounds and the cheapest way to build each |

@@ -2,6 +2,9 @@
 /**
  * extract_inline_html.ts — Convert JSX/React mock files to self-contained HTML.
  *
+ * Modified by mylo-2001 for the agent-design bundle (2026-12-15): outbound
+ * addresses are checked after DNS resolution and remote media types are validated.
+ *
  * Uses @babel/parser for proper JSX parsing instead of fragile regex.
  * Replaces the old extract_inline_html.py script.
  *
@@ -34,6 +37,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import https from 'node:https';
 import http from 'node:http';
+import net from 'node:net';
+import dns from 'node:dns';
 import type { Node } from '@babel/types';
 import {
   decodeHtmlAttribute,
@@ -249,42 +254,66 @@ function isImageUrl(url: string): boolean {
 
 
 
+// The only non-global ranges inside 2000::/3, and every non-public IPv4 range.
+const blockedAddresses = new net.BlockList();
+for (const [address, prefix] of [
+  ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16],
+  ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.88.99.0', 24], ['192.168.0.0', 16],
+  ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 3],
+] as Array<[string, number]>) blockedAddresses.addSubnet(address, prefix, 'ipv4');
+for (const [address, prefix] of [
+  ['2001::', 23], ['2001:db8::', 32], ['2002::', 16], ['3fff::', 20],
+] as Array<[string, number]>) blockedAddresses.addSubnet(address, prefix, 'ipv6');
+const globalUnicastV6 = new net.BlockList();
+globalUnicastV6.addSubnet('2000::', 3, 'ipv6');
+
+/** True only for a public unicast address. Mapped, loopback, private and link-local ones fail. */
+export function isPublicAddress(address: string): boolean {
+  const family = net.isIP(address);
+  if (family === 4) return !blockedAddresses.check(address, 'ipv4');
+  if (family === 6) {
+    return globalUnicastV6.check(address, 'ipv6') && !blockedAddresses.check(address, 'ipv6');
+  }
+  return false;
+}
+
 /**
- * Validate that a URL is safe for outbound requests (SSRF protection).
- * Blocks private/internal network addresses and non-HTTP protocols.
- * URLs parsed from HTML files could be attacker-controlled, so we must
- * ensure they only target public internet hosts.
+ * First SSRF check: protocol, localhost names and literal addresses.
+ * Names are checked again after DNS resolution, in publicLookup().
  */
-function isSafeUrl(parsed: URL): boolean {
-  // Only allow http and https protocols
+export function isSafeUrl(parsed: URL): boolean {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     return false;
   }
-
-  const hostname = parsed.hostname.toLowerCase();
-
-  // Block localhost variants
-  if (hostname === 'localhost' || hostname === '[::1]') {
+  const hostname = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (!hostname || hostname === 'localhost' || hostname.endsWith('.localhost')) {
     return false;
   }
+  return net.isIP(hostname) === 0 || isPublicAddress(hostname);
+}
 
-  // Block private/reserved IPv4 ranges
-  const ipv4Match = hostname.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
-  if (ipv4Match) {
-    const [, a, b] = ipv4Match.map(Number);
-    if (
-      a === 127 ||          // 127.0.0.0/8  (loopback)
-      a === 10 ||           // 10.0.0.0/8   (private)
-      a === 0 ||            // 0.0.0.0/8    (unspecified)
-      (a === 172 && b >= 16 && b <= 31) || // 172.16.0.0/12 (private)
-      (a === 192 && b === 168) ||          // 192.168.0.0/16 (private)
-      (a === 169 && b === 254)             // 169.254.0.0/16 (link-local)
-    ) {
-      return false;
+/**
+ * DNS lookup for outbound requests. Rejects the name when any of its addresses is
+ * not public. The socket connects to the address checked here, so a second DNS
+ * answer cannot redirect it.
+ */
+export const publicLookup: net.LookupFunction = (hostname, options, callback) => {
+  dns.lookup(hostname, { ...options, all: true }, (err, addresses) => {
+    if (err) return callback(err, '', 0);
+    if (addresses.length === 0 || !addresses.every((a) => isPublicAddress(a.address))) {
+      return callback(new Error(`Blocked non-public address for ${hostname}`), '', 0);
     }
-  }
+    if (options.all) return callback(null, addresses);
+    return callback(null, addresses[0].address, addresses[0].family);
+  });
+};
 
-  return true;
+/** Keep only an inert media type from a remote header; it is written into the HTML. */
+export function safeMediaType(header: string | undefined): string {
+  const type = (header ?? 'image/jpeg').split(';')[0].trim().toLowerCase();
+  return /^(?:image|font)\/[a-z0-9.+-]+$|^application\/(?:font-[a-z0-9-]+|x-font-[a-z0-9-]+|vnd\.ms-fontobject)$/.test(type)
+    ? type
+    : 'application/octet-stream';
 }
 
 // Intentional outbound requests: this function fetches remote images
@@ -336,6 +365,7 @@ function fetchAndEncode(url: string, timeout: number, redirectCount = 0): Promis
       {
         headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SnapshotBot/2.0)' },
         timeout,
+        lookup: publicLookup,
       },
       (resp) => {
         if (
@@ -348,7 +378,7 @@ function fetchAndEncode(url: string, timeout: number, redirectCount = 0): Promis
           try {
             redirectUrl = new URL(resp.headers.location, url).href;
           } catch {
-            redirectUrl = resp.headers.location;
+            redirectUrl = 'about:invalid';
           }
           // Consume response body to free the socket
           resp.resume();
@@ -372,7 +402,7 @@ function fetchAndEncode(url: string, timeout: number, redirectCount = 0): Promis
         resp.on('data', (d: Buffer) => chunks.push(d));
         resp.on('end', () => {
           const buf = Buffer.concat(chunks);
-          const ct = resp.headers['content-type'] || 'image/jpeg';
+          const ct = safeMediaType(resp.headers['content-type']);
           const result = `data:${ct};base64,${buf.toString('base64')}`;
           imgCache.set(url, result);
           console.log(
@@ -550,7 +580,7 @@ async function embedImages(html: string, concurrency: number, timeout: number): 
     if (replacements.length > 0) {
       const inlined = replaceCssUrlsInText(css, replacements);
       html = html.substring(0, segment.start) +
-        (segment.attribute ? escapeHtmlAttribute(inlined) : inlined) +
+        (segment.attribute ? escapeHtmlAttribute(inlined) : escapeRawText('style', inlined)) +
         html.substring(segment.start + segment.text.length);
     }
   }
