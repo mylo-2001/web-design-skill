@@ -68,7 +68,7 @@ if (parsed.imageMetadata) {
         exit 1
       fi
     elif command -v python3 >/dev/null 2>&1; then
-      if ! python3 -c '
+      if ! python3 -I -c '
 import base64, json, sys
 p = sys.argv[1]
 with open(p, "r", encoding="utf-8") as f:

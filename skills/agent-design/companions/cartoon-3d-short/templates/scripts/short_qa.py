@@ -5,6 +5,8 @@
 #   (the old form `short_qa.py <video.mp4> <outdir> [shots.json]` still works)
 #   shots.json: {"shots": [{"id":1,"a":0,"b":130}, ...]} plus optional "flash": [130,134], "xfade": [[1131,1137], ...]
 import argparse, json, os, subprocess
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 ap = argparse.ArgumentParser(
     description="Frame-by-frame QA of a rendered vertical short: specs, loudness, black/white/frozen/pop frames, "

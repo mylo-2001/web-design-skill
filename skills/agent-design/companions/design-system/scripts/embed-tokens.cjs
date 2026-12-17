@@ -75,6 +75,9 @@ function extractTokens(css, minimal = false) {
     );
   }
 
+  // Added by mylo-2001 (2026-12-17): a value with < could close the <style> it is pasted into
+  allVars = allVars.filter(v => !v.includes('<'));
+
   // Dedupe
   allVars = [...new Set(allVars)];
 

@@ -113,7 +113,11 @@ function buildCommands(shot, projectDir, warn) {
     });
     warn.push("mode schem: butuh player online + WorldEdit; origin dipakai sebagai posisi paste");
   } else if (build.file) {
-    const p = path.isAbsolute(build.file) ? build.file : path.join(projectDir, build.file);
+    // Added by mylo-2001 (2026-12-17): its lines are sent to the server, so it must be a file of this project.
+    const outside = (from, to) => { const rel = path.relative(from, to); return /^\.\.(?:[\\/]|$)/.test(rel) || path.isAbsolute(rel); };
+    const p = path.resolve(projectDir, String(build.file));
+    if (/^[\\/]{2}/.test(String(build.file)) || outside(path.resolve(projectDir), p) ||
+        (fs.existsSync(p) && outside(fs.realpathSync(projectDir), fs.realpathSync(p)))) throw new Error(`build.file di luar project: ${build.file}`);
     if (!fs.existsSync(p)) {
       warn.push(`build.file tidak ada: ${p}`);
     } else {
@@ -222,7 +226,9 @@ async function main() {
   for (const line of cameraNotes(shot)) console.log(line);
 
   if (args.log) {
-    const dir = path.join(projectDir, "captures", shot.shot ?? path.basename(shotPath, ".json"));
+    const name = String(shot.shot ?? path.basename(shotPath, ".json"));
+    if (!/^\w[\w.-]*$/.test(name)) throw new Error(`nama shot tidak valid: ${name}`);
+    const dir = path.join(projectDir, "captures", name);
     fs.mkdirSync(dir, { recursive: true });
     const body = [...cameraNotes(shot), ...list.map((x) => x.cmd)].join("\n") + "\n";
     fs.writeFileSync(path.join(dir, "commands.txt"), body);

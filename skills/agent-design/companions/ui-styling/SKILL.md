@@ -63,7 +63,7 @@ Script paths in this skill and its `references/` are relative to the directory t
 
 **Install shadcn/ui with Tailwind:**
 ```bash
-npx shadcn@latest init
+npx shadcn@latest init   # in a project from someone else, read its .npmrc first: it can name another registry
 ```
 
 CLI prompts for framework, TypeScript, paths, and theme preferences. This configures both shadcn/ui and Tailwind CSS.

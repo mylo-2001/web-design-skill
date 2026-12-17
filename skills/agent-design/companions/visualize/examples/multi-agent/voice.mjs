@@ -122,7 +122,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       writeFileSync(`${tmp}.wav`, wav);
       let encoded, type;
       try {
-        execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "64000", `${tmp}.wav`, `${tmp}.m4a`], { stdio: "ignore" });
+        execFileSync("/usr/bin/afconvert", ["-f", "m4af", "-d", "aac", "-b", "64000", `${tmp}.wav`, `${tmp}.m4a`], { stdio: "ignore" });
         encoded = readFileSync(`${tmp}.m4a`);
         type = "audio/mp4";
       } catch {

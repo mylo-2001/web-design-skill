@@ -9,6 +9,8 @@ agent with the questions in SKILL.md ("Sound-off test and Opus inspection") and 
 Writes beats_<n>.jpg (24 phrases per sheet) and beats.md (phrase list with frames and times).
 """
 import argparse, json, os, subprocess, textwrap
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 ap = argparse.ArgumentParser(
     description="Extract one frame per narration phrase from a video, labelled with the phrase, "

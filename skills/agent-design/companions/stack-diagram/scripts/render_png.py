@@ -19,10 +19,24 @@ Sandboxed hosts without root, if launch fails on a missing shared library (e.g. 
   apt-get download libxdamage1 && dpkg -x libxdamage1_*.deb /tmp/libs
   (this script auto-adds /tmp/libs/usr/lib/*/ to LD_LIBRARY_PATH when that folder exists)
 """
-import glob, os, pathlib, sys
+import glob, os, pathlib, re, sys, urllib.parse
+
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 SQUARE_CORNERS = (".scroller{border-radius:0!important;border:none!important}"
                   ".canvas{border-radius:0!important}")
+
+def is_network_path(value):
+    """True for file://host/share and its variants. Touching one sends the user's login to that host. Added by mylo-2001 (2026-12-17)."""
+    rest = urllib.parse.unquote(value).strip()[5:].replace("\\", "/")
+    return not re.match(r"/(?://)?(?!/)", rest)
+
+
+def guard(context):
+    """A page opened from disk may not reach a network share. Also covers windows the page opens."""
+    context.route(re.compile(r"^file:", re.I), lambda route: route.abort() if is_network_path(route.request.url) else route.continue_())
+
 
 def main():
     args = sys.argv[1:]
@@ -74,8 +88,17 @@ def main():
 
     with sync_playwright() as p:
         # headless Chromium hints glyph advances to whole pixels by default: uneven letter spacing
-        b = p.chromium.launch(args=["--no-sandbox", "--font-render-hinting=none"])
-        page = b.new_page(viewport={"width": 1200, "height": 1000}, device_scale_factor=scale)
+        # The sandbox stays on: the HTML may come from someone else. As root on Linux, or where it cannot start, set STACK_DIAGRAM_NO_SANDBOX=1 for files you trust.
+        sandbox = os.environ.get("STACK_DIAGRAM_NO_SANDBOX") != "1"
+        try:
+            b = p.chromium.launch(chromium_sandbox=sandbox, args=["--font-render-hinting=none"])
+        except Exception as error:
+            if sandbox and "sandbox" in str(error).lower():
+                sys.exit("Chromium cannot start its sandbox on this system. For a file you trust, set STACK_DIAGRAM_NO_SANDBOX=1 and run again.")
+            raise
+        context = b.new_context(viewport={"width": 1200, "height": 1000}, device_scale_factor=scale)
+        guard(context)
+        page = context.new_page()
         page.goto(src.as_uri())
         # .scroller clips a canvas wider than the viewport
         width = page.evaluate("document.querySelector('.canvas')?.offsetWidth ?? 0")

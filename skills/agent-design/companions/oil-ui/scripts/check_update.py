@@ -16,13 +16,27 @@ import json
 import os
 import re
 import shlex
-import shutil
 import subprocess
 import sys
 import time
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
+
+# Added by mylo-2001 (2026-12-17): Windows looks in the current folder first, which may be untrusted. Only folders of PATH count here.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+
+
+def find_program(name):
+    """The full path of a program in a folder of PATH; never one from the current folder."""
+    endings = os.environ.get("PATHEXT", ".EXE;.CMD;.BAT").split(os.pathsep) if sys.platform == "win32" else [""]
+    for folder in os.environ.get("PATH", "").split(os.pathsep):
+        for ending in endings:
+            path = os.path.join(folder, name + ending)
+            if os.path.isabs(folder) and os.path.isfile(path) and os.access(path, os.X_OK):
+                return path
+    return None
+
 
 ROOT = Path(__file__).resolve().parent.parent
 API = os.environ.get("OIL_API", "https://ui.oiloil.org").rstrip("/")
@@ -32,6 +46,7 @@ UPDATE_ENV_KEYS = {
     "PATH", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_STATE_HOME",
     "SYSTEMROOT", "WINDIR", "TMPDIR", "TMP", "TEMP", "LANG", "LC_ALL", "LC_MESSAGES",
     "OIL_API", "OIL_TOKEN", "OIL_DOWNLOAD_TIMEOUT", "OIL_UPDATE_TIMEOUT",
+    "NODEFAULTCURRENTDIRECTORYINEXEPATH",
 }
 DAY = 24 * 3600
 # 发版后用户下一次使用就能更新；版本列表有服务端缓存，频繁检查的成本很低
@@ -171,8 +186,8 @@ def update_environment() -> dict[str, str]:
 
 def update_context(approved: bool = False) -> tuple[str, str | None, bool]:
     """只存指纹；登录配置变化或补齐依赖时不沿用旧冷却。"""
-    npx = shutil.which("npx")
-    node = shutil.which("node")
+    npx = find_program("npx")
+    node = find_program("node")
     node_version = ""
     if node and approved:
         try:

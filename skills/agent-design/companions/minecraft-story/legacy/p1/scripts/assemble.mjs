@@ -15,6 +15,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+
 const argv = process.argv.slice(2);
 const val = (flag, def) => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : def; };
 const flagsWithValue = ["--out", "--music-db", "--crf"];

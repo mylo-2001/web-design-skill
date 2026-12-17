@@ -9760,26 +9760,43 @@ function relativeWithin(dir, file) {
   return rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel) ? null : rel;
 }
 
+// Added by mylo-2001 (2026-12-17): asking for the real path of a network address sends the user's login to that host.
+const isNetworkPath = (p) => /^[\\/]{2}/.test(p.trim());
+
+// One path part against a pattern with * and ?, in few steps: a regular expression can take very long on many stars.
+function wildcard(pattern) {
+  return { test(text) {
+    let p = 0, t = 0, star = -1, mark = 0;
+    while (t < text.length) {
+      if (pattern[p] === "*") { star = p++; mark = t; }
+      else if (p < pattern.length && (pattern[p] === "?" || pattern[p] === text[t])) { p++; t++; }
+      else if (star !== -1) { p = star + 1; t = ++mark; }
+      else return false;
+    }
+    while (pattern[p] === "*") p++;
+    return p === pattern.length;
+  } };
+}
+
 function compileIgnorePath(entry, base) {
   const segments = entry.replace(/\\/g, "/").split("/").filter((s) => s && s !== ".");
   if (path.isAbsolute(entry) || segments.includes("..")) {
     const anchor = path.resolve(base, entry);
-    return { anchor, realAnchor: realPath(anchor) };
+    return { anchor, realAnchor: isNetworkPath(entry) ? anchor : realPath(anchor) };
   }
   if (!segments.length) return null;
-  return { segments: segments.map((s) => (s === "**" ? s : /[*?]/.test(s) ? new RegExp(`^${s.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]")}$`) : s)) };
+  return { segments: segments.map((s) => (s === "**" ? s : /[*?]/.test(s) ? wildcard(s) : s)) };
 }
 
 function segmentsMatch(pattern, segments, p, s) {
-  if (p === pattern.length) return true;
-  if (pattern[p] === "**") {
-    for (let k = s; k <= segments.length; k++) if (segmentsMatch(pattern, segments, p + 1, k)) return true;
-    return false;
+  // All positions the pattern can have reached, part by part, in rising order; many ** stay cheap this way.
+  let at = [s];
+  for (; p < pattern.length && at.length; p++) {
+    const want = pattern[p], first = at[0];
+    if (want === "**") at = Array.from({ length: segments.length - first + 1 }, (_, k) => first + k);
+    else at = at.filter((k) => k < segments.length && (typeof want === "string" ? segments[k] === want : want.test(segments[k]))).map((k) => k + 1);
   }
-  if (s === segments.length) return false;
-  const want = pattern[p];
-  const ok = typeof want === "string" ? segments[s] === want : want.test(segments[s]);
-  return ok && segmentsMatch(pattern, segments, p + 1, s + 1);
+  return at.length > 0;
 }
 
 function ignoredPath(file, config, real = file) {

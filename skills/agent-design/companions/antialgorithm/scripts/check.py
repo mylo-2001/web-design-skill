@@ -16,6 +16,21 @@ try:
 except ImportError as missing:
     sys.exit(f"check.py needs the numpy and Pillow packages ({missing})")
 
+# Added by mylo-2001 (2026-12-17): Windows looks in the current folder first, which may be untrusted. Only folders of PATH count here.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+
+
+def find_program(name):
+    """The full path of a program in a folder of PATH; never one from the current folder."""
+    endings = os.environ.get("PATHEXT", ".EXE;.CMD;.BAT").split(os.pathsep) if sys.platform == "win32" else [""]
+    for folder in os.environ.get("PATH", "").split(os.pathsep):
+        for ending in endings:
+            path = os.path.join(folder, name + ending)
+            if os.path.isabs(folder) and os.path.isfile(path) and os.access(path, os.X_OK):
+                return path
+    return None
+
+
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
@@ -52,7 +67,7 @@ def cairo_dir():
 
 
 def render(svg_path, png_path, width):
-    rsvg = shutil.which("rsvg-convert")
+    rsvg = find_program("rsvg-convert")
     if rsvg:
         done = subprocess.run([rsvg, "-w", str(width), svg_path, "-o", png_path], check=False, capture_output=True)
         if done.returncode:
@@ -369,7 +384,7 @@ CJK_FONT = {"Japanese": "Noto Sans CJK JP", "Korean": "Noto Sans CJK KR", "Chine
 def cjk_fonts_missing(root):
     text = "".join("".join(el.itertext()) for el in root.iter() if tag(el) == "text")
     found = {name: rx.search(text) for name, rx in (("kana", KANA), ("hangul", HANGUL), ("han", HAN))}
-    if not any(found.values()) or not shutil.which("fc-list"):
+    if not any(found.values()) or not (fc_list := find_program("fc-list")):
         return []
     lang = "Japanese" if found["kana"] else "Korean" if found["hangul"] else "Chinese"
     langs = {"kana": "Japanese", "hangul": "Korean", "han": lang}
@@ -377,7 +392,7 @@ def cjk_fonts_missing(root):
     for kind, m in found.items():
         if not m or langs[kind] in missing:
             continue
-        fonts = subprocess.run(["fc-list", f":charset={ord(m.group()):x}", "family"], check=False, capture_output=True, text=True).stdout
+        fonts = subprocess.run([fc_list, f":charset={ord(m.group()):x}", "family"], check=False, capture_output=True, text=True).stdout
         if not fonts.strip():
             missing.append(langs[kind])
     return missing

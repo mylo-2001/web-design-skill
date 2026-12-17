@@ -9,6 +9,9 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { SKILL_DIR, defaultAgentsDir, sourceAgents, renderAgent, hookPaths } from "./lib/agents.mjs";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+
 const argv = process.argv.slice(2);
 const ai = argv.indexOf("--agents-dir");
 const agentsDir = ai >= 0 ? path.resolve(argv[ai + 1]) : defaultAgentsDir();

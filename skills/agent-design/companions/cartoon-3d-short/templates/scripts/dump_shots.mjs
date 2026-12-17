@@ -4,6 +4,9 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
 const [story, out] = process.argv.slice(2);
 const tmp = path.resolve("out/.dump_shots");
 fs.mkdirSync(tmp, { recursive: true });

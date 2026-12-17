@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eighteen text animations</title>
+<!-- Own code, wording and drawings, MIT. No library. The ferry line is a made-up example. Every section works alone with the
+     base styles and the helpers (split, play, frame). Each effect ends on readable text, and with reduced motion starts there.
+     Text pressure and weight wave need a variable font: the stack uses the one in the system, name your own first. -->
+<style>
+:root{--ink:#14202b;--ease:cubic-bezier(.2,.8,.2,1);font-family:"Segoe UI Variable Display",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}body{margin:0}h1,h2,p,ol{margin:0;padding:0}button{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.s{position:relative;min-height:86svh;padding:clamp(64px,9vw,110px) clamp(18px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:34px;overflow:clip}
+.s>header{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:1rem;font-weight:600;min-height:46px}
+.big{font-size:clamp(2.6rem,10.4vw,9.4rem);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+.note{font-size:1.05rem;line-height:1.5;max-width:56ch}
+.btn{flex:none;min-height:46px;padding:0 20px;border:1px solid currentColor;border-radius:4px;background:none;font-weight:600;cursor:pointer}
+.w{display:inline-block;white-space:nowrap}.l{display:inline-block}
+.top{min-height:0;padding-bottom:56px}.top h1{font-size:clamp(2.2rem,5.4vw,4.6rem);letter-spacing:-.03em;line-height:1.04;max-width:16ch}
+.top ol{columns:3;column-gap:40px;list-style-position:inside;font-size:1.05rem}.top li{break-inside:avoid;border-top:1px solid #14202b2e}.top li a{display:inline-block;padding:11px 0;text-decoration:none}.top li a:hover{text-decoration:underline}
+@media(max-width:760px){.top ol{columns:2;column-gap:20px;font-size:.97rem}}
+
+#falling{background:#f4c63d}#falling .l{will-change:transform}
+#flap{background:#1b1d20;color:#f3efe2}
+.board{display:grid;gap:6px;container-type:inline-size}.row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2px,.5cqw,6px);font-size:6.4cqw;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.c{position:relative;aspect-ratio:5/7;perspective:400px}.c i{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#2c3035;font-style:normal;backface-visibility:hidden}
+.c i b{position:absolute;left:0;right:0;height:200%;display:grid;place-items:center;font-weight:inherit}
+.c .u{top:0;border-radius:4px 4px 0 0;transform-origin:50% 100%;border-bottom:1px solid #101214}.c .u b{top:0}.c .d{bottom:0;border-radius:0 0 4px 4px;transform-origin:50% 0}.c .d b{bottom:0}
+#glitch{background:#e9eef2}.gl{position:relative;display:inline-block}.gl i{position:absolute;inset:0;font-style:normal;opacity:0}
+.gl i:nth-of-type(1){color:#c4123f}.gl i:nth-of-type(2){color:#0b6bb5}
+#dodge{background:#0f4c46;color:#eaf6ee}#dodge .big{cursor:default;padding:.3em 0}
+#mask{background:#fff}.ph{font-size:clamp(4.6rem,23vw,21rem);font-weight:900;line-height:.9;letter-spacing:-.05em;color:#0c4f7c}
+@supports((background-clip:text) or (-webkit-background-clip:text)){.ph{background:var(--sea) 0 60%/auto 190%;-webkit-background-clip:text;background-clip:text;color:transparent}}
+@media(forced-colors:active){.ph{background:none;color:CanvasText}}
+#rows{background:#cc3d26;color:#fff;padding-inline:0}#rows header,#rows .note{margin-inline:clamp(18px,5vw,72px)}
+.kr{display:grid;gap:.02em;font-size:clamp(3rem,11vw,10rem);font-weight:800;line-height:.98;letter-spacing:-.04em}.kr div{white-space:nowrap;width:max-content;will-change:transform}.kr div:nth-child(even){color:#0000;-webkit-text-stroke:2px #fff}.kr span{padding-right:.28em}
+#path{background:#dcebf5}#path svg{width:100%;display:block;overflow:visible}#path text{font-weight:700;fill:var(--ink);letter-spacing:-.01em}
+#hand{background:#fbfbf8}#hand svg,#sign svg{width:min(880px,100%);display:block;overflow:visible}.pen{fill:none;stroke:#1d3f8f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#fill{background:#17324d;color:#ffd9c2}.of{position:relative;display:inline-block}.of>span:first-child{-webkit-text-stroke:2px currentColor;color:#0000;-webkit-text-fill-color:#0000;-webkit-text-stroke-color:#ffd9c2}.of>span:last-child{position:absolute;inset:0;-webkit-text-stroke:2px currentColor;clip-path:inset(0 -5% -25%)}
+#flip{background:#f7d9d5}.fl{display:flex;perspective:900px}.fl .l{position:relative;height:1.1em;transform-style:preserve-3d;transition:width .5s var(--ease);text-align:center}
+.fl .l i{position:absolute;inset:0;font-style:normal;line-height:1.1;backface-visibility:hidden}
+#ink{background:#efeee9;color:#16151c}
+#inline{background:#fff}.il{font-size:clamp(2.1rem,6.3vw,6rem);font-weight:650;line-height:1.16;letter-spacing:-.035em;max-width:17ch}
+.il i{display:inline-block;width:1.9em;height:.78em;vertical-align:-.06em;margin:0 .06em;background:var(--pic) center/cover;border-radius:.14em;clip-path:inset(0 0 round .14em)}
+.il.go i{animation:open .8s var(--ease) both;animation-delay:calc(var(--i)*220ms)}@keyframes open{from{clip-path:inset(36% 47% round .14em)}}
+#split{display:block;min-height:0;height:220svh;padding:0;overflow:visible;background:#1f6d8c;color:#fff}.st{position:sticky;top:0;height:100svh;overflow:clip;padding:0 clamp(18px,5vw,72px);display:grid;align-content:center}
+.st>header{position:absolute;inset:24px clamp(18px,5vw,72px) auto;font-weight:600}
+.half{grid-area:1/1;align-self:center;font-size:clamp(3.4rem,15.6vw,14.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;pointer-events:none;z-index:1}
+.half.a{clip-path:inset(-20% -5% 50%);transform:translateY(calc(var(--o,1)*-19svh))}.half.b{clip-path:inset(50% -5% -20%);transform:translateY(calc(var(--o,1)*19svh))}
+.gap{grid-area:1/1;align-self:center;background:#fff;color:var(--ink);height:38svh;display:grid;align-content:center;gap:14px;padding:0 clamp(18px,4vw,56px);margin-inline:calc(clamp(18px,5vw,72px)*-1);clip-path:inset(calc((1 - var(--o,1))*50%) 0)}
+.gap p{font-size:clamp(1.15rem,2.2vw,1.9rem);line-height:1.35;max-width:36ch}.gap a{justify-self:start;min-height:44px;display:inline-grid;align-items:center;font-weight:650}
+#press{background:#ded9f6}#press .l,#wave .l{text-align:center}#press .big{cursor:default}
+#wave{background:#123a2b;color:#f2f5da}
+#sign{background:#fff}#sign path{stroke:#171a22;fill:none;stroke-linecap:round}
+#lit{background:#24292e;color:#fff;min-height:120svh}.lit{font-size:clamp(1.6rem,4vw,3.5rem);font-weight:600;line-height:1.24;letter-spacing:-.02em;max-width:27ch}.lit span{color:color-mix(in srgb,#fff calc(var(--k,1)*54% + 46%),#24292e)}
+#roll{background:#f4efe3}.nr{display:inline-flex;font-variant-numeric:tabular-nums;line-height:1.1;overflow:clip}.nr b{display:block;height:1.1em;font-weight:inherit}.nr b i{display:block;font-style:normal;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*60ms)}.nr b i span{display:block;height:1.1em}
+@media(prefers-reduced-motion:reduce){#split{height:auto}.st{position:relative}.il.go i{animation:none}.fl .l,.nr b i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="s top"><h1>Eighteen text animations, ready to copy</h1><ol id="toc"></ol><p class="note">Each one plays when it comes on screen. Press Replay to see it again.</p></section>
+
+<section class="s" id="falling" data-n="Falling text"><h2 class="big">Drop anchor here</h2></section>
+<section class="s" id="flap" data-n="Split-flap" data-b="Next departure"><h2 class="sr" aria-live="polite"></h2><div class="board" aria-hidden="true"></div></section>
+<section class="s" id="glitch" data-n="Glitch"><h2 class="big"><span class="gl">Signal lost</span></h2></section>
+<section class="s" id="dodge" data-n="Letter dodge" data-b=""><h2 class="big">Try to touch these words</h2><p class="note">Move the pointer, or a finger, through the line.</p></section>
+<section class="s" id="mask" data-n="Photo mask" data-b=""><h2 class="ph">OCEAN</h2></section>
+<section class="s" id="rows" data-n="Kinetic rows" data-b="Pause"><h2 class="sr">Four islands, one ticket</h2><div class="kr" aria-hidden="true"></div></section>
+<section class="s" id="path" data-n="Text on a path" data-b=""><h2 class="sr">The long way round is the one worth taking</h2><svg aria-hidden="true"><path id="curve" fill="none"/><text><textPath href="#curve">The long way round is the one worth taking</textPath></text></svg></section>
+<section class="s" id="hand" data-n="Handwriting"><h2 class="sr">Set sail</h2><svg viewBox="-12 -112 400 140" aria-hidden="true"></svg></section>
+<section class="s" id="fill" data-n="Outline fill"><h2 class="big"><span class="of">High tide</span></h2></section>
+<section class="s" id="flip" data-n="3D flip letters" data-b="Flip"><h2 class="sr" aria-live="polite"></h2><div class="big fl" aria-hidden="true"></div></section>
+<section class="s" id="ink" data-n="Ink bleed"><h2 class="big">Printed at sea</h2></section>
+<section class="s" id="inline" data-n="Inline photos"><h2 class="il">We leave the harbour <i></i> at first light <i></i> and land <i></i> by noon</h2></section>
+<section class="s" id="split"><div class="st"><header>13. Split headline</header><h2 class="half a">OPEN WATER</h2><div class="half b" aria-hidden="true">OPEN WATER</div><div class="gap"><p>The headline is a door. Scroll and it opens on the one thing you want read.</p><a href="#press">See the timetable</a></div></div></section>
+<section class="s" id="press" data-n="Text pressure" data-b=""><h2 class="big">Lean on me</h2><p class="note">Letters near the pointer get heavier. The line never moves.</p></section>
+<section class="s" id="wave" data-n="Weight wave"><h2 class="big">Slow swell</h2></section>
+<section class="s" id="sign" data-n="Signature draw"><h2 class="sr">Signed, Alessi</h2><svg viewBox="-20 -150 460 215" aria-hidden="true"></svg></section>
+<section class="s" id="lit" data-n="Scroll-lit paragraph" data-b=""><p class="lit">Nobody remembers the timetable. They remember the wind on the upper deck, the coffee that went cold, and the first white houses coming out of the haze.</p></section>
+<section class="s" id="roll" data-n="Number roll" data-b="Next year"><h2 class="sr" aria-live="polite"></h2><div class="big nr" aria-hidden="true"></div><p class="note">Sample figures for passengers in a year.</p></section>
+</main>
+
+<script>
+const $=(q,r=document)=>r.querySelector(q),still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E='cubic-bezier(.2,.8,.2,1)',el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const SVG=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
+
+/* Helper 1. Splits a heading into letters. The full sentence stays once for screen readers, words never break in the middle. */
+const cut=s=>Intl.Segmenter?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].map(x=>x.segment):[...s];
+function split(h){
+  const text=h.textContent,show=el('span');show.setAttribute('aria-hidden','true');
+  h.replaceChildren(el('span','sr',text),show);
+  return text.split(' ').flatMap((w,i,a)=>{const box=el('span','w');show.append(box);if(i<a.length-1)show.append(' ');return cut(w).map(c=>box.appendChild(el('span','l',c)))});
+}
+/* Helper 2. One frame loop per effect: runs only while its section is on screen and the tab is visible. */
+function frame(sec,fn){
+  let id=0,on=false,last=0;
+  const tick=t=>{const dt=Math.min(40,t-last||16);last=t;id=fn(dt,t)===false?0:requestAnimationFrame(tick)};
+  const go=()=>{if(on&&!id){last=performance.now();id=requestAnimationFrame(tick)}};
+  new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on)go();else{cancelAnimationFrame(id);id=0}}).observe(sec);
+  return go;
+}
+/* Helper 3. Plays an entrance once when a third of the section is visible, and again from its button. */
+const plays={};
+function play(id,fn){plays[id]=fn;if(still)return;
+  const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();fn()}},{threshold:.35});o.observe($('#'+id))}
+/* How far a section has travelled through the window, 0 to 1. One scroll listener for all. */
+const onScroll=[];let queued=0;
+const progress=s=>{const r=s.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
+const scrolled=()=>{if(!queued)queued=requestAnimationFrame(()=>{queued=0;onScroll.forEach(f=>f())})};
+addEventListener('scroll',scrolled,{passive:true});addEventListener('resize',scrolled);
+/* Pointer inside a section, in page pixels from the section's corner; null when it leaves. */
+function pointer(sec,fn){const at=e=>{const r=sec.getBoundingClientRect();fn({x:e.clientX-r.left,y:e.clientY-r.top})};
+  sec.addEventListener('pointermove',at);sec.addEventListener('pointerdown',at);['pointerleave','pointercancel'].forEach(n=>sec.addEventListener(n,()=>fn(null)));
+  sec.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')fn(null)})}
+/* Middle of every letter at rest. transform does not change offsetLeft, so it can be read at any time. */
+const centres=(ls,sec)=>ls.map(l=>{let x=l.offsetWidth/2,y=l.offsetHeight/2;for(let n=l;n&&n!==sec;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{x,y}});
+
+/* Own drawings in place of photos. Swap each url() for your picture. */
+const art=s=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" ${s}</svg>`)}")`;
+document.documentElement.style.setProperty('--sea',art(`viewBox="0 0 1200 700" preserveAspectRatio="none"><path fill="#0b4a73" d="M0 0h1200v700H0z"/><path fill="#d8542f" d="M0 0h1200v250H0z"/><circle cx="820" cy="215" r="150" fill="#b93a1f"/>${[0,1,2,3,4,5,6].map(i=>`<path fill="${['#0f5f8c','#0c4f7c','#12709a','#0a3f66','#16789c','#0b3557','#0e5a80'][i]}" d="M0 ${240+i*66}q75 ${i%2?-46:46} 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V700H0z"/>`).join('')}`));
+const pics=[art('viewBox="0 0 200 84"><path fill="#f0b63c" d="M0 0h200v84H0z"/><path fill="#1f6d8c" d="M0 56h200v28H0z"/><path fill="#fff" d="M20 30h34v26H20zm40 10h26v16H60z"/><path fill="#b4361f" d="M112 46h66l-12 18h-46z"/><path stroke="#14202b" stroke-width="3" d="M146 46V14"/>'),
+  art('viewBox="0 0 200 84"><path fill="#f3a08a" d="M0 0h200v84H0z"/><circle cx="100" cy="58" r="30" fill="#fff0c9"/><path fill="#24476b" d="M0 58h200v26H0z"/><path stroke="#fff0c9" stroke-width="3" d="M78 66h44m-34 9h24"/>'),
+  art('viewBox="0 0 200 84"><path fill="#a9d6e5" d="M0 0h200v84H0z"/><path fill="#5d7f4a" d="M0 60 60 22l50 30 34-22 56 34v20H0z"/><path fill="#fff" d="M50 50h22v20H50zm26-8h20v28H76zm24 12h26v16h-26z"/><path fill="#1f4f9c" d="M76 42a10 10 0 0 1 20 0z"/>')];
+
+/* Numbers, names and Replay buttons */
+document.querySelectorAll('main .s:not(.top)').forEach((s,i)=>{
+  const n=s.dataset.n||'Split headline',li=el('li'),a=el('a','',n);a.href='#'+s.id;li.append(a);$('#toc').append(li);
+  if(!s.dataset.n)return;const h=el('header');h.append(el('span','',`${i+1}. ${n}`));
+  const label=s.dataset.b??(still?'':'Replay');if(label){const b=el('button','btn',label);b.type='button';b.onclick=()=>plays[s.id]?.(b);h.append(b)}s.prepend(h)});
+
+/* 1 falling text: gravity and bounce, each letter in its own column so the line always ends readable */
+{const s=$('#falling'),L=split($('h2',s)),P=L.map(()=>({y:0,v:0,r:0,w:0,t:0}));
+ const go=frame(s,dt=>{let busy=false;P.forEach((p,i)=>{if(p.t>0){p.t-=dt;busy=true;return}if(!p.y&&!p.v)return;busy=true;
+   p.v+=.0042*dt;p.y+=p.v*dt;p.r+=p.w*dt;
+   if(p.y>=0){p.y=0;p.v*=-.42;p.r*=.35;p.w*=-.4;if(Math.abs(p.v)<.12){p.v=p.r=p.w=0}}
+   L[i].style.transform=`translateY(${p.y}px) rotate(${p.r}deg)`});return busy});
+ play('falling',()=>{if(still)return;const h=s.offsetHeight;P.forEach((p,i)=>{p.y=-h;p.v=0;p.r=(Math.random()-.5)*110;p.w=0;p.t=i*38+Math.random()*160;L[i].style.transform=`translateY(${-h}px)`});go()});}
+
+/* 2 split-flap: four half cards per cell. The upper one falls, then the new lower one lands */
+{const s=$('#flap'),A=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:',T=[['NAXOS','08:15','GATE 2'],['MILOS','09:40','GATE 1'],['SYROS','11:05','GATE 3']],board=$('.board',s);let k=0;
+ const rows=[0,1].map(()=>{const r=el('div','row');board.append(r);return Array.from({length:12},()=>{const c=el('div','c'),q=['u','d','u','d'].map(n=>{const i=el('i',n);i.append(el('b','',' '));c.append(i);return i});r.append(c);return{q,now:' ',run:0}})});
+ const put=(i,t)=>i.firstChild.textContent=t;
+ async function turn(c,to,wait){const run=++c.run;if(still){c.q.forEach(i=>put(i,to));return}
+  const steps=to===c.now?[]:[...Array.from({length:4+Math.random()*4|0},()=>A[1+Math.random()*26|0]),to];await new Promise(r=>setTimeout(r,wait));
+  for(const next of steps){if(run!==c.run)return;const[U,D,fu,fd]=c.q;put(U,next);put(D,c.now);put(fu,c.now);put(fd,next);fd.style.visibility='hidden';fu.style.visibility='';
+   await fu.animate({transform:['rotateX(0)','rotateX(-90deg)']},{duration:46,easing:'ease-in'}).finished;fu.style.visibility='hidden';fd.style.visibility='';
+   await fd.animate({transform:['rotateX(90deg)','rotateX(0)']},{duration:52,easing:'ease-out'}).finished;put(D,next);c.now=next}}
+ const show=()=>{const[a,b,c]=T[k++%T.length],l=[a.padEnd(7)+b,c.padEnd(12)];$('h2',s).textContent=`${a}, ${b}, ${c}`;rows.forEach((r,y)=>r.forEach((x,i)=>turn(x,l[y][i],i*45+y*120)))};
+ play('flap',show);if(still)show();}
+
+/* 3 glitch: two tinted copies cut into strips for a third of a second. Small, short, never a full-screen flash */
+{const g=$('.gl'),t=g.textContent;g.replaceChildren(el('span','',t));const c=[1,2].map(()=>{const i=el('i','',t);i.setAttribute('aria-hidden','true');g.append(i);return i});
+ const hit=()=>{if(still)return;c.forEach((i,n)=>{const f=Array.from({length:7},()=>{const a=Math.random()*80;return{opacity:1,clipPath:`inset(${a}% -5% ${Math.max(0,86-a-Math.random()*14)}%)`,transform:`translateX(${(Math.random()-.5)*.16*(n?1:-1)}em)`,easing:'steps(1)'}});i.animate([...f,{opacity:0}],{duration:420})});
+  g.firstChild.animate({transform:['none','skewX(-7deg)','translateX(.02em)','none']},{duration:420,easing:'steps(3)'})};
+ play('glitch',hit);if(fine)g.addEventListener('pointerenter',hit);}
+
+/* 4 letter dodge: a spring per letter, pushed away from the pointer */
+{const s=$('#dodge'),L=split($('h2',s)),P=L.map(()=>({x:0,y:0,u:0,v:0}));let m=null,C;const measure=()=>C=centres(L,s);measure();addEventListener('resize',measure);document.fonts?.ready.then(measure);
+ const go=frame(s,dt=>{let busy=!!m;const R=L[0].offsetHeight*1.15,k=dt/16;P.forEach((p,i)=>{let tx=0,ty=0;
+   if(m){const dx=C[i].x-m.x,dy=C[i].y-m.y,d=Math.hypot(dx,dy)||1,f=d<R?(1-d/R)**1.4*R*.9:0;tx=dx/d*f;ty=dy/d*f}
+   p.u=(p.u+(tx-p.x)*.16*k)*.74**k;p.v=(p.v+(ty-p.y)*.16*k)*.74**k;p.x+=p.u*k;p.y+=p.v*k;
+   if(Math.abs(p.u)+Math.abs(p.v)+Math.abs(p.x)+Math.abs(p.y)>.06)busy=true;else if(!m)p.x=p.y=p.u=p.v=0;
+   L[i].style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.x*.22}deg)`});return busy});
+ if(!still)pointer(s,p=>{m=p;go()});}
+
+/* 5 photo mask: the picture is the colour of the letters, scroll moves it behind them */
+if(!still)onScroll.push(()=>{$('.ph').style.backgroundPosition=`${progress($('#mask'))*55}% 60%`});
+
+/* 6 kinetic rows: even rows run the other way, scrolling makes them faster. Moves for ever, so it has a Pause button */
+{const s=$('#rows'),R=['Naxos Milos Syros Paros','One ticket four islands','Upper deck morning wind','Naxos Milos Syros Paros'].map((t,i)=>{const d=el('div');for(let k=0;k<6;k++)d.append(el('span','',t));$('.kr',s).append(d);return{d,x:0,i}});
+ let pause=still,last=scrollY,boost=0;const size=()=>R.forEach(r=>r.w=r.d.firstChild.offsetWidth);size();addEventListener('resize',size);document.fonts?.ready.then(size);
+ const draw=()=>R.forEach(r=>r.d.style.transform=`translate3d(${r.i%2?r.x-r.w:-r.x}px,0,0)`);draw();
+ const go=frame(s,dt=>{boost+=(Math.min(6,Math.abs(scrollY-last)/6)-boost)*.12;last=scrollY;if(pause)return false;R.forEach(r=>r.x=(r.x+dt*(.05+r.i*.012)*(1+boost))%r.w);draw()});
+ plays.rows=b=>{pause=!pause;b.textContent=pause?'Play':'Pause';go()};if(still)$('.btn',s).textContent='Play';}
+
+/* 7 text on a path: another curve for narrow screens, because svg text shrinks with the drawing */
+{const s=$('#path'),v=$('svg',s),t=$('text',s),tp=$('textPath',s),c=$('#curve');
+ const fit=()=>{const small=innerWidth<700;v.setAttribute('viewBox',small?'0 0 390 330':'0 0 1200 400');c.setAttribute('d',small?'M-10 260C80 260 90 90 200 100S310 250 420 180':'M-20 300C200 300 260 70 560 90S900 340 1230 150');t.setAttribute('font-size',small?23:62);
+  const room=c.getTotalLength()-t.getComputedTextLength();v._room=Math.max(0,room);move()};
+ const move=()=>tp.setAttribute('startOffset',still?v._room/2:clamp((progress(s)-.2)/.6)*v._room);fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);onScroll.push(move);}
+
+/* Joined-up letters drawn for this file: each starts and ends on the base line, so they connect */
+const G={s:['C10-8 20-28 24-42C24-24 42-13 29-2C21 4 10 2 8-6C18 5 34 4 46 0',46],e:['C16-4 31-21 27-34C22-46 8-38 8-20C8-1 26 4 42 0',42],t:['C9-12 18-50 21-80C17-40 12 0 23 1C30 2 34-2 38 0',38,'M6-50L38-54'],
+ a:['C4-18 16-40 34-35C20-46 4-28 6-12C8 4 28 2 34-35C31-14 30 2 40 2C45 2 47-1 50 0',50],i:['C8-6 15-24 19-39C16-20 12 1 22 2C28 2 32-2 35 0',35,'M22-57L22.6-57'],l:['C24-10 38-74 28-96C20-108 10-88 10-58C10-20 14 4 36 0',36]};
+const shift=(d,x)=>d.replace(/(-?[\d.]+)([ ,]?)(-?[\d.]+)/g,(_,a,g,b)=>`${+(+a+x).toFixed(1)} ${b}`);
+function letters(word,x=0){let main=`M${x} 0`,extra=[],out=[];for(const c of word){if(c===' '){out.push(main,...extra);extra=[];x+=34;main=`M${x} 0`;continue}const g=G[c];main+=shift(g[0],x);if(g[2])extra.push(shift(g[2],x));x+=g[1]}return[...out,main,...extra]}
+
+/* 8 handwriting: the pen goes word by word, then back for the cross and the dot, like a hand does */
+{const v=$('#hand svg'),ps=letters('set sail').map(d=>v.appendChild(SVG('path',{d,class:'pen'})));
+ play('hand',()=>{if(still)return;let at=0;ps.forEach(p=>{const n=p.getTotalLength(),ms=Math.max(120,n*2.1);p.getAnimations().forEach(a=>a.cancel());p.style.strokeDasharray=n+1;
+  p.animate([{strokeDashoffset:n+1,opacity:0},{opacity:1,offset:.001},{strokeDashoffset:0,opacity:1}],{duration:ms,delay:at,easing:'cubic-bezier(.45,.1,.55,.95)',fill:'backwards'});at+=ms+90})});}
+
+/* 9 outline fill: a solid copy over the outline, uncovered from below */
+{const o=$('.of'),t=o.textContent,b=el('span','',t);b.setAttribute('aria-hidden','true');o.replaceChildren(el('span','',t),b);
+ let a;play('fill',()=>{if(still)return;a?.cancel();a=b.animate({clipPath:['inset(100% -5% -25%)','inset(0% -5% -25%)']},{duration:1500,easing:'cubic-bezier(.6,0,.2,1)'})});}
+
+/* 10 3D flip letters: two faces of a box per letter. The box turns a quarter, its width goes to the new letter */
+{const s=$('#flip'),W=['Sunrise','Evening','Morning'],box=$('.fl',s),probe=el('span','l');probe.style.cssText='position:absolute;visibility:hidden';let k=0;
+ const L=cut(W[0]).map(c=>{const l=el('span','l');l.append(el('i','',c),el('i'));box.append(l);return l});
+ const width=c=>{box.append(probe);probe.textContent=c;const w=probe.getBoundingClientRect().width;probe.remove();return w};const size=()=>L.forEach(l=>l.style.width=width(l.firstChild.textContent)/parseFloat(getComputedStyle(box).fontSize)+'em');size();document.fonts?.ready.then(size);$('h2',s).textContent=W[0];
+ const turn=()=>{k=(k+1)%W.length;$('h2',s).textContent=W[k];cut(W[k]).forEach((c,i)=>{const l=L[i],[a,b]=l.children,o={duration:620,delay:i*55,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'};l.getAnimations({subtree:true}).forEach(x=>x instanceof CSSTransition||x.cancel());
+   b.textContent=c;l.style.transitionDelay=o.delay+'ms';const z='translateZ(-.55em)',Z='translateZ(.55em)',done=()=>{a.textContent=c;b.textContent='';a.getAnimations().concat(b.getAnimations()).forEach(x=>x.cancel())};
+   l.style.width=width(c)/parseFloat(getComputedStyle(box).fontSize)+'em';if(still)return done();
+   a.animate({transform:[`${z} rotateX(0deg) ${Z}`,`${z} rotateX(90deg) ${Z}`]},o);b.animate({transform:[`${z} rotateX(-90deg) ${Z}`,`${z} rotateX(0deg) ${Z}`]},o).finished.then(done,()=>{})})};
+ play('flip',turn);}
+
+/* 11 ink bleed: blur, rough edge, then a hard cut on the alpha. Less blur = the ink has soaked in. Removed at the end */
+{const s=$('#ink'),h=$('h2',s),v=SVG('svg',{width:0,height:0,'aria-hidden':'true',style:'position:absolute'});
+ v.innerHTML='<filter id="soak" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="0"/><feDisplacementMap in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 14 -5"/></filter>';s.append(v);
+ const B=$('feGaussianBlur',v),D=$('feDisplacementMap',v);let t=1;
+ const set=()=>{if(t>=1){h.style.filter=h.style.opacity='';return}const e=(1-t)**2.2,u=parseFloat(getComputedStyle(h).fontSize)/100;h.style.filter='url(#soak)';h.style.opacity=clamp(t*6);B.setAttribute('stdDeviation',e*15*u);D.setAttribute('scale',e*46*u)};
+ const go=frame(s,dt=>{t=Math.min(1,t+dt/1700);set();return t<1});play('ink',()=>{if(still)return;t=0;set();go()});}
+
+/* 12 inline photos: the place is kept from the start, so the lines never jump; only the window opens */
+{const h=$('.il');h.querySelectorAll('i').forEach((i,n)=>{i.style.setProperty('--pic',pics[n]);i.style.setProperty('--i',n);i.setAttribute('aria-hidden','true')});
+ play('inline',()=>{h.classList.remove('go');void h.offsetWidth;h.classList.add('go')});}
+
+/* 13 split headline: the same words twice, each cut in half. Tab into the gap opens it too */
+if(!still){const s=$('#split'),st=$('.st',s);let held=false;const set=()=>{const r=s.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));st.style.setProperty('--o',held?1:clamp((p-.08)/.6)**.9)};
+ s.addEventListener('focusin',e=>{held=e.target.matches(':focus-visible');set()});s.addEventListener('focusout',()=>{held=false;set()});onScroll.push(set);}
+
+/* 14 text pressure and 15 weight wave: every letter keeps the width of its heaviest form, so the line stands still */
+function heavy(L,max){const fs=parseFloat(getComputedStyle(L[0]).fontSize);L.forEach(l=>{l.style.width='';l.style.fontWeight=max});const w=L.map(l=>l.getBoundingClientRect().width);L.forEach((l,i)=>{l.style.width=w[i]/fs+'em';l.style.fontWeight=''})}
+{const s=$('#press'),h=$('h2',s),L=split(h),W=L.map(()=>300);let m=null,C;h.style.fontWeight=300;const fit=()=>{heavy(L,700);C=centres(L,s)};fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);
+ const go=frame(s,dt=>{let busy=!!m;const R=Math.max(150,innerWidth*.24);W.forEach((w,i)=>{const d=m?Math.hypot(C[i].x-m.x,C[i].y-m.y):1e9,to=300+400*clamp(1-d/R);W[i]+=(to-w)*(1-.86**(dt/16));if(Math.abs(to-W[i])>1)busy=true;L[i].style.fontWeight=Math.round(W[i])});return busy});
+ if(!still)pointer(s,p=>{m=p;go()});}
+{const s=$('#wave'),h=$('h2',s),L=split(h);h.style.fontWeight=300;const fit=()=>heavy(L,700);fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
+ play('wave',()=>{if(!still)L.forEach((l,i)=>{l.getAnimations().forEach(a=>a.cancel());l.animate({fontWeight:[300,700,300]},{duration:1100,delay:i*110,iterations:2,easing:'ease-in-out'})})});}
+
+/* 16 signature draw: the line is cut into short pieces. Down strokes are thicker, fast ones thinner, like a nib */
+{const v=$('#sign svg'),d='M0 6C26-30 52-92 62-132C64-96 68-30 82 2C70-34 34-44 12-34C34-50 74-34 96 0'+letters('lessi',96)[0].replace(/^M[^C]+/,'')+'C330 6 420-30 432-52C392 8 150 22 6 46C-16 50 8 34 60 34C180 34 300 30 404 18';
+ const p=SVG('path',{d}),len=p.getTotalLength(),N=520,P=Array.from({length:N+1},(_,i)=>p.getPointAtLength(len*i/N)),segs=[],g=SVG('g',{transform:'skewX(-9)'});v.append(g);let w=3;
+ for(let i=1;i<=N;i++){const a=P[i-1],b=P[i],down=clamp((b.y-a.y)/(len/N));w+=((i>N*.62?1.7:2.1)+down*3.6-w)*.22;const s=SVG('path',{d:`M${a.x} ${a.y}L${b.x} ${b.y}`,'stroke-width':w.toFixed(2)});g.append(s);segs.push(s)}
+ const dot=SVG('path',{d:shift('M22-57L22.6-57',96+36+42+46+46),'stroke-width':5.5});g.append(dot);segs.push(dot);
+ let t=1,shown=segs.length;const upto=n=>{while(shown<n)segs[shown++].style.visibility='';while(shown>n)segs[--shown].style.visibility='hidden'};
+ const go=frame($('#sign'),dt=>{t=Math.min(1,t+dt/2100);upto(t>=1?segs.length:Math.round(N*(t<.5?1.7*t*t+.15*t:1-1.7*(1-t)**2-.15*(1-t))));return t<1});
+ play('sign',()=>{if(still)return;t=0;upto(0);go()});}
+
+/* 17 scroll-lit paragraph: words go from dim to full as the paragraph climbs. The dim tone can still be read */
+{const p=$('.lit'),ws=p.textContent.split(' ').flatMap((w,i)=>[i?' ':'',el('span','',w)]);p.replaceChildren(...ws);const S=[...p.children];
+ if(!still)onScroll.push(()=>{const r=p.getBoundingClientRect(),q=clamp((innerHeight*.82-r.top)/(r.height+innerHeight*.28))*(S.length+5);S.forEach((s,i)=>s.style.setProperty('--k',clamp((q-i)/5).toFixed(2)))});}
+
+/* 18 number roll: one strip 0 to 9 per digit, the separators stay put. The real number is said once */
+{const s=$('#roll'),box=$('.nr',s),N=[1284600,1391750,1476320],f=new Intl.NumberFormat('en');let k=0,strips=[];
+ [...f.format(N[0])].forEach((c,i)=>{const b=el('b');if(/\d/.test(c)){const r=el('i');r.style.setProperty('--i',i);for(let d=0;d<10;d++)r.append(el('span','',d));b.append(r);strips.push(r)}else b.textContent=c;box.append(b)});
+ const to=n=>{$('h2',s).textContent=f.format(n)+' passengers';[...String(n)].forEach((d,i)=>strips[i].style.transform=`translateY(${-1.1*d}em)`)};
+ if(still)to(N[0]);else{$('h2',s).textContent=f.format(N[0])+' passengers'}
+ play('roll',()=>{to(N[k++%N.length])});if(still)k=1;}
+scrolled();
+</script>
+</body>
+</html>

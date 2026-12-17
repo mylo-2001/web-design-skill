@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import xml.etree.ElementTree as ET
 import sys
 import time
 from pathlib import Path
@@ -158,8 +159,66 @@ def extract_svgs(text):
                 svg = match.group(1)
             else:
                 continue
-        cleaned.append(svg)
+        svg = clean_svg(svg)
+        if svg:
+            cleaned.append(svg)
 
+    return cleaned
+
+
+# Added by mylo-2001 (2026-12-17): the model's answer is saved as a file that browsers open, so only drawing elements stay.
+_SVG_NS = "http://www.w3.org/2000/svg"
+_SVG_TAGS = {f"{{{_SVG_NS}}}{t}" for t in """svg g defs symbol use title desc path rect circle ellipse line polyline
+polygon text tspan linearGradient radialGradient stop clipPath mask pattern filter marker style feGaussianBlur feOffset
+feBlend feFlood feComposite feComponentTransfer feFuncR feFuncG feFuncB feFuncA feTurbulence feDisplacementMap feTile
+feConvolveMatrix feDiffuseLighting feSpecularLighting feDistantLight fePointLight feSpotLight textPath image
+feMerge feMergeNode feColorMatrix feDropShadow feMorphology""".split()}
+_OUTSIDE = re.compile(r"""url\(\s*["']?\s*(?!["']?\s*#)|@import|expression\(|image\(|image-set\(|src\(|//|\\""", re.I)
+_OWN_IMAGE = re.compile(r"data:image/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]+\Z")
+
+
+def clean_svg(svg):
+    """Return the SVG without scripts, handlers and outside addresses, or None when it cannot be read."""
+    if re.search(r"<!(?:DOCTYPE|ENTITY)", svg, re.I):
+        print("Skipped an SVG with a document type.")
+        return None
+    if "xmlns=" not in svg.split(">", 1)[0]:
+        svg = svg.replace("<svg", f'<svg xmlns="{_SVG_NS}"', 1)
+    try:
+        root = ET.fromstring(svg)
+    except (ET.ParseError, RecursionError):
+        print("Skipped an SVG that is not well formed.")
+        return None
+    if root.tag != f"{{{_SVG_NS}}}svg":
+        return None
+
+    removed = set()
+
+    def walk(node):
+        for key, value in list(node.attrib.items()):
+            local = key.rsplit("}", 1)[-1].lower()
+            if local == "href" and node.tag == f"{{{_SVG_NS}}}image" and _OWN_IMAGE.match(value.strip()):
+                continue
+            if local.startswith("on") or _OUTSIDE.search(value) or (local in ("href", "src") and not value.strip().startswith("#")):
+                removed.add(local)
+                del node.attrib[key]
+        for child in list(node):
+            if child.tag not in _SVG_TAGS or (child.tag.endswith("}style") and _OUTSIDE.search("".join(child.itertext()))):
+                removed.add("<" + str(child.tag).rsplit("}", 1)[-1] + ">")
+                node.remove(child)
+            else:
+                walk(child)
+
+    ET.register_namespace("", _SVG_NS)
+    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+    try:
+        walk(root)
+        cleaned = ET.tostring(root, encoding="unicode")
+    except RecursionError:
+        print("Skipped an SVG that is nested too deeply.")
+        return None
+    if removed:
+        print("Removed from the SVG: " + ", ".join(sorted(removed)))
     return cleaned
 
 

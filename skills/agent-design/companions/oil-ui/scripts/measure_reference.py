@@ -9,6 +9,7 @@ import html
 import io
 import json
 import math
+import re
 import struct
 import sys
 import zlib
@@ -279,6 +280,9 @@ def measure_data(
     manifest_bytes: bytes | None = None,
     allow_existing_out: bool = False,
 ) -> dict:
+    # Added by mylo-2001 (2026-12-17): a manifest may not name a network share; opening one sends the user's login to that host.
+    if re.match(r"[\\/](?:[\\/]|\?\?[\\/])", str(data["reference"])):
+        raise ValueError(f"参考图不能是网络路径：{data['reference']}")
     source = (base_dir / data["reference"]).resolve()
     if not source.is_file():
         raise ValueError(f"参考图不存在：{source}")
@@ -374,6 +378,9 @@ def measure_data(
                 despill=bool(item.get("despill", False)),
             )
             target_dir = out if out is not None else base_dir
+            # Added by mylo-2001 (2026-12-17): the name comes from the manifest and may not leave the output folder.
+            if re.search(r'[<>:"/\\|?*\x00-\x1f]', name) or name.strip(" .") != name:
+                raise ValueError(f"extract 的名称要用作文件名，不能含路径或特殊符号：{name}")
             out_file = target_dir / f"{name}.png"
             extracted_files.append((out_file, encode_png_bytes(crop)))
             region["extracted_file"] = str(out_file)

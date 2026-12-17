@@ -23,6 +23,8 @@ one beat's text or --redo only re-buys that beat. Word times come from ElevenLab
 words_eleven.json has the script's own spelling and needs no whisper pass.
 """
 import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, time, wave
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 from pathlib import Path
 
 import requests

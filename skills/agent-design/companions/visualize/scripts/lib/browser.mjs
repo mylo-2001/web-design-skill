@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
+import { guardPage } from "./page-guard.mjs";
 
 const CANDIDATES = [
   process.env.CHROME_PATH,
@@ -23,13 +24,17 @@ export function chromePath() {
   return found;
 }
 
-export async function launch() {
+/** Every page of this browser is guarded (page-guard.mjs, whose options these are). */
+export async function launch(guard = {}) {
   try {
-    return await puppeteer.launch({
+    const browser = await puppeteer.launch({
       executablePath: chromePath(),
       headless: true,
-      args: ["--allow-file-access-from-files", "--font-render-hinting=none"],
+      args: ["--font-render-hinting=none"],
     });
+    const newPage = browser.newPage.bind(browser);
+    browser.newPage = async () => guardPage(await newPage(), guard);
+    return browser;
   } catch (e) {
     // Agent sandboxes (Codex's, for one) stop Chrome from starting; the error alone does not say so.
     const hint = "Chrome could not start. If this runs inside an agent's sandbox, run this command outside it " +

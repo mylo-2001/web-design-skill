@@ -122,7 +122,7 @@ def _use_effect_with_deps(src: str) -> Iterable[tuple[int, str | None]]:
 
 
 _CUSTOM_HOOK_DECL = re.compile(
-    r"^\s*(?:export\s+(?:default\s+)?)?(?:function|const|let|var)\s+(use[A-Z]\w+)\b",
+    r"^[ \t]*(?:export\s+(?:default\s+)?)?(?:function|const|let|var)\s+(use[A-Z]\w+)\b",
     re.MULTILINE,
 )
 _REMOTION_BUILTIN_HOOKS = {"useCurrentFrame", "useVideoConfig"}

@@ -13,6 +13,8 @@
 # and with --preview <film.mp4>: captions_preview.mp4 = the film with the green clip keyed on top, same span, with sound.
 # --alpha also writes captions_alpha.mov (ProRes 4444 with real transparency, no keying needed).
 import argparse, json, os, re, subprocess, sys
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser()

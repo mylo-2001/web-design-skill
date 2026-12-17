@@ -617,6 +617,13 @@ function main(argv) {
       return 1;
     }
     const record = { version: 1, targets: targets.length ? targets : ["."], items };
+    // Added by mylo-2001 (2026-12-17): a link in the project must not send this file somewhere else.
+    for (const p of [path.dirname(recordFile), recordFile]) {
+      if (fs.lstatSync(p, { throwIfNoEntry: false })?.isSymbolicLink()) {
+        console.error(`${p} is a link. Remove it, or name another record with --file.`);
+        return 1;
+      }
+    }
     fs.mkdirSync(path.dirname(path.resolve(recordFile)), { recursive: true });
     fs.writeFileSync(recordFile, `${JSON.stringify(record, null, 2)}\n`);
     if (json) console.log(JSON.stringify({ recorded: items.length, file: recordFile }));
@@ -640,6 +647,16 @@ function main(argv) {
   const validTargets = record?.targets === undefined || (Array.isArray(record.targets) && record.targets.every((t) => typeof t === "string"));
   if (!record || typeof record !== "object" || Array.isArray(record) || record.version !== 1 || !Array.isArray(record.items) || !validTargets) {
     console.error(`${recordFile} is not a wiring record, so nothing was checked. Restore it from git or record again before the first edit.`);
+    return 1;
+  }
+  // Added by mylo-2001 (2026-12-17): the record may come with the project, so it may only name folders inside it.
+  const inside = (t) => {
+    const rel = path.relative(process.cwd(), path.resolve(t));
+    return !/^[\\/]{2}/.test(t.trim()) && !/^\.\.(?:[\\/]|$)/.test(rel) && !path.isAbsolute(rel);
+  };
+  const outside = targets.length ? undefined : (record.targets || []).find((t) => !inside(t));
+  if (outside !== undefined) {
+    console.error(`${recordFile} names ${outside}, which is outside this folder. Give the path yourself if you want it checked.`);
     return 1;
   }
   let items;

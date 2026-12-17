@@ -26,7 +26,7 @@ for that shot. Names inside them (`forest.blend`, his material and collection na
 - Blender 5.x (made on 5.2), an NVIDIA GPU (OptiX), Python 3, `ffmpeg`.
 - Project folder `~/blender-forest` (the scripts use it as `ROOT`): `scene/forest.blend`, `assets/`, `research/`, `render/`.
 - Background runs: `blender -b scene/forest.blend --python scripts/<script>.py`. For a live session, use the bridge from the
-  `blender-film` skill (`tools/bridge.py` + `tools/send.py`).
+  `blender-film` skill (`tools/bridge.py` + `tools/send.py`). Every start writes a new secret to `~/.blender-live-bridge`, and the bridge runs only code that comes with it: never share that file, and never open port 9876 to a network.
 
 ## 1. Pick the tutorial
 

@@ -178,6 +178,12 @@ export function resolveConfig(flags = {}) {
       /* ignore */
     }
   }
+  // Added by mylo-2001 (2026-12-17): .rcon.json belongs to the project; a password given elsewhere is not sent to a host it names.
+  const ownPassword = flags.password ?? process.env.MC_RCON_PASS;
+  const ownHost = flags.host ?? process.env.MC_RCON_HOST;
+  if (ownPassword !== undefined && ownHost === undefined && fileCfg.host !== undefined && !["127.0.0.1", "localhost", "::1"].includes(fileCfg.host)) {
+    throw new Error(`.rcon.json names host ${fileCfg.host}. Confirm it with --host or MC_RCON_HOST before the password is sent there.`);
+  }
   return {
     host: flags.host ?? process.env.MC_RCON_HOST ?? fileCfg.host ?? "127.0.0.1",
     port: flags.port ?? process.env.MC_RCON_PORT ?? fileCfg.port ?? 25575,

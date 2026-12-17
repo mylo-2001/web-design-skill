@@ -65,7 +65,32 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: seven services sections
+## New: eighteen text animations
+
+All eighteen are in [one file](skills/agent-design/references/design-terms/demos/text-eighteen.html), with no library: copy the helpers and the block you want. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xviii.md).
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-dodge-poster.png"><img src="media/txt-dodge.webp" width="100%" alt="Letters step away from the pointer and come back behind it"></picture><br><b>Letter dodge</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-flip-poster.png"><img src="media/txt-flip.webp" width="100%" alt="Each letter turns like a box and the next word is on the other side"></picture><br><b>3D flip letters</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-ink-poster.png"><img src="media/txt-ink.webp" width="100%" alt="Ink blots pull together into sharp letters"></picture><br><b>Ink bleed</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-split-poster.png"><img src="media/txt-split.webp" width="100%" alt="A wide title is cut along the middle and opens on a message"></picture><br><b>Split headline</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-hand-poster.png"><img src="media/txt-hand.webp" width="100%" alt="A pen writes the words set sail, then crosses the t and dots the i"></picture><br><b>Handwriting</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-sign-poster.png"><img src="media/txt-sign.webp" width="100%" alt="A signature is drawn at the speed of a hand, with thick and thin strokes"></picture><br><b>Signature draw</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-inline-poster.png"><img src="media/txt-inline.webp" width="100%" alt="Small pictures open one after another inside a sentence"></picture><br><b>Inline photos</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/txt-fall-poster.png"><img src="media/txt-fall.webp" width="100%" alt="Letters fall from above, bounce and settle into a line"></picture><br><b>Falling text</b></td>
+</tr>
+</table>
+
+Also in the file: kinetic rows, split-flap, glitch, photo mask, text on a path, outline fill, text pressure, weight wave, scroll-lit paragraph and number roll.
+
+## Seven services sections
 
 All seven are in [one file](skills/agent-design/references/design-terms/demos/services-seven.html): change the list of services and they all follow. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xvii.md).
 

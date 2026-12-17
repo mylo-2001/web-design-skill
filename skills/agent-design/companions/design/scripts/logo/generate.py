@@ -195,7 +195,13 @@ class _SafeRedirectHandler(HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         _validate_public_https_url(newurl)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        # Added by mylo-2001 (2026-12-17): the API key stays with the host it was meant for.
+        if new is not None and urlparse(newurl).netloc.lower() != urlparse(req.full_url).netloc.lower():
+            for store in (new.headers, new.unredirected_hdrs):
+                for name in [h for h in store if h.lower() in ("authorization", "x-api-key", "x-goog-api-key", "cookie")]:
+                    del store[name]
+        return new
 
 
 def _validate_public_https_url(url):
@@ -391,6 +397,9 @@ def _muapi_result_url(response):
             raise RuntimeError(
                 "MuAPI creation response did not include a valid HTTPS result URL"
             ) from exc
+        # Added by mylo-2001 (2026-12-17): the next request carries the API key.
+        if urlparse(result_url).netloc.lower() != urlparse(MUAPI_API_BASE).netloc.lower():
+            raise RuntimeError("MuAPI returned a result URL on another host")
         return result_url
 
     raise RuntimeError(

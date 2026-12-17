@@ -12,8 +12,9 @@ node <skill>/scripts/scrollshot.mjs dist shots --reduced
 node <skill>/scripts/scrollshot.mjs index.html shots
 ```
 
-`<skill>` is this skill's folder. Run it from the project folder, so it finds the project's
-Playwright (`npm i -D playwright && npx playwright install chromium` if it isn't there). It writes
+`<skill>` is this skill's folder. It uses the global Playwright (`npm i -g playwright && npx playwright
+install chromium` if it isn't there). To use the copy in the project add `--project-playwright`, only for a
+project you trust: its code runs. It writes
 `desktop-first-paint.png`, `desktop-000.png` … `desktop-100.png`, `mobile-000.png` …
 `mobile-100.png`, the same for `reduced-` with `--reduced`, and `report.json`, and prints what's
 blocking. Long films want more checkpoints: `--stops 0,10,20,30,40,50,60,70,80,90,100`.

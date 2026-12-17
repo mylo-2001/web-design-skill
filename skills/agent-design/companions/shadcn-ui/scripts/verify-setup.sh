@@ -43,6 +43,12 @@ if [ -z "$CSS_FILE" ]; then
 fi
 
 case "$CSS_FILE" in -*) CSS_FILE="./$CSS_FILE" ;; esac
+# Added by mylo-2001 (2026-12-17): the path may not lead out of the project or to a network share.
+case "/${CSS_FILE//\\//}/" in
+    //?*|*:*|*/../*)
+        echo -e "${RED}✗${NC} tailwind.css in components.json must be a path inside the project"
+        exit 1 ;;
+esac
 
 TAILWIND_V4=false
 if [ -f "$CSS_FILE" ] && node -e '

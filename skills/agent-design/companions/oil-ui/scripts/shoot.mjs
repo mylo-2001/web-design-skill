@@ -12,6 +12,9 @@ import { fileURLToPath } from "node:url";
 
 import { createChrome } from "./chrome.mjs";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+
 const HELP = `常用命令：
   node scripts/shoot.mjs page.html --size desktop --out shots
   node scripts/shoot.mjs page.html --size desktop --steps "click .nav button; wait 300" --out shots
@@ -368,6 +371,8 @@ function expandTarget(value) {
     const candidates = manifest.candidates.filter((c) => c && (!c.kind || c.kind === "html") && typeof c.source === "string" && /\.html?(?:[?#].*)?$/i.test(c.source) && !/^[a-z][a-z\d+.-]*:/i.test(c.source));
     if (!candidates.length) fail(`manifest 里找不到本地 HTML 候选：${value}`);
     return candidates.map((c) => {
+      // Added by mylo-2001 (2026-12-17): a manifest may not name a network share; opening one sends the user's login to that host.
+      if (/^[\\/](?:[\\/]|\?\?[\\/])/.test(c.source.trim())) fail(`manifest 里的 source 不能是网络路径：${c.source}`);
       const { path: file, search, hash } = localAddress(c.source, dirname(path));
       return { target: file + search + hash, id: c.id, name: c.name };
     });
@@ -590,9 +595,11 @@ async function resolveTarget(t) {
       }
       const path = decodeURIComponent(url.pathname);
       if (privatePath(path)) { res.writeHead(404).end(); return; }
-      const local = realpathSync(resolve(join(root, path)));
-      const fromRoot = relative(root, local);
-      const type = MIME[extname(local).toLowerCase()];
+      // Changed by mylo-2001 (2026-12-17): the native call turns a short Windows name such as ENV~1 back into .env; text, tables
+      // and PDF next to the page are served only when --root names the folder.
+      const local = realpathSync.native(resolve(join(root, path)));
+      const fromRoot = relative(realpathSync.native(root), local);
+      const type = !explicitRoot && /\.(?:txt|csv|pdf)$/i.test(local) ? undefined : MIME[extname(local).toLowerCase()];
       if (fromRoot === ".." || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot) || privatePath(fromRoot) || !type || !statSync(local).isFile()) {
         res.writeHead(404).end();
         return;

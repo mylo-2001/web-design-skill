@@ -126,7 +126,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       try {
         // 96 kb/s is not a valid AAC rate for 24 kHz mono, so afconvert refuses it and the clip
         // would fall back to WAV (five times larger). 64 kb/s is clean for speech.
-        execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "64000", `${tmp}.wav`, `${tmp}.m4a`], { stdio: "ignore" });
+        execFileSync("/usr/bin/afconvert", ["-f", "m4af", "-d", "aac", "-b", "64000", `${tmp}.wav`, `${tmp}.m4a`], { stdio: "ignore" });
         encoded = readFileSync(`${tmp}.m4a`);
         type = "audio/mp4";
       } catch {

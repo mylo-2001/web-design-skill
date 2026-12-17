@@ -6,6 +6,9 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+
 const WPM = [160, 165];                       // kecepatan narator (lambat, cepat)
 
 const args = process.argv.slice(2);

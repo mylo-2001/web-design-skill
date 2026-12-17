@@ -24,13 +24,14 @@
 import puppeteer from 'puppeteer';
 import { pathToFileURL } from 'node:url';
 import { mkdir } from 'node:fs/promises';
+import { LAUNCH, guardPage } from './page-guard.mjs';
 
 const [outDir, ...times] = process.argv.slice(2);
 if (!outDir || !times.length) { console.log('pakai: node snap.mjs <folder-output> <detik> [<detik> ...]'); process.exit(1); }
 const URL = process.env.URL || pathToFileURL(process.cwd()).href + '/index.html?clean=1';
 await mkdir(outDir, { recursive: true });
-const browser = await puppeteer.launch({ headless: 'new', args: ['--enable-gpu', '--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
-const page = await browser.newPage();
+const browser = await puppeteer.launch({ ...LAUNCH, headless: 'new', args: ['--enable-gpu', '--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const page = await guardPage(await browser.newPage());
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 await page.goto(URL, { waitUntil: 'networkidle0' });
 await page.waitForFunction('window.OPENER && window.OPENER.ready && (!window.OPENER.clipsReady || window.OPENER.clipsReady())', { timeout: 60000 });

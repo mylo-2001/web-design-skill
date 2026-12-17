@@ -1,13 +1,17 @@
-import { createRequire } from "node:module";
+import { browserKit, SANDBOX } from "./browser-kit.mjs";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { createServer } from "node:http";
+import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { SANITIZE_SOURCE } from "./sanitize-markup.mjs";
+import { decodeStoryPath, pageFileHeaders, resolveStoryFile } from "./story-path.mjs";
 
-const usage = "usage: node snapshot.mjs <url or local file> <out.html> [pass label] [--dark | --light] [--width 1440] [--height 810]";
+const usage = "usage: node snapshot.mjs <url or local file> <out.html> [pass label] [--dark | --light] [--width 1440] [--height 810] [--root <folder a local page may load files from>]";
 const args = process.argv.slice(2);
 const positionals = [];
 let width = 1440;
 let height = 810;
+let rootFlag;
 const size = (name, value) => {
   const n = Number(value);
   if (!Number.isInteger(n) || n <= 0) {
@@ -18,14 +22,15 @@ const size = (name, value) => {
 };
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
-  const match = /^--(width|height)(?:=(.*))?$/.exec(arg);
+  const match = /^--(width|height|root)(?:=(.*))?$/.exec(arg);
   if (match) {
     const value = match[2] ?? args[++i];
     if (value === undefined || value.startsWith("--")) {
-      console.error(`--${match[1]} needs a value, like --${match[1]} 1440`);
+      console.error(`--${match[1]} needs a value, like --${match[1]} ${match[1] === "root" ? "." : "1440"}`);
       process.exit(1);
     }
-    if (match[1] === "width") width = size("width", value);
+    if (match[1] === "root") rootFlag = value;
+    else if (match[1] === "width") width = size("width", value);
     else height = size("height", value);
   } else if (!arg.startsWith("--")) {
     positionals.push(arg);
@@ -46,24 +51,44 @@ if (!onDisk && !/^[a-z][a-z\d+.-]*:/i.test(url)) {
   console.error(`"${url}" is not a file on disk or a URL like https://example.com`);
   process.exit(1);
 }
-const target = onDisk ? pathToFileURL(resolve(url)).href : url;
-
-async function browserKit() {
-  for (const name of ["playwright", "playwright-core"]) {
-    try {
-      return await import(name);
-    } catch {}
-    try {
-      return createRequire(join(process.cwd(), "package.json"))(name);
-    } catch {}
-  }
-  console.error("Playwright is not installed. In your project, run `npm install -D playwright` followed by `npx playwright install chromium`.");
+if (!onDisk && !/^https?:/i.test(url)) {
+  console.error("Only a file on disk or an http(s) address can be saved.");
   process.exit(1);
+}
+// Changed by mylo-2001 (2026-12-17): a page on disk is served from its own folder instead of opened as file://. It then cannot
+// name other files of this computer or a network share, and its stylesheets and images can be read in the normal way.
+const root = onDisk ? resolve(rootFlag ?? dirname(resolve(url))) : null;
+let server = null;
+let target = url;
+const missing = new Set();
+if (onDisk) {
+  const inside = relative(root, resolve(url));
+  if (inside.startsWith("..") || isAbsolute(inside)) {
+    console.error(`${url} is not inside --root ${root}`);
+    process.exit(1);
+  }
+  const page = "/" + inside.split(/[\\/]/).map(encodeURIComponent).join("/");
+  server = createServer((request, response) => {
+    if (request.headers.host !== `127.0.0.1:${server.address().port}`) return response.writeHead(403).end();
+    const path = decodeStoryPath(request.url);
+    if (path === null) return response.writeHead(400).end();
+    const opened = new URL(request.url, "http://local").pathname === page;
+    const file = opened ? resolve(url) : /[\\/]\./.test(path) ? null : resolveStoryFile(root, path);
+    const headers = file === null ? null : opened ? { "content-type": "text/html" } : pageFileHeaders(file, request.headers["sec-fetch-dest"]);
+    if (headers === null) {
+      if (basename(path) !== "favicon.ico") missing.add(path);
+      return response.writeHead(404).end();
+    }
+    response.writeHead(200, headers);
+    response.end(readFileSync(file));
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  target = `http://127.0.0.1:${server.address().port}${page}`;
 }
 
 const chrome = [process.env.CHROME_PATH, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((path) => path && existsSync(path));
 const { chromium } = await browserKit();
-const browser = await chromium.launch(chrome ? { executablePath: chrome } : {});
+const browser = await chromium.launch({ ...SANDBOX, ...(chrome ? { executablePath: chrome } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: Number(width), height: Number(height) }, colorScheme: scheme });
   await page.goto(target, { waitUntil: "networkidle" });
@@ -89,23 +114,7 @@ try {
     const pending = [...document.images].filter((image) => !image.complete);
     await Promise.race([Promise.all(pending.map(loaded)), pause(5000)]);
   });
-  // A file:// stylesheet can't be read from inside the page: Chromium
-  // blocks fetch() of file:// URLs, and reading sheet.cssRules throws a
-  // SecurityError for the opaque origin — so the snapshot pass below would
-  // end up with empty text and drop the <link> anyway. Read file:// sheets
-  // from disk here in Node and hand their text to the snapshot pass.
-  const fileStyles = {};
-  try {
-    const hrefs = await page.evaluate(() => [...document.styleSheets].map((sheet) => sheet.href).filter(Boolean));
-    for (const href of hrefs) {
-      if (!href.startsWith("file://")) continue;
-      try {
-        fileStyles[href] = readFileSync(fileURLToPath(href), "utf8");
-      } catch {}
-    }
-  } catch {}
-  const html = await page.evaluate(async ([label, scheme, fileStyles]) => {
-    const LIMIT = 3_000_000;
+  const captured = await page.evaluate(async ([label, scheme, LIMIT]) => {
     const absolute = (value, base = location.href) => {
       try {
         return new URL(value, base).href;
@@ -162,9 +171,6 @@ try {
         try {
           text = [...sheet.cssRules].map((rule) => rule.cssText).join("\n");
         } catch {}
-      }
-      if (!text && sheet.href && fileStyles[sheet.href]) {
-        text = fileStyles[sheet.href];
       }
       // Nothing could be read for this sheet (e.g. a cross-origin sheet
       // whose fetch is CORS-blocked and whose rules are unreadable): keep
@@ -223,12 +229,19 @@ try {
       copy.querySelector("head").prepend(meta);
     }
     return "<!doctype html>\n" + copy.outerHTML;
-  }, [label ?? "", scheme, fileStyles]);
+  }, [label ?? "", scheme, onDisk ? 50_000_000 : 3_000_000]);
+  // Added by mylo-2001 (2026-12-17): the saved copy opens from disk, so handlers, frames and file addresses are removed in an
+  // empty page of its own; the captured page could have replaced the built-in functions.
+  const blank = await (await browser.newContext()).newPage();
+  let html = await blank.evaluate(`(${SANITIZE_SOURCE})(${JSON.stringify(String(captured))}, true)`);
+  if (onDisk) html = html.split(new URL("/", target).href).join(pathToFileURL(root).href.replace(/\/?$/, "/"));
   mkdirSync(dirname(resolve(out)), { recursive: true });
   writeFileSync(resolve(out), html);
+  if (missing.size) console.warn(`not found in ${root}, or not a style, picture, font, video or script: ${[...missing].slice(0, 8).join(", ")}${missing.size > 8 ? ", ..." : ""}. If the page loads files from a folder above its own, pass --root <folder>. If it reads data files, start its own local server and pass the http address.`);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: resolve(out).replace(/\.html?$/, "") + ".live.png" });
   console.log(`saved ${resolve(out)}${label ? ` as ${label}` : ""}`);
 } finally {
   await browser.close();
+  server?.close();
 }

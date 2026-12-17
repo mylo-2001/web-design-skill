@@ -9,11 +9,26 @@ Wraps shadcn CLI for programmatic component installation.
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import List, Optional
+import os
+
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+
+
+
+def find_program(name):
+    """The full path of a program in a folder of PATH; never one from the current folder."""
+    endings = os.environ.get("PATHEXT", ".EXE;.CMD;.BAT").split(os.pathsep) if sys.platform == "win32" else [""]
+    for folder in os.environ.get("PATH", "").split(os.pathsep):
+        for ending in endings:
+            path = os.path.join(folder, name + ending)
+            if os.path.isabs(folder) and os.path.isfile(path) and os.access(path, os.X_OK):
+                return path
+    return None
 
 
 # On Windows npx is npx.cmd, which runs through cmd.exe: anything that reaches
@@ -80,6 +95,9 @@ class ShadcnInstaller:
         the project uses a src directory (the shadcn default for Next.js).
         """
         relative = alias[2:] if alias[:2] in ("@/", "~/") else alias
+        # Added by mylo-2001 (2026-12-17): the alias may not lead out of the project or to a network share.
+        if ":" in relative or relative[:1] in ("/", "\\") or ".." in re.split(r"[\\/]", relative):
+            return None
         for base in (self.project_root, self.project_root / "src"):
             candidate = base / relative
             if candidate.is_dir():
@@ -109,7 +127,7 @@ class ShadcnInstaller:
         On Windows npx is npx.cmd, which subprocess cannot find by the bare
         name "npx" (CreateProcess only appends .exe), so resolve it via PATH.
         """
-        return shutil.which("npx") or "npx"
+        return find_program("npx") or "npx"
 
     def add_components(
         self, components: List[str], overwrite: bool = False

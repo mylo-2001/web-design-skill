@@ -12,6 +12,8 @@ import argparse
 import base64
 import json
 import math
+import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -996,8 +998,29 @@ def write_rig_manifest(
     return out
 
 
+# Added by mylo-2001 (2026-12-17): rig.json may come from someone else, so it may only name PNG files inside its own folder.
+def _rig_file(rig_dir: Path, name: object) -> Path:
+    parts = re.split(r"[\\/]", name) if isinstance(name, str) else []
+    if not parts or "" in parts or ".." in parts or ":" in name or "\0" in name:
+        raise ValueError(f"rig.json names a file outside its folder: {name!r}")
+    path = rig_dir
+    for part in parts:
+        path = path / part
+        if path.is_symlink() or getattr(os.path, "isjunction", lambda _: False)(path):
+            raise ValueError(f"rig.json names a link: {name!r}")
+    return path
+
+
+def _script_json(value: object) -> str:
+    """JSON that cannot close the <script> element it is written into."""
+    return json.dumps(value).replace("<", "\\u003c")
+
+
 def _file_data_uri(path: Path) -> str:
-    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    data = path.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError(f"{path.name} is not a PNG file")
+    return "data:image/png;base64," + base64.b64encode(data).decode("ascii")
 
 
 def _rot_axis(axis: str | None, rad: float) -> np.ndarray:
@@ -1084,7 +1107,7 @@ def validate_rig(rig_path: Path, *, max_pivot_gap: float = 2.5) -> list[dict]:
                 "message": f"parent '{par}' does not exist in rig.json",
             })
 
-        sp = rig_dir / p["slices"]
+        sp = _rig_file(rig_dir, p["slices"])
         if not sp.exists():
             issues.append({
                 "level": "error",
@@ -1103,7 +1126,7 @@ def validate_rig(rig_path: Path, *, max_pivot_gap: float = 2.5) -> list[dict]:
             fn = p.get(ch)
             if not fn:
                 continue
-            cp = rig_dir / fn
+            cp = _rig_file(rig_dir, fn)
             if not cp.exists():
                 issues.append({
                     "level": "error",
@@ -1555,19 +1578,19 @@ def render_rig_preview(
     vols: dict[str, dict] = {}
     for p in parts:
         w, l, h = int(p["w"]), int(p["l"]), int(p["h"])
-        v = _decode_strip_vol(rig_dir / p["slices"], w, l, h)
+        v = _decode_strip_vol(_rig_file(rig_dir, p["slices"]), w, l, h)
         occ = v[..., 3] > 127
         rgb = v[..., :3]
-        if p.get("normals") and (rig_dir / p["normals"]).exists():
-            nv = _decode_strip_vol(rig_dir / p["normals"], w, l, h)[..., :3].astype(np.float32) / 127.5 - 1.0
+        if p.get("normals") and (_rig_file(rig_dir, p["normals"])).exists():
+            nv = _decode_strip_vol(_rig_file(rig_dir, p["normals"]), w, l, h)[..., :3].astype(np.float32) / 127.5 - 1.0
         else:
             nv = compute_normals(v)[..., :3].astype(np.float32) / 127.5 - 1.0
-        if p.get("materials") and (rig_dir / p["materials"]).exists():
-            mv = np.clip(np.rint(_decode_strip_vol(rig_dir / p["materials"], w, l, h)[..., 0] / 85.0), 0, 3).astype(np.uint8)
+        if p.get("materials") and (_rig_file(rig_dir, p["materials"])).exists():
+            mv = np.clip(np.rint(_decode_strip_vol(_rig_file(rig_dir, p["materials"]), w, l, h)[..., 0] / 85.0), 0, 3).astype(np.uint8)
         else:
             mv = np.zeros((h, l, w), dtype=np.uint8)
-        if p.get("emissive") and (rig_dir / p["emissive"]).exists():
-            ev = _decode_strip_vol(rig_dir / p["emissive"], w, l, h)[..., 3] > 127
+        if p.get("emissive") and (_rig_file(rig_dir, p["emissive"])).exists():
+            ev = _decode_strip_vol(_rig_file(rig_dir, p["emissive"]), w, l, h)[..., 3] > 127
         else:
             ev = np.zeros((h, l, w), dtype=bool)
         zs, ys, xs = np.nonzero(occ)
@@ -1662,9 +1685,9 @@ def pack_rig_atlas(rig_path: Path, out_dir: Path | None = None) -> dict:
 
     max_w = max(int(p["w"]) * int(p["h"]) for p in parts)
     total_h = sum(int(p["l"]) for p in parts)
-    has_norm = any(p.get("normals") and (rig_dir / p["normals"]).exists() for p in parts)
-    has_emi = any(p.get("emissive") and (rig_dir / p["emissive"]).exists() for p in parts)
-    has_mat = any(p.get("materials") and (rig_dir / p["materials"]).exists() for p in parts)
+    has_norm = any(p.get("normals") and (_rig_file(rig_dir, p["normals"])).exists() for p in parts)
+    has_emi = any(p.get("emissive") and (_rig_file(rig_dir, p["emissive"])).exists() for p in parts)
+    has_mat = any(p.get("materials") and (_rig_file(rig_dir, p["materials"])).exists() for p in parts)
 
     a_slices = np.zeros((total_h, max_w, 4), dtype=np.uint8)
     a_norm = np.zeros((total_h, max_w, 4), dtype=np.uint8) if has_norm else None
@@ -1676,20 +1699,20 @@ def pack_rig_atlas(rig_path: Path, out_dir: Path | None = None) -> dict:
     for p in parts:
         w, l, h = int(p["w"]), int(p["l"]), int(p["h"])
         sw = w * h
-        s_arr = np.array(Image.open(rig_dir / p["slices"]).convert("RGBA"), dtype=np.uint8)
+        s_arr = np.array(Image.open(_rig_file(rig_dir, p["slices"])).convert("RGBA"), dtype=np.uint8)
         if s_arr.shape != (l, sw, 4):
             raise ValueError(f"{p['slices']}: expected {sw}x{l}, got {s_arr.shape[1]}x{s_arr.shape[0]}")
         a_slices[y : y + l, :sw] = s_arr
         if a_norm is not None:
-            if p.get("normals") and (rig_dir / p["normals"]).exists():
-                a_norm[y : y + l, :sw] = np.array(Image.open(rig_dir / p["normals"]).convert("RGBA"), dtype=np.uint8)
+            if p.get("normals") and (_rig_file(rig_dir, p["normals"])).exists():
+                a_norm[y : y + l, :sw] = np.array(Image.open(_rig_file(rig_dir, p["normals"])).convert("RGBA"), dtype=np.uint8)
             else:
                 solid = s_arr[..., 3] > 127
                 a_norm[y : y + l, :sw][solid] = (128, 128, 255, 255)
-        if a_emi is not None and p.get("emissive") and (rig_dir / p["emissive"]).exists():
-            a_emi[y : y + l, :sw] = np.array(Image.open(rig_dir / p["emissive"]).convert("RGBA"), dtype=np.uint8)
-        if a_mat is not None and p.get("materials") and (rig_dir / p["materials"]).exists():
-            a_mat[y : y + l, :sw] = np.array(Image.open(rig_dir / p["materials"]).convert("RGBA"), dtype=np.uint8)
+        if a_emi is not None and p.get("emissive") and (_rig_file(rig_dir, p["emissive"])).exists():
+            a_emi[y : y + l, :sw] = np.array(Image.open(_rig_file(rig_dir, p["emissive"])).convert("RGBA"), dtype=np.uint8)
+        if a_mat is not None and p.get("materials") and (_rig_file(rig_dir, p["materials"])).exists():
+            a_mat[y : y + l, :sw] = np.array(Image.open(_rig_file(rig_dir, p["materials"])).convert("RGBA"), dtype=np.uint8)
         part_rows[p["name"]] = {"y": y, "w": w, "l": l, "h": h}
         y += l
 
@@ -1725,21 +1748,21 @@ def build_rig_viewer(rig_path: Path, out_path: Path, title: str | None = None) -
     html = template_path.read_text(encoding="utf-8")
 
     atlas = rig.get("atlas")
-    use_atlas = bool(atlas and (rig_dir / atlas["slices"]).exists())
+    use_atlas = bool(atlas and (_rig_file(rig_dir, atlas["slices"])).exists())
     embedded_atlas = None
     if use_atlas:
         embedded_atlas = {
             "width": int(atlas["width"]),
             "height": int(atlas["height"]),
             "parts": atlas["parts"],
-            "slicesUri": _file_data_uri(rig_dir / atlas["slices"]),
+            "slicesUri": _file_data_uri(_rig_file(rig_dir, atlas["slices"])),
         }
-        if atlas.get("normals") and (rig_dir / atlas["normals"]).exists():
-            embedded_atlas["normalsUri"] = _file_data_uri(rig_dir / atlas["normals"])
-        if atlas.get("emissive") and (rig_dir / atlas["emissive"]).exists():
-            embedded_atlas["emissiveUri"] = _file_data_uri(rig_dir / atlas["emissive"])
-        if atlas.get("materials") and (rig_dir / atlas["materials"]).exists():
-            embedded_atlas["materialsUri"] = _file_data_uri(rig_dir / atlas["materials"])
+        if atlas.get("normals") and (_rig_file(rig_dir, atlas["normals"])).exists():
+            embedded_atlas["normalsUri"] = _file_data_uri(_rig_file(rig_dir, atlas["normals"]))
+        if atlas.get("emissive") and (_rig_file(rig_dir, atlas["emissive"])).exists():
+            embedded_atlas["emissiveUri"] = _file_data_uri(_rig_file(rig_dir, atlas["emissive"]))
+        if atlas.get("materials") and (_rig_file(rig_dir, atlas["materials"])).exists():
+            embedded_atlas["materialsUri"] = _file_data_uri(_rig_file(rig_dir, atlas["materials"]))
 
     embedded_parts = []
     for p in rig["parts"]:
@@ -1762,18 +1785,18 @@ def build_rig_viewer(rig_path: Path, out_path: Path, title: str | None = None) -
         if p.get("attach"):
             ep["attach"] = p["attach"]
         if not use_atlas:
-            ep["slicesUri"] = _file_data_uri(rig_dir / p["slices"])
-            if p.get("normals") and (rig_dir / p["normals"]).exists():
-                ep["normalsUri"] = _file_data_uri(rig_dir / p["normals"])
-            if p.get("emissive") and (rig_dir / p["emissive"]).exists():
-                ep["emissiveUri"] = _file_data_uri(rig_dir / p["emissive"])
-            if p.get("materials") and (rig_dir / p["materials"]).exists():
-                ep["materialsUri"] = _file_data_uri(rig_dir / p["materials"])
+            ep["slicesUri"] = _file_data_uri(_rig_file(rig_dir, p["slices"]))
+            if p.get("normals") and (_rig_file(rig_dir, p["normals"])).exists():
+                ep["normalsUri"] = _file_data_uri(_rig_file(rig_dir, p["normals"]))
+            if p.get("emissive") and (_rig_file(rig_dir, p["emissive"])).exists():
+                ep["emissiveUri"] = _file_data_uri(_rig_file(rig_dir, p["emissive"]))
+            if p.get("materials") and (_rig_file(rig_dir, p["materials"])).exists():
+                ep["materialsUri"] = _file_data_uri(_rig_file(rig_dir, p["materials"]))
         embedded_parts.append(ep)
 
     embedded_decals = []
     for d in rig.get("decals", []):
-        img_p = rig_dir / d["image"]
+        img_p = _rig_file(rig_dir, d["image"])
         if not img_p.exists():
             continue
         embedded_decals.append({
@@ -1794,7 +1817,7 @@ def build_rig_viewer(rig_path: Path, out_path: Path, title: str | None = None) -
     if marker not in html:
         raise RuntimeError(f"Template marker not found in {template_path}")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html.replace(marker, json.dumps(payload), 1), encoding="utf-8")
+    out_path.write_text(html.replace(marker, _script_json(payload), 1), encoding="utf-8")
     return out_path
 
 

@@ -214,7 +214,11 @@ def local_file(ref: str, base: Path, root: Path) -> Path | None:
                          f"再把引用 {json.dumps(ref, ensure_ascii=False)} 替换为 {json.dumps(str(destination), ensure_ascii=False)} 后重新生成")
     # A file URL's /C:/... is not a Windows filesystem path. Decode it with
     # the platform converter, which also handles percent-escaped filenames.
-    target = (base / url2pathname(parts.path)).resolve()
+    decoded = url2pathname(parts.path)
+    # Added by mylo-2001 (2026-12-17): /%5Chost/share turns into a network path only here; opening one sends the user's login to that host.
+    if re.match(r"[\\/](?:[\\/]|\?\?[\\/])", decoded):
+        raise ValueError(f"资源不能是网络路径：{ref}；请先保存到本地再引用")
+    target = (base / decoded).resolve()
     if not target.is_file():
         raise ValueError(f"找不到本地资源 {ref}（解析为 {target}）；"
                          f"请将该文件保存到 {json.dumps(str(target), ensure_ascii=False)}，或把引用替换为已有文件的绝对路径后重新生成")

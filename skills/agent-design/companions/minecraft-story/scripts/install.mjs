@@ -23,7 +23,19 @@ for (const a of sourceAgents()) {
   const out = path.join(dest, a.name);
   const have = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : null;
   const state = have === null ? "baru" : have === want ? "sama" : "diperbarui";
-  if (state !== "sama") { n++; if (!dry) fs.writeFileSync(out, want); }
+  if (state !== "sama") {
+    n++;
+    if (!dry) {
+      // Added by mylo-2001 (2026-12-17): keep the user's own version of an agent file before replacing it.
+      if (have !== null) {
+        const keep = `${out}.${new Date().toISOString().replace(/\D/g, "").slice(0, 17)}.bak`;
+        fs.copyFileSync(out, keep, fs.constants.COPYFILE_EXCL);
+        console.log(`  cadangan   ${path.basename(keep)}`);
+      }
+      fs.writeFileSync(out, want);
+    }
+  }
   console.log(`  ${state.padEnd(10)} ${a.name}`);
 }
+console.log("Catatan: beberapa agent memasang hook yang menjalankan guard_paths.mjs saat agent itu menulis file.");
 console.log(dry ? `(--dry) ${n} file akan ditulis.` : `${n} file ditulis. Mulai sesi Claude Code baru, lalu jalankan doctor.mjs.`);

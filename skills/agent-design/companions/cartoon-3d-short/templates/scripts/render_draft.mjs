@@ -5,6 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { browserExecutable, chromiumOptions } from "./lib/chrome.mjs";
+
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
 const TMP = process.env.REMOTION_TMP || (await import("node:os")).tmpdir();
 fs.mkdirSync(TMP, { recursive: true }); process.env.TEMP = process.env.TMP = TMP;
 const { bundle } = await import("@remotion/bundler");

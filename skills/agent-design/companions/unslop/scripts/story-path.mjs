@@ -29,13 +29,15 @@ export function resolveStoryFile(root, requestPath) {
   let realRoot;
   let realTarget;
   try {
-    realRoot = realpathSync(root);
-    realTarget = realpathSync(target);
+    // The native call also turns a short Windows name such as ENV~1 back into .env (changed by mylo-2001, 2026-12-17).
+    realRoot = realpathSync.native(root);
+    realTarget = realpathSync.native(target);
   } catch {
     return null;
   }
   const rel = relative(realRoot, realTarget);
   if (rel === "" || rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return null;
+  if (rel.split(sep).some((part) => part.startsWith("."))) return null;
   if (!statSync(realTarget).isFile()) return null;
   return realTarget;
 }
@@ -43,7 +45,18 @@ export function resolveStoryFile(root, requestPath) {
 // Chrome refuses to run a module script, or import a JSON module, that
 // comes back as application/octet-stream, so .mjs and .json need their
 // real types. Images, fonts and video load whatever the type says.
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".gif": "image/gif", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm" };
+
+// Added by mylo-2001 (2026-12-17): the saved page may come from someone else, and it shares this server with the files next to
+// it. It gets what a page shows: styles, pictures, fonts, video and scripts. Its scripts cannot read other pages, data or
+// documents, and a page in a frame gets an origin of its own. Returns the headers, or null to refuse.
+export function pageFileHeaders(file, dest) {
+  const type = types[extname(file).toLowerCase()];
+  if (!type || type === "application/json") return null;
+  if (type === "text/html") return dest === "iframe" || dest === "frame" ? { "content-type": type, "content-security-policy": "sandbox allow-scripts" } : null;
+  if (type === "text/javascript" && dest === "empty") return null;
+  return { "content-type": type, "x-content-type-options": "nosniff" };
+}
 
 export function contentType(file) {
   return types[extname(file).toLowerCase()] ?? "application/octet-stream";

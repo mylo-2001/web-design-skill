@@ -9,6 +9,8 @@ import { join } from "node:path";
 import { abs, ensureDir, num, parseArgs, readJson, usage, writeJson } from "./lib.ts";
 
 const slug = (s: string) => s.replace(/\(([^)]*)\)/g, "$1").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 48);
+// Added by mylo-2001 (2026-12-17): the traced page can change these values, so they may not steer where a file is written.
+const safe = (v: unknown) => String(v).replace(/[^\w-]+/g, "_").slice(0, 64) || "_";
 const suffix = (n: number, k: number) => (n === 1 ? "" : n <= 4 ? "." + "xyzw"[k] : `[${k}]`);
 const r4 = (v: number) => +v.toPrecision(5);
 
@@ -67,7 +69,7 @@ export function writeGlArtifacts(out: string, d: any, t0: number, rate: number) 
   // shaders
   const shaderDir = ensureDir(join(dir, "shaders"));
   for (const p of d.programs) {
-    const base = progKey.get(p.id)!.replace(":", "-");
+    const base = safe(p.id) + (p.label ? "-" + slug(String(p.label)) : "");
     p.files = {};
     if (p.vs) { writeFileSync(join(shaderDir, base + ".vert"), p.vs); p.files.vs = `gl/shaders/${base}.vert`; }
     if (p.fs) { writeFileSync(join(shaderDir, base + ".frag"), p.fs); p.files.fs = `gl/shaders/${base}.frag`; }
@@ -75,14 +77,14 @@ export function writeGlArtifacts(out: string, d: any, t0: number, rate: number) 
   }
   for (const m of d.gpu?.modules ?? []) {
     if (!m.code) continue;
-    const f = `${m.id}${m.label ? "-" + slug(m.label) : ""}.wgsl`;
+    const f = `${safe(m.id)}${m.label ? "-" + slug(String(m.label)) : ""}.wgsl`;
     writeFileSync(join(shaderDir, f), m.code);
     m.file = `gl/shaders/${f}`;
     delete m.code;
   }
   // buffer dumps and canvas textures
   for (const [id, dump] of Object.entries<any>(d.dumps ?? {})) {
-    const f = `${id}.${dump.type.replace(/Array$/, "")}.bin`;
+    const f = `${safe(id)}.${safe(String(dump.type).replace(/Array$/, ""))}.bin`;
     writeFileSync(join(ensureDir(join(dir, "buffers")), f), Buffer.from(dump.base64, "base64"));
     const b = d.buffers.find((x: any) => x.id === id);
     if (b) b.file = `gl/buffers/${f}`;
@@ -91,13 +93,13 @@ export function writeGlArtifacts(out: string, d: any, t0: number, rate: number) 
   for (const tx of d.textures) {
     const url: string | undefined = tx.src?.dataUrl;
     if (!url) continue;
-    writeFileSync(join(ensureDir(join(dir, "textures")), `${tx.id}.png`), Buffer.from(url.split(",")[1], "base64"));
-    tx.src.file = `gl/textures/${tx.id}.png`;
+    writeFileSync(join(ensureDir(join(dir, "textures")), `${safe(tx.id)}.png`), Buffer.from(url.split(",")[1], "base64"));
+    tx.src.file = `gl/textures/${safe(tx.id)}.png`;
     delete tx.src.dataUrl;
   }
   // three.js scenes in three's own JSON format (ObjectLoader.parse() loads them back)
   if (d.three) for (const s of d.three.scenes) {
-    if (s._json) { writeFileSync(join(ensureDir(join(out, "three")), `scene-${s.index}.json`), s._json); s.file = `three/scene-${s.index}.json`; delete s._json; }
+    if (s._json) { writeFileSync(join(ensureDir(join(out, "three")), `scene-${safe(s.index)}.json`), s._json); s.file = `three/scene-${safe(s.index)}.json`; delete s._json; }
   }
 
   // ---------- channels ----------

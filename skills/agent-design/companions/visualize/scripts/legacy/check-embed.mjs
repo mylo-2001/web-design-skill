@@ -20,7 +20,7 @@ const file = join(out, plant ? "planted.html" : "index.html");
 writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;background:rgb(255, 0, 255)}</style><link rel="stylesheet" href="${katex}"><style>${css}</style><script>window.__plant=${JSON.stringify(plant)}</script></head><body><div id="root"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>`);
 
 const problems = [];
-const browser = await launch();
+const browser = await launch({ folder: pathToFileURL(join(ROOT, "node_modules/katex/dist")).href + "/" });
 try {
   const page = await browser.newPage();
   const errors = [];

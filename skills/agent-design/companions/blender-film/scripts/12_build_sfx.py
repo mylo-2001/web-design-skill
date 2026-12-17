@@ -16,6 +16,9 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+
 ROOT = os.path.join(os.environ.get("FILM_ROOT", os.path.expanduser("~/blender-film")), "audio")
 SRC = os.path.join(ROOT, "src")
 SR = 48000

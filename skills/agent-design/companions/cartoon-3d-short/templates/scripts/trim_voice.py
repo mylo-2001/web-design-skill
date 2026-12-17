@@ -10,6 +10,9 @@ seconds, a pause inside a line keeps up to --word seconds; the kept part is the 
 Lead-in silence is cut to 0.15 s, the tail to 0.30 s.
 """
 import argparse, json, re, subprocess, sys, wave
+import os
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 import numpy as np
 
 ap = argparse.ArgumentParser()

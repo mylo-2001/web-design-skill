@@ -2,7 +2,7 @@
  * Extract the serialized STUDIO_CONFIG JSON literal from a built Studio HTML file.
  */
 export function extractStudioConfigFromHtml(html) {
-  const markerRe = /(?:^|<script>|\n)\s*const\s+STUDIO_CONFIG\s*=\s*/g;
+  const markerRe = /(?:^|<script>|\n)[ \t]*const[ \t]+STUDIO_CONFIG[ \t]*=\s*/g;
   let lastMatch = null;
   let m;
   while ((m = markerRe.exec(html))) {

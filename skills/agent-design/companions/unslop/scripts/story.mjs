@@ -1,4 +1,4 @@
-import { createRequire } from "node:module";
+import { browserKit, SANDBOX } from "./browser-kit.mjs";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -17,19 +17,6 @@ if (!input || (!out && !play)) {
 const file = resolve(input);
 if (!statSync(file, { throwIfNoEntry: false })?.isFile()) {
   console.error(`no story file at ${file}`);
-  process.exit(1);
-}
-
-async function browserKit() {
-  for (const name of ["playwright", "playwright-core"]) {
-    try {
-      return await import(name);
-    } catch {}
-    try {
-      return createRequire(join(process.cwd(), "package.json"))(name);
-    } catch {}
-  }
-  console.error("Playwright is not installed. In your project, run `npm install -D playwright` followed by `npx playwright install chromium`.");
   process.exit(1);
 }
 
@@ -385,6 +372,11 @@ const runtime = `
 `;
 
 const server = createServer((request, response) => {
+  // Added by mylo-2001 (2026-12-17): only this computer, and no hidden files such as .env.
+  if (request.headers.host !== `127.0.0.1:${server.address().port}`) {
+    response.writeHead(403);
+    return response.end();
+  }
   const path = decodeStoryPath(request.url);
   if (path === null) {
     response.writeHead(400);
@@ -394,7 +386,7 @@ const server = createServer((request, response) => {
     response.writeHead(200, { "content-type": "text/html" });
     return response.end(stage);
   }
-  const target = resolveStoryFile(root, path);
+  const target = /[\\/]\./.test(path) ? null : resolveStoryFile(root, path);
   if (target === null) {
     response.writeHead(404);
     return response.end();
@@ -415,7 +407,7 @@ if (!play) {
 
 const chrome = [process.env.CHROME_PATH, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((path) => path && existsSync(path));
 const { chromium } = await browserKit();
-const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), headless: !play });
+const browser = await chromium.launch({ ...SANDBOX, ...(chrome ? { executablePath: chrome } : {}), headless: !play });
 const sleep = (ms) => new Promise((done) => setTimeout(done, Math.max(0, ms)));
 let total = 0;
 try {

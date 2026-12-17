@@ -75,6 +75,16 @@ export function sanitizeMarkup(html: string, fullDocument: boolean): string {
         if (name.startsWith('on') || name === 'srcdoc' ||
             (isUrl && /^(?:javascript|vbscript|data:(?:text\/html|application\/xhtml))/.test(value))) {
           E.removeAttributeNode.call(node, a);
+          continue;
+        }
+        // Added 2026-12-17: on Windows a saved page that names file://host or //host sends the user's login to that host.
+        if (!/^(?:href|src|srcset|imagesrcset|action|formaction|data|poster|background|cite|ping|longdesc|manifest|lowsrc|dynsrc|.*:href)$/.test(name)) continue;
+        // eslint-disable-next-line no-control-regex
+        const address = a.value.replace(/[\u0000-\u0020]/g, '').replace(/\\/g, '/');
+        if (/^file:/i.test(address) || (/srcset$/.test(name) && /(?:^|,)(?:file:|\/\/)/i.test(address))) {
+          E.removeAttributeNode.call(node, a);
+        } else if (address.startsWith('//')) {
+          E.setAttributeNS.call(node, a.namespaceURI, a.name, 'https:' + address);
         }
       }
       if (node instanceof HTMLTemplateElement) clean(contentOf(node) as DocumentFragment);
@@ -106,7 +116,9 @@ export function sanitizeMarkup(html: string, fullDocument: boolean): string {
 
   // The policy is fixed text ahead of anything captured, not a node in its DOM.
   const csp = '<meta http-equiv="Content-Security-Policy" content="' +
-    "script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'" + '">';
+    "script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; connect-src 'none'; " +
+    "img-src data: blob: https: http:; media-src data: blob: https: http:; font-src data: https: http:; " +
+    "style-src 'unsafe-inline' data: https: http:" + '">';
   const at = openTag.length + '<head>'.length;
   return '<!DOCTYPE html>\n' + current.slice(0, at) + csp + current.slice(at);
 }

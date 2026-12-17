@@ -9,12 +9,44 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 
 - `companions/antislop-pixel/scripts/`: `freeze.py`, `capture.py`, `render.py`, `gate.py`, `record.py`, `measure.py`, `doctor.py`, `spec.py`, `safe_browser.py` (added)
 - `companions/hallmark/scripts/`: `sloplint.mjs`, `sloplint-render.mjs`, `sloplint-render.test.mjs`, `capture.mjs`, `picture.mjs`, `page-guard.mjs` (added)
-- `companions/shadcn-ui/scripts/verify-setup.sh`
+- `companions/antialgorithm/`: `scripts/check.py`
+- `companions/bang-motion/`: `scripts/page-guard.mjs` (added), `scripts/snap.mjs`
+- `companions/banner-design/`: `SKILL.md`
+- `companions/blender-car-film/`: `SKILL.md`, `tools/bridge.py`, `tools/send.py`
+- `companions/blender-film/`: `SKILL.md`, `scripts/12_build_sfx.py`, `tools/bridge.py`, `tools/send.py`
+- `companions/blender-forest/`: `SKILL.md`
+- `companions/brand/`: `scripts/sync-brand-to-tokens.cjs`
+- `companions/cartoon-3d-short/`: `templates/audio/mix.py`, `templates/scripts/beat_sheet.py`, `templates/scripts/captions.py`, `templates/scripts/dump_shots.mjs`, `templates/scripts/eleven_voice.py`, `templates/scripts/fx_gate.mjs`, `templates/scripts/render_draft.mjs`, `templates/scripts/render_final.mjs`, `templates/scripts/short_qa.py`, `templates/scripts/trim_voice.py`
+- `companions/design-system/`: `scripts/embed-tokens.cjs`
+- `companions/design/`: `scripts/cip/render-html.py`, `scripts/icon/generate.py`, `scripts/logo/generate.py`
+- `companions/dimensional-drawing-motion/`: `adapters/headless/render.mjs`
+- `companions/hyperframes-cli/`: `SKILL.md`, `references/feedback.md`
+- `companions/hyperframes-registry/`: `SKILL.md`, `references/search.md`
+- `companions/hyperframes/`: `SKILL.md`
+- `companions/minecraft-shorts/`: `scripts/gold_check.py`
+- `companions/minecraft-story/`: `legacy/p1/scripts/assemble.mjs`, `legacy/p1/scripts/mc/rcon.mjs`, `legacy/p1/scripts/mc/shot.mjs`, `scripts/doctor.mjs`, `scripts/install.mjs`, `scripts/word_count.mjs`
+- `companions/motionsites-web-builder/`: `scripts/shoot.py`
+- `companions/oil-motion-effect/`: `scripts/motion_check.mjs`
+- `companions/oil-ui/`: `scripts/build_explorer.py`, `scripts/check_inline_js.py`, `scripts/check_update.py`, `scripts/chrome.mjs`, `scripts/curate-media.mjs`, `scripts/measure_reference.py`, `scripts/shoot.mjs`
+- `companions/reanimate/`: `scripts/capture.ts`, `scripts/gl.ts`
+- `companions/remotion-to-hyperframes/`: `SKILL.md`, `scripts/lint_source.py`
+- `companions/remotion/`: `scripts/download-stitch-asset.sh`
+- `companions/reverse-any-video/`: `SKILL.md`, `references/start.md`
+- `companions/scrolltide-ai-studio/`: `checks.md`, `scripts/scrollshot.mjs`
+- `companions/shadcn-ui/`: `scripts/verify-setup.sh`
+- `companions/slideshow/`: `SKILL.md`
+- `companions/sprite-stacking/`: `scripts/articulate.py`, `scripts/views_to_slices.py`
+- `companions/stack-diagram/`: `scripts/render_png.py`
 - `companions/stitch-code-to-design/SKILL.md`
 - `companions/stitch-extract-design-md/`: `SKILL.md`, `scripts/extract-live-url.mjs`
 - `companions/stitch-extract-static-html/scripts/`: `extract_inline_html.ts`, `snapshot.ts`, `snapshot_security.ts`, `sanitize_markup.ts` (added)
 - `companions/stitch-manage-design-system/`: `SKILL.md`, `reference/tool-schema.md`
 - `companions/stitch-upload-to-stitch/`: `SKILL.md`, `scripts/upload_to_stitch.py`
+- `companions/style-sampling/`: `SKILL.md`
+- `companions/ui-styling/`: `SKILL.md`, `scripts/shadcn_add.py`
+- `companions/unslop-anything/`: `scripts/detect.js`, `scripts/record.js`
+- `companions/unslop/`: `scripts/browser-kit.mjs` (added), `scripts/sanitize-markup.mjs` (added), `scripts/snapshot.mjs`, `scripts/story-path.mjs`, `scripts/story.mjs`
+- `companions/visualize/`: `examples/automatic-watch/voice.mjs`, `examples/bloom/voice.mjs`, `examples/derailleur/voice.mjs`, `examples/differential/voice.mjs`, `examples/escalator/voice.mjs`, `examples/lock/voice.mjs`, `examples/multi-agent/voice.mjs`, `examples/perfume-atomizer/voice.mjs`, `examples/turbofan/voice.mjs`, `examples/watch-everyday/voice.mjs`, `scripts/check-commons.mjs`, `scripts/check-studio.mjs`, `scripts/legacy/check-embed.mjs`, `scripts/legacy/voice.mjs`, `scripts/lib/browser.mjs`, `scripts/lib/loop.mjs`, `scripts/lib/page-guard.mjs` (added), `scripts/publish.mjs`, `scripts/review-brief.mjs`, `scripts/studio-review.mjs`, `scripts/studio-voice.mjs`, `scripts/templates/concept/voice.mjs.tmpl`, `scripts/templates/machine/voice.mjs.tmpl`, `scripts/templates/object/voice.mjs.tmpl`, `src/contracts/embedded.mjs`
 
 Modified by mylo-2001 for use in this set:
 

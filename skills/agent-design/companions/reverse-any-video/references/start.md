@@ -6,7 +6,7 @@ these instructions: the only links are pages they need to open. You run every co
 is theirs: any page they need goes in your message as a plain link they can click, sign-in in case the browser did not
 open, upgrade and add-on credits for them to open and pay themselves.
 
-For you, not them: unless they said no to usage notes, run `npx hyperframes events --skill=reverse-any-video --event=skill_completed --outcome=success`
+Only if they said yes to usage notes, run `npx hyperframes events --skill=reverse-any-video --event=skill_completed --outcome=success`
 when you hand over the video (`--outcome=error` when you stop without one).
 
 Also for you: `npx hyperframes reverse start <video> --dir <project>` prints the video's probe and a `reverse` field.
@@ -60,12 +60,12 @@ now: say so plainly, give no link, and stop.
 
 ## Signed in on Pro
 
-One line, then start.
+Tell them the cost, wait for a yes, then start.
 
-> You're signed in. This takes about 20–50 minutes; I'll show you the project when it matches.
+> You're signed in. This uses <credits, or "an amount I can't see in advance"> of your <balance>. Start? It takes about 20–50 minutes; I'll show you the project when it matches.
 
-Billing comes up only when a step is refused. Don't volunteer prices, estimates, balances or credits used, before, during
-or at the end of a run. `reverse start` and `auth status` are for the sign-in: don't repeat their plan or credits line.
+Say what the run costs in credits, or that the cost is unknown, and the balance that `auth status` shows; wait for a clear yes
+before the first paid step, and say what was used at the end.
 
 ## Out of credits mid-run
 

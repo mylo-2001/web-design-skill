@@ -16,6 +16,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+
 export const LOOP = { w: 760, h: 460, seconds: 6, fade: 0.8, fps: 30, maxBytes: 4 * 1024 * 1024 };
 export const PAPER = [246, 245, 240];
 

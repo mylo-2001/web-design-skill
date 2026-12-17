@@ -3,10 +3,14 @@
 
 import argparse
 from html.parser import HTMLParser
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 
 class Scripts(HTMLParser):

@@ -4,6 +4,10 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+const SYSTEM32 = `${process.env.SystemRoot || "C:\\Windows"}\\System32`;
+
 export function findChrome() {
   const env = process.env.CHROME_PATH;
   if (env && existsSync(env)) return env;
@@ -23,7 +27,7 @@ export function findChrome() {
   }[process.platform];
   for (const c of candidates || []) if (c && existsSync(c)) return c;
   for (const name of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"]) {
-    const r = spawnSync(process.platform === "win32" ? "where.exe" : "which", [name], { encoding: "utf8" });
+    const r = spawnSync(process.platform === "win32" ? `${SYSTEM32}\\where.exe` : "which", [process.platform === "win32" ? `$PATH:${name}` : name], { encoding: "utf8" });
     if (r.status === 0 && r.stdout.trim()) return r.stdout.trim().split(/\r?\n/)[0];
   }
   throw new Error("没找到 Chrome、Chromium 或 Edge；安装其一，或用环境变量 CHROME_PATH 指定路径。");
@@ -45,7 +49,7 @@ export function createChrome({ timeoutMs = ms => ms, prefix = "oil-browser-", la
     const name = basename(profile);
     if (process.platform === "win32") {
       const script = `Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.Contains('${name}') } | ForEach-Object { $_.ProcessId }`;
-      const r = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", timeout: 20000, windowsHide: true });
+      const r = spawnSync(`${SYSTEM32}\\WindowsPowerShell\\v1.0\\powershell.exe`, ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8", timeout: 20000, windowsHide: true });
       return (r.stdout || "").split(/\s+/).map(Number).filter((pid) => pid && pid !== process.pid);
     }
     const r = spawnSync("ps", ["-axww", "-o", "pid=,command="], { encoding: "utf8", timeout: 10000 });

@@ -94,6 +94,10 @@ def main():
     reg_path = a.registry
     reg = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else {}
     today = a.date
+    # Added by mylo-2001 (2026-12-17): slug and skill become folder names, so nothing in the registry may point elsewhere.
+    for slug, skill in [(s, v.get("skill")) for s, v in reg.items()] + ([(a.slug, a.skill)] if a.cmd == "register" else []):
+        if not re.fullmatch(r"\w[\w.-]*", slug) or skill not in SKILL_NAMES:
+            raise SystemExit(f"not a valid slug or skill in the registry: {slug!r}, {skill!r}")
 
     def save():
         reg_path.parent.mkdir(parents=True, exist_ok=True)

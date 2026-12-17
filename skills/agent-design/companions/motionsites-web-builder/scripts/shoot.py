@@ -12,8 +12,11 @@ URLs), horizontal overflow, fonts, videos and images that did not load.
 Needs Playwright:  pip install playwright && python -m playwright install chromium
 Falls back to headless Chrome (screenshots only, no QA) if Playwright is missing.
 """
-import json, os, shutil, subprocess, sys, time
+import json, os, re, subprocess, sys, time, urllib.parse
 from pathlib import Path
+
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 flags = sys.argv[1:]
@@ -25,6 +28,7 @@ out.mkdir(parents=True, exist_ok=True)
 wait = float(flags[flags.index("--wait") + 1]) if "--wait" in flags else 2.5
 full = "--full" in flags
 url = target if "://" in target else Path(target).resolve().as_uri()
+target_is_file = url.lower().startswith("file:")
 
 VIEWS = [("desktop", 1440, 900), ("mobile", 390, 844)]
 
@@ -48,19 +52,31 @@ QA_JS = """() => {
 }"""
 
 
+def is_network_path(value):
+    """True for file://host/share and its variants. Touching one sends the user's login to that host. Added by mylo-2001 (2026-12-17)."""
+    rest = urllib.parse.unquote(value).strip()[5:].replace("\\", "/")
+    return not re.match(r"/(?://)?(?!/)", rest)
+
+
+def guard(context):
+    """A page opened from disk may not reach a network share. Also covers windows the page opens."""
+    context.route(re.compile(r"^file:", re.I), lambda route: route.abort() if is_network_path(route.request.url) else route.continue_())
+
+
 def with_playwright():
     from playwright.sync_api import sync_playwright
     report = {}
     with sync_playwright() as p:
         # Real Chrome plays H.264 MP4s; Playwright's bundled Chromium cannot (videos stay black).
         try:
-            browser, engine = p.chromium.launch(channel="chrome"), "chrome"
+            browser, engine = p.chromium.launch(channel="chrome", chromium_sandbox=True), "chrome"
         except Exception:
-            browser, engine = p.chromium.launch(), "chromium (no H.264: MP4 videos will not play)"
+            browser, engine = p.chromium.launch(chromium_sandbox=True), "chromium (no H.264: MP4 videos will not play)"
         report["browser"] = engine
         for name, w, h in VIEWS:
             ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
                                       is_mobile=name == "mobile", has_touch=name == "mobile")
+            guard(ctx)
             page = ctx.new_page()
             errors, failed = [], []
             page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
@@ -87,14 +103,28 @@ def with_playwright():
     return report
 
 
+def find_program(name):
+    """The full path of a program in a folder of PATH; never one from the current folder."""
+    endings = os.environ.get("PATHEXT", ".EXE;.CMD;.BAT").split(os.pathsep) if sys.platform == "win32" else [""]
+    for folder in os.environ.get("PATH", "").split(os.pathsep):
+        for ending in endings:
+            path = os.path.join(folder, name + ending)
+            if os.path.isabs(folder) and os.path.isfile(path) and os.access(path, os.X_OK):
+                return path
+    return None
+
+
 def with_chrome():
     chrome = next((c for c in ["google-chrome", "chromium", "chromium-browser",
                                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
-                   if shutil.which(c) or os.path.exists(c)), None)
+                   if find_program(c) or os.path.exists(c)), None)
     if not chrome:
         sys.exit("No Playwright and no Chrome found. Install: pip install playwright && python -m playwright install chromium")
+    if target_is_file:
+        sys.exit("Without Playwright this script opens only http addresses: a page from disk could reach network shares. "
+                 "Run `python -m http.server --bind 127.0.0.1` in its folder and pass the http address, or install Playwright.")
     for name, w, h in VIEWS:
-        subprocess.run([chrome, "--headless=new", "--hide-scrollbars", f"--window-size={w},{h}",
+        subprocess.run([find_program(chrome) or chrome, "--headless=new", "--hide-scrollbars", f"--window-size={w},{h}",
                         f"--virtual-time-budget={int(wait * 1000)}", f"--screenshot={out / (name + '.png')}", url],
                        capture_output=True, timeout=120)
     return {"note": "headless Chrome fallback: screenshots only, no QA report"}

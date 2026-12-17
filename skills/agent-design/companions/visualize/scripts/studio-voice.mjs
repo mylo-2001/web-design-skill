@@ -13,10 +13,13 @@
 import { extractStudioConfigFromHtml, normalizeDisplayText } from "../src/contracts/embedded.mjs";
 export { extractStudioConfigFromHtml, normalizeDisplayText };
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
 
 const LETTER = {
   A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "eff", G: "jee",
@@ -68,7 +71,7 @@ export function normalizeSpokenText(raw) {
     .replace(/\{([^}]+)\}/g, "$1");
 
   // Big-O complexity notation: O(1), O(n), O(log n), O(n log n), O(n^2), etc.
-  out = out.replace(/\bO\(\s*([^)]+?)\s*\)/g, (_, inner) => {
+  out = out.replace(/\bO\(([^()]{1,120})\)/g, (_, inner) => {
     const expr = inner
       .replace(/\s+/g, " ")
       .trim()
@@ -160,14 +163,15 @@ function encodeFloatPcmToWav(samples, rate) {
   return wav;
 }
 
-function encodeWavCompact(wav, tag) {
-  const base = join(tmpdir(), `studio-voice-${process.pid}-${Date.now()}-${tag}`);
-  const wavPath = `${base}.wav`;
-  const m4aPath = `${base}.m4a`;
+function encodeWavCompact(wav) {
+  // Changed by mylo-2001 (2026-12-17): variant names come from the lesson, so they are not part of the path.
+  const dir = mkdtempSync(join(tmpdir(), "studio-voice-"));
+  const wavPath = join(dir, "clip.wav");
+  const m4aPath = join(dir, "clip.m4a");
   try {
     writeFileSync(wavPath, wav);
     try {
-      execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "64000", wavPath, m4aPath], {
+      execFileSync("/usr/bin/afconvert", ["-f", "m4af", "-d", "aac", "-b", "64000", wavPath, m4aPath], {
         stdio: "ignore",
       });
       return { encoded: readFileSync(m4aPath), type: "audio/mp4" };
@@ -184,8 +188,7 @@ function encodeWavCompact(wav, tag) {
       }
     }
   } finally {
-    rmSync(wavPath, { force: true });
-    rmSync(m4aPath, { force: true });
+    rmSync(dir, { recursive: true, force: true });
   }
 }
 

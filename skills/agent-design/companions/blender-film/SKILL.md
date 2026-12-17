@@ -14,7 +14,7 @@ scene - rename them for yours.
 
 - Blender 4.4+ (made on 5.2), a GPU for Cycles, Python 3 + `ffmpeg` on PATH (+ `numpy`, `scipy` for the sound step).
 - **Live bridge** (Claude drives the open Blender, you watch): in Blender's Text Editor run `tools/bridge.py` (listens on
-  127.0.0.1:9876). Then from a terminal: `python tools/send.py scripts/06_night.py` or `python tools/send.py -c "print(bpy.data.filepath)"`.
+  127.0.0.1:9876). Then from a terminal: `python tools/send.py scripts/06_night.py` or `python tools/send.py -c "print(bpy.data.filepath)"`. Every start writes a new secret to `~/.blender-live-bridge`, and the bridge runs only code that comes with it: never share that file, and never open port 9876 to a network.
 - Set `FILM_ROOT` to your project folder (default `~/blender-film`): `scene/`, `render/`, `audio/`, `research/` live there.
   `tools/lib.py` is loaded by every script (helpers: `coll()`, `save()`, `snap()`...).
 - **Work on copies.** Before replaying or re-running any script that edits materials, copy the .blend - several passes are not

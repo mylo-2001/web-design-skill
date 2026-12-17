@@ -16,6 +16,7 @@ import { requireCurrent } from "../src/evidence/source-proof.mjs";
 import { auditStates, checkLesson, replayCases } from "../src/validation/evidence-check.mjs";
 import { checkPresentation } from "./lib/check-presentation.mjs";
 import { chromePath } from "./lib/browser.mjs";
+import { guardPage } from "./lib/page-guard.mjs";
 
 import {
   BAD_VALUE_RE,
@@ -73,7 +74,6 @@ export function shouldUseHardwareGpu(argv = process.argv, env = process.env, pla
 
 async function launchStudioChrome() {
   const baseArgs = [
-    "--allow-file-access-from-files",
     "--font-render-hinting=none",
     "--enable-webgl",
     "--ignore-gpu-blocklist",
@@ -228,13 +228,7 @@ async function auditViewport(browser, url, vp, { shotsDir, allSteps, parsedConfi
 
   const page = await browser.newPage();
   const runtimeErrors = [];
-  await page.setRequestInterception(true);
-  page.on("request", request => {
-    const target = request.url();
-    if (target === url || /^(data|blob|about):/.test(target)) return request.continue();
-    runtimeErrors.push("Unexpected external dependency: " + target);
-    return request.abort();
-  });
+  await guardPage(page, { onBlocked: target => runtimeErrors.push("Unexpected external dependency: " + target) });
 
   page.on("pageerror", (err) => {
     runtimeErrors.push(`pageerror: ${err?.message ?? String(err)}`);

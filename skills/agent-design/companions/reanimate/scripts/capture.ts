@@ -336,13 +336,16 @@ if (gpuMode === "hardware") {
   else if (process.platform === "linux") launchArgs.push("--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan");
 }
 if (virtual) launchArgs.push("--disable-smooth-scrolling"); // wheel scrolling animates on the compositor's real clock otherwise
-const browser = await chromium.launch({ headless: !a.headed, args: launchArgs });
+const browser = await chromium.launch({ headless: !a.headed, args: launchArgs, chromiumSandbox: !a["allow-no-sandbox"] }); // --allow-no-sandbox: only for a container or root, with a page you trust
 const context = await browser.newContext({
   viewport, deviceScaleFactor: scale,
   colorScheme: a["color-scheme"] || undefined,
   reducedMotion: a["reduced-motion"] || "no-preference",
   recordVideo: wantVideo && !virtual ? { dir: join(out, ".video"), size: viewport } : undefined,
 });
+// Added by mylo-2001 (2026-12-17): a page opened from disk may not reach a network share; that sends the user's login to the host.
+const isShare = (u: URL) => u.protocol === "file:" && (u.host !== "" || /^\/[\\/]/.test(u.pathname));
+await context.route(isShare, (r) => r.abort());
 // order matters: the clock replaces the time APIs first, the GL tracer wraps rAF on top, the tracker samples last
 await context.addInitScript(CTX_PROBE);
 if (virtual || seed !== null) await context.addInitScript(inpage("clock.js", { virtual, seed, rafHz, freezeAtStart: virtual }));

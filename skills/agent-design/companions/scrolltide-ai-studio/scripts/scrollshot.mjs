@@ -14,25 +14,27 @@
 //   --only desktop|mobile    one viewport instead of both
 //   --reduced                also run a pass with prefers-reduced-motion: reduce
 //
-// Needs Playwright, from the project or globally:
-//   npm i -D playwright && npx playwright install chromium
+// Needs Playwright, next to this script or globally:
+//   npm i -g playwright && npx playwright install chromium
+//   --project-playwright     use the copy in the current project instead; only for a project you trust, its code runs
 // With only playwright-core installed it drives an installed Chrome or Edge instead.
 //
 // Exit code 1 when something blocking turned up (page errors, failed requests, broken images,
 // sideways scroll), so a script can stop on it.
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
 import { basename, dirname, extname, join, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const argv = process.argv.slice(2);
 const flag = (name, fallback) => {
   const i = argv.indexOf(`--${name}`);
   return i === -1 ? fallback : argv[i + 1];
 };
-const SWITCHES = new Set(['--reduced']); // flags that take no value
+const SWITCHES = new Set(['--reduced', '--project-playwright']); // flags that take no value
 const positional = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--') && !SWITCHES.has(argv[i - 1])));
 const target = positional[0];
 if (!target) {
@@ -58,12 +60,22 @@ function readUsage() {
 /* ------------------------------------------------------------ playwright */
 
 async function loadChromium() {
-  // Resolve from the project being checked first, then from wherever this script lives.
-  const bases = [join(process.cwd(), 'noop.js'), import.meta.url];
+  // Changed by mylo-2001 (2026-12-17): importing a package runs it, and the project being photographed may be untrusted.
+  // So: the copy next to this script, then the global one; the project's own only when asked for.
+  const bases = [];
+  if (argv.includes('--project-playwright')) bases.push(join(process.cwd(), 'noop.js'));
+  else {
+    bases.push(import.meta.url);
+    process.env.NoDefaultCurrentDirectoryInExePath = '1';
+    try { bases.push(join(execSync('npm root -g', { cwd: dirname(process.execPath), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(), 'noop.js')); } catch {}
+  }
   for (const base of bases) {
     for (const name of ['playwright', 'playwright-core']) {
       try {
-        const mod = await import(pathToFileURL(createRequire(base).resolve(name)).href);
+        const found = createRequire(base).resolve(name);
+        // Node also looks in the folders above this skill, and those may be the project's: only a copy inside the skill counts.
+        if (base === import.meta.url && !realpathSync(found).startsWith(realpathSync(dirname(dirname(fileURLToPath(base)))) + sep)) continue;
+        const mod = await import(pathToFileURL(found).href);
         const chromium = mod.chromium ?? mod.default?.chromium;
         if (chromium) return chromium;
       } catch {}
@@ -97,16 +109,25 @@ const TYPES = {
   '.hdr': 'application/octet-stream', '.ktx2': 'image/ktx2', '.wasm': 'application/wasm', '.txt': 'text/plain',
 };
 
-function serve(root) {
-  const base = resolve(root);
+function serve(root, onePage) {
+  const base = resolve(root), real = realpathSync.native(base);
   const server = createServer((req, res) => {
-    const path = decodeURIComponent(new URL(req.url, 'http://local').pathname);
+    // Changed by mylo-2001 (2026-12-17): only this computer, no hidden files, and no links that lead out of the folder.
+    if (req.headers.host !== `127.0.0.1:${server.address().port}`) return res.writeHead(403).end();
+    let path;
+    try { path = decodeURIComponent(new URL(req.url, 'http://local').pathname); } catch { return res.writeHead(400).end(); }
+    if (path.split(/[\\/]/).some((part) => part.startsWith('.') && part !== '.well-known')) return res.writeHead(403).end();
     let file = resolve(base, '.' + path);
     if (file !== base && !file.startsWith(base + sep)) return res.writeHead(403).end();
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     // Client-side routes (no extension) fall back to the app shell; a missing asset stays a 404.
     if (!existsSync(file) && !extname(path)) file = join(base, 'index.html');
     if (!existsSync(file)) return res.writeHead(404).end();
+    const there = realpathSync.native(file);
+    if (there !== real && !there.startsWith(real.endsWith(sep) ? real : real + sep)) return res.writeHead(403).end();
+    // A short Windows name such as ENV~1 is .env here. A single page may sit next to private files: it gets no data or documents.
+    if (there.slice(real.length).split(sep).some((part) => part.startsWith('.') && part !== '.well-known')) return res.writeHead(403).end();
+    if (onePage && (!TYPES[extname(there).toLowerCase()] || /\.(?:json|txt|map)$/i.test(there))) return res.writeHead(404).end();
     const size = statSync(file).size;
     const type = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream';
     const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? '');
@@ -127,7 +148,7 @@ async function resolveTarget(t) {
   const p = resolve(t);
   if (!existsSync(p)) throw new Error(`not found: ${t}`);
   const isDir = statSync(p).isDirectory();
-  const server = await serve(isDir ? p : dirname(p));
+  const server = await serve(isDir ? p : dirname(p), !isDir);
   const { port } = server.address();
   return { url: `http://127.0.0.1:${port}/${isDir ? '' : encodeURIComponent(basename(p))}`, server };
 }

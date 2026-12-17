@@ -14,6 +14,8 @@ import sys
 import base64
 from pathlib import Path
 from datetime import datetime
+from html import escape
+import re
 
 # Add parent directory for imports
 sys.path.insert(0, str(Path(__file__).parent))
@@ -147,6 +149,10 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
     brief = get_cip_brief(brand_name, industry, style)
     style_info = brief.get("style", {})
     industry_info = brief.get("industry", {})
+
+    # Changed by mylo-2001 (2026-12-17): names are text, not markup.
+    file_stem = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "-", brand_name.lower().replace(" ", "-")).lstrip(".")
+    brand_name = escape(brand_name)
 
     # Build HTML
     html_parts = [f'''<!DOCTYPE html>
@@ -360,13 +366,13 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
         html_parts.append(f'''
         <div class="deliverable">
             <div class="deliverable-image">
-                <img src="{img_src}" alt="{info['title']}" loading="lazy">
+                <img src="{escape(img_src)}" alt="{escape(str(info['title']))}" loading="lazy">
             </div>
             <div class="deliverable-content">
-                <h3 class="deliverable-title">{info['title']}</h3>
-                <p class="deliverable-concept">{info['concept']}</p>
-                <p class="deliverable-purpose">{info['purpose']}</p>
-                <span class="deliverable-specs">{info['specs']}</span>
+                <h3 class="deliverable-title">{escape(str(info['title']))}</h3>
+                <p class="deliverable-concept">{escape(str(info['concept']))}</p>
+                <p class="deliverable-purpose">{escape(str(info['purpose']))}</p>
+                <span class="deliverable-specs">{escape(str(info['specs']))}</span>
             </div>
         </div>
 ''')
@@ -387,7 +393,7 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
     html_content = "".join(html_parts)
 
     # Save HTML
-    output_path = output_path or images_dir / f"{brand_name.lower().replace(' ', '-')}-cip-presentation.html"
+    output_path = output_path or images_dir / f"{file_stem}-cip-presentation.html"
     output_path = Path(output_path)
 
     with open(output_path, "w", encoding="utf-8") as f:

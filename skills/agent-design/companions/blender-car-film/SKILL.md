@@ -22,7 +22,7 @@ school and a hospital, parks at the house, the engine turns off and the porch li
 - Blender 5.x (made on 5.2), an NVIDIA GPU (OptiX), Python 3, `ffmpeg`. Project folder `~/blender-car-film`.
 - In Blender's Text Editor, open and run `tools/bridge.py`: a tiny listener on `127.0.0.1:9876` that runs the Python it receives on
   Blender's main thread and sends back the output.
-- From a terminal: `python tools/send.py scripts/01_world.py`. Claude sends each script and sees the result live in your Blender.
+- From a terminal: `python tools/send.py scripts/01_world.py`. Claude sends each script and sees the result live in your Blender. Every start writes a new secret to `~/.blender-live-bridge`, and the bridge runs only code that comes with it: never share that file, and never open port 9876 to a network.
 - Send the numbered scripts in order in one Blender session: later scripts reuse helpers defined by earlier ones (`pbr()`, `col()`...).
 - `scripts/dl_ph.py <folder>` downloads the Poly Haven assets the set uses.
 

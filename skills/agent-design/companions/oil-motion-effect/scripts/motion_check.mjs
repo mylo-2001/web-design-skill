@@ -26,7 +26,10 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
 
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const withTimeout = (promise, ms, label) => Promise.race([promise, sleep(ms).then(() => { throw new Error(`${label} 超时`); })]);
@@ -61,7 +64,7 @@ function findChrome() {
   }[process.platform] || [];
   for (const path of candidates) if (path && existsSync(path)) return path;
   for (const name of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"]) {
-    const found = spawnSync(process.platform === "win32" ? "where.exe" : "which", [name], { encoding: "utf8" });
+    const found = spawnSync(process.platform === "win32" ? `${process.env.SystemRoot || "C:\\Windows"}\\System32\\where.exe` : "which", [process.platform === "win32" ? `$PATH:${name}` : name], { encoding: "utf8" });
     if (found.status === 0 && found.stdout.trim()) return found.stdout.trim().split(/\r?\n/)[0];
   }
   throw new Error("没找到 Chrome、Chromium 或 Edge；安装其一，或用环境变量 CHROME_PATH 指定路径。");
@@ -111,6 +114,29 @@ const RAF_CLOCK = String.raw`(() => {
   window.requestAnimationFrame = (cb) => raf(() => cb(performance.now()));
 })()`;
 
+// Added by mylo-2001 (2026-12-17): a page opened from disk may not reach a network share (that sends the user's login to the
+// host). A new window would not have this rule, so the page is answered with a header that refuses every new window.
+const isShare = (address) => { try { const u = new URL(address); return u.protocol === "file:" && (u.host !== "" || /^\/[\\/]/.test(u.pathname)); } catch { return false; } };
+/** The page's own charset when it names one; UTF-8 when the bytes are UTF-8; otherwise the browser decides. */
+const pageType = (body) => {
+  const head = body.subarray(0, 1024).toString("latin1");
+  if (/<meta[^>]+charset/i.test(head) || /^(?:\xfe\xff|\xff\xfe|\xef\xbb\xbf)/.test(head)) return "text/html";
+  try { new TextDecoder("utf-8", { fatal: true }).decode(body); return "text/html; charset=utf-8"; } catch { return "text/html"; }
+};
+const answerFile = (send, { requestId, request, resourceType }) => {
+  if (isShare(request.url)) return send("Fetch.failRequest", { requestId, errorReason: "AccessDenied" });
+  if (resourceType !== "Document") return send("Fetch.continueRequest", { requestId });
+  try {
+    const path = new URL(request.url).pathname;
+    if (!/\.(?:html?|svg)$/i.test(path)) throw new Error("not a page");
+    const body = readFileSync(fileURLToPath(request.url));
+    return send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: body.toString("base64"), responseHeaders: [
+      { name: "Content-Type", value: /\.svg$/i.test(path) ? "image/svg+xml" : pageType(body) },
+      { name: "Content-Security-Policy", value: "sandbox allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-pointer-lock" },
+    ] });
+  } catch { return send("Fetch.failRequest", { requestId, errorReason: "AccessDenied" }); }
+};
+
 // 一个页面会话：记录动画、控制台报错和长帧。
 async function openPage(browser, { width, height, reduced = false }) {
   const { targetId } = await browser.send("Target.createTarget", { url: "about:blank" });
@@ -121,6 +147,7 @@ async function openPage(browser, { width, height, reduced = false }) {
     if (msg.sessionId !== sessionId) return;
     const p = msg.params;
     if (msg.method === "Page.loadEventFired") page.loaded = true;
+    if (msg.method === "Fetch.requestPaused") answerFile(send, p).catch(() => {});
     if (msg.method === "Runtime.exceptionThrown") page.errors.push(p.exceptionDetails.exception?.description || p.exceptionDetails.text);
     if (msg.method === "Runtime.consoleAPICalled" && p.type === "error") page.errors.push(p.args.map((a) => a.value ?? a.description ?? "").join(" "));
     if (msg.method === "Animation.animationStarted") {
@@ -140,6 +167,7 @@ async function openPage(browser, { width, height, reduced = false }) {
   browser.listeners.add(onEvent);
   page.dispose = async () => { browser.listeners.delete(onEvent); await browser.send("Target.closeTarget", { targetId }).catch(() => {}); };
   for (const m of ["Page.enable", "Runtime.enable", "Animation.enable", "DOM.enable"]) await send(m);
+  await send("Fetch.enable", { patterns: [{ urlPattern: "file:*" }] });
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   if (reduced) await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await send("Page.addScriptToEvaluateOnNewDocument", { source: LOAF_OBSERVER });

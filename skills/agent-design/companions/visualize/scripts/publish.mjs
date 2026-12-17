@@ -28,6 +28,9 @@ import { checkReviewRecord } from "../src/review/review-record.mjs";
 import { launch } from "./lib/browser.mjs";
 import { hasFfmpeg, renderLoop } from "./lib/loop.mjs";
 
+// Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+process.env.NoDefaultCurrentDirectoryInExePath = "1";
+
 const UPSTREAM = "Aaryan1524/Visualize";
 const argv = process.argv.slice(2);
 const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };

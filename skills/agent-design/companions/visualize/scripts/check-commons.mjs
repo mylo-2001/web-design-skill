@@ -81,12 +81,10 @@ for (const p of community) {
       const hit = m.text().match(/(?:Connecting to|Refused to (?:load|connect to)[^']*) '([^']+)' violates the following Content Security Policy/);
       if (hit) network.push(hit[1]);
     });
-    await page.setRequestInterception(true);
     page.on("request", (req) => {
       const u = req.url();
-      if (/^(file|data|blob|about):/.test(u)) return req.continue();
-      network.push(u);
-      req.abort();
+      // launch() already refuses these; here they only count as a fault of the lesson
+      if (!/^(file|data|blob|about):/.test(u)) network.push(u);
     });
     try {
       // test the copy the site will serve: the lesson locked offline by its content policy

@@ -700,6 +700,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xvii.md` when** designing a services, expertise or "what we do" section: playing cards that turn over, an oversized list with video on hover, a deck that shuffles by kind of client, notepad pages that flip up, a list that makes room for an arrow, crooked colourful cards that push the last one back, a list that unfolds (**ready tested code** for all seven in `references/design-terms/demos/services-seven.html`, with a table for choosing).
 
+## Effects catalogue XVIII (#737–#744): eighteen text animations
+
+**Load `references/design-terms/effects-catalogue-xviii.md` when** animating a headline, word, paragraph or number: falling text, split-flap, glitch, letter dodge, photo mask, kinetic rows, text on a path, handwriting, outline fill, 3D flip letters, ink bleed, inline photos, split headline, text pressure, weight wave, signature draw, scroll-lit paragraph, number roll (**ready tested code** for all eighteen in `references/design-terms/demos/text-eighteen.html`, with a table for choosing).
+
 **Load `references/design-terms/palettes.md` when** choosing or reviewing a colour palette: 220 palettes (bg/text/accent, 60·30·10, and one per sector, P-C01–P-C20) with measured contrast, named trios, construction-fit picks, token roles, states and dark mode; ✗ marks a pair that fails contrast.
 
 **Load `references/design-terms/typography-library.md` when** choosing fonts or a pairing: 29 fonts and 20 pairings with Greek support checked (Lato, Space Grotesk, Sora, Outfit, Rubik and IBM Plex Mono have no Greek), picks by site type, size scale (mobile to desktop) and bilingual rules.
