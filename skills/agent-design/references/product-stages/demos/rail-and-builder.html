@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clothes rail and build-your-own bowl</title>
+<!-- Own code, MIT. Change only the DATA block. -->
+<style>
+:root{--ink:#1c1a17;--soft:#5d574e;--line:#1c1a1726;--ease:cubic-bezier(.2,.8,.2,1);font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f3f1ee}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1b4fd8;outline-offset:3px}
+section{padding:56px clamp(18px,5vw,72px)}
+h2{font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+p{margin:0;color:var(--soft);line-height:1.5}.price{font-variant-numeric:tabular-nums}
+/* rail */
+.rail{position:relative;margin-top:34px;padding:16px 0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;perspective:900px}
+.rail ul{list-style:none;margin:0;padding:0 30px;display:flex;width:max-content;min-width:100%;justify-content:center;border-top:9px solid #8b8f94;border-radius:5px}
+.rail li{margin:0 -26px 0 0}
+.hang{display:block;width:150px;border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 0;transform:rotateY(58deg);transition:transform .45s var(--ease),margin .45s var(--ease)}
+.hang svg{display:block;width:100%;margin-top:-7px;transform-origin:50% 0}
+.hang:focus-visible,.hang[aria-pressed=true]{transform:rotateY(0) scale(1.06);margin:0 34px 0 8px}
+@media (hover:hover){.hang:hover{transform:rotateY(0) scale(1.06);margin:0 34px 0 8px}}
+.swing svg{animation:swing 1.5s var(--ease)}
+@keyframes swing{0%{rotate:0deg}20%{rotate:7deg}42%{rotate:-5deg}62%{rotate:3deg}82%{rotate:-1deg}100%{rotate:0deg}}
+.info{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:center;min-height:64px}
+.info b{font-size:1.15rem}.info a{display:inline-grid;place-items:center;min-height:46px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;font-weight:600}
+/* builder */
+.build{background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.bowl{width:100%;max-width:480px;justify-self:center}
+.seg{opacity:0;transform:scale(.4);transform-box:view-box;transform-origin:200px 200px;transition:opacity .2s,transform .5s var(--ease)}
+.seg.on{opacity:1;transform:none}
+fieldset{border:0;border-top:1px solid var(--line);padding:14px 0;margin:0}legend{float:left;width:100%;padding:0 0 10px;font-weight:600}
+.opt{display:inline-block;position:relative;margin:0 8px 8px 0}.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px}
+.opt i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}
+.opt input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.opt input:focus-visible+span{outline:3px solid #1b4fd8;outline-offset:2px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid var(--ink);padding-top:16px}
+.sum strong{font-size:1.4rem}.sum button{min-height:50px;padding:0 24px;border:0;border-radius:4px;background:#2f5d34;color:#fff;font-weight:600;cursor:pointer}
+#st{min-height:1.5em;margin-top:10px;color:var(--ink)}
+@media (max-width:760px){.build{grid-template-columns:1fr}.bowl{max-width:300px}.rail ul{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section aria-labelledby="h1">
+  <h2 id="h1">The rail</h2><p>Every piece hangs sideways. The one you choose turns to face you.</p>
+  <div class="rail"><ul id="rail"></ul></div>
+  <div class="info" aria-live="polite"><b id="rn"></b><span class="price" id="rp"></span><a id="ra" href="#">See it</a></div>
+</section>
+<section class="build" aria-labelledby="h2">
+  <svg class="bowl" viewBox="0 0 400 400" role="img" aria-labelledby="bt"><title id="bt"></title>
+    <circle cx="200" cy="200" r="194" fill="#d9cdbb"/><circle cx="200" cy="200" r="178" fill="#f7f3ea"/><g id="segs"></g></svg>
+  <form id="form"><h2 id="h2">Build your own bowl</h2><p style="margin-bottom:18px">Each choice fills its own part of the bowl.</p><div id="opts"></div>
+    <div class="sum"><span>Total <strong class="price" id="tot"></strong></span><button>Add to basket</button></div><p id="st" role="status"></p></form>
+</section>
+<script>
+/* ============ DATA (demo, invented) ============ */
+const CUR={locale:'en-IE',currency:'EUR'};
+const RAIL=[['Linen shirt',54,'#8fb0c9'],['Heavy tee',29,'#e9e4d6'],['Rib jumper',59,'#c9583a'],['Field jacket',129,'#6d7448'],['Night shirt',49,'#2e3550'],['Wool jumper',79,'#a98a5c'],['Work jacket',119,'#3f5f66'],['Striped tee',32,'#d8b24a']]
+  .map(([name,price,color])=>({name,price,color,url:'#'}));      // img: a cut-out photo may replace the drawing
+const BASE=6;                                                     // price before choices
+const PARTS=[{name:'Base',share:3,pick:[['Rice',0,'#fffdf5'],['Quinoa',1,'#d8b98a'],['Salad',0,'#8cbf5a']]},
+  {name:'Main',share:2,pick:[['Salmon',3.5,'#f2896b'],['Tofu',2,'#efe0b8'],['Chicken',2.5,'#d79a58']]},
+  {name:'Vegetable',share:2,pick:[['Cucumber',.5,'#5f9e4e'],['Carrot',.5,'#f08a24'],['Red cabbage',.5,'#8c3f78']]},
+  {name:'Topping',share:1,pick:[['Avocado',1.5,'#b5c95a'],['Edamame',1,'#7fb04a'],['Sesame',.3,'#3a322a']]}];
+/* =============================================== */
+const $=i=>document.getElementById(i), money=v=>new Intl.NumberFormat(CUR.locale,{style:'currency',currency:CUR.currency}).format(v);
+const garment=c=>`<svg viewBox="0 0 150 250" aria-hidden="true"><path d="M75 34V20q0-12 9-12 8 0 8 8" fill="none" stroke="#5f6367" stroke-width="3.5" stroke-linecap="round"/><path d="M22 66l53-32 53 32" fill="none" stroke="#9b6f43" stroke-width="7" stroke-linecap="round"/>
+<path d="M52 48q23 16 46 0l36 18 14 92-24 6-8-48 4 120H30l4-120-8 48-24-6 14-92z" fill="${c}" stroke="#0003" stroke-width="2" stroke-linejoin="round"/><path d="M34 224h82M44 80l-8 40M106 80l8 40" stroke="#0002" stroke-width="3"/></svg>`;
+RAIL.forEach((p,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.className='hang';b.type='button';b.innerHTML=garment(p.color);b.setAttribute('aria-label',`${p.name}, ${money(p.price)}`);
+  b.onclick=()=>pick(i);b.onpointerenter=e=>{if(e.pointerType==='mouse'){nudge(b)}};li.append(b);$('rail').append(li)});
+const hangs=[...document.querySelectorAll('.hang')];
+function nudge(b){b.classList.remove('swing');void b.offsetWidth;b.classList.add('swing')}
+function pick(i){const R=document.querySelector('.rail'),L=hangs[i].parentNode;R.scrollTo({left:L.offsetLeft+L.offsetWidth/2-R.clientWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});hangs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));nudge(hangs[i]);$('rn').textContent=RAIL[i].name;$('rp').textContent=money(RAIL[i].price);$('ra').href=RAIL[i].url;$('ra').setAttribute('aria-label','See '+RAIL[i].name)}
+pick(3);
+
+/* bowl: each part is a wedge, its share of the circle is in the data */
+const all=PARTS.reduce((a,p)=>a+p.share,0); let at=-Math.PI/2;
+const pt=(r,a)=>`${200+r*Math.cos(a)} ${200+r*Math.sin(a)}`;
+PARTS.forEach((p,i)=>{const a0=at,a1=at+=p.share/all*Math.PI*2;
+  let dots='';for(let k=0;k<26;k++){const a=a0+.12+(a1-a0-.24)*((k*.755)%1),r=45+118*Math.sqrt((k*.57)%1);dots+=`<ellipse cx="${200+r*Math.cos(a)}" cy="${200+r*Math.sin(a)}" rx="9" ry="5" transform="rotate(${k*47} ${200+r*Math.cos(a)} ${200+r*Math.sin(a)})"/>`}
+  $('segs').insertAdjacentHTML('beforeend',`<g class="seg" id="seg${i}"><path d="M200 200L${pt(174,a0)}A174 174 0 ${a1-a0>Math.PI?1:0} 1 ${pt(174,a1)}Z" stroke="#f7f3ea" stroke-width="7" stroke-linejoin="round"/><g fill="#0000001c">${dots}</g></g>`);
+  $('opts').insertAdjacentHTML('beforeend',`<fieldset><legend>${p.name}</legend>${p.pick.map((o,k)=>`<label class="opt"><input type="radio" name="p${i}" value="${k}"><span><i style="background:${o[2]}"></i>${o[0]}${o[1]?` <small class="price">+${money(o[1])}</small>`:''}</span></label>`).join('')}</fieldset>`)});
+const got=()=>PARTS.map((p,i)=>{const r=document.querySelector(`[name=p${i}]:checked`);return r?p.pick[r.value]:null});
+function show(e){const g=got();g.forEach((o,i)=>{const s=$('seg'+i);if(!o)return;if(e&&e.target.name==='p'+i){s.classList.remove('on');void s.getBoundingClientRect()}s.firstChild.setAttribute('fill',o[2]);s.classList.add('on')});
+  $('tot').textContent=money(g.reduce((a,o)=>a+(o?o[1]:0),BASE));$('bt').textContent='Bowl with '+(g.filter(Boolean).map(o=>o[0]).join(', ')||'nothing in it yet');$('st').textContent=''}
+$('form').onchange=show;
+$('form').onsubmit=e=>{e.preventDefault();const i=got().findIndex(o=>!o);if(i>=0){$('st').textContent=`Choose one: ${PARTS[i].name}`;return document.querySelector(`[name=p${i}]`).focus()}$('st').textContent='Your bowl is in the basket: '+got().map(o=>o[0]).join(', ')};
+document.querySelector('[name=p0]').checked=true;show();
+</script>
+</body>
+</html>

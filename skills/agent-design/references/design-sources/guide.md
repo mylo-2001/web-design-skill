@@ -56,6 +56,20 @@ These are *sources*, not a design system. The rule for all of them:
 - **Need to give an agent design context →** **getdesign.md** for a `DESIGN.md` to adapt — adapt it, because a
   design system lifted from another brand is that brand's, not the project's.
 
+## Galleries: for looking, not for copying
+
+Looked through on 2026-12-17. They show what is possible; they do not give anything to paste.
+
+| Source | What it shows | Limits found on the site |
+|---|---|---|
+| **motionsites.ai** | hundreds of animated web page designs with previews | many prompts are paid; its terms forbid republishing prompts or source and bulk automated access |
+| **prompt-motion.com** | motion graphics made with prompts | its robots file allows search and reference, not AI training; each prompt belongs to its author |
+| **eyecannndy.com** | film and music video techniques by name | the clips belong to their makers: never use the footage |
+| **reactbits.dev** | 237 animated React components | MIT + Commons Clause, see `react-bits` |
+
+Our own versions, in our own words and code: `product-stages`, `film-techniques`, `code-motion`,
+`references/design-terms/effects-catalogue-xvi.md`, `references/design-terms/scene-library.md`.
+
 ## References — read when ...
 
 - `references/design-sources/verification.md` — **read when** adding a source, re-checking one before it enters a project, or when a source behaves oddly (empty results, a login wall, a redirect). Holds the check command, what was checked for each entry, and the rule for retiring a dead source.

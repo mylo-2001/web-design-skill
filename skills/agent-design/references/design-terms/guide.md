@@ -686,6 +686,12 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xv.md` when** building a button hover (liquid arrow, fast forward, arrow shift, bouncy, side swap, pixel dissolve, rollover, viewfinder, dock, liquid glass, arrow reveal: **ready tested code** in `references/design-terms/demos/button-hovers.html`), a stepped or awning edge, crossed ribbons, a first screen with two doors, a menu that changes over dark sections, a product window that shows its own work, a hero in chapters or a hand-drawn link line (ready code in `references/design-terms/demos/effects-xv.html`).
 
+## Effects catalogue XVI (#700–#731) and scene library (SL001–SL300)
+
+**Load `references/design-terms/effects-catalogue-xvi.md` when** building a picture that rebuilds from tiles, a house through the day, a footer behind cupboard doors, a walk through an opening, a kaleidoscope, a miniature look, a focus change, a counter with real steps, a word that grows a garden, a frame that opens (**ready tested code** in `references/design-terms/demos/effects-xvi.html`), a camera move on a page (locked on, turntable, whip, trail, dolly zoom) or a scene such as a live queue, a standing map or data on a real photo.
+
+**Load `references/design-terms/scene-library.md` when** looking for the idea of a first screen, section, footer, loader, 404 or dashboard: 300 scenes by trade (fashion, food, drinks, homes, travel, cars, technology, health, children and more), each with a key to how it is built.
+
 **Load `references/design-terms/palettes.md` when** choosing or reviewing a colour palette: 220 palettes (bg/text/accent, 60·30·10, and one per sector, P-C01–P-C20) with measured contrast, named trios, construction-fit picks, token roles, states and dark mode; ✗ marks a pair that fails contrast.
 
 **Load `references/design-terms/typography-library.md` when** choosing fonts or a pairing: 29 fonts and 20 pairings with Greek support checked (Lato, Space Grotesk, Sora, Outfit, Rubik and IBM Plex Mono have no Greek), picks by site type, size scale (mobile to desktop) and bilingual rules.

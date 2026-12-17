@@ -39,7 +39,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 ## 3 Craft library and UX rules
 
-- `design-terms` - named rules with values, 220 palettes, fonts with Greek support, footers, navigation, loading states, effects catalogues. **Module:** `references/design-terms/guide.md`
+- `design-terms` - named rules with values, 220 palettes, fonts with Greek support, footers, navigation, loading states, effects catalogues, 300 scenes by trade. **Module:** `references/design-terms/guide.md`
 - `ux-laws` - 35 laws and concepts: Fitts, Hick, Miller, Doherty, Postel, Jakob, Gestalt grouping, memory, attention, choice, with target sizes. **Module:** `references/ux-laws/guide.md`
 - `ui-ux-pro-max` - searchable styles, palettes, font pairs, chart types, UX rules. Separate install: `nextlevelbuilder/ui-ux-pro-max-skill`
 - `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. **Bundled:** `companions/make-interfaces-feel-better/SKILL.md`
@@ -49,6 +49,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 ## 4 Hero, scroll and backgrounds
 
 - `hero-and-scroll-scenes` - hero anatomy, 100 heroes by job, pinned scenes. **Module:** `references/hero-and-scroll-scenes/guide.md`
+- `product-stages` - shop first screens where choosing the product is the animation: outfit ring, colour flood, clothes rail, build your own, and 14 more; tested code that takes any shop's products. **Module:** `references/product-stages/guide.md`
 - `scroll-effects` - ten scroll recipes, CSS first. **Module:** `references/scroll-effects/guide.md`
 - `scrolltide-ai-studio` - pages built around one scroll moment: pinned film, layered parallax, drawn path, sideways reel; checkpoint screenshots. **Bundled:** `companions/scrolltide-ai-studio/SKILL.md`
 - `lenis` - smooth scroll setup and debugging. **Bundled:** `companions/lenis/SKILL.md`
@@ -144,6 +145,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 ## 11 Motion graphics and video
 
+- `code-motion` - films drawn by one `seek(t)` function: exact springs, beat grid, seamless loops, 120 scene ideas, export; tested loop. **Module:** `references/code-motion/guide.md`
+- `film-techniques` - every usual film technique (camera, lens, time, cuts, light, type, hand-made looks) with its web version; the useful ones for pages are marked. **Module:** `references/film-techniques/guide.md`
 - `motion-brief-writer` - rough idea to exact build brief. **Bundled:** `companions/motion-brief-writer/SKILL.md`
 - `motion-prompt-writer` - an 8-part prompt for one looping graphic. **Bundled:** `companions/motion-prompt-writer/SKILL.md`
 - `reference-to-motion` - references to a scene-by-scene prompt. **Bundled:** `companions/reference-to-motion/SKILL.md`

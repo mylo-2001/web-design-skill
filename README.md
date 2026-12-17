@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 18 original parts and 138
+direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 138
 open-source design skills in one tree.
 
 <p>
@@ -65,7 +65,36 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: buttons, first screens and sections
+## New: shop scenes for your own products
+
+Change one block of data (names, prices, photos) and the scene sells your products. The drawings are only placeholders.
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/shop-ring-poster.png"><img src="media/shop-ring.webp" width="100%" alt="People in different outfits turn on a ring. The front one has numbered pins and a panel sells each piece"></picture><br><b>Outfit ring</b> <a href="skills/agent-design/references/product-stages/demos/outfit-ring.html">code</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/shop-flood-poster.png"><img src="media/shop-flood.webp" width="100%" alt="A bottle before a huge word. Each flavour floods the screen with its own colour"></picture><br><b>Colour flood</b> <a href="skills/agent-design/references/product-stages/demos/colour-flood.html">code</a></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/shop-builder-poster.png"><img src="media/shop-builder.webp" width="100%" alt="Every choice fills its own part of a bowl and the price follows"></picture><br><b>Build your own</b> <a href="skills/agent-design/references/product-stages/demos/rail-and-builder.html">code</a></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/shop-rail-poster.png"><img src="media/shop-rail.webp" width="100%" alt="Clothes hang sideways on a rail. The chosen one turns to the front and swings"></picture><br><b>Clothes rail</b> <a href="skills/agent-design/references/product-stages/demos/rail-and-builder.html">code</a></td>
+</tr>
+</table>
+
+### More new movements
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tiles-poster.png"><img src="media/tiles.webp" width="100%" alt="A picture is replaced by small squares that grow from the pressed point"></picture><br><b>Picture from tiles</b> <a href="skills/agent-design/references/design-terms/demos/effects-xvi.html">code</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/house-poster.png"><img src="media/house.webp" width="100%" alt="The sun goes down behind a house and its windows light up one by one"></picture><br><b>House through the day</b> <a href="skills/agent-design/references/design-terms/demos/effects-xvi.html">code</a></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/loop-poster.png"><img src="media/loop.webp" width="100%" alt="One shape is a button, a progress bar, a card and a message in an endless loop"></picture><br><b>Loop made with code</b> <a href="skills/agent-design/references/code-motion/demos/loop.html">code</a></td>
+</tr>
+</table>
+
+Also new: [300 scene ideas by trade](skills/agent-design/references/design-terms/scene-library.md),
+[film techniques for the web](skills/agent-design/references/film-techniques/guide.md) and
+[120 ideas for films made with code](skills/agent-design/references/code-motion/scenes.md).
+
+## Buttons, first screens and sections
 
 ### Eleven button hovers
 
@@ -190,8 +219,9 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
-| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles |
+| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |
 | `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |
+| `product-stages` | E-shop first screens for any shop's products: four ready, 14 more described |
 | `scroll-effects` | Ten scroll effects, CSS first |
 | `web-backgrounds` | 21 backgrounds and the cheapest way to build each |
 | `vanta` | 14 ready animated WebGL backgrounds |
@@ -200,6 +230,8 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `ui-animation-principles` | Animation principles applied to UI |
 | `animation-styles` | Ten drawn looks, from claymation to pixel art |
 | `signature-web-experiences` | Ten showpiece concepts with effort, risk and a cheaper substitute |
+| `film-techniques` | Camera, focus, time, cuts and looks of film, and what each becomes on a page |
+| `code-motion` | Short films and loops drawn by code, with 120 scene ideas |
 | `ux-laws` | 35 UX laws and concepts with sources, rules and an audit checklist |
 | `animated-icons` | Choosing animated icons, with licence checks |
 | `react-bits` | Catalogue of ready animated React components |

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Colour flood: one product, one colour, one word</title>
+<!-- Own code, MIT. Change only the DATA block in the script to sell your own products. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.hero{position:relative;height:100svh;min-height:560px;overflow:clip;touch-action:pan-y;user-select:none;color:var(--ink);transition:color .4s}
+.slide{position:absolute;inset:0;background:var(--bg);overflow:clip;visibility:hidden;will-change:clip-path}
+.slide.on{visibility:visible}
+.layer{position:absolute;inset:0;will-change:transform}
+.word{display:grid;place-items:center;font-weight:900;letter-spacing:-.05em;line-height:.8;white-space:nowrap;text-transform:uppercase;color:var(--wordc);padding-bottom:6vh}
+.word span{display:block}
+.pack{display:grid;place-items:center}
+.pack svg,.pack img{height:min(62vh,78vw);width:auto;filter:drop-shadow(0 34px 34px #0000003d)}
+.bob{animation:bob 6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(3deg)}}
+.bit{position:absolute;width:var(--s);aspect-ratio:1;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r))}
+.bit svg,.bit img{width:100%;height:100%;display:block;animation:bob var(--d) ease-in-out infinite alternate}
+.near .bit{filter:blur(9px)}
+.ui{position:absolute;inset:0;z-index:20;padding:26px clamp(20px,4vw,56px) calc(26px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr auto;pointer-events:none}
+.ui button{pointer-events:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.bar strong{font-size:1.1rem}
+.tabs{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{padding:0 14px;height:44px;font-weight:600;white-space:nowrap}
+.tabs i{position:absolute;bottom:4px;left:0;height:3px;width:1px;background:currentColor;transform-origin:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.low{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+h1{margin:0 0 6px;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.02em}
+.low p{margin:0;max-width:34ch;line-height:1.5}
+.buy{margin-top:16px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink)!important;color:var(--bg)!important;font-weight:700;transition:transform .16s}
+.buy:active{transform:scale(.97)}
+.nav{display:flex;gap:8px}
+.nav button{width:50px;height:50px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center}
+.nav svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ok{min-height:1.5em;margin-top:8px!important;font-size:.92rem}
+@media (max-width:700px){
+  .bar{display:block}.tabs{margin:6px -8px 0}.pack{padding-bottom:20vh}.word{padding-bottom:26vh}
+  .pack svg,.pack img{height:min(46vh,92vw)}.low{flex-direction:column-reverse;align-items:stretch;gap:8px}.nav{justify-content:flex-end}  .near .bit:first-child{display:none}.nav button{width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){.bob,.bit svg,.bit img{animation:none}.tabs i,.hero{transition:none}}
+.paused .bob,.paused .bit svg,.paused .bit img{animation-play-state:paused}
+</style>
+</head>
+<body>
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Flavours">
+  <div id="slides" aria-hidden="true"></div>
+  <div class="ui">
+    <div class="bar"><strong id="brand"></strong><div class="tabs" id="tabs"><i id="line"></i></div></div>
+    <span></span>
+    <div class="low">
+      <div><h1 id="name"></h1><p id="text"></p><button class="buy" id="buy"></button><p class="ok" role="status" id="ok"></p></div>
+      <div class="nav">
+        <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pp" d="M9 6v12M15 6v12"/></svg></button>
+        <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+/* ============ DATA: the only part a shop changes (demo data, invented) ============ */
+const SHOP = { brand:'Demo juice', locale:'en-IE', currency:'EUR', holdMs:5500 };
+const ITEMS = [   // img: a cut-out pack photo (PNG/WebP/AVIF). bits: up to 7 cut-out photos. Both replace the drawings.
+  {word:'Orange', name:'Orange and carrot', text:'Cold pressed, no added sugar. 330 ml.', price:3.9, bg:'#f58220', fill:'#ffb13d', bit:'slice', tint:'#ffd27a'},
+  {word:'Berry',  name:'Blueberry and beet', text:'Deep, slightly sharp, best very cold. 330 ml.', price:4.2, bg:'#5b2a86', fill:'#8d3fc0', bit:'ball', tint:'#b487e8'},
+  {word:'Green',  name:'Apple, kiwi, mint', text:'Fresh and light, with a little lime. 330 ml.', price:3.9, bg:'#2f8f4e', fill:'#8fd14f', bit:'leaf', tint:'#b9ec8a'},
+  {word:'Melon',  name:'Watermelon and basil', text:'Summer in a bottle, all year. 330 ml.', price:4.1, bg:'#ef4866', fill:'#ff8799', bit:'wedge', tint:'#ffc2cb'},
+];
+/* =================================================================================== */
+
+const $=id=>document.getElementById(id), mod=(a,n)=>((a%n)+n)%n, calm=matchMedia('(prefers-reduced-motion:reduce)');
+const money=v=>new Intl.NumberFormat(SHOP.locale,{style:'currency',currency:SHOP.currency}).format(v);
+/* text colour is measured, not guessed */
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05)};
+const ink=bg=>ratio(bg,'#ffffff')>=4.5?'#ffffff':'#1a1210';
+
+const BIT={
+  slice:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff3d6"/><circle cx="50" cy="50" r="41" fill="${c}"/>${[0,45,90,135].map(a=>`<path d="M50 10v80" stroke="#fff3d6" stroke-width="4" transform="rotate(${a} 50 50)"/>`).join('')}</svg>`,
+  ball:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${c}"/><path d="M50 22l7 14 15-3-8 13 12 10-16 2 0 16-10-12-12 11 0-17-15-3 13-9-7-14 15 5z" fill="#0003"/><ellipse cx="33" cy="30" rx="12" ry="7" fill="#fff6" transform="rotate(-35 33 30)"/></svg>`,
+  leaf:c=>`<svg viewBox="0 0 100 100"><path d="M10 88C2 40 38 8 92 10 94 62 62 98 10 88z" fill="${c}"/><path d="M10 88C32 62 54 40 80 22M38 62l2-24M38 62l24 0M54 46l1-18M54 46l20-1" stroke="#0003" stroke-width="3" fill="none"/></svg>`,
+  wedge:c=>`<svg viewBox="0 0 100 100"><path d="M4 30h92A46 46 0 0 1 4 30z" fill="#2e7d4a"/><path d="M12 30h76a38 38 0 0 1-76 0z" fill="${c}"/><path d="M34 42v7M50 46v8M66 42v7M42 58v6M58 58v6" stroke="#3a1a1e" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const bottle=o=>`<svg viewBox="0 0 160 380" role="img"><rect x="52" y="4" width="56" height="42" rx="7" fill="#fff"/><path d="M52 18h56M52 30h56" stroke="#0002" stroke-width="3"/>
+ <path d="M56 46h48v22q0 18 22 38 16 15 16 42v196q0 30-30 30H48q-30 0-30-30V148q0-27 16-42 22-20 22-38z" fill="${o.fill}"/>
+ <path d="M30 150q0-22 12-34l0 230q-12-4-12-18z" fill="#fff5"/><rect x="18" y="186" width="124" height="104" fill="#fff"/>
+ <text x="80" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="26" fill="${ratio('#ffffff',o.bg)>=3?o.bg:'#1a1210'}">${o.word}</text><text x="80" y="260" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#333">330 ml</text></svg>`;
+
+/* where the loose pieces sit: x %, y %, size vmin, turn. The last two are near the camera, big and blurred */
+const SPOT=[[17,30,15,-20],[80,25,13,24],[71,68,16,12],[27,74,12,50],[60,14,8,80],[44,106,34,-30],[97,60,34,36]];
+const FACTOR={word:.38,pack:.14,bits:.55,near:.8};
+const slides=ITEMS.map(o=>{
+  const el=document.createElement('div'); el.className='slide'; const tx=ink(o.bg);
+  el.style.setProperty('--bg',o.bg); el.style.setProperty('--wordc',tx==='#ffffff'?'#ffffff':'#fff8ec');
+  const bit=(i)=>{const [x,y,s,r]=SPOT[i]; return `<div class="bit" style="--x:${x}%;--y:${y}%;--s:${s}vmin;--r:${r}deg;--d:${5+i*.7}s">${o.bits?.[i]?`<img src="${o.bits[i]}" alt="">`:BIT[o.bit](o.tint)}</div>`};
+  el.innerHTML=`<div class="layer word" data-l="word"><span>${o.word}</span></div><div class="layer" data-l="bits">${[0,1,2,3,4].map(bit).join('')}</div>
+   <div class="layer pack" data-l="pack"><div class="bob">${o.img?`<img src="${o.img}" alt="">`:bottle(o)}</div></div><div class="layer near" data-l="near">${[5,6].map(bit).join('')}</div>`;
+  $('slides').append(el); return el;
+});
+function fit(){ slides.forEach(s=>{const t=s.querySelector('.word span'); t.style.fontSize='200px'; t.style.fontSize=Math.min(200*innerWidth*.94/t.offsetWidth,innerHeight*.62)+'px'}) }
+
+let cur=0, busy=false, queued=0, auto=!calm.matches, seen=true, timer=0;
+const cover=t=>t<.5?8*t**4:1-(-2*t+2)**4/2;
+function layers(el,f){ el.querySelectorAll('[data-l]').forEach(l=>l.style.transform=f?`translate3d(${f*FACTOR[l.dataset.l]}px,0,0)`:'') }
+function text(i){
+  const o=ITEMS[i], h=$('hero'); h.style.setProperty('--ink',ink(o.bg)); h.style.setProperty('--bg',o.bg);
+  $('name').textContent=o.name; $('text').textContent=o.text; $('buy').textContent=`Add to basket, ${money(o.price)}`; $('ok').textContent='';
+  tabs.forEach((b,k)=>b.setAttribute('aria-current',k===i)); const b=tabs[i]; $('line').style.transform=`translateX(${b.offsetLeft+14}px) scaleX(${b.offsetWidth-28})`;
+  const t=$('tabs'); t.scrollTo({left:b.offsetLeft-t.clientWidth/2+b.offsetWidth/2,behavior:calm.matches?'auto':'smooth'});
+}
+function go(step,user){
+  if(user){auto=false;icon()} if(!step) return; if(busy){queued=step;return}
+  const from=cur,to=mod(cur+step,ITEMS.length),dir=Math.sign(step),A=slides[from],B=slides[to],W=innerWidth; if(to===from) return;
+  cur=to; if(user) $('live').textContent=`${ITEMS[to].name}, ${money(ITEMS[to].price)}`;
+  const done=()=>{A.classList.remove('on');A.style.transform=B.style.clipPath='';B.style.zIndex='';layers(B,0);busy=false;arm();if(queued){const q=queued;queued=0;go(q,false)}};
+  B.classList.add('on'); B.style.zIndex=2;
+  if(calm.matches){text(to);return done()}
+  busy=true; let t0=0, told=false;
+  requestAnimationFrame(function f(t){
+    t0=t0||t; const p=Math.min(1,(t-t0)/900), e=cover(p);
+    B.style.clipPath=dir>0?`inset(0 0 0 ${(1-e)*100}%)`:`inset(0 ${(1-e)*100}% 0 0)`;
+    A.style.transform=`translate3d(${-dir*e*W*.14}px,0,0)`; layers(B,dir*(1-e)*W);
+    if(!told&&e>.45){told=true;text(to)}              // text colour changes when the new colour is behind it
+    p<1?requestAnimationFrame(f):done();
+  });
+}
+function arm(){ clearTimeout(timer); if(auto&&seen) timer=setTimeout(()=>go(1,false),SHOP.holdMs) }
+function icon(){ $('pp').setAttribute('d',auto?'M9 6v12M15 6v12':'M8 5l11 7-11 7z'); $('play').setAttribute('aria-label',auto?'Pause':'Play') }
+const tabs=ITEMS.map((o,i)=>{const b=document.createElement('button'); b.textContent=o.word; b.onclick=()=>go(i-cur,true); $('tabs').append(b); return b});
+$('prev').onclick=()=>go(-1,true); $('next').onclick=()=>go(1,true);
+$('play').onclick=()=>{auto=!auto;icon();arm()};
+$('buy').onclick=()=>{auto=false;icon();clearTimeout(timer);$('ok').textContent=`${ITEMS[cur].name} is in your basket`};   // real shop: call the cart API here
+const hero=$('hero'); let sx=null;
+hero.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1,true);if(e.key==='ArrowLeft')go(-1,true)});
+hero.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX});
+addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(e.clientX<sx?1:-1,true);sx=null}); addEventListener('pointercancel',()=>sx=null);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;hero.classList.toggle('paused',!seen);arm()}).observe(hero);
+document.addEventListener('visibilitychange',()=>{seen=!document.hidden;arm()});
+addEventListener('resize',()=>{fit();text(cur)});
+$('brand').textContent=SHOP.brand; slides[0].classList.add('on'); fit(); icon(); text(0); arm(); document.fonts?.ready.then(fit);
+</script>
+</body>
+</html>
