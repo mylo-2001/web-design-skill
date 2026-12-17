@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 138
+direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 146
 open-source design skills in one tree.
 
 <p>
@@ -264,7 +264,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-138 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+146 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 

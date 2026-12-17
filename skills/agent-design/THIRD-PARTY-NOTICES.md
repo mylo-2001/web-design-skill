@@ -2,7 +2,7 @@
 
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
 each folder. Copies were taken on 2026-12-15; `frontend-design` and the rows below that name one of
-the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16. Apart from the files listed as left out and
+the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17. Apart from the files listed as left out and
 the ones below, they are unmodified.
 
 Modified by mylo-2001 to close security problems; each file carries a note:
@@ -27,6 +27,13 @@ Modified by mylo-2001 for use in this set:
 | `animated-chart` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `anti-ui-slop` | UIZZE <business@uizze.com> (copy from a local install) | Apache-2.0 | none |
 | `antialgorithm` | [mankidev/antialgorithm (commit 8e00a8e)](https://github.com/mankidev/antialgorithm) | MIT | .claude-plugin/, CONTRIBUTING.md, README.md, docs/, images/ |
+| `antislop` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
+| `antislop-code` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
+| `antislop-copywriting` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
+| `antislop-human` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
+| `antislop-layoutmobile` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
+| `antislop-pixel` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
+| `antislop-ui` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
 | `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
 | `apple-launch-film` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `astryx` | [facebook/astryx](https://github.com/facebook/astryx) | MIT | none |
@@ -69,6 +76,7 @@ Modified by mylo-2001 for use in this set:
 | `gsap-scrolltrigger` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
 | `gsap-timeline` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
 | `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `hallmark` | [Nutlope/hallmark (commit 04977e1)](https://github.com/Nutlope/hallmark) | MIT | theme preview pictures (`references/themes/*.jpg`) |
 | `high-end-visual-design` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `hyperframes` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0, fonts OFL-1.1 | none |
 | `hyperframes-cli` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
@@ -164,6 +172,8 @@ Modified by mylo-2001 for use in this set:
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
 - `make-interfaces-feel-better` and the `motion-*` React skills were copied from a community collection.
+- `hallmark` lists photos hosted on Wikimedia Commons in `scripts/photos.json`; each photo keeps its own licence (CC0, public
+  domain, CC BY or CC BY-SA). No photo files are included here.
 - `unslop` is by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 If you are an author and want a copy changed or removed, open an issue.

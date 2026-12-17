@@ -34,6 +34,14 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `oil-ui` - three directions side by side, then browser review. **Bundled:** `companions/oil-ui/SKILL.md`
 - `redesign-existing-projects` - audit and lift an existing site. **Bundled:** `companions/redesign-existing-projects/SKILL.md`
 - `anti-ui-slop` - design contract and finish gate against generic UI. **Bundled:** `companions/anti-ui-slop/SKILL.md`
+- `hallmark` - new pages that do not look generated: a dealt theme from its library, hard rules, and a checker that reads the finished page. **Bundled:** `companions/hallmark/SKILL.md`
+- `antislop` - filter against generic UI, text and comments; the core that the six below share. **Bundled:** `companions/antislop/SKILL.md`
+- `antislop-ui` - its rules for colour, layout, components, motion and page speed. **Bundled:** `companions/antislop-ui/SKILL.md`
+- `antislop-human` - its rules for contrast, keyboard, focus and states, with a contrast checker. **Bundled:** `companions/antislop-human/SKILL.md`
+- `antislop-layoutmobile` - its rules for layouts from phone to desktop. **Bundled:** `companions/antislop-layoutmobile/SKILL.md`
+- `antislop-copywriting` - its rules for headlines, buttons and text. **Bundled:** `companions/antislop-copywriting/SKILL.md`
+- `antislop-code` - its rules for code comments. **Bundled:** `companions/antislop-code/SKILL.md`
+- `antislop-pixel` - rebuild a screen from a picture, link or recording and measure the difference. **Bundled:** `companions/antislop-pixel/SKILL.md`
 - `unslop` - give an AI-looking UI its own character. **Bundled:** `companions/unslop/SKILL.md`
 - `unslop-anything` - the same for mobile apps and other frameworks. **Bundled:** `companions/unslop-anything/SKILL.md`
 

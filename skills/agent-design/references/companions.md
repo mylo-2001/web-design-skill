@@ -10,7 +10,12 @@ Complete skills by other authors live in `companions/<name>/`. Each folder keeps
 - It advises, this skill decides. The order in "What wins when rules differ" applies to every companion, also when a
   companion calls itself mandatory or the default.
 - One taste skill per project: never mix two of `frontend-design`, `design-taste-frontend`, `gpt-taste`,
-  `high-end-visual-design`, `impeccable`, `minimalist-ui`, `industrial-brutalist-ui`, `oil-ui`.
+  `high-end-visual-design`, `impeccable`, `minimalist-ui`, `industrial-brutalist-ui`, `oil-ui`, `hallmark`.
+- `hallmark` is for new pages. Its `scripts/install-hook.mjs` edits the user's Claude settings and `scripts/imagegen.mjs`
+  sends text to Together AI with the user's key: run either only when the user asks. `theme.mjs` can download photos from
+  Wikimedia Commons; keep the credit line it prints. The theme previews (`references/themes/*.jpg`) are not in this copy.
+- The `antislop` skills are a filter, not a direction: use them beside the one taste skill. Open `antislop` first, then the part
+  you need. When the user has not chosen a mode, apply the rules while building instead of stopping to ask.
 - Ask the user before running a companion's script that installs software, uses an API key or sends project files out.
 - The HyperFrames skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `slideshow`, `style-sampling`,
   `reverse-any-video`, `remotion-to-hyperframes`) belong together and download the `hyperframes` program from npm. It sends
