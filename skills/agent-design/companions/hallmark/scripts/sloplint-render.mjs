@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { LAUNCH, assertLocal, guardPage, loadPuppeteer } from './page-guard.mjs';
 
 const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1440, 1920];
 const CHROMES = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'];
@@ -96,17 +97,10 @@ export async function renderCheck(htmlFiles, metaIn) {
   SHOT_DIR = meta.before ? 'before' : 'shots';
   const inventories = {};
   let puppeteer = null;
-  const { createRequire } = await import('node:module');
   const tryRoots = async (roots) => {
     for (const root of roots) {
-      for (const name of ['puppeteer-core', 'puppeteer']) {
-        try {
-          const req = createRequire(join(root, 'noop.js'));
-          const resolved = req.resolve(name);
-          puppeteer = (await import(pathToFileURL(resolved).href)).default;
-          if (puppeteer) return;
-        } catch {}
-      }
+      puppeteer = await loadPuppeteer(root, root === dirname(fileURLToPath(import.meta.url)));
+      if (puppeteer) return;
     }
   };
   // Changed by mylo-2001 (2026-12-17): packages are never loaded from the working directory, which may be an untrusted project.
@@ -134,10 +128,10 @@ export async function renderCheck(htmlFiles, metaIn) {
     return none;
   }
   const findings = [];
-  const browser = await puppeteer.launch({ executablePath: chrome, headless: true });
+  const browser = await puppeteer.launch({ ...LAUNCH, executablePath: chrome, headless: true });
   try {
     for (const file of htmlFiles) {
-      const page = await browser.newPage();
+      const page = await guardPage(await browser.newPage());
       try {
         const scriptErrors = [];
         page.on('pageerror', (e) => scriptErrors.push(String((e && e.message) || e).split('\n')[0]));
@@ -146,7 +140,7 @@ export async function renderCheck(htmlFiles, metaIn) {
         page.on('requestfailed', (r) => { if (['stylesheet', 'font'].includes(r.resourceType())) lost.add(lostName(r.url())); });
         page.on('response', (r) => { try { if (r.status() >= 400 && ['stylesheet', 'font'].includes(r.request().resourceType())) lost.add(lostName(r.url())); } catch {} });
         await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]).catch(() => {});
-        const nav = await page.goto(isUrl(file) ? file : pathToFileURL(file).href, { waitUntil: isUrl(file) ? 'networkidle0' : 'load', timeout: 30000 }).then((r) => ({ r }), (e) => ({ e }));
+        const nav = await page.goto(isUrl(file) ? file : pathToFileURL(assertLocal(resolve(file))).href, { waitUntil: isUrl(file) ? 'networkidle0' : 'load', timeout: 30000 }).then((r) => ({ r }), (e) => ({ e }));
         if (nav.e && !/timeout/i.test(nav.e.message)) throw nav.e;
         if (nav.r && isUrl(file) && !nav.r.ok() && nav.r.status() !== 304) throw new Error(`HTTP ${nav.r.status()} from ${file}`);
         await page.evaluate(async () => {

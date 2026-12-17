@@ -17,7 +17,7 @@
 import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createRequire } from 'node:module';
+import { LAUNCH, assertLocal, guardPage, loadPuppeteer } from './page-guard.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -43,14 +43,8 @@ let puppeteer = null;
 // For a project-local puppeteer set HALLMARK_PUPPETEER to that folder.
 const roots = [process.env.HALLMARK_PUPPETEER, HERE].filter(Boolean);
 const globalRoot = async () => { try { const { execSync } = await import('node:child_process'); return dirname(execSync('npm root -g', { cwd: dirname(process.execPath), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()); } catch { return null; } };
-for (const root of roots) {
-  for (const n of ['puppeteer-core', 'puppeteer']) {
-    try { puppeteer = (await import(pathToFileURL(createRequire(join(root, 'noop.js')).resolve(n)).href)).default; } catch {}
-    if (puppeteer) break;
-  }
-  if (puppeteer) break;
-}
-if (!puppeteer) { const g = await globalRoot(); for (const n of ['puppeteer-core', 'puppeteer']) { if (puppeteer || !g) break; try { puppeteer = (await import(pathToFileURL(createRequire(join(g, 'noop.js')).resolve(n)).href)).default; } catch {} } }
+for (const root of roots) if (!puppeteer) puppeteer = await loadPuppeteer(root, root === HERE);
+if (!puppeteer) { const g = await globalRoot(); if (g) puppeteer = await loadPuppeteer(g); }
 if (!puppeteer) { console.error('capture.mjs needs puppeteer-core or puppeteer (local, global or HALLMARK_PUPPETEER). Without it, take the screenshots with the harness or the OS (imagery.md § 4).'); process.exit(1); }
 const CHROMES = [process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'];
 const findChrome = () => { const c = CHROMES.find((x) => x && existsSync(x)); if (c) return c; try { const b = typeof puppeteer.executablePath === 'function' ? puppeteer.executablePath() : null; if (typeof b === 'string' && existsSync(b)) return b; } catch {} return null; };
@@ -80,20 +74,20 @@ if (!chrome) { console.error('no Chrome or Chromium found; set CHROME_PATH'); pr
 
 const isUrl = /^https?:\/\//i.test(target);
 const urlFor = (route) => {
-  if (!isUrl) return pathToFileURL(resolve(target)).href;
+  if (!isUrl) return pathToFileURL(assertLocal(resolve(target))).href;
   const u = new URL(target);
   if (route === '/') return u.href;
   const r = new URL(route, u.origin);
   return r.origin === u.origin ? r.href : null;
 };
 mkdirSync(out, { recursive: true });
-const browser = await puppeteer.launch({ executablePath: chrome, headless: true });
+const browser = await puppeteer.launch({ ...LAUNCH, executablePath: chrome, headless: true });
 const made = [];
 try {
   for (const route of isUrl ? routes : ['/']) {
     for (const size of sizes) {
       const [w, h, mobile] = SIZES[size] || SIZES.desktop;
-      const p = await browser.newPage();
+      const p = await guardPage(await browser.newPage());
       if (has('dark')) await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
       await p.setViewport({ width: w, height: h, deviceScaleFactor: scale, isMobile: mobile, hasTouch: mobile });
       const to = urlFor(route);

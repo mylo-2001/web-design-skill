@@ -37,6 +37,10 @@ How: `p{max-width:65ch}`.
 Rule: no single-word last lines in headings, cards, buttons, captions; no lone lines across print pages.
 How: `h1,h2,h3{text-wrap:balance}` · `p{text-wrap:pretty}` · print: `p{orphans:3;widows:3}` · in a fixed string join the last two words with `&nbsp;`.
 
+**Type scale (#736)** — choose one base size and get every other size from it, so the levels are clearly apart.
+Rule: base 16 px, ×1.5 going up (24, 36), small steps down (13, 11). Never neighbours such as 20, 18, 16, 15, 14. Five sizes, one job each. Dashboards use ×1.2–1.25.
+How: `--text-xs:.6875rem; --text-sm:.8125rem; --text-base:1rem; --text-lg:1.5rem; --text-xl:2.25rem`. Full rule and demo: `references/design-terms/typography-library.md`.
+
 **7. Optical centre** — the point that *looks* centred, which is slightly above (and for asymmetric shapes, offset from) the mathematical centre.
 Rule: vertically centred content in heroes/cards/modals sits ~2–5% above true centre; play/arrow icons are nudged toward their heavy side; icons next to text are aligned to the cap height, not the box.
 How: `padding-bottom` a little larger than `padding-top`; play icon `translateX(1–2px)`; `align-items:center` then `transform:translateY(-0.05em)` on icons if they look low.

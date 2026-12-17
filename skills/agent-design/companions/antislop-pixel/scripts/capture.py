@@ -24,6 +24,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+import safe_browser  # added by mylo-2001 (2026-12-17): sandbox, and no access to network shares
+
 ALLOWED_ACTIONS = {"click", "hover", "focus"}
 STATE_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
@@ -168,12 +170,15 @@ def main():
     a = ap.parse_args()
 
     dsf = a.dsf if a.dsf is not None else detect_machine_dsf()
+    if safe_browser.is_network_path(a.url):
+        raise SystemExit("capture: the page is on a network share. Copy it to a local disk and run again.")
     outdir = pathlib.Path(a.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=not a.headed)
+        browser = safe_browser.launch(p, headless=not a.headed)
         page = browser.new_page(viewport={"width": a.width, "height": a.height}, device_scale_factor=dsf)
+        safe_browser.guard(page.context)
         captured_css = {}
 
         def on_response(resp):

@@ -7,13 +7,20 @@ Exit 0 when every required tool is present. Exit 1 when something is missing; ea
 missing line names the command so the user can approve running it.
 """
 import importlib.util
+import os
 import pathlib
 import shutil
 import sys
 
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
+
 
 def module(name):
-    return importlib.util.find_spec(name) is not None
+    try:
+        return importlib.util.find_spec(name) is not None
+    except ModuleNotFoundError:  # the parent package is missing
+        return False
 
 
 def chromium():

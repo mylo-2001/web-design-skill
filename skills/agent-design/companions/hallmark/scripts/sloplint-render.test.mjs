@@ -9,6 +9,8 @@ import test from 'node:test';
 const dir = mkdtempSync(join(tmpdir(), 'hallmark-render-'));
 const source = readFileSync(new URL('./sloplint-render.mjs', import.meta.url), 'utf8');
 const modulePath = join(dir, 'render.mjs');
+// Changed by mylo-2001 (2026-12-17): the module also needs page-guard.mjs beside it.
+writeFileSync(join(dir, 'page-guard.mjs'), readFileSync(new URL('./page-guard.mjs', import.meta.url), 'utf8'));
 writeFileSync(modulePath, source + '\nexport { pixelBehind, pixelsAroundRing };\n');
 const { pixelBehind, pixelsAroundRing } = await import(pathToFileURL(modulePath));
 rmSync(dir, { recursive: true, force: true });

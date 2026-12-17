@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* sloplint: Hallmark's mechanical gate checker. Zero dependencies, Node 18+. Gate ids and tiers: references/gates.md. */
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync, realpathSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join, extname, dirname, basename, resolve, relative, isAbsolute } from 'node:path';
+import { readFileSync, readdirSync, statSync, lstatSync, readlinkSync, realpathSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, extname, dirname, basename, resolve, relative, isAbsolute, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const GENRES = ['editorial', 'modern-minimal', 'atmospheric', 'playful'];
@@ -41,11 +41,43 @@ if (opts.before && opts.kept) { console.error('--before records and --kept compa
 
 const DOC_EXT = new Set(['.html', '.jsx', '.tsx', '.vue', '.svelte', '.astro']);
 const BUILD_DIRS = new Set(['dist', 'build', 'coverage']);
+// Added by mylo-2001 (2026-12-17): follow links one step at a time, without opening them, and refuse a link that leaves
+// the root or points to a network path. Returns the real path, or null. With anywhere, a link may lead to another local
+// folder (shared styles of a monorepo), never to a network path.
+const inside = (root, p) => { const r = relative(root, p); return r === '' || (!/^\.\.(?:[\\/]|$)/.test(r) && !isAbsolute(r)); };
+function followInside(root, p, anywhere = false) {
+  if (!inside(root, p)) return null;
+  let realRoot = root;
+  try { realRoot = realpathSync(root); } catch {}
+  const split = (from, to) => relative(from, to).split(/[\\/]/).filter(Boolean);
+  let parts = split(root, p);
+  let cur = realRoot;
+  let hops = 0;
+  while (parts.length) {
+    const next = join(cur, parts.shift());
+    let st;
+    try { st = lstatSync(next); } catch { return join(next, ...parts); }
+    if (!st.isSymbolicLink()) { cur = next; continue; }
+    if (++hops > 32) return null;
+    let to;
+    try { to = readlinkSync(next); } catch { return null; }
+    to = to.replace(/^[\\/]{2}\?[\\/](?=[a-z]:)|^[\\/]\?\?[\\/](?=[a-z]:)/i, '');
+    if (/^[\\/]{2}|^[\\/]\?\?/.test(to)) return null;
+    const target = resolve(dirname(next), to);
+    const base = [realRoot, root].find((r) => inside(r, target));
+    if (!base && !anywhere) return null;
+    parts = [...split(base || parse(target).root, target), ...parts];
+    cur = base ? realRoot : parse(target).root;
+  }
+  return cur;
+}
 function collectFiles(paths) {
   const files = [];
   const seen = new Set();
+  let start = '';
   const visit = (p, top) => {
     const abs = resolve(p);
+    if (!top && !followInside(start, abs, true)) { console.error(`sloplint: skipped a link to a network path or an endless link: ${p}`); return; }
     let st;
     let real;
     try { st = statSync(abs); real = realpathSync(abs); } catch { console.error(`sloplint: cannot read ${p}`); if (top) process.exit(2); return; }
@@ -62,7 +94,7 @@ function collectFiles(paths) {
       if (ext === '.css' || DOC_EXT.has(ext)) files.push(abs);
     }
   };
-  for (const p of paths) visit(p, true);
+  for (const p of paths) { start = resolve(p); visit(p, true); }
   return files;
 }
 
@@ -2334,7 +2366,7 @@ function check54Unheaded(ctx) {
       if (!labelledBy) continue;
       const body = innerOf(doc, i);
       if (!body || /<h[1-6][\s>]/i.test(body.inner)) continue;
-      const idRe = new RegExp(`<([a-z][\\w-]*)\\b[^>]*\\sid\\s*=\\s*["']${labelledBy.split(/\s+/)[0]}["'][^>]*>`, 'i');
+      const idRe = new RegExp(`<([a-z][\\w-]*)\\b[^>]*\\sid\\s*=\\s*["']${labelledBy.split(/\s+/)[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*>`, 'i');
       const m = idRe.exec(body.inner);
       if (!m || /^h[1-6]$/i.test(m[1])) continue;
       report(54, 'WARN', doc.file, doc.lineOf(body.endPos - body.inner.length + m.index),
@@ -3988,14 +4020,13 @@ for (const f of files) {
 
 // Changed by mylo-2001 (2026-12-17): the linted page is untrusted. A backslash counts as a slash, network paths are refused,
 // and a reference must stay inside the project (nearest package.json, else the working directory, else the page's folder).
-const inside = (root, p) => { const r = relative(root, p); return r === '' || (!/^\.\.(?:[\\/]|$)/.test(r) && !isAbsolute(r)); };
 function localFile(href, from) {
   const ref = String(href || '').replace(/[\t\n\r]/g, '').trim().replace(/\\/g, '/').split(/[?#]/)[0];
   if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(ref)) return null;
   const cwd = process.cwd();
   const root = projectRoot(from) || (inside(cwd, from) ? cwd : from);
   const p = resolve(from, ref);
-  return inside(root, p) ? p : null;
+  return followInside(root, p);
 }
 function importsOf(css, from) {
   const out = [];
@@ -4016,10 +4047,11 @@ function linksOf(doc, from) {
 }
 
 const projectRoots = new Map();
+const plainFile = (p) => { try { return lstatSync(p).isFile(); } catch { return false; } }; // a link is not followed
 function projectRoot(dir) {
   if (projectRoots.has(dir)) return projectRoots.get(dir);
   const up = dirname(dir);
-  const root = existsSync(join(dir, 'package.json')) ? dir : up === dir ? null : projectRoot(up);
+  const root = plainFile(join(dir, 'package.json')) ? dir : up === dir ? null : projectRoot(up);
   projectRoots.set(dir, root);
   return root;
 }
@@ -4259,7 +4291,7 @@ if (opts.kept) {
   if (!was) report('kept', 'FAIL', SNAP, 1, 'no before record here; --kept has nothing to compare against', 'Run sloplint with --before from this folder before the redesign starts');
   else {
     const now = takeInventory();
-    const outside = Object.keys(was.files || {}).filter((f) => !(f in now.files) && existsSync(resolve(f)));
+    const outside = Object.keys(was.files || {}).filter((f) => !(f in now.files) && !/^[\\/]{2}/.test(f) && existsSync(resolve(f)));
     if (was.files) was.wiring = unionWiring(Object.entries(was.files).filter(([f]) => !outside.includes(f)).map(([, w]) => w));
     const stamps = contexts.map(([, c]) => c.stampText).join('\n');
     for (const m of stamps.matchAll(/\/\*\s*Hallmark\s*·\s*(dropped|reworded)\s+([^·*]+?)\s*·\s*([^*]+?)\s*\*\//gi)) if (m[2].trim() && m[3].trim().length < 12) report('kept', 'WARN', SNAP, 1, `${m[1]} ${trunc(m[2].trim(), 40)} is not on the record: its reason is under 12 characters`, 'Say why in a clause');

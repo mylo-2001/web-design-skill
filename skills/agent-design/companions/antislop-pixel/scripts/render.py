@@ -7,12 +7,15 @@ Supports URL query strings on local files (e.g. index.html?state=2). An http(s) 
 With --strict, exits 1 if the zoom check reports any overflow or canvas-lock warning.
 """
 import argparse
+import os
 import pathlib
 import re
 import sys
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
+
+import safe_browser  # added by mylo-2001 (2026-12-17): sandbox, and no access to network shares
 
 NO_MOTION = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;content-visibility:visible!important}"
 PROBE = """() => {
@@ -63,17 +66,20 @@ def main():
         uri = a.html
     else:
         path_part, sep, query_part = a.html.partition("?")
-        uri = pathlib.Path(path_part).resolve().as_uri() + (f"?{query_part}" if sep else "")
+        uri = pathlib.Path(os.path.abspath(path_part)).as_uri() + (f"?{query_part}" if sep else "")
+    if safe_browser.is_network_path(uri):
+        raise SystemExit("render: the page is on a network share. Copy it to a local disk and run again.")
     out_path = pathlib.Path(a.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     found = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = safe_browser.launch(pw)
         ctx = browser.new_context(
             viewport={"width": round(a.width), "height": round(a.height)},
             device_scale_factor=a.dsf,
         )
+        safe_browser.guard(ctx)
         page = ctx.new_page()
         page.goto(uri, wait_until="load")
         page.add_style_tag(content=NO_MOTION)

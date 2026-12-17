@@ -16,6 +16,7 @@ Exit codes:
 """
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -23,6 +24,9 @@ import tempfile
 
 import numpy as np
 from PIL import Image
+
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 MAX_ADAPTIVE_KF = 20
 

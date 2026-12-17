@@ -117,6 +117,39 @@ or weight). "Greek" = both faces have Greek.
 **A core library of five** that covers almost every project: Manrope (modern, premium), Inter (almost any UI),
 GFS Didot (luxury), EB Garamond (editorial, elegant), IBM Plex Sans (technical, corporate). All five have Greek.
 
+## Type scale: one base, the rest by a ratio (#736)
+Use it when a page has no sizes yet, or when its headings look flat.
+
+1. **Pick one base size**, the reading text: 16 px (`1rem`).
+2. **Go up by multiplying by 1.5**: 16 → 24 → 36. The next step is 54, for a hero.
+3. **Go down in small steps**: 16 → 13 → 11. Dividing by 1.5 would give 10.7 at once, which is too small to read.
+4. **Give each size a job** and use no size outside the list. Five are enough for most pages.
+
+| Step | Size | Job |
+|---|---|---|
+| xl | 36 px, `2.25rem` | page title |
+| lg | 24 px, `1.5rem` | section title |
+| base | 16 px, `1rem` | reading text, form fields |
+| sm | 13 px, `.8125rem` | captions, dates, help text |
+| xs | 11 px, `.6875rem` | short decorative labels only |
+
+**The mistake it fixes:** sizes such as 20, 18, 16, 15 and 14 on one page. Neighbours differ by 1 or 2 px, so the eye
+sees no order and the page looks unplanned. Two levels must differ clearly, in size or in weight and colour.
+
+```css
+:root { --text-xs: .6875rem; --text-sm: .8125rem; --text-base: 1rem; --text-lg: 1.5rem; --text-xl: 2.25rem; }
+h1 { font-size: var(--text-xl); line-height: 1.1; }
+h2 { font-size: var(--text-lg); line-height: 1.2; }
+```
+
+- **Ratio by job:** 1.2–1.25 for dashboards and dense tables, 1.5 for sites and articles, more only for a few big words
+  (#319). On phones use a smaller ratio for the large steps, or `clamp()`.
+- Text that people need (prices, terms, errors, labels of fields) stays at 12 px or more. Form fields stay at 16 px: iOS
+  zooms the page into smaller ones.
+- The table below gives starting sizes per element. When a project follows a scale, the nearest step of the scale wins.
+- An approved design system keeps its own sizes.
+- Before and after on one page: `references/design-terms/demos/type-scale.html`.
+
 ## Starting size scale (desktop)
 | Element | Size | Weight |
 |---|---|---|

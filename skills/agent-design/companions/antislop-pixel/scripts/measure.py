@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import difflib
 import json
+import os
 import pathlib
 import re
 import statistics
@@ -24,6 +25,9 @@ import sys
 import numpy as np
 from PIL import Image, ImageOps
 from scipy import ndimage
+
+# Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
+os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"
 
 EDGE_TOL = 9
 INK_DIST = 90

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type scale: one base size, every other size from it</title>
+<style>
+  /* The scale: the base, two big steps up (x 1.5), two small steps down */
+  :root { --text-base: 1rem; --text-lg: 1.5rem; --text-xl: 2.25rem; --text-sm: .8125rem; --text-xs: .6875rem; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 400 1rem/1.5 system-ui, sans-serif; color: #1d241f; background: #e4e9e2; padding: clamp(1rem, 4vw, 3.5rem); }
+  main { max-width: 68rem; margin: auto; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  section { background: #fff; border-radius: 14px; padding: clamp(1.25rem, 3vw, 2.25rem); }
+  .tag { font-size: .875rem; color: #566159; margin-bottom: 1.5rem; }
+  .sizes { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; list-style: none; padding: 1.25rem 0 0; margin-top: 1.75rem; border-top: 1px solid #d5dcd3; }
+  .sizes small { font: 500 .75rem/1 system-ui, sans-serif; color: #566159; margin-left: .2rem; }
+  h2, h3 { text-wrap: balance; }
+  .before h2 { font-size: 20px; } .before .lead { font-size: 18px; } .before h3 { font-size: 16px; } .before p { font-size: 15px; } .before .note { font-size: 14px; }
+  .before > * + * { margin-top: .6rem; }
+  .after h2 { font-size: var(--text-xl); line-height: 1.1; letter-spacing: -.02em; }
+  .after .lead { font-size: var(--text-base); color: #414b44; margin-top: .75rem; }
+  .after h3 { font-size: var(--text-lg); line-height: 1.2; margin-top: 1.75rem; }
+  .after p.step { font-size: var(--text-base); margin-top: .5rem; }
+  .after .note { font-size: var(--text-sm); color: #566159; margin-top: .75rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="before" aria-label="Before">
+    <p class="tag">Before: sizes picked one by one</p>
+    <h2>Lemon and oregano potatoes</h2>
+    <p class="lead">One tray, one hour, very little washing up.</p>
+    <h3>Prepare the tray</h3>
+    <p>Cut the potatoes into thick wedges and turn them in the oil and lemon.</p>
+    <p class="note">Serves 4</p>
+    <ul class="sizes" aria-label="Sizes used"><li style="font-size:20px">Ag<small>20</small></li><li style="font-size:18px">Ag<small>18</small></li><li style="font-size:16px">Ag<small>16</small></li><li style="font-size:15px">Ag<small>15</small></li><li style="font-size:14px">Ag<small>14</small></li></ul>
+  </section>
+  <section class="after" aria-label="After">
+    <p class="tag">After: base 16, times 1.5 going up</p>
+    <h2>Lemon and oregano potatoes</h2>
+    <p class="lead">One tray, one hour, very little washing up.</p>
+    <h3>Prepare the tray</h3>
+    <p class="step">Cut the potatoes into thick wedges and turn them in the oil and lemon.</p>
+    <p class="note">Serves 4</p>
+    <ul class="sizes" aria-label="Sizes used"><li style="font-size:var(--text-xl)">Ag<small>36</small></li><li style="font-size:var(--text-lg)">Ag<small>24</small></li><li style="font-size:var(--text-base)">Ag<small>16, base</small></li><li style="font-size:var(--text-sm)">Ag<small>13</small></li><li style="font-size:var(--text-xs)">Ag<small>11</small></li></ul>
+  </section>
+</main>
+</body>
+</html>

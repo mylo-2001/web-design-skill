@@ -72,6 +72,20 @@ def absolutize_css_urls(css_txt, css_origin_url):
     return re.sub(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)', sub_url, css_txt)
 
 
+def replace_blocks(html, tag, fn):
+    """Replace <tag ...>...</tag> up to the first closing tag, in one pass. Changed by mylo-2001 (2026-12-17): the regex was slow on purpose-made pages."""
+    opening, closing = re.compile(rf"<{tag}\b[^>]*>", re.I), re.compile(rf"</{tag}>", re.I)
+    first, out, pos, at = re.compile(rf"<{tag}\b", re.I), [], 0, 0
+    while True:
+        hint = first.search(html, at)
+        start = hint and opening.match(html, hint.start())
+        end = start and closing.search(html, start.end())
+        if not end:
+            return "".join(out) + html[pos:]
+        out += [html[pos:start.start()], fn(html[start.start():end.end()], start.end() - start.start())]
+        pos = at = end.end()
+
+
 def extract_and_inline_css(head_html, base_url, cached_css=None, inline=True):
     chunks = []
     cache = cached_css or {}
@@ -90,21 +104,20 @@ def extract_and_inline_css(head_html, base_url, cached_css=None, inline=True):
             return ""
         return re.sub(r'href=["\'][^"\']+["\']', f'href="{url}"', tag, count=1)
 
-    head_html = re.sub(r'<link\b[^>]*rel=["\']?stylesheet["\']?[^>]*>', sub_link, head_html, flags=re.I)
-    head_html = re.sub(
-        r'(<style\b[^>]*>)([\s\S]*?)(</style>)',
-        lambda sm: sm.group(1) + absolutize_css_urls(sm.group(2), base_url) + sm.group(3),
-        head_html, flags=re.I,
+    head_html = re.sub(r'<link\b[^<>]*rel=["\']?stylesheet["\']?[^<>]*>', sub_link, head_html, flags=re.I)
+    head_html = replace_blocks(
+        head_html, "style",
+        lambda whole, start: whole[:start] + absolutize_css_urls(whole[start:-8], base_url) + whole[-8:],
     )
     return head_html, chunks
 
 
 def strip_noise(html):
-    html = re.sub(r"<script\b[\s\S]*?</script>", "", html, flags=re.I)
-    html = re.sub(r"<iframe\b[\s\S]*?</iframe>", "", html, flags=re.I)
+    html = replace_blocks(html, "script", lambda whole, start: "")
+    html = replace_blocks(html, "iframe", lambda whole, start: "")
     html = re.sub(r"\son\w+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", html, flags=re.I)
-    html = re.sub(r'<base\b[^>]*>', "", html, flags=re.I)
-    html = re.sub(r'<link\b[^>]*\.js["\'][^>]*>', "", html, flags=re.I)
+    html = re.sub(r'<base\b[^<>]*>', "", html, flags=re.I)
+    html = re.sub(r'<link\b[^<>]*\.js["\'][^<>]*>', "", html, flags=re.I)
     return html
 
 
@@ -120,28 +133,108 @@ feblend fecolormatrix fecomponenttransfer fecomposite feconvolvematrix fediffuse
 fedropshadow feflood fefunca fefuncb fefuncg fefuncr fegaussianblur feimage femerge femergenode femorphology feoffset
 fepointlight fespecularlighting fespotlight fetile feturbulence foreignobject""".split())
 DROP_CONTENT = {"script", "iframe", "noscript", "template", "xmp", "noembed", "noframes", "plaintext"}
-DROP_ATTRS = {"srcdoc", "action", "formaction", "ping", "http-equiv", "manifest", "codebase", "archive", "srcset", "imagesrcset"}
+DROP_ATTRS = {"charset", "accept-charset", "srcdoc", "action", "formaction", "ping", "http-equiv", "manifest", "codebase", "archive", "srcset", "imagesrcset",
+              "attributionsrc", "lowsrc", "dynsrc", "xml:base"}
 URL_ATTRS = {"href", "src", "xlink:href", "poster", "background", "cite", "data", "longdesc", "usemap"}
 CUSTOM_TAG_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$")
+CSS_ATTRS = {"style", "fill", "stroke", "filter", "mask", "clip-path", "cursor", "marker", "marker-start", "marker-mid", "marker-end"}
 ATTR_RE = re.compile(r"^[a-z_][a-z0-9_:.-]*$")
 
 
-def safe_url(tag, value):
-    url = re.sub(r"[\x00-\x20\x7f-\x9f\u200b-\u200f\u2028\u2029\ufeff]", "", value).lower()
-    if tag in ("use", "feimage"):
-        return url.startswith("#")
-    scheme = re.match(r"^([^/?#:]*):", url)
+def safe_target(value, data=r"(?:image/|font/|application/(?:octet-stream|vnd\.ms-fontobject|(?:x-)?font))"):
+    """Return the address to write, or None. A file opened from disk must never reach a network share or file:."""
+    url = value.strip("".join(map(chr, range(33))))
+    url = re.sub(r"[\x00-\x20\x7f-\x9f\u200b-\u200f\u2028\u2029\ufeff]", "", url) if re.match(r"[^/?#]*:", url) else re.sub(r"[\t\r\n]", "", url)
+    if re.match(r"[\\/]{2}", url):
+        host = url.replace("\\", "/").lstrip("/")
+        return "https://" + host if host else None
+    scheme = re.match(r"([^/?#:\\]*):", url)
     if not scheme:
-        return True
-    if scheme.group(1) in ("http", "https", "mailto", "tel"):
-        return True
-    return tag in ("img", "image", "source", "video", "link") and re.match(r"^data:image/(?:png|jpe?g|gif|webp|avif|svg\+xml|x-icon)[;,]", url) is not None
+        return value
+    name = scheme.group(1).lower()
+    if name in ("http", "https") or (name == "data" and data and re.match(data, url[5:], re.I)):
+        return value
+    return None
+
+
+CSS_ESCAPE_RE = re.compile(r"\\(?:([0-9a-fA-F]{1,6})[ \t\n]?|([^\n]))")
+CSS_IDENT = r"(?:[\w-]|[^\x00-\x7f]|\\[0-9a-fA-F]{1,6}[ \t\n]?|\\[^\n0-9a-fA-F])+"
+CSS_TOKEN_RE = re.compile(
+    r"(?P<comment>/\*[\s\S]*?(?:\*/|\Z))"
+    r"|(?P<cdo><!--)"
+    r"|(?P<string>\"(?:[^\"\\\n]|\\[\s\S]|\\\Z)*(?:\"|(?=\n)|\Z)|'(?:[^'\\\n]|\\[\s\S]|\\\Z)*(?:'|(?=\n)|\Z))"
+    r"|(?P<word>[@#]?" + CSS_IDENT + r")(?P<call>\()?"
+    r"|(?P<other>[\s\S])")
+CSS_URL_REST_RE = re.compile(r"(?:[^)\\]|\\[\s\S]|\\\Z)*(?:\)|\Z)")
+
+
+def css_decode(text):
+    def sub(m):
+        if not m.group(1):
+            return m.group(2)
+        n = int(m.group(1), 16)
+        return chr(n) if 0 < n < 0x110000 and not 0xD800 <= n < 0xE000 else "\ufffd"
+    return CSS_ESCAPE_RE.sub(sub, text.replace("\\\n", ""))
+
+
+def css_quote(text):
+    return '"' + re.sub(r'[\x00-\x1f\x7f"\\<&]', lambda m: f"\\{ord(m.group(0)):x} ", text) + '"'
+
+
+def safe_css(css):
+    """Copy CSS token by token and check every address, also inside strings (image-set, @import, custom properties)."""
+    css = css.replace("\r\n", "\n").replace("\r", "\n").replace("\f", "\n").replace("\x00", "\ufffd")
+    out, pos, importing, in_url = [], 0, False, False
+    while pos < len(css):
+        m = CSS_TOKEN_RE.match(css, pos)
+        pos = m.end()
+        raw = m.group(0)
+        if m.group("string"):
+            value = css_decode(raw[1:-1] if len(raw) > 1 and raw[-1] == raw[0] else raw[1:])
+            lead = re.sub(r"[\t\r\n]", "", value.lstrip("".join(map(chr, range(33))))).lower()
+            if importing or in_url or re.match(r"[\\/]{2}[^\s]|file:|data:text", lead):
+                target = safe_target(value, None if importing else r"(?:image/|font/|application/(?:octet-stream|vnd\.ms-fontobject|(?:x-)?font))")
+                raw = raw if target == value and len(raw) > 1 and raw[-1] == raw[0] else css_quote(target or "")
+            elif len(raw) < 2 or raw[-1] != raw[0]:
+                raw = css_quote(value)
+            in_url = False
+        elif m.group("word"):
+            word = css_decode(m.group("word")).lower()
+            in_url = False
+            if word == "@import":
+                importing = True
+            if m.group("call") and word in ("url", "src"):
+                rest = re.compile(r"[ \t\n]*").match(css, pos)
+                if css[rest.end():rest.end() + 1] in ('"', "'") or word == "src":
+                    in_url, pos, raw = True, rest.end(), word + "("
+                else:
+                    body = CSS_URL_REST_RE.match(css, rest.end())
+                    pos = body.end()
+                    text = body.group(0)
+                    text = (text[:-1] if text.endswith(")") else text).strip(" \t\n")
+                    target = None if re.search(r"[\s\"'(]", re.sub(CSS_ESCAPE_RE, "", text)) else safe_target(css_decode(text), None if importing else r"(?:image/|font/|application/(?:octet-stream|vnd\.ms-fontobject|(?:x-)?font))")
+                    raw = f"url({css_quote(target)})" if target is not None else 'url("")'
+        elif m.group("other"):
+            if raw in ";{}":
+                importing = False
+            if raw not in " \t\n":
+                in_url = False
+        out.append(raw)
+    return "".join(out)
+
+
+def safe_url(tag, value):
+    if tag in ("use", "feimage"):
+        return value if value.strip().startswith("#") else None
+    if re.match(r"\s*(?:mailto|tel):", value, re.I) and tag in ("a", "area"):
+        return value
+    return safe_target(value, r"image/(?:png|jpe?g|gif|webp|avif|svg\+xml|x-icon)[;,]" if tag in ("img", "image", "source", "video", "link") else None)
 
 
 class SafeWriter(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.skip, self.depth, self.in_style = [], None, 0, False
+        self.out, self.skip, self.depth, self.in_style, self.css = [], None, 0, False, []
 
     def handle_decl(self, decl):
         if decl.lower().startswith("doctype"):
@@ -157,14 +250,21 @@ class SafeWriter(HTMLParser):
         if tag not in SAFE_TAGS and not CUSTOM_TAG_RE.match(tag):
             return
         names = {k: (v or "") for k, v in attrs}
-        if tag == "meta" and "http-equiv" in names:
+        # the output is always UTF-8; another charset would move the quotes the check relied on
+        if tag == "meta" and ("http-equiv" in names or "charset" in names):
             return
         if tag == "link" and not set(names.get("rel", "").lower().split()) & {"stylesheet", "icon"}:
             return
         kept = []
         for k, v in names.items():
-            if k.startswith("on") or k in DROP_ATTRS or not ATTR_RE.match(k) or (k in URL_ATTRS and not safe_url(tag, v)):
+            if k.startswith("on") or k in DROP_ATTRS or not ATTR_RE.match(k):
                 continue
+            if k in URL_ATTRS:
+                v = safe_url(tag, v)
+                if v is None:
+                    continue
+            elif k in CSS_ATTRS:
+                v = safe_css(v)
             v = v.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
             kept.append(f' {k}="{v}"')
         self.out.append(f"<{tag}{''.join(kept)}>")
@@ -187,7 +287,7 @@ class SafeWriter(HTMLParser):
                     self.skip = None
             return
         if tag == "style":
-            self.in_style = False
+            self.end_style()
         if tag not in VOID and (tag in SAFE_TAGS or CUSTOM_TAG_RE.match(tag)):
             self.out.append(f"</{tag}>")
 
@@ -195,16 +295,25 @@ class SafeWriter(HTMLParser):
         if self.skip:
             return
         if self.in_style:
-            self.out.append(data.replace("<", "\\3c "))
+            self.css.append(data)
         else:
             self.out.append(data.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
+    def end_style(self):
+        # "<" is escaped before the check, so the text that is checked is the text that is written
+        css = "".join(self.css).replace("\\<", "<").replace("<", "\\3c ")
+        # inside <svg> the browser decodes &quot; and &#47; in a style, so "&" is escaped before the check too
+        self.out.append(safe_css(re.sub(r"\\?&(?=[#\w])", r"\\26 ", css)))
+        self.in_style, self.css = False, []
+
+
 def sanitize_html(html):
     w = SafeWriter()
-    w.feed(html)
+    w.feed(re.sub(r"[\x00-\x08\x0b\x0e-\x1f]", "", html))
     w.close()
     if w.in_style:
+        w.end_style()
         w.out.append("</style>")
     return "".join(w.out)
 
@@ -216,14 +325,13 @@ def absolutize_html_attrs(html, base_url):
 
 def replace_logos_and_media(html, by_id, logos, placeholders):
     # 1. Replace <svg ...> logos flagged by capture.py
-    def sub_svg(m):
-        tag = m.group(0)
+    def sub_svg(tag, start):
         idm = re.search(r'data-px="(\d+)"', tag)
         if idm and int(idm.group(1)) in logos:
             return LOGO_PLACEHOLDER.format(id=idm.group(1))
         return tag
 
-    html = re.sub(r"<svg\b[^>]*>[\s\S]*?</svg>", sub_svg, html, flags=re.I)
+    html = replace_blocks(html, "svg", sub_svg)
 
     # 2. Replace <img> logos & large images
     def sub_img(m):
@@ -239,13 +347,12 @@ def replace_logos_and_media(html, by_id, logos, placeholders):
             return tag
         return MEDIA_PLACEHOLDER.format(id=idx)
 
-    html = re.sub(r"<img\b[^>]*>", sub_img, html, flags=re.I)
+    html = re.sub(r"<img\b[^<>]*>", sub_img, html, flags=re.I)
 
     # 3. Replace <video> elements
-    html = re.sub(
-        r"<video\b[^>]*>[\s\S]*?</video>",
-        lambda m: (lambda idm: MEDIA_PLACEHOLDER.format(id=idm.group(1)) if idm else "")(re.search(r'data-px="(\d+)"', m.group(0))),
-        html, flags=re.I,
+    html = replace_blocks(
+        html, "video",
+        lambda whole, start: (lambda idm: MEDIA_PLACEHOLDER.format(id=idm.group(1)) if idm else "")(re.search(r'data-px="(\d+)"', whole)),
     )
     return html
 
@@ -629,10 +736,10 @@ def main():
             safe_work_path(work, f"{st_name}-masks.json").write_text(json.dumps(masks, indent=1), encoding="utf-8")
 
     styles_path = out / "styles.css"
-    styles_path.write_text("\n\n".join(p for p in css_parts if p), encoding="utf-8")
+    styles_path.write_text(safe_css("\n\n".join(p for p in css_parts if p)), encoding="utf-8-sig")
 
     # Inject styles.css link + optional portals + ultra-thin (<15 line) interactive script
-    head_part = sanitize_html(head_part) + '<link rel="stylesheet" href="styles.css">'
+    head_part = re.sub(r"(<head\b[^>]*>|\Z)", r'\1<meta charset="utf-8">', sanitize_html(head_part), count=1) + '<link rel="stylesheet" href="styles.css">'
     body_part = sanitize_html(body_part)
     end_body = body_part.rfind("</body>")
     extras = sanitize_html("".join(portal_html_blocks))
@@ -655,7 +762,7 @@ def main():
     else:
         body_part += extras
 
-    (out / "index.html").write_text(head_part + "</head>" + body_part, encoding="utf-8")
+    (out / "index.html").write_text(head_part + "</head>" + body_part, encoding="utf-8-sig")  # the mark at the start beats any other charset
     print(f"froze {len(els)} elements -> {out / 'index.html'} + styles.css ({styles_path.stat().st_size // 1024} KB) | masks {len(masks)} | states {len(a.states or [])}")
 
 

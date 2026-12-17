@@ -15,8 +15,11 @@ Modes:
 import argparse
 import json
 import pathlib
+import re
 import subprocess
 import sys
+
+from safe_browser import is_network_path
 
 SCRIPTS = pathlib.Path(__file__).resolve().parent
 
@@ -34,6 +37,12 @@ def check_target(t, work, link_mode, exact_pixel, custom_target, custom_tol):
     name = t.get("name", "base")
     html = t["html"]
     ref = t["ref"]
+    # Added by mylo-2001 (2026-12-17): targets.json may come from someone else. Names become file names, the rest become paths.
+    if not re.fullmatch(r"\w[\w .-]*", str(name)):
+        raise SystemExit(f"gate: target name not allowed: {name!r}")
+    for value in (html, ref, t.get("masks") or ""):
+        if str(value).startswith("-") or is_network_path(value):
+            raise SystemExit(f"gate: path not allowed (network share or option): {value!r}. Copy the files to a local disk.")
     w = str(t["width"])
     h = str(t["height"])
     dsf = str(t.get("dsf", 1.25))
