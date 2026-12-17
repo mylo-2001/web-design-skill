@@ -108,6 +108,107 @@ def strip_noise(html):
     return html
 
 
+# Added by mylo-2001 (2026-12-17): the captured page is untrusted. Everything written to index.html is parsed and
+# written again from an allowlist, so leftovers of the regex clean-up above cannot run.
+SAFE_TAGS = set("""html head body title meta link style a abbr address article aside audio b bdi bdo blockquote br button
+caption center cite code col colgroup data dd del details dfn dialog div dl dt em fieldset figcaption figure font footer form
+h1 h2 h3 h4 h5 h6 header hgroup hr i img input ins kbd label legend li main map area mark menu meter nav ol optgroup option
+output p picture pre progress q rp rt ruby s samp search section select slot small source span strong sub summary sup table
+tbody td textarea tfoot th thead time tr track tt u ul var video wbr svg g path rect circle ellipse line polyline polygon
+text tspan textpath defs use symbol clippath mask pattern marker lineargradient radialgradient stop image view desc filter
+feblend fecolormatrix fecomponenttransfer fecomposite feconvolvematrix fediffuselighting fedisplacementmap fedistantlight
+fedropshadow feflood fefunca fefuncb fefuncg fefuncr fegaussianblur feimage femerge femergenode femorphology feoffset
+fepointlight fespecularlighting fespotlight fetile feturbulence foreignobject""".split())
+DROP_CONTENT = {"script", "iframe", "noscript", "template", "xmp", "noembed", "noframes", "plaintext"}
+DROP_ATTRS = {"srcdoc", "action", "formaction", "ping", "http-equiv", "manifest", "codebase", "archive", "srcset", "imagesrcset"}
+URL_ATTRS = {"href", "src", "xlink:href", "poster", "background", "cite", "data", "longdesc", "usemap"}
+CUSTOM_TAG_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$")
+ATTR_RE = re.compile(r"^[a-z_][a-z0-9_:.-]*$")
+
+
+def safe_url(tag, value):
+    url = re.sub(r"[\x00-\x20\x7f-\x9f\u200b-\u200f\u2028\u2029\ufeff]", "", value).lower()
+    if tag in ("use", "feimage"):
+        return url.startswith("#")
+    scheme = re.match(r"^([^/?#:]*):", url)
+    if not scheme:
+        return True
+    if scheme.group(1) in ("http", "https", "mailto", "tel"):
+        return True
+    return tag in ("img", "image", "source", "video", "link") and re.match(r"^data:image/(?:png|jpe?g|gif|webp|avif|svg\+xml|x-icon)[;,]", url) is not None
+
+
+class SafeWriter(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip, self.depth, self.in_style = [], None, 0, False
+
+    def handle_decl(self, decl):
+        if decl.lower().startswith("doctype"):
+            self.out.append("<!doctype html>")
+
+    def handle_starttag(self, tag, attrs):
+        if self.skip:
+            self.depth += tag == self.skip
+            return
+        if tag in DROP_CONTENT:
+            self.skip, self.depth = tag, 1
+            return
+        if tag not in SAFE_TAGS and not CUSTOM_TAG_RE.match(tag):
+            return
+        names = {k: (v or "") for k, v in attrs}
+        if tag == "meta" and "http-equiv" in names:
+            return
+        if tag == "link" and not set(names.get("rel", "").lower().split()) & {"stylesheet", "icon"}:
+            return
+        kept = []
+        for k, v in names.items():
+            if k.startswith("on") or k in DROP_ATTRS or not ATTR_RE.match(k) or (k in URL_ATTRS and not safe_url(tag, v)):
+                continue
+            v = v.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+            kept.append(f' {k}="{v}"')
+        self.out.append(f"<{tag}{''.join(kept)}>")
+        self.in_style = tag == "style"
+
+    def handle_startendtag(self, tag, attrs):
+        if self.skip or tag in DROP_CONTENT:
+            return
+        size = len(self.out)
+        self.handle_starttag(tag, attrs)
+        if len(self.out) > size and tag not in VOID:
+            self.out.append(f"</{tag}>")
+        self.in_style = False
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag == self.skip:
+                self.depth -= 1
+                if not self.depth:
+                    self.skip = None
+            return
+        if tag == "style":
+            self.in_style = False
+        if tag not in VOID and (tag in SAFE_TAGS or CUSTOM_TAG_RE.match(tag)):
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if self.skip:
+            return
+        if self.in_style:
+            self.out.append(data.replace("<", "\\3c "))
+        else:
+            self.out.append(data.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def sanitize_html(html):
+    w = SafeWriter()
+    w.feed(html)
+    w.close()
+    if w.in_style:
+        w.out.append("</style>")
+    return "".join(w.out)
+
+
 def absolutize_html_attrs(html, base_url):
     origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(base_url))
     return re.sub(r'(\b(?:href|src)=["\'])/([^/"\'])', rf'\1{origin}/\2', html)
@@ -531,9 +632,10 @@ def main():
     styles_path.write_text("\n\n".join(p for p in css_parts if p), encoding="utf-8")
 
     # Inject styles.css link + optional portals + ultra-thin (<15 line) interactive script
-    head_part += '<link rel="stylesheet" href="styles.css">'
+    head_part = sanitize_html(head_part) + '<link rel="stylesheet" href="styles.css">'
+    body_part = sanitize_html(body_part)
     end_body = body_part.rfind("</body>")
-    extras = "".join(portal_html_blocks)
+    extras = sanitize_html("".join(portal_html_blocks))
     if state_triggers and not a.no_js:
         tr_json = json.dumps(state_triggers).replace("<", "\\u003c")
         extras += (

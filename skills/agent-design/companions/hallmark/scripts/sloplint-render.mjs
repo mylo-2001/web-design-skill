@@ -109,13 +109,15 @@ export async function renderCheck(htmlFiles, metaIn) {
       }
     }
   };
-  const local = [process.cwd(), dirname(fileURLToPath(import.meta.url))];
+  // Changed by mylo-2001 (2026-12-17): packages are never loaded from the working directory, which may be an untrusted project.
+  // For a project-local puppeteer set HALLMARK_PUPPETEER to that folder.
+  const local = [dirname(fileURLToPath(import.meta.url))];
   if (process.env.HALLMARK_PUPPETEER) local.unshift(process.env.HALLMARK_PUPPETEER);
   await tryRoots(local);
   if (!puppeteer) {
     try {
       const { execSync } = await import('node:child_process');
-      const g = execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      const g = execSync('npm root -g', { cwd: dirname(process.execPath), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
       if (g) await tryRoots([dirname(g)]);
     } catch {}
   }

@@ -7,6 +7,8 @@ the ones below, they are unmodified.
 
 Modified by mylo-2001 to close security problems; each file carries a note:
 
+- `companions/antislop-pixel/scripts/freeze.py`
+- `companions/hallmark/scripts/`: `sloplint.mjs`, `sloplint-render.mjs`, `capture.mjs`, `picture.mjs`
 - `companions/shadcn-ui/scripts/verify-setup.sh`
 - `companions/stitch-code-to-design/SKILL.md`
 - `companions/stitch-extract-design-md/`: `SKILL.md`, `scripts/extract-live-url.mjs`

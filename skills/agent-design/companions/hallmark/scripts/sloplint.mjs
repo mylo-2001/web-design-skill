@@ -2,7 +2,7 @@
 /* sloplint: Hallmark's mechanical gate checker. Zero dependencies, Node 18+. Gate ids and tiers: references/gates.md. */
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, realpathSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join, extname, dirname, basename, resolve } from 'node:path';
+import { join, extname, dirname, basename, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const GENRES = ['editorial', 'modern-minimal', 'atmospheric', 'playful'];
@@ -3986,12 +3986,22 @@ for (const f of files) {
   else g.html.push(f);
 }
 
-const localRef = (href) => href && !/^(?:[a-z]+:|\/\/)/i.test(href) ? href.split(/[?#]/)[0] : null;
+// Changed by mylo-2001 (2026-12-17): the linted page is untrusted. A backslash counts as a slash, network paths are refused,
+// and a reference must stay inside the project (nearest package.json, else the working directory, else the page's folder).
+const inside = (root, p) => { const r = relative(root, p); return r === '' || (!/^\.\.(?:[\\/]|$)/.test(r) && !isAbsolute(r)); };
+function localFile(href, from) {
+  const ref = String(href || '').replace(/[\t\n\r]/g, '').trim().replace(/\\/g, '/').split(/[?#]/)[0];
+  if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(ref)) return null;
+  const cwd = process.cwd();
+  const root = projectRoot(from) || (inside(cwd, from) ? cwd : from);
+  const p = resolve(from, ref);
+  return inside(root, p) ? p : null;
+}
 function importsOf(css, from) {
   const out = [];
   for (const m of stripComments(css).matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)["']?\s*\)?/gi)) {
-    const ref = localRef(m[1]);
-    if (ref) out.push(resolve(from, ref));
+    const p = localFile(m[1], from);
+    if (p) out.push(p);
   }
   return out;
 }
@@ -3999,8 +4009,8 @@ function linksOf(doc, from) {
   const out = [];
   for (const t of doc.tags) {
     if (t.close || t.name !== 'link' || !/stylesheet/i.test(getAttr(t.attrs, 'rel') || '')) continue;
-    const ref = localRef(getAttr(t.attrs, 'href'));
-    if (ref) out.push(resolve(from, ref));
+    const p = localFile(getAttr(t.attrs, 'href'), from);
+    if (p) out.push(p);
   }
   return out;
 }
@@ -4198,8 +4208,9 @@ function scriptText(doc) {
   const raw = doc.raw || doc.src;
   let js = [...raw.matchAll(/<script\b(?![^>]*\bsrc\s*=)(?![^>]*application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
   for (const m of raw.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
-    if (/^(?:https?:)?\/\//.test(m[1])) continue;
-    try { js += '\n' + readFileSync(resolve(dirname(doc.file), m[1].split('?')[0]), 'utf8'); } catch {}
+    const p = localFile(m[1], dirname(doc.file));
+    if (!p) continue;
+    try { js += '\n' + readFileSync(p, 'utf8'); } catch {}
   }
   return js;
 }

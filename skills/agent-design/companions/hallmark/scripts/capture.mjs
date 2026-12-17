@@ -39,8 +39,10 @@ const selector = flag('selector', '');
 const SIZES = { desktop: [1440, 900, false], laptop: [1280, 800, false], tablet: [834, 1112, true], phone: [390, 844, true] };
 
 let puppeteer = null;
-const roots = [process.env.HALLMARK_PUPPETEER, process.cwd(), HERE].filter(Boolean);
-const globalRoot = async () => { try { const { execSync } = await import('node:child_process'); return dirname(execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()); } catch { return null; } };
+// Changed by mylo-2001 (2026-12-17): packages are never loaded from the working directory, which may be an untrusted project.
+// For a project-local puppeteer set HALLMARK_PUPPETEER to that folder.
+const roots = [process.env.HALLMARK_PUPPETEER, HERE].filter(Boolean);
+const globalRoot = async () => { try { const { execSync } = await import('node:child_process'); return dirname(execSync('npm root -g', { cwd: dirname(process.execPath), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()); } catch { return null; } };
 for (const root of roots) {
   for (const n of ['puppeteer-core', 'puppeteer']) {
     try { puppeteer = (await import(pathToFileURL(createRequire(join(root, 'noop.js')).resolve(n)).href)).default; } catch {}

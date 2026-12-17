@@ -18,8 +18,10 @@ if (!existsSync(themeFile)) { console.error(`no theme at ${themeFile}`); process
 if (!existsSync(page)) { console.error(`no page at ${page}`); process.exit(1); }
 
 let puppeteer = null;
-const roots = [process.env.HALLMARK_PUPPETEER, process.cwd(), HERE].filter(Boolean);
-try { const { execSync } = await import('node:child_process'); roots.push(dirname(execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim())); } catch {}
+// Changed by mylo-2001 (2026-12-17): packages are never loaded from the working directory, which may be an untrusted project.
+// For a project-local puppeteer set HALLMARK_PUPPETEER to that folder.
+const roots = [process.env.HALLMARK_PUPPETEER, HERE].filter(Boolean);
+try { const { execSync } = await import('node:child_process'); roots.push(dirname(execSync('npm root -g', { cwd: dirname(process.execPath), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim())); } catch {}
 for (const root of roots) {
   for (const name of ['puppeteer-core', 'puppeteer']) {
     try { puppeteer = (await import(pathToFileURL(createRequire(join(root, 'noop.js')).resolve(name)).href)).default; } catch {}
