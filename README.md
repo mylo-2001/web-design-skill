@@ -65,6 +65,12 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## New: interface tips and the six UI states
+
+Nine small behaviours that make a product feel fast and careful: blurred image placeholders, old data first and new data after, pre-rendering, predictive back, sheets that close by swipe, codes from SMS, shortcut hints, idempotency keys and continuous corners. With them, a table of the **six states** every screen needs: empty, loading, error, success, disabled and offline. [Read them](skills/agent-design/references/design-terms/interface-tips.md) or [copy the code](skills/agent-design/references/design-terms/demos/interface-tips.html).
+
+Also four more principles beside the 35 UX laws: [visual hierarchy, recognition over recall, progressive disclosure and the feedback loop](skills/agent-design/references/ux-laws/basic-principles.md).
+
 ## New: eighteen text animations
 
 All eighteen are in [one file](skills/agent-design/references/design-terms/demos/text-eighteen.html), with no library: copy the helpers and the block you want. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xviii.md).
@@ -280,7 +286,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `signature-web-experiences` | Ten showpiece concepts with effort, risk and a cheaper substitute |
 | `film-techniques` | Camera, focus, time, cuts and looks of film, and what each becomes on a page |
 | `code-motion` | Short films and loops drawn by code, with 120 scene ideas |
-| `ux-laws` | 35 UX laws and concepts with sources, rules and an audit checklist |
+| `ux-laws` | 39 UX laws and concepts with sources, rules and an audit checklist |
 | `animated-icons` | Choosing animated icons, with licence checks |
 | `react-bits` | Catalogue of ready animated React components |
 | `tailwind-design` | Tailwind CSS patterns |

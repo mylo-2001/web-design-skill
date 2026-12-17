@@ -8,6 +8,8 @@ Empirical regularities, not physics. Use them to **predict where users will stru
 
 **Laws 25-35 — load `references/ux-laws/mind-laws.md` when** the question is about spacing and what belongs together (proximity), too many options (choice overload), a heavy or tiring screen (cognitive load), things the user must remember (working memory), expectations that do not match (mental model), something on screen nobody sees (selective attention), defaults, prices and persuasion or our own judgement (cognitive bias), preselected values (default effect), pricing tables (decoy effect), tools used for hours (flow), or what to do first (Pareto). A full audit uses its checklist too.
 
+**Principles 36-39 — load `references/ux-laws/basic-principles.md` when** everything on a screen has the same strength (visual hierarchy), people must know a code, icon or command by heart (recognition over recall), a page shows every option at once (progressive disclosure), or an action gives no clear answer (feedback loop). A full audit uses its checklist too.
+
 ---
 
 ## 1. Fitts's law

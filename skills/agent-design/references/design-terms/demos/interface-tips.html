@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interface tips: ready code</title>
+<style>
+:root{--ink:#17231d;--soft:#4c5a52;--line:#cfd8d2;--bg:#f3f6f4;--card:#fff;--go:#0b6b46;--bad:#a52a1e;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:2rem 1rem 4rem;display:grid;gap:2.5rem}
+h1,h2{line-height:1.2;text-wrap:balance;margin:0 0 .5rem}h2{font-size:1.25rem}
+p{margin:0 0 .75rem;color:var(--soft);max-width:65ch}
+button{font:inherit;min-height:44px;padding:.5rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],.go{background:var(--go);border-color:var(--go);color:#fff}
+:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+
+/* #745 the box has its size and a tiny picture as background */
+.photo{aspect-ratio:3/2;max-width:24rem;background-size:cover;border-radius:12px;overflow:hidden}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;transition:opacity .25s}
+.photo img.wait{opacity:0}
+
+/* #751 */
+kbd{font:inherit;font-size:.8125rem;margin-left:.75rem;padding:0 .4rem;border:1px solid var(--line);border-radius:5px;color:var(--soft)}
+@media not all and (hover:hover) and (pointer:fine){kbd{display:none}}
+
+/* #753 */
+.icon{width:120px;height:120px;background:var(--go);border-radius:28px}
+@supports (corner-shape:squircle){.icon.cont{border-radius:56px;corner-shape:squircle}}
+
+/* #749 */
+.back{position:fixed;inset:0;background:#0008;opacity:0;transition:opacity .25s}
+.sheet{position:fixed;inset:auto 0 0;max-width:32rem;margin:auto;max-height:80dvh;display:flex;flex-direction:column;background:var(--card);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{transform:translateY(var(--y,0px))}.back.on{opacity:var(--o,1)}
+.sheet.drag,.back.drag{transition:none}
+.grab{touch-action:none;cursor:grab;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;position:relative}
+.grab::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+.grab h3{margin:0}
+.body{overflow:auto;overscroll-behavior:contain;padding:0 1rem 1rem}
+[hidden]{display:none!important}
+
+/* six states */
+.panel{min-height:15rem;margin-top:1rem;padding:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.panel ul{list-style:none;margin:0;padding:0}.panel li{padding:.6rem 0;border-bottom:1px solid var(--line);min-height:45px}
+.bar{display:block;height:1rem;width:var(--w);border-radius:4px;background:#dfe6e2;animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{to{background:#eef2f0}}
+.note{display:block;font-size:.875rem;color:var(--soft);margin-bottom:.5rem}.err strong{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Interface tips: ready code</h1><p>Copy the block you need. No library. The rules are in interface-tips.md.</p></header>
+
+<section aria-labelledby="t1"><h2 id="t1">Image placeholder</h2>
+<p>A tiny picture fills the place until the photo arrives.</p>
+<div class="photo" id="photo"><img alt="Green hills under an evening sky"></div>
+<p></p><button id="reload">Load again slowly</button></section>
+
+<section aria-labelledby="t2"><h2 id="t2">Old data first, then new</h2>
+<p>The second press shows the last answer at once and refreshes behind it.</p>
+<div class="row"><button id="ask">Show orders</button><span id="orders" role="status"></span></div></section>
+
+<section aria-labelledby="t3"><h2 id="t3">Shortcut hint</h2>
+<p>The keys are written on the button. Hidden on touch screens.</p>
+<div class="row"><button id="find">Search<kbd></kbd></button><span id="found" role="status"></span></div></section>
+
+<section aria-labelledby="t4"><h2 id="t4">Sheet that closes by swipe</h2>
+<p>Pull the top down, press outside, Escape, or Back on Android.</p>
+<button id="open">Open filters</button></section>
+
+<section aria-labelledby="t5"><h2 id="t5">Continuous corners</h2>
+<p>Left a plain radius, right a continuous one where the browser has it.</p>
+<div class="row" style="gap:1.5rem"><div class="icon"></div><div class="icon cont"></div></div></section>
+
+<section aria-labelledby="t6"><h2 id="t6">Six states of one list</h2>
+<p>Choose a state. Every data area needs all of them.</p>
+<div class="row" id="pick"></div>
+<div class="panel" id="panel"></div></section>
+</main>
+
+<div class="back" id="back" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden>
+<div class="grab" id="grab"><h3 id="sh">Filters</h3><button id="close">Close</button></div>
+<div class="body"><p>The content scrolls by itself. Only the top part drags the sheet.</p><label>Town <input id="town" style="margin-left:.5rem;font:inherit;min-height:44px"></label></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* #745: both pictures are drawn here; on a site use a 16–24 px file and the real one */
+const draw = w => {
+  const c = document.createElement('canvas'), h = c.height = w * 2 / 3, x = c.getContext('2d');
+  c.width = w;
+  const sky = x.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#31507a'); sky.addColorStop(.7, '#f0b27a');
+  x.fillStyle = sky; x.fillRect(0, 0, w, h);
+  [['#4d7a5b', .62], ['#2f5d43', .74], ['#17402c', .88]].forEach(([fill, y], i) => {
+    x.fillStyle = fill; x.beginPath(); x.moveTo(0, h);
+    for (let px = 0; px <= w; px += w / 60) x.lineTo(px, h * (y + .07 * Math.sin(px / w * (7 + i * 2) + i * 2)));
+    x.lineTo(w, h); x.fill();
+  });
+  return c.toDataURL('image/png');
+};
+const small = draw(18), large = draw(720), img = $('photo').firstElementChild;
+$('photo').style.backgroundImage = `url(${small})`;
+function load(delay) {
+  img.classList.add('wait');
+  img.onload = () => img.classList.remove('wait');
+  img.onerror = () => { img.classList.remove('wait'); $('photo').style.backgroundImage = 'none'; };
+  img.removeAttribute('src');
+  setTimeout(() => { img.src = large; }, delay);
+}
+load(0);
+$('reload').onclick = () => load(1500);
+
+/* #746: show what we have, refresh behind it, ignore an answer that is too old */
+const cache = new Map(); let turn = 0, n = 11;
+const fetchOrders = () => new Promise(r => setTimeout(r, 900, ++n));   // your fetch()
+async function swr(key, get, show) {
+  const mine = ++turn, old = cache.get(key);
+  show(old, 'wait');
+  try { const v = await get(); cache.set(key, v); if (mine === turn) show(v, 'new'); }
+  catch { if (mine === turn) show(old, 'failed'); }
+}
+$('ask').onclick = () => swr('orders', fetchOrders, (v, state) => {
+  const text = v === undefined ? '' : `${v} orders`;
+  $('orders').textContent = { wait: text ? `${text}, checking for new ones` : 'Loading orders', new: text, failed: text ? `${text} (could not refresh)` : 'Could not load the orders' }[state];
+});
+
+/* #751 */
+const mac = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform);
+$('find').querySelector('kbd').textContent = mac ? '⌘ K' : 'Ctrl K';
+$('find').setAttribute('aria-keyshortcuts', mac ? 'Meta+K' : 'Control+K');
+$('find').onclick = () => { $('found').textContent = 'Search would open here'; };
+addEventListener('keydown', e => {
+  if ((mac ? e.metaKey : e.ctrlKey) && !e.shiftKey && !e.altKey && e.code === 'KeyK') { e.preventDefault(); $('find').click(); }
+});
+
+/* #749 and #748 */
+const sheet = $('sheet'), back = $('back'), page = document.querySelector('main');
+let watcher, timer;
+const place = y => { sheet.style.setProperty('--y', y + 'px'); back.style.setProperty('--o', 1 - Math.max(0, y) / sheet.offsetHeight); };
+const paint = on => [sheet, back].forEach(el => el.classList.toggle('on', on));
+function openSheet() {
+  clearTimeout(timer); sheet.hidden = back.hidden = false; page.inert = true; place(0);
+  sheet.offsetHeight; paint(true); $('close').focus();
+  if ('CloseWatcher' in window) { watcher = new CloseWatcher(); watcher.onclose = closeSheet; }   // Escape and Back
+}
+function closeSheet() {
+  if (page.inert === false) return;
+  watcher?.destroy(); watcher = null; paint(false); page.inert = false; $('open').focus();
+  timer = setTimeout(() => { sheet.hidden = back.hidden = true; }, 300);
+}
+$('open').onclick = openSheet; $('close').onclick = back.onclick = closeSheet;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !watcher) closeSheet(); });
+sheet.addEventListener('keydown', e => {                          // keep Tab inside
+  if (e.key !== 'Tab') return;
+  const all = sheet.querySelectorAll('button,input,a[href],select,textarea'), end = e.shiftKey ? all[0] : all[all.length - 1];
+  if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? all[all.length - 1] : all[0]).focus(); }
+});
+const grab = $('grab'); let from = null, last, speed;
+grab.onpointerdown = e => {
+  if (e.target.closest('button') || e.button) return;
+  grab.setPointerCapture(e.pointerId);
+  const now = new DOMMatrix(getComputedStyle(sheet).transform).m42;  // catch it where it is
+  from = e.clientY - now; last = [e.clientY, e.timeStamp]; speed = 0;
+  [sheet, back].forEach(el => el.classList.add('drag')); place(now);
+};
+grab.onpointermove = e => {
+  if (from === null) return;
+  const y = e.clientY - from, dt = e.timeStamp - last[1];
+  if (dt > 0) { speed = .6 * (e.clientY - last[0]) / dt + .4 * speed; last = [e.clientY, e.timeStamp]; }
+  place(y > 0 ? y : y / 6);
+};
+const drop = e => {
+  if (from === null) return;
+  const y = e.clientY - from, v = e.timeStamp - last[1] > 100 ? 0 : speed; from = null;
+  [sheet, back].forEach(el => el.classList.remove('drag'));
+  if (e.type === 'pointerup' && (y > sheet.offsetHeight * .35 || v > .5)) closeSheet(); else place(0);
+};
+grab.onpointerup = grab.onpointercancel = drop;
+
+/* six states: data first, then waiting, then failed, then empty */
+const rows = ['Oak table', 'Wall lamp', 'Wool rug'];
+const list = '<ul>' + rows.map(r => `<li>${r}</li>`).join('') + '</ul>';
+const states = {
+  Empty: '<strong>No orders yet</strong><p>New orders appear here. Add one to see how it looks.</p><button class="go">Add an order</button>',
+  Loading: '<span class="note" role="status">Loading orders</span><ul aria-hidden="true">' + [60, 45, 52].map(w => `<li><span class="bar" style="--w:${w}%"></span></li>`).join('') + '</ul>',
+  Error: '<div class="err" role="alert"><strong>The orders did not load</strong><p>Nothing was lost. Check the connection and try again.</p></div><button class="go">Try again</button>',
+  Success: '<span class="note" role="status">Wool rug was added at 14:32</span>' + list,
+  Disabled: '<p id="why">Choose at least one order to print it.</p><button aria-disabled="true" aria-describedby="why">Print</button>' + list,
+  Offline: '<span class="note" role="status">No connection. Showing orders from 14:10. 2 changes are waiting.</span>' + list
+};
+for (const name in states) {
+  const b = document.createElement('button'); b.textContent = name;
+  b.onclick = () => {
+    for (const o of $('pick').children) o.setAttribute('aria-pressed', o === b);
+    $('panel').innerHTML = states[name];
+  };
+  $('pick').append(b);
+}
+$('pick').children[0].click();
+</script>
+</body>
+</html>
