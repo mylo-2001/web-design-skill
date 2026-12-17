@@ -32,6 +32,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `minimalist-ui` - warm, quiet editorial look. **Bundled:** `companions/minimalist-ui/SKILL.md`
 - `industrial-brutalist-ui` - raw Swiss and terminal look. **Bundled:** `companions/industrial-brutalist-ui/SKILL.md`
 - `oil-ui` - three directions side by side, then browser review. **Bundled:** `companions/oil-ui/SKILL.md`
+- `oil-ux` - the steps of a task before the screens: what counts as done, the fewest decisions, errors and picking up where it stopped. **Bundled:** `companions/oil-ux/SKILL.md`
 - `redesign-existing-projects` - audit and lift an existing site. **Bundled:** `companions/redesign-existing-projects/SKILL.md`
 - `anti-ui-slop` - design contract and finish gate against generic UI. **Bundled:** `companions/anti-ui-slop/SKILL.md`
 - `hallmark` - new pages that do not look generated: a dealt theme from its library, hard rules, and a checker that reads the finished page. **Bundled:** `companions/hallmark/SKILL.md`

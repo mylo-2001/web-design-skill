@@ -42,6 +42,7 @@ const STACK_BY_EXT = {
   ".hbs": "web",
   ".handlebars": "web",
   ".ejs": "web",
+  ".heex": "web", // Phoenix templates, including .html.heex (issue #1766).
   ".htm": "web", // issue #416
   ".xml": "xml",
   ".css": "css",
@@ -71,7 +72,7 @@ const SKIP_DIRS = new Set([
   "DerivedData", ".gradle", ".idea", ".vscode", "coverage", "vendor", ".next",
   "www", ".unslop-anything", ".unslopovich", "Carthage", ".build", "generated", "__generated__",
 ]);
-const SKIP_FILE = /\.(?:min|d)\.[cm]?[jt]s$/i; // .d.mts, .min.cjs, .MIN.JS, ... too (issue #416)
+const SKIP_FILE = /\.(?:min|d)\.[cm]?[jt]s$|\.min\.css$/i; // .d.mts, .min.cjs, .MIN.JS, .min.css ... too (issue #416)
 
 // A bare name such as Story.tsx or Mock.ts is a real component, so a separator is required (issue #453).
 // Cypress names its component tests *.cy.tsx, so `cy` counts as a separator-delimited test marker (issue #853).
@@ -304,6 +305,8 @@ function followsUrlOpen(text, i) {
 
 // Replace comments with spaces, keeping offsets and newlines, so rules never
 // match commented-out code. Strings are kept.
+const NESTED_COMMENT_STACKS = new Set(["swift", "kotlin", "dart"]);
+
 function blankComments(text, stack, file = "") {
   const out = text.split("");
   const blank = (from, to) => {
@@ -381,7 +384,18 @@ function blankComments(text, stack, file = "") {
       continue;
     }
     if (c === "/" && next === "*") {
-      const end = text.indexOf("*/", i + 2);
+      let end = text.indexOf("*/", i + 2);
+      // Swift, Kotlin and Dart nest block comments: a /* inside one needs its own */.
+      if (NESTED_COMMENT_STACKS.has(stack)) {
+        let depth = 1;
+        let k = i + 2;
+        end = -1;
+        while (k < text.length) {
+          if (text.startsWith("/*", k)) { depth++; k += 2; }
+          else if (text.startsWith("*/", k)) { if (--depth === 0) { end = k; break; } k += 2; }
+          else k++;
+        }
+      }
       const stop = end === -1 ? text.length : end + 2;
       blank(i, stop);
       i = stop;
@@ -439,6 +453,7 @@ const TEMPLATE_COMMENTS = [
   [[".twig", ".njk"], [["{#", "#}"]]],
   [[".hbs", ".handlebars"], [["{{!--", "--}}"], ["{{!", "}}"]]],
   [[".ejs", ".html.erb"], [["<%#", "%>"]]],
+  [[".heex"], [["<%!--", "--%>"]]],
 ];
 
 // Issue #1538: a template asset such as theme.scss.liquid, app.mjs.twig or style.css.njk holds CSS or JS,
@@ -527,8 +542,9 @@ function skipSwiftRawString(text, i) {
 // Collect string literal contents with their starting offsets. This is used by
 // rules that care about a whole literal rather than text inside it. It keeps
 // JSX prose apostrophes, Swift interpolation and Swift raw strings from being
-// mistaken for ordinary quote delimiters.
-function stringLiterals(code, stack) {
+// mistaken for ordinary quote delimiters. Callers that need true JS string offsets
+// can skip regex literals using the same slash rules as blankComments.
+function stringLiterals(code, stack, { skipJsRegex = false, regexSpans } = {}) {
   const literals = [];
   let swiftIdentifier = false;
   const quoteStart = (i) =>
@@ -579,6 +595,12 @@ function stringLiterals(code, stack) {
       }
     }
     if (!top) {
+      if (skipJsRegex && stack === "js" && c === "/" && isRegexStart(code, i, true)) {
+        const end = skipRegex(code, i);
+        if (regexSpans) regexSpans.set(i, end);
+        i = end;
+        continue;
+      }
       if (stack === "xml" && c === "<") {
         xmlInTag = true;
         xmlAwaitingAttributeValue = false;
@@ -646,15 +668,26 @@ function stringLiterals(code, stack) {
 
 // A slash starts a regex literal when it follows an operator, an opening
 // bracket, a keyword such as return, or the start of the text.
-function isRegexStart(text, i) {
+function isRegexStart(text, i, continuedExpression = false) {
   let j = i - 1;
   while (j >= 0 && (text[j] === " " || text[j] === "\t")) j--;
+  if (continuedExpression && text[j] === "\n") {
+    let before = j - 1;
+    while (before >= 0 && /\s/.test(text[before])) before--;
+    // A closing block can be followed by a new statement on the next line.
+    if (text[before] !== "}") j = before;
+  }
   if (j < 0 || text[j] === "\n") return text[i + 1] !== ">";
   // Not after <, > or }: those are JSX closing tags and text such as {a}/{b}.
   if ((text[j] === "+" || text[j] === "-") && text[j - 1] === text[j]) return false;
   if ("(,=:[!&|?{;+-*%~^".includes(text[j])) return true;
   const tail = text.slice(Math.max(0, j - 6), j + 1);
-  if (/\b(?:return|typeof|case|do|else|in|void|yield|await)$/.test(tail)) return true;
+  const keyword = /(?<![\w$])(?:return|typeof|case|do|else|in|void|yield|await)$/.exec(tail);
+  if (keyword) {
+    let before = j - keyword[0].length;
+    while (before >= 0 && /\s/.test(text[before])) before--;
+    return text[before] !== ".";
+  }
   if (!/(?<![\w$.])of$/.test(tail)) return false;
   let k = j - 2;
   while (k >= 0 && (text[k] === " " || text[k] === "\t" || text[k] === "\n")) k--;
@@ -1736,6 +1769,77 @@ function readCssTemplate(code, from, to) {
   return null;
 }
 
+// Find executable CSS tags, not documentation text in JS strings (issue #1764).
+function* buttonAccentTemplates(code) {
+  const starts = /["'`/]|(?<![\w$.])(?:css|styled)(?![\w$])/g;
+  const owner = /(?:\.\s*([\w$]+)|\(\s*([\w$]+)\s*\))/y;
+  const attrs = /\.\s*attrs(?![\w$])/y;
+  let m;
+  while ((m = starts.exec(code))) {
+    const at = m.index;
+    if (m[0] === "`") {
+      starts.lastIndex = readCssTemplate(code, at + 1, code.length)?.end ?? code.length;
+      continue;
+    }
+    if (m[0].length === 1) {
+      const newline = code.indexOf("\n", at);
+      const end = m[0] === "/" && regexInExpression(code, at)
+        ? skipRegex(code, at)
+        : skipExpressionLiteral(code, at, m[0] === "/" || newline < 0 ? code.length : newline);
+      if (end > starts.lastIndex) starts.lastIndex = end;
+      continue;
+    }
+    // Bound speculative parsing: a comparison that looks like a type argument
+    // list must not repeatedly walk the rest of a large file.
+    const suffix = code.slice(starts.lastIndex, starts.lastIndex + 4096);
+    let end = skipSpaces(suffix, 0);
+    let button = false;
+    if (m[0] === "styled") {
+      owner.lastIndex = end;
+      const match = owner.exec(suffix);
+      if (!match) continue;
+      button = /^button$/i.test(match[1] || match[2]);
+      end = skipSpaces(suffix, owner.lastIndex);
+      while (true) {
+        attrs.lastIndex = end;
+        if (!attrs.test(suffix)) break;
+        const open = skipTypeArguments(suffix, skipSpaces(suffix, attrs.lastIndex));
+        const call = open < 0 ? -1 : skipSpaces(suffix, open);
+        end = call >= 0 && suffix[call] === "(" ? closeIndex(suffix, call, true) : -1;
+        if (end < 0) break;
+        end = skipSpaces(suffix, end);
+      }
+    }
+    if (end < 0) continue;
+    const typed = skipTypeArguments(suffix, end);
+    if (typed < 0) continue;
+    const tick = skipSpaces(suffix, typed);
+    if (suffix[tick] !== "`") continue;
+    const offset = starts.lastIndex + tick + 1;
+    const template = readCssTemplate(code, offset, code.length);
+    if (!template) return;
+    starts.lastIndex = template.end;
+    yield { text: blankComments(template.text, "css"), offset, end: template.end, button };
+  }
+}
+
+const actionClass = /\.(?:[\w-]*[-_])?(?:btn|button|cta)(?!\w)/i;
+
+function taggedButtonSelector(rule) {
+  // Only grouping conditions inherit the nearest selector. A descendant
+  // such as `& > span` still targets the span, not the synthetic button.
+  const conditional = /^@(?:media|supports|container)\b/i.test(rule.prelude);
+  if (rule.prelude.startsWith("@") && !conditional) return false;
+  if (conditional && !rule.parents.length) return false;
+  const selector = nestedSelector(conditional ? { ...rule, prelude: "&" } : rule);
+  for (const branch of expressionItems(selector, 0, selector.length)) {
+    const subject = [...expressionItems(branch, 0, branch.length, /[\s>+~]+/y)].at(-1) || "";
+    const compound = topLevelOnly(topLevelOnly(subject, "("), "[");
+    if (/^button(?![\w-])/i.test(compound) || actionClass.test(compound)) return true;
+  }
+  return false;
+}
+
 // The element a focus selector styles: `.btn:focus`, `.btn:hover:focus` and
 // `.btn:focus-visible::after` all style `.btn`. With `keepStates` the other
 // states stay, since `.btn:hover:focus-visible` only styles a hovered `.btn`.
@@ -1979,10 +2083,39 @@ function motionLoops(code, file) {
   return hits;
 }
 
+// A background color in a class string, with or without a variant: bg-green-500, bg-[#0f0], dark:bg-white.
+// The other bg- utilities (bg-cover, bg-clip-text, bg-gradient-to-r, bg-[url(...)]) set no color.
+const PULSE_OWN_BG = /(?<![\w-])bg-(?!(?:fixed|local|scroll|clip|origin|repeat|no-repeat|auto|cover|contain|center|top|bottom|left|right|none|gradient|linear|radial|conic|blend|opacity|size|position|attachment)(?!\w)|\[url\()[\w[]/;
+// A class string literal and nothing else: quotes of another kind inside it are fine
+// ("before:content-['']"), and a template literal with ${...} is not plain.
+const PLAIN_STRING = /^\s*(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\$]|\\.|\$(?!\{))*`)\s*$/;
+
+// The arguments of a cn(...) call, read once per call and kept in call[3]: where each one starts, where
+// its first nested group or tag opens (outside its strings), and whether one that is a plain string
+// carries a neutral background. A conditional argument (active && "bg-muted") may not apply, so it
+// does not count.
+function skeletonCallArgs(code, call) {
+  if (call[3]) return call[3];
+  const starts = [];
+  const nested = [];
+  let neutral = false;
+  let at = call[0] + 1;
+  // call[1] is past the closing parenthesis, or the end of the line for a call left open.
+  for (const item of expressionItems(code, at, code[call[1] - 1] === ")" ? call[1] - 1 : call[1])) {
+    starts.push(at);
+    const open = item.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g, (q) => " ".repeat(q.length)).search(/[{}()[\]<]/);
+    nested.push(open < 0 ? Infinity : at + open);
+    at += item.length + 1;
+    if (!neutral && PLAIN_STRING.test(item) && /\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\bbg-primary\/\d+/.test(item)) neutral = true;
+  }
+  return (call[3] = { starts, nested, neutral });
+}
+
 // A Tailwind animate-pulse class string that is a loading skeleton, for decorative-pulse and
 // reduced-motion. shadcn/ui's Skeleton (#497) pulses on a theme token (bg-accent, or bg-primary/10
 // in older versions) and says "skeleton" in its tag, its data-slot or its file name instead.
-function isSkeletonPulse(code, m, file) {
+// `call` is the cn(...) / clsx(...) call that holds the string, if any (tailwindCallScopes).
+function isSkeletonPulse(code, m, file, call) {
   // An arbitrary value that starts with the pulse keyframe (animate-[pulse_2s_infinite]) is the
   // same pulse as animate-pulse (#1202).
   if (!/\banimate-(?:pulse\b|\[pulse[_\]])/.test(m[0])) return false;
@@ -1993,6 +2126,22 @@ function isSkeletonPulse(code, m, file) {
   // only a pulse-only value is a skeleton. Commas inside cubic-bezier(...) do not count.
   if (/\banimate-\[[^\]\s"'`]*,/.test(m[0].replace(/\([^)]*\)/g, "()"))) return false;
   if (/\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\bbg-primary\/\d+|skeleton/i.test(m[0])) return true;
+  // The neutral color may sit in another string of the same call: cn("h-4 animate-pulse", "bg-muted").
+  // Only when the pulse string has no background color of its own: in cn("bg-gray-300", "animate-pulse
+  // bg-green-500") the green wins, and that dot is what decorative-pulse is for.
+  if (call && !PULSE_OWN_BG.test(m[0]) && skeletonCallArgs(code, call).neutral) {
+    // The pulse string must be an argument of the call itself (loading && "animate-pulse" is fine),
+    // not a class string nested in one of them (cn("bg-muted", { badge: <span className="animate-pulse" /> })).
+    const { starts, nested } = call[3];
+    let lo = 0;
+    let hi = starts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (starts[mid] <= m.index) lo = mid;
+      else hi = mid - 1;
+    }
+    if (m.index < nested[lo]) return true;
+  }
   if (/(?:^|[\\/])skeleton\.[\w.]+$/i.test(file || "")) return true;
   // Otherwise, the opening tag that owns the class string: the nearest "<Name" before it whose
   // tag, read by walkTag, is still open at the string. walkTag skips quoted values and {...}
@@ -3742,8 +3891,8 @@ function paleTint(value) {
 // flex or grid, on a pale tint. var() values are read from the stylesheet's own definitions.
 function cssIconTile(decls, props) {
   const get = (prop) => resolveCssVars(lastDeclaration(decls, prop) ?? "", props).trim().toLowerCase();
-  const width = cssPixels(get("width"));
-  if (!(width >= 28 && width <= 56) || cssPixels(get("height")) !== width) return false;
+  const width = cssPixels(get("width") || get("inline-size"));
+  if (!(width >= 28 && width <= 56) || cssPixels(get("height") || get("block-size")) !== width) return false;
   const radius = cssPixels(get("border-radius").split(/\s+/)[0]);
   if (!(radius >= 4 && radius < width / 2)) return false;
   if (!/^(?:inline-)?(?:flex|grid)$/.test(get("display"))) return false;
@@ -4203,7 +4352,7 @@ const rules = [
         return twCssAccent.test(value.replace(/!important/i, "").trim());
       };
       const twAccent = (text) => {
-        const tw = /(?<![\w-])(?:[\w-]+:)*bg-(?:(?:indigo|violet|purple)-[5-7]00|\[(#[\da-fA-F]{3,8}|(?:rgba?|hsla?|oklch)\([^\]\s]+\))\])(?![\w-])/.exec(text);
+        const tw = /(?<![\w-])(?:[\w-]+:){0,8}bg-(?:(?:indigo|violet|purple)-[5-7]00|\[(#[\da-fA-F]{3,8}|(?:rgba?|hsla?|oklch)\([^\]\s]+\))\])(?![\w-])/.exec(text);
         if(!tw || (tw[1] && !accent(tw[1].replace(/_/g, " ")))) return null;
 
         if(/(?<![\w-])(?:bg-(?:gradient|linear|radial|conic)|from|via|to)-|(?<![\w-])blur-/.test(text)) return null;
@@ -4213,39 +4362,72 @@ const rules = [
       const hits = [];
       // The accent tokens: --primary, --accent, --brand, --main, --color-primary, --primary-600 ...
       const token = /(?<![\w-])--(?:color-|clr-|theme-)?(?:primary|accent|brand|main)(?:-color|-[5-7]00)?\s*:\s*([^;{}\n]+)/i;
-      const sheets = stack === "js" ? [{ text: code, offset: 0 }] : stylesheets(code, stack);
+      // A <style> block is a stylesheet in any file: stylesheets() returns nothing for the js stack,
+      // and the whole file as text never reaches the button test (issue #621).
+      const sheets = stack === "js"
+        ? [
+            { text: code, offset: 0 },
+            ...[...matches(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, code)].map((m) => ({
+              text: m[1],
+              offset: m.index + m[0].indexOf(">") + 1,
+            })),
+          ]
+        : stylesheets(code, stack);
+      if (stack === "js" && code.includes("`")) {
+        // Template contents are scanned once as CSS (not again as raw JS);
+        // keep source offsets for token and selector reports (issue #1764).
+        const plain = [];
+        let from = 0;
+        for (const template of buttonAccentTemplates(code)) {
+          plain.push(code.slice(from, template.offset), code.slice(template.offset, template.end).replace(/[^\n]/g, " "));
+          from = template.end;
+          const prefix = template.button ? "button{" : "";
+          sheets.push({ text: prefix ? prefix + template.text + "}" : template.text, offset: template.offset, prefix: prefix.length, tagged: true });
+        }
+        if (plain.length) sheets[0].text = plain.join("") + code.slice(from);
+      }
       for (const sheet of sheets) {
+        const hitAt = (index) => sheet.offset + Math.max(0, index - (sheet.prefix || 0));
         const props = cssCustomProperties(sheet.text);
         const found = [...matches(token, sheet.text)].find((m) => accent(resolveCssVars(m[1], props)));
-        if (found) hits.push(sheet.offset + found.index);
-        if (stack === "js") continue;
-        // A button or call to action painted with it, directly or through a var().
-        for (const rule of styleRules(sheet.text)) {
-          if (!/(?:^|[\s>+~,(])button\b|\.(?:[\w-]*[-_])?(?:btn|button|cta)(?!\w)/i.test(rule.prelude)) continue;
-          const body = sheet.text.slice(rule.start, rule.end);
-          const decls = cssDeclarations(body);
-          if (decls.some(([prop, value]) => /^background(?:-color)?$/.test(prop) && accent(resolveCssVars(value, props)))) {
-            hits.push(sheet.offset + rule.at);
-            break;
-          }
-
-          let applyHit = false;
-          for(const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, body)) {
-            if(twAccent(m[0])) {
-              hits.push(sheet.offset + rule.start + m.index);
-              applyHit = true;
-              break;
+        if (found) hits.push(hitAt(found.index));
+        // The whole-file-as-CSS pseudo sheet only provides accent tokens, not button selectors.
+        if (stack === "js" && sheet.offset === 0) continue;
+        let first = null;
+        const record = (position, reportAt = position) => {
+          if (!first || position < first.position) first = { position, reportAt };
+        };
+        // styleRules yields children first. Keep the earliest actual hit, but
+        // report the selector as before for a CSS background declaration.
+        for (const rule of styleRules(sheet.text, !!sheet.tagged)) {
+          if (sheet.tagged ? !taggedButtonSelector(rule)
+            : !/(?:^|[\s>+~,(])button\b|\.(?:[\w-]*[-_])?(?:btn|button|cta)(?!\w)/i.test(rule.prelude)) continue;
+          for (const [start, end] of rule.ranges || [[rule.start, rule.end]]) {
+            const body = sheet.text.slice(start, end);
+            for (const piece of matches(/[^;]+/g, body)) {
+              const [decl] = cssDeclarations(piece[0]);
+              if (decl && /^background(?:-color)?$/.test(decl[0]) && accent(resolveCssVars(decl[1], props))) {
+                record(start + piece.index + piece[0].search(/\S/), rule.at);
+                break;
+              }
+            }
+            for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, body)) {
+              if (twAccent(m[0])) {
+                record(start + m.index);
+                break;
+              }
             }
           }
-
-          if(applyHit) break;
+          if (first && !sheet.tagged) break;
         }
+        if (first) hits.push(hitAt(first.reportAt));
       }
       // The browser's theme color: <meta name="theme-color">, Next.js themeColor, a PWA manifest's theme_color.
-      if (stack === "web") {
+      if (stack === "web" || stack === "js") {
         for (const m of matches(/<meta\b[^<>]*>/i, code)) {
-          const content = /\scontent\s*=\s*["']([^"']*)["']/i.exec(m[0]);
-          if (/\sname\s*=\s*["']theme-color["']/i.test(m[0]) && content && accent(content[1])) {
+          const content = /\scontent\s*=\s*(?:["']([^"']*)["']|\{\s*["'`]([^"'`]*)["'`]\s*\})/i.exec(m[0]);
+          const val = content && (content[1] ?? content[2]);
+          if (/\sname\s*=\s*(?:["']theme-color["']|\{\s*["'`]theme-color["'`]\s*\})/i.test(m[0]) && val && accent(val)) {
             hits.push(m.index);
             break;
           }
@@ -4253,32 +4435,33 @@ const rules = [
       }
       if (stack === "js") {
         const key = /(?<![\w$-])["']?(?:themeColor|theme_color|primary|accent|brand|main)["']?\s*:\s*["'`]([^"'`\n]{3,40})["'`]/;
-        const found = [...matches(key, code)].find((m) => accent(m[1]));
+        const found = [...matches(key, sheets[0].text)].find((m) => accent(m[1]));
         if (found) hits.push(found.index);
       }
       // Tailwind on a button or link: bg-indigo-600, bg-violet-500, bg-[#4f46e5].
       if (stack !== "css") {
+        const inline = stack === "js" ? sheets[0].text : code;
         const cvaScopes = [];
-        for(const c of matches(/\b([A-Za-z_$][\w$]*)\s*(?::[^=\n]+)?=\s*(?:cva|tv)\s*\(/, code)) {
+        for(const c of matches(/\b([A-Za-z_$][\w$]*)\s*(?::[^=\n]{1,80})?=\s*(?:cva|tv)\s*\(/, inline)) {
           if(!/(?:btn|button)/i.test(c[1])) continue;
 
-          const open = code.indexOf("(", c.index);
-          const close = closeOf(code, open);
+          const open = inline.indexOf("(", c.index);
+          const close = closeOf(inline, open);
           if(close > open) cvaScopes.push([open, close]);
         }
 
         const inActionTag = (at) => {
           const winStart = Math.max(0, at - 300);
-          const before = code.slice(winStart, at);
+          const before = inline.slice(winStart, at);
           const owner = [...matches(/<(button|Button|a|Link|NuxtLink|RouterLink|router-link|nuxt-link)(?=[\s/>])/, before)].pop();
           if(!owner) return false;
 
-          const end = jsxTagEnd(code, winStart + owner.index + 1);
+          const end = jsxTagEnd(inline, winStart + owner.index + 1);
 
           return end === -1 || end >= at;
         };
 
-        for (const m of matches(/"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`/, code)) {
+        for (const m of matches(/"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`/, inline)) {
           const tw = twAccent(m[0]);
           if (!tw) continue;
           let isAction = /(?<![\w-])(?:btn|button)(?![\w])/.test(m[0]);
@@ -4292,21 +4475,21 @@ const rules = [
           }
         }
 
-        for(const m of matches(/(?<=[\s<])(?:class:|\[class\.)([^\s=/>\]]+)/, code)) {
+        for(const m of matches(/(?<=[\s<])(?:class:|\[class\.)([^\s=/>\]]+)/, inline)) {
           if(twAccent(m[1]) && inActionTag(m.index)) {
             hits.push(m.index);
             break;
           }
         }
 
-        for(const m of matches(/(?<![\w$-])["']?(?:backgroundColor|background)["']?\s*:\s*["'`]([^"'`\n]{3,40})["'`]/, code)) {
+        for(const m of matches(/(?<![\w$-])["']?(?:backgroundColor|background)["']?\s*:\s*["'`]([^"'`\n]{3,40})["'`]/, inline)) {
           if(accent(m[1]) && inActionTag(m.index)) {
             hits.push(m.index);
             break;
           }
         }
 
-        for(const m of matches(/(?<![\w-])style\s*=\s*(["'])([^"'\n]*)\1/i, code)) {
+        for(const m of matches(/(?<![\w-])style\s*=\s*(["'])([^"'\n]*)\1/i, inline)) {
           if(!inActionTag(m.index)) continue;
 
           if(cssDeclarations(m[2]).some(([prop, value]) => /^background(?:-color)?$/.test(prop) && accent(value))) {
@@ -4607,7 +4790,11 @@ const rules = [
           const around = code.slice(Math.max(0, m.index - 120), m.index + 200);
           const rad = radiusRe.exec(around);
           if (!jsRound(rad && { 1: rad[2], 2: rad[3], 3: rad[4] }, w)) continue;
-          if ([...around.matchAll(heightRe)].some((h) => parseJsDim({ 1: h[2], 2: h[3], 3: h[4] }) === w)) hits.push(m.index);
+          const heights = [...around.matchAll(heightRe)];
+          const square = heights.length
+            ? heights.some((h) => parseJsDim({ 1: h[2], 2: h[3], 3: h[4] }) === w)
+            : /(?<![\w$-])(["']?)aspectRatio\1\s*:\s*(?:1(?![\d.])|(["'`])\s*1(?:\s*\/\s*1)?\s*\2)/.test(around);
+          if (square) hits.push(m.index);
         }
         for (const m of matches(/["'`][^"'`\n]*\b(?:[wh]|size)-(?:1|1\.5|2|2\.5|3)\b[^"'`\n]*["'`]/, code)) {
           const dim = "(?:1|1\\.5|2|2\\.5|3)\\b";
@@ -4642,8 +4829,11 @@ const rules = [
         const size = new RegExp(`(?<![\\w:-])size-${dim}`).test(c);
         if (both || size) hits.push(m.index);
       }
+      // A <style> block is a stylesheet in any file, and a <style jsx> block is how styled-jsx
+      // writes one (issue #1779); the tagged-template form needs the css/styled keyword.
+      const styleBlocks = stack === "js" && /<style\b/i.test(code);
       const hasCssTemplates = stack === "js" && code.includes("`") && /\b(?:css|styled)\b/.test(code);
-      if (stack === "css" || stack === "web" || hasCssTemplates) {
+      if (stack === "css" || stack === "web" || hasCssTemplates || styleBlocks) {
         // Plain CSS declarations in one rule or one inline style attribute.
         // Resolve overrides by source order and !important before measuring, so
         // min-/max- prefixes and nested rules cannot supply a dimension or radius.
@@ -4703,7 +4893,7 @@ const rules = [
             });
           });
         };
-        const widthRx = new RegExp(`(?:^|[;{"'])\\s*(?<![-\\w])width\\s*:\\s*[^;}]+`, "gi");
+        const widthRx = new RegExp(`(?:^|[;{"'])\\s*(?<![-\\w])(?:width|inline-size)\\s*:\\s*[^;}]+`, "gi");
         const scanCss = (css, offset) => {
           const seen = new Set();
           // Every width in one rule shares that rule's scope, so the rule around a match is
@@ -4714,15 +4904,18 @@ const rules = [
             if (!r || seen.has(r.key)) continue;
             seen.add(r.key);
             if (r.open !== undefined) around = r;
-            const w = measure(effective(r.text, "width"));
+            const w = measure(effective(r.text, "width") ?? effective(r.text, "inline-size"));
             if (!small(w)) continue;
-            const hDecl = effective(r.text, "height");
+            const hDecl = effective(r.text, "height") ?? effective(r.text, "block-size");
             const aspect = effective(r.text, "aspect-ratio");
             const square = hDecl ? measure(hDecl) === w : (aspect && /^1(?:\s*\/\s*1)?$/i.test(aspect.raw));
             if (!square) continue;
-            if (round(effective(r.text, "border-radius"), w)) hits.push(offset + m.index + m[0].search(/width/i));
+            if (round(effective(r.text, "border-radius"), w)) hits.push(offset + m.index + m[0].search(/width|inline-size/i));
           }
         };
+        if (styleBlocks) {
+          for (const m of matches(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, code)) scanCss(m[1], m.index + m[0].indexOf(">") + 1);
+        }
         if (stack === "css" || stack === "web") {
           scanCss(code, 0);
         } else {
@@ -5872,7 +6065,7 @@ const rules = [
       const hidden = /(?:^|\s)(?:opacity-0|hidden|invisible|translate-[xy]-(?!0(?:\.0+)?(?=\s|$))\S+|scale-(?!100\b)\S+|rotate-(?!0\b)\S+)(?=\s|$)/;
       // A hover reveal is as often a transform as an opacity: the card lifts (translate-y-0),
       // grows (scale-100) or straightens (rotate-0) back into place (#499).
-      const revealed = /(?:^|\s)(?:(?:group|peer)-)?hover(?:\/[\w-]+)?:(?:opacity-100|block|inline-block|flex|inline-flex|grid|inline-grid|visible|translate-[xy]-0(?:\.0+)?|scale-100|rotate-0)(?=\s|$)/;
+      const revealed = /(?:^|\s)(?:[\w./-]+:)*(?:(?:group|peer)-)?hover(?:\/[\w-]+)?(?::[\w./-]+)*?:(?:opacity-100|block|inline-block|flex|inline-flex|grid|inline-grid|visible|translate-[xy]-(?:0(?:\.0+)?|\[0(?:px|rem|em|%)?\])|scale-100|rotate-0)(?=\s|$)/;
       // A class expression is read as one scope: the strings of a quoted attribute, or the whole
       // `{...}` expression, so `className={cn("opacity-0", "group-hover:opacity-100")}` and a template
       // literal `className={`opacity-0 group-hover:opacity-100`}` report too (#1423). Quotes are
@@ -6119,7 +6312,7 @@ const rules = [
         const stops = [code.indexOf("}", index), code.indexOf("`", index)].filter((i) => i !== -1);
         return code.slice(from, stops.length ? Math.min(...stops) : undefined);
       };
-      if (stack === "js") {
+      if (stack === "js" || stack === "web") {
         for (const m of matches(/(?<![\w$-])(["']?)textTransform\1\s*:\s*["'`]uppercase["'`]/, code)) {
           const around = code.slice(Math.max(0, m.index - 160), m.index + 160);
           // React Native uses a bare number with its own threshold, while web
@@ -6589,13 +6782,73 @@ const rules = [
         }
         if (isTileClasses(call ? code.slice(call[0], call[1]) : m[0])) hits.push(m.index);
       }
+      const tileSheets = [];
+      if (stack === "js") {
+        for (const m of matches(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, code)) {
+          const template = /^\s*\{\s*`([\s\S]*)`\s*\}\s*$/.exec(m[1]);
+          if (template) {
+            const bodyStart = m.index + m[0].indexOf(">") + 1 + m[1].indexOf("`") + 1;
+            const parsed = readCssTemplate(code, bodyStart, bodyStart + template[1].length + 1);
+            tileSheets.push({ text: parsed ? parsed.text : template[1], offset: bodyStart });
+          } else {
+            tileSheets.push({ text: m[1], offset: m.index + m[0].indexOf(">") + 1 });
+          }
+        }
+        const templateTag = /(?<![\w$.])(?:css|styled(?:\.[\w$]+|\s*\([^()\n]*\)))(?=[\s.<]|$)/;
+        const isStyledSuffix = (suffix) => {
+          let pos = 0;
+          const attrs = /^\s*\.attrs\s*\(/.exec(suffix);
+          if (attrs) {
+            const close = closeIndex(suffix, attrs[0].length - 1);
+            if (close === -1) return false;
+            pos = close;
+            while (pos < suffix.length && /\s/.test(suffix[pos])) pos++;
+          }
+          if (pos >= suffix.length) return true;
+          const rest = suffix.slice(pos);
+          return rest.startsWith("<") && !topLevelOnly(rest).includes(";") &&
+            skipTypeArguments(rest, 0) === rest.length;
+        };
+        const collectTagged = (from, to, depth) => {
+          const delimiters = /["'`/]/g;
+          delimiters.lastIndex = from;
+          for (let token; (token = delimiters.exec(code)) !== null && token.index < to; ) {
+            const start = token.index;
+            if (token[0] !== "`") {
+              const lineEnd = code.indexOf("\n", start);
+              const stop = token[0] === "/" || lineEnd === -1 || lineEnd > to ? to : lineEnd;
+              const end = token[0] === "/" && regexInExpression(code, start)
+                ? skipRegex(code, start)
+                : skipExpressionLiteral(code, start, stop);
+              if (end > start) delimiters.lastIndex = end;
+              continue;
+            }
+            const template = readCssTemplate(code, start + 1, to);
+            if (!template) break;
+            delimiters.lastIndex = template.end;
+            const prefix = code.slice(Math.max(from, start - 256), start);
+            const tagged = [...matches(templateTag, prefix)].some((m) =>
+              isStyledSuffix(prefix.slice(m.index + m[0].length).trimEnd()));
+            if (tagged) {
+              tileSheets.push({ text: template.text, offset: start + 1 });
+            }
+            if (depth < 8) {
+              for (const [open, close] of template.interpolations) collectTagged(open, close, depth + 1);
+            }
+          }
+        };
+        collectTagged(0, code.length, 0);
+      } else {
+        tileSheets.push(...stylesheets(code, stack));
+      }
+      for (const sheet of tileSheets) sheet.text = blankComments(sheet.text, "css");
       // A Tailwind sheet applies the tile from a class: .feature-icon { @apply flex
       // h-12 w-12 items-center justify-center rounded-lg bg-indigo-100; }. That is
       // the same tile as the class string in JSX (issue #1569). Only CSS is read (a
       // stylesheet, or a <style> block in a web file), so "@apply ..." text in a
       // script string is not a declaration, and one declaration is read whole: it
       // may wrap across lines and ends at its ; or the rule's }.
-      for (const sheet of stylesheets(code, stack)) {
+      for (const sheet of tileSheets) {
         for (const m of matches(/(?<![\w-])@apply\b[^;{}]*/g, sheet.text)) {
           if (isTileClasses(m[0])) hits.push(sheet.offset + m.index);
         }
@@ -6614,7 +6867,7 @@ const rules = [
       }
 
       // Plain CSS: the same tile as one rule, named as an icon (.feature-icon, .card .ic) or holding an svg, img or i.
-      for (const sheet of stylesheets(code, stack)) {
+      for (const sheet of tileSheets) {
         const props = cssCustomProperties(sheet.text);
         const sheetRules = styleRules(sheet.text);
         const holders = new Set();
@@ -6753,16 +7006,80 @@ const rules = [
       }
       // Plain CSS (#574): position absolute/fixed, full radius, filter:blur >= 40px,
       // and a non-gray background. backdrop-filter is glass-everywhere.
-      for (const sheet of stylesheets(code, stack)) {
-        for (const m of matches(/(?<![^{};])[^{};]*\{([^{}]*)\}/, sheet.text)) {
-          if (cssBlob(m[1])) hits.push(sheet.offset + m.index + m[0].length - m[0].trimStart().length);
+      const blobSheets = [];
+      if (stack === "js") {
+        for (const m of matches(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, code)) {
+          const template = /^\s*\{\s*`([\s\S]*)`\s*\}\s*$/.exec(m[1]);
+          if (template) {
+            const bodyStart = m.index + m[0].indexOf(">") + 1 + m[1].indexOf("`") + 1;
+            const parsed = readCssTemplate(code, bodyStart, bodyStart + template[1].length + 1);
+            blobSheets.push({ text: parsed ? parsed.text : template[1], offset: bodyStart });
+          } else {
+            blobSheets.push({ text: m[1], offset: m.index + m[0].indexOf(">") + 1 });
+          }
+        }
+        const templateTag = /(?<![\w$.])(?:css|styled(?:\.[\w$]+|\s*\([^()\n]*\)))(?=[\s.<]|$)/;
+        const isStyledSuffix = (suffix) => {
+          let pos = 0;
+          const attrs = /^\s*\.attrs\s*\(/.exec(suffix);
+          if (attrs) {
+            const close = closeIndex(suffix, attrs[0].length - 1);
+            if (close === -1) return false;
+            pos = close;
+            while (pos < suffix.length && /\s/.test(suffix[pos])) pos++;
+          }
+          if (pos >= suffix.length) return true;
+          const rest = suffix.slice(pos);
+          return rest.startsWith("<") && !topLevelOnly(rest).includes(";") &&
+            skipTypeArguments(rest, 0) === rest.length;
+        };
+        const collectTagged = (from, to, depth) => {
+          const delimiters = /["'`/]/g;
+          delimiters.lastIndex = from;
+          for (let token; (token = delimiters.exec(code)) !== null && token.index < to; ) {
+            const start = token.index;
+            if (token[0] !== "`") {
+              const lineEnd = code.indexOf("\n", start);
+              const stop = token[0] === "/" || lineEnd === -1 || lineEnd > to ? to : lineEnd;
+              const end = token[0] === "/" && regexInExpression(code, start)
+                ? skipRegex(code, start)
+                : skipExpressionLiteral(code, start, stop);
+              if (end > start) delimiters.lastIndex = end;
+              continue;
+            }
+            const template = readCssTemplate(code, start + 1, to);
+            if (!template) break;
+            delimiters.lastIndex = template.end;
+            const prefix = code.slice(Math.max(from, start - 256), start);
+            const tagged = [...matches(templateTag, prefix)].some((m) =>
+              isStyledSuffix(prefix.slice(m.index + m[0].length).trimEnd()));
+            if (tagged) {
+              blobSheets.push({ text: `{${template.text}}`, offset: start, syntheticBrace: true });
+            }
+            if (depth < 8) {
+              for (const [open, close] of template.interpolations) collectTagged(open, close, depth + 1);
+            }
+          }
+        };
+        collectTagged(0, code.length, 0);
+      } else {
+        blobSheets.push(...stylesheets(code, stack));
+      }
+      for (const sheet of blobSheets) {
+        const text = blankComments(sheet.text, "css");
+        for (const m of matches(/(?<![^{};])[^{};]*\{([^{}]*)\}/, text)) {
+          if (!cssBlob(m[1])) continue;
+          const hit = sheet.syntheticBrace && m.index === 0
+            ? sheet.offset + 1 + (m[1].length - m[1].trimStart().length)
+            : sheet.offset + m.index + m[0].length - m[0].trimStart().length;
+          hits.push(hit);
         }
         // One rule shapes and blurs .hero::before and .hero::after, and the next colors each one.
         const done = new Set();
-        eachSelectorRule(sheet.text, (selector, decls, rule) => {
+        eachSelectorRule(text, (selector, decls, rule) => {
           if (done.has(selector) || !cssBlob(decls.map(([prop, value]) => `${prop}:${value}`).join(";"))) return;
           done.add(selector);
-          if (!cssBlob(sheet.text.slice(rule.start, rule.end))) hits.push(sheet.offset + rule.at);
+          if (!cssBlob(text.slice(rule.start, rule.end))) hits.push(sheet.offset + rule.at);
         });
       }
       return hits;
@@ -6816,13 +7133,13 @@ const rules = [
       // grow like 1.05; 101% or less and 100% stay quiet (#1157).
       // `group-hover/card:` is a Tailwind named group (3.2 and later, #287).
       // `-translate-y-0` moves by zero, so only `0.5` and up count as a lift (#322).
-      const hits = [...matches(/\b(?:group-hover(?:\/[\w-]+)?|hover):!?(?:-translate-y-(?:0\.\d*[1-9]|[1-9]|px|\[[^\]]+\])|translate-y-\[-[^\]]+\]|scale-1(?:0[2-9]|[1-9]\d)\b|scale-\[(?:1\.(?:0[2-9]\d*|[1-9]\d*)|(?:[2-9]\d*|1\d+)(?:\.\d+)?|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)\])|(?:&?:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*|["']&?:hover["']\s*:\s*)\{[^}]{0,1500}?transform:[^;}]{0,200}?\b(?:scale(?:3d)?\(\s*(?:1\.(?:0[2-9]\d*|[1-9]\d*)\b|(?:[2-9]\d*|1\d+)(?:\.\d+)?\b|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)|translateY\(\s*-\s*(?:\d*\.)?\d+|translate(?:3d)?\((?:[^,;()]|\([^()]*\))+,\s*-\s*(?:\d*\.)?\d+)|:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*\{[^}]{0,1500}?(?<![\w-])scale\s*:\s*(?:(?:1\.0[2-9]\d*|1\.[1-9]\d*|(?:[2-9]\d*|1\d+)(?:\.\d+)?)\b(?!%)|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)|:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*\{[^}]{0,1500}?(?<![\w-])translate\s*:\s*(?:[^\s;}()]|\([^()]*\))+\s+-\s*(?:\d*\.)?\d+|\bwhileHover=\{\s*\{[^}]{0,1000}?(?:\bscale\s*:\s*(?:1\.(?:0[2-9]\d*|[1-9]\d*)|(?:[2-9]\d*|1\d+)(?:\.\d+)?)\b|(?:(["'])(?:translateY|y)\1|\b(?:translateY|y))\s*:\s*(?:-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)\b|(["'`])\s*-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)(?:[a-zA-Z%]+)?\s*\2))|(?<![\w$])["']?_hover["']?\s*[:=]\s*\{\s*\{?(?:[^{}]|\{\s*(?:\.\.\.[\w$.]+|["']?[\w$.-]+["']?\s*:)[^{}]{0,200}\}){0,300}?\btransform["']?\s*:\s*(?:\{\s*(?:["']?[\w$.-]+["']?\s*:)?\s*)?["'`]?[^;"'`}\n]{0,120}?(?:scale(?:3d)?\(\s*(?:1\.(?:0[2-9]\d*|[1-9]\d*)\b|(?:[2-9]\d*|1\d+)(?:\.\d+)?\b|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)|translateY\(\s*-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)|translate(?:3d)?\((?:[^,;()]|\([^()]*\))+,\s*-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*))/, code)].map((m) => m.index);
+      const hits = [...matches(/\b(?:group-hover(?:\/[\w-]+)?|hover):!?(?:-translate-y-(?:0\.\d*[1-9]|[1-9]|px|\[[^\]]+\])|translate-y-\[-[^\]]+\]|scale-(?:[xy]-)?1(?:0[2-9]|[1-9]\d)\b|scale-(?:[xy]-)?\[(?:1\.(?:0[2-9]\d*|[1-9]\d*)|(?:[2-9]\d*|1\d+)(?:\.\d+)?|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)\])|(?:&?:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*|["']&?:hover["']\s*:\s*)\{[^}]{0,1500}?transform:[^;}]{0,200}?\b(?:scale(?:3d|[XY])?\(\s*(?:1\.(?:0[2-9]\d*|[1-9]\d*)\b|(?:[2-9]\d*|1\d+)(?:\.\d+)?\b|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)|translateY\(\s*-\s*(?:\d*\.)?\d+|translate(?:3d)?\((?:[^,;()]|\([^()]*\))+,\s*-\s*(?:\d*\.)?\d+)|:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*\{[^}]{0,1500}?(?<![\w-])scale\s*:\s*(?:(?:1\.0[2-9]\d*|1\.[1-9]\d*|(?:[2-9]\d*|1\d+)(?:\.\d+)?)\b(?!%)|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)|:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*\{[^}]{0,1500}?(?<![\w-])translate\s*:\s*(?:[^\s;}()]|\([^()]*\))+\s+-\s*(?:\d*\.)?\d+|\bwhileHover=\{\s*\{[^}]{0,1000}?(?:\bscale\s*:\s*(?:1\.(?:0[2-9]\d*|[1-9]\d*)|(?:[2-9]\d*|1\d+)(?:\.\d+)?)\b|(?:(["'])(?:translateY|y)\1|\b(?:translateY|y))\s*:\s*(?:-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)\b|(["'`])\s*-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)(?:[a-zA-Z%]+)?\s*\2))|(?<![\w$])["']?_hover["']?\s*[:=]\s*\{\s*\{?(?:[^{}]|\{\s*(?:\.\.\.[\w$.]+|["']?[\w$.-]+["']?\s*:)[^{}]{0,200}\}){0,300}?\btransform["']?\s*:\s*(?:\{\s*(?:["']?[\w$.-]+["']?\s*:)?\s*)?["'`]?[^;"'`}\n]{0,120}?(?:scale(?:3d|[XY])?\(\s*(?:1\.(?:0[2-9]\d*|[1-9]\d*)\b|(?:[2-9]\d*|1\d+)(?:\.\d+)?\b|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)|translateY\(\s*-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*)|translate(?:3d)?\((?:[^,;()]|\([^()]*\))+,\s*-\s*(?:0*[1-9]\d*(?:\.\d+)?|0*\.\d*[1-9]\d*))/, code)].map((m) => m.index);
       // Vue's @vueuse/motion (#751): only a bound hovered object on the same
       // element as v-motion counts. Read its top-level properties, not a
       // nested transition or text inside another attribute.
       // Motion for Vue (motion-v, #1145): a bound :whileHover / :while-hover object on a
       // <motion.*> or <m.*> component, read the same way.
-      const twScale = /(?<![\w-])(?:-translate-y-(?:0\.\d*[1-9]|[1-9]|px|\[[^\]]+\])|translate-y-\[-[^\]]+\]|scale-1(?:0[2-9]|[1-9]\d)\b|scale-\[(?:1\.(?:0[2-9]\d*|[1-9]\d*)|(?:[2-9]\d*|1\d+)(?:\.\d+)?|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)\])/;
+      const twScale = /(?<![\w-])(?:-translate-y-(?:0\.\d*[1-9]|[1-9]|px|\[[^\]]+\])|translate-y-\[-[^\]]+\]|scale-(?:[xy]-)?1(?:0[2-9]|[1-9]\d)\b|scale-(?:[xy]-)?\[(?:1\.(?:0[2-9]\d*|[1-9]\d*)|(?:[2-9]\d*|1\d+)(?:\.\d+)?|(?!10[01](?:\.\d+)?%)(?:[1-9]\d{2,})(?:\.\d+)?%)\])/;
       for(const m of matches(/&?:hover(?::[\w-]+(?:\([^()]{0,200}\))?){0,8}(?:\s*,[^{};<]{1,300})?\s*\{([^}]{0,1500})\}/, code)) {
         for(const a of matches(/(?<![\w-])@apply\b[^;{}]*/, m[1])) {
           if(twScale.test(a[0])) {
@@ -6889,8 +7206,11 @@ const rules = [
       // An arbitrary value that names the keyframe first, animate-[ping_1s_infinite], is the same
       // loop (#1202). animate-[spin_...] is a loader and stays quiet.
       if (stack !== "css") {
+        let calls;
+        const callState = { next: 0 };
         for (const m of matches(new RegExp(String.raw`["'\`][^"'\`\n]*\banimate-(?:(?:pulse|ping|bounce)\b|${ARBITRARY_LOOP})[^"'\`\n]*["'\`]`), code)) {
-          if (isSkeletonPulse(code, m, file)) continue;
+          calls ??= tailwindCallScopes(code);
+          if (isSkeletonPulse(code, m, file, callHolding(calls, m.index, callState))) continue;
           hits.push(m.index);
         }
 
@@ -6923,12 +7243,28 @@ const rules = [
       // keyframe name. Spinners and loaders are left alone. Guards do not matter here.
       // The lookbehind keeps a match from starting mid-rule, so a long line with no
       // braces is read once instead of once per character (#609).
-      for (const sheet of stylesheets(code, stack)) {
+      // A js file writes its CSS in a <style> block or a css/styled template, which stylesheets()
+      // does not read for that stack; a template with bare declarations is wrapped in braces so it
+      // reads as one rule (issue #1763).
+      const pulseSheets = stack !== "js"
+        ? stylesheets(code, stack)
+        : [
+            ...[...matches(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, code)].map((m) => ({
+              text: m[1],
+              offset: m.index + m[0].indexOf(">") + 1,
+            })),
+            ...(code.includes("`") ? [...matches(/(?<![\w$.])(?:css|styled(?:\.[\w$]+|\([^()\n]*\)))\s*`([^`]*)`/g, code)].map((m) => ({
+              text: `{${m[1]}}`,
+              offset: m.index + m[0].indexOf("`"),
+            })) : []),
+          ];
+      for (const sheet of pulseSheets) {
         for (const m of matches(/(?<![^{};])[^{};]*\{([^{}]*)\}/, sheet.text)) {
           const body = m[1];
           const selector = m[0].slice(0, m[0].indexOf("{"));
           if (!hasDecorativeLoop(selector, body)) continue;
-          hits.push(sheet.offset + m.index + m[0].length - m[0].trimStart().length);
+          // A <style jsx>{`...`} block leaves the opening backtick in the first selector.
+          hits.push(sheet.offset + m.index + Math.max(0, m[0].search(/[^\s`]/)));
         }
       }
       return hits;
@@ -7001,7 +7337,7 @@ const rules = [
         const call = callHolding(calls, m.index, callState);
         if (call && call[2] === undefined) call[2] = /\bmotion-(?:safe|reduce):/.test(code.slice(call[0], call[1]));
         if (call ? call[2] : /\bmotion-(?:safe|reduce):/.test(m[0])) continue;
-        if (isSkeletonPulse(code, m, file)) continue;
+        if (isSkeletonPulse(code, m, file, call)) continue;
         hits.push(m.index);
         break;
       }
@@ -7490,7 +7826,10 @@ const rules = [
         if (quotedIdx < quoted.length && m.index >= quoted[quotedIdx][0]) continue;
         if (budget.spent > SCAN_BUDGET) break;
         const end = budgetedTagEnd(code, m.index + m[0].length, budget);
-        const tag = code.slice(m.index, end === -1 ? undefined : end);
+        // An unclosed tag makes the walk run to the end of the file, and the next unclosed tag
+        // starts again: a file of them is quadratic. The scan stops after one such walk.
+        if (end === -1) break;
+        const tag = code.slice(m.index, end);
         // Only this element's own attributes: a nested element inside {...} is checked on its own.
         let top = m[0];
         let quoteStart = -1;
@@ -7818,7 +8157,7 @@ const rules = [
         // MUI's <Avatar src> is an image; <Avatar>AD</Avatar> is initials and draws no picture.
         if (tag.startsWith("<Avatar") && !tag.startsWith("<Avatar.") && !/\ssrc\s*=/.test(tag)) continue;
         if (tag.startsWith("<CardMedia") && !/\scomponent\s*=\s*(?:"img"|'img'|\{\s*["'`]img["'`]\s*\})/.test(tag)) continue;
-        if (tag.startsWith("<input") && !/\stype\s*=\s*(?:"image"|'image'|image(?![\w-]))/i.test(tag)) continue;
+        if (tag.startsWith("<input") && !/\stype\s*=\s*(?:"image"|'image'|\{\s*["'`]image["'`]\s*\}|image(?![\w-]))/i.test(tag)) continue;
         // React/JSX, Svelte, and Astro omit attributes whose brace expression is
         // `undefined`, so `alt={undefined}` renders an <img> with no alt attribute
         // at all (#975). Plain HTML treats unquoted `{undefined}` as literal text.
@@ -7883,7 +8222,9 @@ const rules = [
       // #1429: Mantine's TextInput, only from its import since React Native has a TextInput too
       const mantineText = [...matches(/import\s*\{([^{}]*)\}\s*from\s*["']@mantine\/core["']/, code)].some((m) => /\bTextInput\b/.test(m[1]));
       // MUI and Fluent UI's TextField and Vuetify's v-text-field render a bare <input> too
-      const fieldNames = String.raw`input|textarea|Input|Textarea|Field(?:\.Input)?|FastField|NumberInput|PasswordInput|DateInput|TimeInput|Input\.(?:TextArea|Search)|TextareaAutosize|InputBase|OutlinedInput|FilledInput|InputTextarea|TextField|v-text-field|VTextField${mantineText ? "|TextInput" : ""}`;
+      // Element Plus, Quasar, Ant Design Vue, Naive UI and PrimeVue expose input components (issue #1765).
+      const vueInputNames = "el-input|ElInput|q-input|QInput|a-input|AInput|n-input|NInput|InputText";
+      const fieldNames = String.raw`input|textarea|Input|Textarea|Field(?:\.Input)?|FastField|NumberInput|PasswordInput|DateInput|TimeInput|Input\.(?:TextArea|Search)|TextareaAutosize|InputBase|OutlinedInput|FilledInput|InputTextarea|TextField|v-text-field|VTextField|${vueInputNames}${mantineText ? "|TextInput" : ""}`;
       // Ids a <label for/htmlFor> in this file points to (static strings only).
       const labelledBy = new Set();
       const attrValue = (v) => v.replace(/^[{"'\s]+|[}"'\s]+$/g, "");
@@ -7947,16 +8288,93 @@ const rules = [
       // A form item that carries its label as a prop labels the field inside it: antd's
       // <Form.Item label="Email">, Element's <el-form-item label>, Ant Design Vue's
       // <a-form-item>, Naive UI's <n-form-item> and TDesign's <t-form-item> (issue #963).
-      for (const m of matches(/<(Form\.Item|FormItem|el-form-item|ElFormItem|a-form-item|AFormItem|n-form-item|NFormItem|t-form-item|TFormItem)(?=[\s/>])/g, code)) {
+      const formItems = /<(Form\.Item|FormItem|el-form-item|ElFormItem|a-form-item|AFormItem|n-form-item|NFormItem|t-form-item|TFormItem)(?=[\s/>])/g;
+      // #1765: these value controls make a bound wrapper label ambiguous, but they
+      // are not themselves placeholder-only text fields.
+      const vueControls = String.raw`(?:el|a|n|t)-(?:select|date-picker|time-picker|input-number|cascader|switch|checkbox(?:-group)?|radio(?:-group)?|slider)|(?:El|A|N|T)(?:Select|DatePicker|TimePicker|InputNumber|Cascader|Switch|Checkbox(?:Group)?|Radio(?:Group)?|Slider)`;
+      const boundFormFields = new RegExp(`<(?:${fieldNames}|select|${vueControls})(?=[\\s/>])`);
+      const emptyLabel = /^(?:null|undefined|false|(["'`])\s*\1)$/;
+      const hasLabelValue = (value, bound) => {
+        const literal = /^(?:"([^"]*)"|'([^']*)')/.exec(value);
+        const inner = (literal?.[1] ?? literal?.[2] ?? "").trim();
+        return Boolean(value && (!literal || (inner && (!bound || !emptyLabel.test(inner)))));
+      };
+      for (const m of matches(formItems, code)) {
         if (fieldBudget.spent > SCAN_BUDGET) break;
         const tagClose = budgetedTagEnd(code, m.index + m[0].length, fieldBudget);
         if (tagClose === -1 || code[tagClose - 1] === "/") continue;
         const tag = code.slice(m.index, tagClose);
-        if (!/\slabel\s*=/.test(tag) || /\slabel\s*=\s*(?:""|'')/.test(tag)) continue;
+        // #1765: a Vue bound label is a prop too, but a quoted lookalike or empty value is not.
+        const label = ownTagAttribute(tag, /(?<=\s)(v-bind:|:)?label\s*=\s*/);
+        if (!label) continue;
+        if (!hasLabelValue(tag.slice(label.index + label[0].length), label[1])) continue;
         const close = code.indexOf(`</${m[1]}>`, tagClose + 1);
         fieldBudget.spent += close === -1 ? code.length : close - tagClose;
-        if (close !== -1) wrapped.push([m.index, close]);
+        if (close === -1) continue;
+        if (label[1]) {
+          // A shared label for a group (or a nested form item) does not name each control.
+          const body = code.slice(tagClose + 1, close);
+          const fields = matches(boundFormFields, body);
+          if (fields.next().done || !fields.next().done || !matches(formItems, body).next().done) continue;
+        }
+        wrapped.push([m.index, close]);
       }
+      // #1765: Quasar renders a custom label only when its label-slot prop is enabled.
+      // Look for a non-empty, direct label slot, not a nested component's slot.
+      const staticallyHidden = (attrs) => {
+        const own = ownTagAttributeScanner(attrs, 0);
+        for (const m of matches(/(?<=\s)v-(?:if|show)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/, attrs)) {
+          if (!own(m.index)) continue;
+          const value = (m[1] ?? m[2] ?? m[3]).trim();
+          if (value === "0" || emptyLabel.test(value)) return true;
+        }
+        return false;
+      };
+      const hasQuasarLabelSlot = (attrs, from, budget) => {
+        const prop = ownTagAttribute(attrs, /(?<=\s)(v-bind:|:)?(?:label-slot|labelSlot)(?=[\s=/]|$)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/);
+        if (!prop) return false;
+        const value = (prop[2] ?? prop[3] ?? prop[4] ?? "").trim();
+        if (prop[1] ? value !== "true" : value !== "" && value !== "label-slot") return false;
+        const tags = /<(\/?)([A-Za-z][\w:.-]*)(?=[\s/>])/g;
+        const open = [];
+        let visibleFrom = -1;
+        let hiddenDepth = -1;
+        const visible = [];
+        tags.lastIndex = from;
+        for (let t; budget.spent <= SCAN_BUDGET && (t = tags.exec(code)); ) {
+          const start = tags.lastIndex;
+          const end = budgetedTagEnd(code, start, budget);
+          budget.spent += start - from;
+          if (end === -1 || budget.spent > SCAN_BUDGET) return false;
+          from = tags.lastIndex = end + 1;
+          if (t[1]) {
+            if (open.pop() !== t[2]) return false;
+            if (open.length === hiddenDepth) {
+              visibleFrom = end + 1;
+              hiddenDepth = -1;
+            }
+            if (visibleFrom !== -1 && !open.length) {
+              visible.push(code.slice(visibleFrom, t.index));
+              const body = visible.join(" ");
+              return /\S/.test(shownText(body, budget)) || [...matches(/\{\{([\s\S]*?)\}\}/, body)].some((m) => {
+                const expr = m[1].trim();
+                return expr && !emptyLabel.test(expr);
+              });
+            }
+          } else if (code[end - 1] !== "/" && !VOID_TAG.test(t[2])) {
+            if (!open.length && t[2] === "template") {
+              const slotAttrs = code.slice(start, end);
+              if (ownTagAttribute(slotAttrs, /(?<=\s)(?:#|v-slot:)label(?=[\s=]|$)/) && !staticallyHidden(slotAttrs)) visibleFrom = end + 1;
+            } else if (visibleFrom !== -1 && hiddenDepth === -1 && staticallyHidden(code.slice(start, end))) {
+              // Do not count text or interpolations in a statically hidden subtree.
+              visible.push(code.slice(visibleFrom, t.index));
+              hiddenDepth = open.length;
+            }
+            open.push(t[2]);
+          }
+        }
+        return false;
+      };
       const hits = [];
       const budget = { spent: 0 };
       // Include Angular ARIA bindings (issue #638) and label props on UI components.
@@ -7968,8 +8386,10 @@ const rules = [
         const end = budgetedTagEnd(code, m.index, budget);
         const tag = code.slice(m.index, end === -1 ? undefined : end);
         if (!placeholderAttr.test(tag)) continue;
-        // Formik's <Field> / <FastField> render a real input and take a label prop.
-        const component = /^<[IT]/.test(tag) || /^<(?:Field(?:\.Input)?|FastField|NumberInput|PasswordInput|DateInput|TimeInput|Input\.(?:TextArea|Search)|TextareaAutosize|InputBase|OutlinedInput|FilledInput|InputTextarea|ion-input|ion-textarea|v-text-field|VTextField)(?=[\s/>])/.test(tag);
+        const component = m[0] !== "<input" && m[0] !== "<textarea";
+        // #1765: Quasar supports a label prop; the other newly matched Vue inputs do not.
+        const quasarInput = /^<(?:q-input|QInput)$/.test(m[0]);
+        const usesLabelProp = component && !/^<(?:el-input|ElInput|a-input|AInput|n-input|NInput|InputText)$/.test(m[0]);
         let labelled = false;
         let previous = "";
         walkTag(tag, m[0].length, (i, quote) => {
@@ -7979,9 +8399,12 @@ const rules = [
           if (quote || afterEquals || !/\s/.test(tag[i - 1])) return;
           labelAttr.lastIndex = i;
           const attr = labelAttr.exec(tag);
-          if (attr && (!attr[1] || component)) labelled = true;
+          if (attr && (!attr[1] || (usesLabelProp &&
+              (!quasarInput || hasLabelValue(tag.slice(i + attr[0].length).trimStart(), attr[1] !== "label"))))) labelled = true;
         });
         if (labelled) continue;
+        if (quasarInput && end !== -1 && code[end - 1] !== "/" &&
+            hasQuasarLabelSlot(tag.slice(m[0].length), end + 1, budget)) continue;
         // MUI hands the inner input its aria-label through inputProps or slotProps
         if (component && /["']aria-label(?:ledby)?["']\s*:/.test(tag)) {
           continue;
@@ -8161,7 +8584,7 @@ const rules = [
         // carry a space, which the check above does not cover.
         // Only a JSX/HTML attribute counts: `const className = "revolutionary platform"` is a
         // variable, and the phrase it holds is still copy (#1270 review).
-        if (/<[^<>]*\sclass(?:Name)?\s*=\s*(?:"[^"]*|'[^']*|\{`[^`]*)$/.test(before)) continue;
+        if (/<[^<>]*\sclass(?:Name)?\s*=\s*\{?\s*(?:"[^"]*|'[^']*|`[^`]*)$/.test(before)) continue;
         hits.push(m.index);
       }
       return hits;
@@ -8586,7 +9009,7 @@ const rules = [
       // A UIKit or View-based Android screen shows its stat through a label's
       // text, like statLabel.text = "12K", which no other branch reads.
       const re = new RegExp(
-        String.raw`>\s*${stat}\s*<|\bText\(\s*(?:text\s*=\s*)?["']${stat}["']|\b(?:value|stat|metric|count|total|number|figure)\s*:\s*["']${stat}["']|\.text\s*=\s*["']${stat}["']`,
+        String.raw`>\s*${stat}\s*<|\bText\(\s*(?:text\s*=\s*)?["']${stat}["']|(?<![\w$-])(["']?)(?:value|stat|metric|count|total|number|figure)\1\s*:\s*(["'\`])${stat}\2|\.text\s*=\s*["']${stat}["']`,
         "g",
       );
       const hits = [];
@@ -8989,9 +9412,9 @@ const rules = [
       for (const m of matches(/(?<![\w-])transition(?:-property)?\s*:\s*([^;{}"'`<>\n]*)/, code)) {
         if (moves(m[1])) hits.push(m.index);
       }
-      if (stack === "js") {
-        for (const m of matches(/\btransition(?:Property)?\s*(?:=\s*(?:\{\s*)?|:\s*)(["'`])([^"'`\n]*)\1/, code)) {
-          if (moves(m[2].replace(/(?<![\w-])(?:min|max)-(?:width|height|block-size|inline-size)/g, ""))) hits.push(m.index);
+      if (stack === "js" || stack === "web") {
+        for (const m of matches(/(?<![\w$-])(["']?)transition(?:Property)?\1\s*(?:=\s*(?:\{\s*)?|:\s*)(["'`])([^"'`\n]*)\2/, code)) {
+          if (moves(m[3].replace(/(?<![\w-])(?:min|max)-(?:width|height|block-size|inline-size)/g, ""))) hits.push(m.index);
         }
       }
       for (const m of matches(/(?<![\w:-])transition-\[([^\]\s"'`]*)\]/, code)) {
@@ -9161,6 +9584,9 @@ const rules = [
         const name = /^<([\w.:-]+)/.exec(tag)?.[1] ?? "";
         return EDGE_QUIET_TAG.test(name) || /\srole\s*=\s*["'{]*\s*["']?(?:alert|status|note|tab|menuitem)\b/.test(tag) || /\saria-current\s*=/.test(tag);
       };
+      // styled-components, Emotion and styled-jsx write CSS in a template string, so js reads the
+      // stylesheet paths too, the way status-dot already does (issue #621).
+      const hasCssTemplates = stack === "js" && code.includes("`") && /\b(?:css|styled)\b/.test(code);
       if (stack !== "css") {
         // Tailwind: the width, the color and the box can sit in different strings of one cn() call.
         let calls = null;
@@ -9236,13 +9662,95 @@ const rules = [
           hits.push(m.index + at);
         }
       }
-      for (const sheet of stylesheets(code, stack)) {
-        for (const rule of styleRules(sheet.text, true)) {
+      // In a js file the CSS is written in a template string (styled-components, Emotion,
+      // styled-jsx) or a <style> block, and stylesheets() returns nothing for that stack, so the
+      // stylesheet paths are read from the templates and style blocks instead (issue #621).
+      // A <style> block is a stylesheet in any file; the template string only counts when the file
+      // writes styled-components, Emotion or styled-jsx (issue #621).
+      const jsSheets = stack !== "js"
+        ? null
+        : (() => {
+            const out = [...matches(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, code)].map((m) => ({
+              text: m[1],
+              offset: m.index + m[0].indexOf(">") + 1,
+            }));
+            if (!hasCssTemplates) return out;
+            const templateTag = /(?<![\w$.])(?:css|styled(?:\.([\w$]+)|\s*\([^()\n]*\)))(?=[\s.<]|$)/;
+            const isStyledSuffix = (suffix) => {
+              let pos = 0;
+              const attrs = /^\s*\.attrs\s*\(/.exec(suffix);
+              if (attrs) {
+                const close = closeIndex(suffix, attrs[0].length - 1);
+                if (close === -1) return false;
+                pos = close;
+                while (pos < suffix.length && /\s/.test(suffix[pos])) pos++;
+              }
+              if (pos >= suffix.length) return true;
+              const rest = suffix.slice(pos);
+              return rest.startsWith("<") && !topLevelOnly(rest).includes(";") &&
+                skipTypeArguments(rest, 0) === rest.length;
+            };
+            const skipQuoted = (at, end) => {
+              const quote = code[at];
+              if (proseApostrophe(code, at)) return at;
+              for (let i = at + 1; i < end; i++) {
+                if (code[i] === "\\") {
+                  if (code[i + 1] === "\r" && code[i + 2] === "\n") i += 2;
+                  else i++;
+                } else if (code[i] === "\n" || code[i] === quote) {
+                  return i + 1;
+                }
+              }
+              return end;
+            };
+            const collectTagged = (from, to, depth) => {
+              const delimiters = /["'`/]/g;
+              delimiters.lastIndex = from;
+              while (true) {
+                const token = delimiters.exec(code);
+                if (!token || token.index >= to) break;
+                const start = token.index;
+                if (token[0] !== "`") {
+                  const end = token[0] === "/"
+                    ? (regexInExpression(code, start)
+                        ? skipRegex(code, start)
+                        : skipExpressionLiteral(code, start, to))
+                    : skipQuoted(start, to);
+                  if (end > start) delimiters.lastIndex = end;
+                  continue;
+                }
+                const template = readCssTemplate(code, start + 1, to);
+                if (!template) break;
+                delimiters.lastIndex = template.end;
+                let prefixEnd = start;
+                while (prefixEnd > from && /\s/.test(code[prefixEnd - 1])) prefixEnd--;
+                const prefix = code.slice(Math.max(from, prefixEnd - 256), prefixEnd);
+                const matched = [...matches(templateTag, prefix)].find((m) =>
+                  isStyledSuffix(prefix.slice(m.index + m[0].length).trimEnd()));
+                if (matched) {
+                  const sel = matched[1] || "styled-template";
+                  out.push({
+                    text: `${sel} {${template.text}}`,
+                    offset: start + 1 - `${sel} {`.length,
+                  });
+                }
+                if (depth < 8) {
+                  for (const [open, close] of template.interpolations) collectTagged(open, close, depth + 1);
+                }
+              }
+            };
+            collectTagged(0, code.length, 0);
+            return out;
+          })();
+      const sheets = jsSheets ?? stylesheets(code, stack);
+      for (const sheet of sheets) {
+        const sheetText = blankComments(sheet.text, "css");
+        for (const rule of styleRules(sheetText, true)) {
           const selector = [...(rule.parents || []), rule.prelude].join(" ");
           if (!selector || selector.startsWith("@") || EDGE_QUIET_SELECTOR.test(selector)) continue;
           // The rule's own declarations, without the rules nested in it: a
           // card that also nests &:hover still draws its own stripe.
-          const segments = rule.ranges.map(([start, end]) => [start, sheet.text.slice(start, end)]);
+          const segments = rule.ranges.map(([start, end]) => [start, sheetText.slice(start, end)]);
           const decls = segments.flatMap(([, body]) => cssDeclarations(body));
           const sides = thickHuedSides(decls);
           if (sides.length === 1 && cssCardBox(decls)) {
@@ -9467,9 +9975,16 @@ const rules = [
       // MUI writes the same badge text in a prop: <Chip label="New" /> is self-closing and
       // <Badge badgeContent="New"> wraps an icon, so the text-between-tags match above misses
       // both (issue #1322).
-      for (const m of matches(new RegExp(String.raw`<([A-Za-z][\w.:-]*)(?![\w.:-])[^<>]*?\s(?:label|badgeContent|text|content|value)\s*=\s*(?:"|'|\{\s*["'\`])\s*${word}\s*(?:"|'|["'\`]\s*\})`), code)) {
-        if (!badgeName.test(m[1]) || renderedConditionally(code, m.index, m[0])) continue;
-        hits.push(m.index);
+      const propBudget = { spent: 0 };
+      const propBadge = new RegExp(String.raw`\s(?:label|badgeContent|text|content|value)\s*=\s*(?:"|'|\{\s*["'\`])\s*${word}\s*(?:"|'|["'\`]\s*\})`);
+      for (const m of matches(/<([A-Za-z][\w.:-]*)(?=[\s/>])/, code)) {
+        if (!badgeName.test(m[1])) continue;
+        if (propBudget.spent > SCAN_BUDGET) break;
+        const end = budgetedTagEnd(code, m.index + m[0].length, propBudget);
+        if (end === -1) break;
+        const ownTag = code.slice(m.index, end + 1);
+        if (!propBadge.test(ownTag) || renderedConditionally(code, m.index, ownTag)) continue;
+        if (!hits.includes(m.index)) hits.push(m.index);
       }
       return hits;
     },
@@ -9525,7 +10040,7 @@ const rules = [
       if (/logo|brand|wordmark/i.test(stem)) return [];
       // styled-components, emotion and styled-jsx write CSS in a template string, so js reads font-weight too
       const cssWeight = /\bfont-weight\s*:\s*(?:(?:900|950|black)\b|var\(\s*--font-weight-black\s*\)|theme\(\s*(?:"fontWeight\.black"|'fontWeight\.black'|fontWeight\.black)\s*\))/;
-      const markupWeight = new RegExp(`(?<![\\w-])(?:[\\w-]+:)*(?:font-black|font-\\[9[05]0\\])(?![\\w-])|${cssWeight.source}|(?<![\\w$])(["']?)fontWeight\\1\\s*:\\s*(?:["'\`]9[05]0["'\`]|9[05]0\\b|["'\`]black["'\`])|\\b(?:fontWeight|fw)\\s*=\\s*(?:["'](?:black|9[05]0)["']|\\{\\s*(?:9[05]0|["'\`](?:black|9[05]0)["'\`])\\s*\\})`);
+      const markupWeight = new RegExp(`(?<![\\w-])(?:[\\w-]+:){0,8}(?:font-black|font-\\[9[05]0\\])(?![\\w-])|${cssWeight.source}|(?<![\\w$])(["']?)fontWeight\\1\\s*:\\s*(?:["'\`]9[05]0["'\`]|9[05]0\\b|["'\`]black["'\`])|\\b(?:fontWeight|fw)\\s*=\\s*(?:["'](?:black|9[05]0)["']|\\{\\s*(?:9[05]0|["'\`](?:black|9[05]0)["'\`])\\s*\\})`);
       const patterns = {
         js: markupWeight,
         web: markupWeight,
@@ -9565,7 +10080,7 @@ const rules = [
       // #1321: the minus can also sit inside the brackets, mt-[-13px]
       // #1360: a fractional value like mt-[13.5px] is off the grid too
       // #1431: a rem value is read at 16px per rem, mt-[0.8125rem] is 13px
-      const re = /(?<![\w-])(?:[\w-]+:)*-?(?:m[xytrblse]?|p[xytrblse]?|gap(?:-[xy])?|space-[xy])-\[-?(\d+(?:\.\d+)?|\.\d+)(px|rem)\](?![\w-])/g;
+      const re = /(?<![\w-])(?:[\w-]+:){0,8}-?(?:m[xytrblse]?|p[xytrblse]?|gap(?:-[xy])?|space-[xy])-\[-?(\d+(?:\.\d+)?|\.\d+)(px|rem)\](?![\w-])/g;
       for (const m of matches(re, code)) {
         const n = m[2] === "rem" ? Number(m[1]) * 16 : Number(m[1]);
         if (n >= 5 && n % 2 !== 0) return [m.index];
@@ -10472,6 +10987,6 @@ function main(argv) {
   return failing ? 2 : 0;
 }
 
-module.exports = { rules, scan, scanSource, blankComments, blankTemplateComments, commentStack, stringLiterals, dartRawQuote, isSlopHue, main, walk, loadConfig, ignoredPath, stackForFile, STACK_BY_EXT, SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR };
+module.exports = { rules, scan, scanSource, blankComments, blankTemplateComments, commentStack, stringLiterals, dartRawQuote, isSlopHue, main, walk, loadConfig, ignoredPath, stackForFile, jsxCanStart, regexInExpression, skipRegex, STACK_BY_EXT, SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR };
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

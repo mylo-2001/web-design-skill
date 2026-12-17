@@ -56,9 +56,9 @@ Modified by mylo-2001 for use in this set:
 
 | Skill | Source | Licence | Left out |
 |---|---|---|---|
-| `algorithmic-art` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
-| `animate` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
-| `animated-chart` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `algorithmic-art` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `animate` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
+| `animated-chart` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `anti-ui-slop` | UIZZE <business@uizze.com> (copy from a local install) | Apache-2.0 | none |
 | `antialgorithm` | [mankidev/antialgorithm (commit 8e00a8e)](https://github.com/mankidev/antialgorithm) | MIT | .claude-plugin/, CONTRIBUTING.md, README.md, docs/, images/ |
 | `antislop` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
@@ -68,140 +68,141 @@ Modified by mylo-2001 for use in this set:
 | `antislop-layoutmobile` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
 | `antislop-pixel` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
 | `antislop-ui` | [miqdadbadjuber/anti-slop (commit 823aa67)](https://github.com/miqdadbadjuber/anti-slop) | MIT | none |
-| `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
-| `apple-launch-film` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `astryx` | [facebook/astryx](https://github.com/facebook/astryx) | MIT | none |
-| `awwwards` | [Ga14ctic/awwwards-skill](https://github.com/Ga14ctic/awwwards-skill) | MIT | none |
-| `bang-motion` | [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) | MIT | .claude-plugin/, CHANGELOG.md, README.md, docs/, icon.png |
-| `banner-design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
-| `blender-car-film` | [mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills) | MIT | none |
-| `blender-film` | [mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills) | MIT | none |
-| `blender-forest` | [mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills) | MIT | none |
-| `brand` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
-| `brand-guidelines` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
-| `brand-intake` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `apple-design` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
+| `apple-launch-film` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `astryx` | [facebook/astryx (commit 445c3d8)](https://github.com/facebook/astryx) | MIT | none |
+| `awwwards` | [Ga14ctic/awwwards-skill (commit 5a15177)](https://github.com/Ga14ctic/awwwards-skill) | MIT | none |
+| `bang-motion` | [bangtutorial/bang-motion (commit c1aa65e)](https://github.com/bangtutorial/bang-motion) | MIT | .claude-plugin/, CHANGELOG.md, README.md, docs/, icon.png |
+| `banner-design` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
+| `blender-car-film` | [mromidev/claude-blender-skills (commit 567116b)](https://github.com/mromidev/claude-blender-skills) | MIT | none |
+| `blender-film` | [mromidev/claude-blender-skills (commit 567116b)](https://github.com/mromidev/claude-blender-skills) | MIT | none |
+| `blender-forest` | [mromidev/claude-blender-skills (commit 567116b)](https://github.com/mromidev/claude-blender-skills) | MIT | none |
+| `brand` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
+| `brand-guidelines` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `brand-intake` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `brandkit` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `building-components` | [vercel/components.build](https://github.com/vercel/components.build) | Apache-2.0 | none |
+| `building-components` | [vercel/components.build (commit 0861fbc)](https://github.com/vercel/components.build) | Apache-2.0 | none |
 | `captions` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
 | `cartoon-3d-short` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
-| `clarify` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
-| `data-viz` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
-| `design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
-| `design-dna` | [zanwei/design-dna](https://github.com/zanwei/design-dna) | MIT | .gitignore, README.es.md, README.ja.md, README.ko.md, README.md, README.zh-CN.md, README.zh-TW.md, docs/ |
-| `design-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `design-system` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
+| `clarify` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
+| `data-viz` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
+| `design` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
+| `design-dna` | [zanwei/design-dna (commit 593e39b)](https://github.com/zanwei/design-dna) | MIT | .gitignore, README.es.md, README.ja.md, README.ko.md, README.md, README.zh-CN.md, README.zh-TW.md, docs/ |
+| `design-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `design-system` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
 | `design-taste-frontend` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `design-taste-frontend-v1` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `dimensional-drawing` | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | examples/ |
-| `dimensional-drawing-motion` | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | none |
-| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
-| `enhance-prompt` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `find-animation-opportunities` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
-| `frontend-a11y` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `dimensional-drawing` | [enesozturk/dimensional-drawing (commit 5c45743)](https://github.com/enesozturk/dimensional-drawing) | MIT | examples/ |
+| `dimensional-drawing-motion` | [enesozturk/dimensional-drawing (commit 5c45743)](https://github.com/enesozturk/dimensional-drawing) | MIT | none |
+| `emil-design-eng` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
+| `enhance-prompt` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `find-animation-opportunities` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
+| `frontend-a11y` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `frontend-design` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `gpt-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `grill-me` | [mattpocock/skills (commit 0cf239c)](https://github.com/mattpocock/skills) | MIT | none |
-| `grilling` | [mattpocock/skills (commit 0cf239c)](https://github.com/mattpocock/skills) | MIT | none |
-| `gsap-core` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-frameworks` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-performance` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-plugins` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-react` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-scrolltrigger` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-timeline` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
-| `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | none |
+| `grill-me` | [mattpocock/skills (commit 61703f8)](https://github.com/mattpocock/skills) | MIT | none |
+| `grilling` | [mattpocock/skills (commit 61703f8)](https://github.com/mattpocock/skills) | MIT | none |
+| `gsap-core` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-frameworks` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-performance` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-plugins` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-react` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-scrolltrigger` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-timeline` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
+| `gsap-utils` | [greensock/gsap-skills (commit aed9cfd)](https://github.com/greensock/gsap-skills) | MIT | none |
 | `hallmark` | [Nutlope/hallmark (commit 04977e1)](https://github.com/Nutlope/hallmark) | MIT | theme preview pictures (`references/themes/*.jpg`) |
 | `high-end-visual-design` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `hyperframes` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0, fonts OFL-1.1 | none |
-| `hyperframes-cli` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `hyperframes-registry` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `image` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | none |
+| `hyperframes` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0, fonts OFL-1.1 | none |
+| `hyperframes-cli` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `hyperframes-registry` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `image` | [coreyhaines31/marketingskills (commit 913b902)](https://github.com/coreyhaines31/marketingskills) | MIT | none |
 | `image-to-code` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `imagegen-frontend-mobile` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `imagegen-frontend-web` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | none |
-| `improve-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `impeccable` | [pbakaus/impeccable (commit 476a2f7)](https://github.com/pbakaus/impeccable) | Apache-2.0 | none |
+| `improve-animations` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
 | `industrial-brutalist-ui` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `interface-design` | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | MIT | none |
-| `launch-video` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `lenis` | [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | MIT | none |
-| `loop-cover` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `make-interfaces-feel-better` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
-| `migrate-radix-to-base` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
-| `milestone-reveal` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `interface-design` | [Dammyjay93/interface-design (commit 2f9be32)](https://github.com/Dammyjay93/interface-design) | MIT | none |
+| `launch-video` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `lenis` | [darkroomengineering/lenis (commit 88a1932)](https://github.com/darkroomengineering/lenis) | MIT | none |
+| `loop-cover` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `make-interfaces-feel-better` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `migrate-radix-to-base` | [shadcn-ui/ui (commit a934a52)](https://github.com/shadcn-ui/ui) | MIT | none |
+| `milestone-reveal` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `minecraft-shorts` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
 | `minecraft-story` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | engines/minecraft (2.5 MB) |
 | `minimalist-ui` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `model-showdown` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `motion-advanced` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
-| `motion-brief-writer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `motion-design` | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT | none |
-| `motion-effects` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `motion-foundations` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
-| `motion-patterns` | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | MIT | none |
-| `motion-prompt-writer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `motionsites-web-builder` | [Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill) | MIT | examples/, media/ |
-| `newsletter-promo` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `oil-motion-effect` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | none |
-| `oil-ui` | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
-| `prototype` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
-| `prototype-variants` | [mattpocock/skills (commit 0cf239c)](https://github.com/mattpocock/skills) | MIT | none |
-| `react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
-| `react-view-transitions` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
-| `react-vite-dashboard` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `reanimate` | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | MIT | none |
+| `model-showdown` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motion-advanced` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `motion-brief-writer` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motion-design` | [LottieFiles/motion-design-skill (commit d77a9fc)](https://github.com/LottieFiles/motion-design-skill) | MIT | none |
+| `motion-effects` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motion-foundations` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `motion-patterns` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
+| `motion-prompt-writer` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `motionsites-web-builder` | [Motionsites-AI/claude-skill (commit a57e6d2)](https://github.com/Motionsites-AI/claude-skill) | MIT | examples/, media/ |
+| `newsletter-promo` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `oil-motion-effect` | [oil-oil/oil-ui (commit 456e6cf)](https://github.com/oil-oil/oil-ui) | MIT | none |
+| `oil-ui` | [oil-oil/oil-ui (commit 456e6cf)](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
+| `oil-ux` | [oil-oil/oil-ui (commit 456e6cf)](https://github.com/oil-oil/oil-ui) | MIT | README.md |
+| `prototype` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
+| `prototype-variants` | [mattpocock/skills (commit 61703f8)](https://github.com/mattpocock/skills) | MIT | none |
+| `react-best-practices` | [vercel-labs/agent-skills (commit 18e8440)](https://github.com/vercel-labs/agent-skills) | MIT | none |
+| `react-view-transitions` | [vercel-labs/agent-skills (commit 18e8440)](https://github.com/vercel-labs/agent-skills) | MIT | none |
+| `react-vite-dashboard` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `reanimate` | [NiazMorshed2007/reanimate (commit 3f7a55a)](https://github.com/NiazMorshed2007/reanimate) | MIT | none |
 | `redesign-existing-projects` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `reel-export` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `reference-to-motion` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `refero-design` | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | MIT | none |
-| `remotion` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `remotion-motion-graphics` | [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | MIT | none |
-| `remotion-to-hyperframes` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `reverse-any-video` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | none |
+| `reel-export` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `reference-to-motion` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `refero-design` | [referodesign/refero_skill (commit 89174b8)](https://github.com/referodesign/refero_skill) | MIT | none |
+| `remotion` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `remotion-motion-graphics` | [haidrrrry/claude-remotion-skill (commit f76b998)](https://github.com/haidrrrry/claude-remotion-skill) | MIT | none |
+| `remotion-to-hyperframes` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `reverse-any-video` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `review-animations` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
 | `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8f31ea)](https://github.com/scrolltide/ai-studio-skill) | MIT | the nine builds in library/ (all rights reserved by Scrolltide) |
-| `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | none |
-| `shadcn-ui` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
-| `site-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `slack-gif-creator` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
-| `slides` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
-| `slideshow` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `shadcn` | [shadcn-ui/ui (commit a934a52)](https://github.com/shadcn-ui/ui) | MIT | none |
+| `shadcn-ui` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `site-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `slack-gif-creator` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `slides` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
+| `slideshow` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `sprite-stacking` | [danielwh2/sprite-stacking (commit 4293ace)](https://github.com/danielwh2/sprite-stacking) | MIT | repository files outside the skill folder |
-| `stack-diagram` | [caru-ini/stack-diagram](https://github.com/caru-ini/stack-diagram) | MIT | none |
-| `stitch-code-to-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stack-diagram` | [caru-ini/stack-diagram (commit 9d785ce)](https://github.com/caru-ini/stack-diagram) | MIT | none |
+| `stitch-code-to-design` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-design` | [google-labs-code/stitch-skills (commit 01daeeb)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-design-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `stitch-extract-design-md` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
-| `stitch-extract-static-html` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
-| `stitch-generate-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `stitch-loop` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `stitch-manage-design-system` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `stitch-react-components` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
-| `stitch-react-native` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `stitch-upload-to-stitch` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
-| `style-sampling` | [heygen-com/hyperframes (commit a81aca2)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `taste-design` | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
-| `theme-factory` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
-| `threejs-animation` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-fundamentals` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-geometry` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-interaction` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-lighting` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-loaders` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-materials` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-postprocessing` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-shaders` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `threejs-textures` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
-| `title-sequence-3d` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `ui-styling` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | .coverage, canvas-fonts/, tests/ |
-| `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | none |
-| `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | MIT | none |
-| `usability` | [ryanthedev/design-for-ai](https://github.com/ryanthedev/design-for-ai) | MIT | none |
-| `vercel-composition-patterns` | [kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | MIT | none |
+| `stitch-extract-design-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `stitch-extract-static-html` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `stitch-generate-design` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-loop` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-manage-design-system` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-react-components` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `stitch-react-native` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `stitch-upload-to-stitch` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
+| `style-sampling` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `taste-design` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `theme-factory` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `threejs-animation` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-fundamentals` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-geometry` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-interaction` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-lighting` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-loaders` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-materials` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-postprocessing` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-shaders` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-textures` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `title-sequence-3d` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `ui-styling` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | .coverage, canvas-fonts/, tests/ |
+| `unslop` | [heydamir/unslop (commit 896748a)](https://github.com/heydamir/unslop) | CC-BY-4.0 | none |
+| `unslop-anything` | [erkamyaman/unslop-anything (commit 645fc98)](https://github.com/erkamyaman/unslop-anything) | MIT | none |
+| `usability` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
+| `vercel-composition-patterns` | [kokonut-labs/kokonutui (commit 0a991d4)](https://github.com/kokonut-labs/kokonutui) | MIT | none |
 | `visualize` | [Aaryan1524/Visualize (commit b4811cf)](https://github.com/Aaryan1524/Visualize) | MIT, fonts OFL-1.1 | .github/, docs/, evals/, gallery previews, media, loops and lessons, example voice files |
-| `vox-explainer` | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `web-artifacts-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | none |
-| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT | none |
+| `vox-explainer` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `web-artifacts-builder` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
+| `web-design-guidelines` | [vercel-labs/agent-skills (commit 18e8440)](https://github.com/vercel-labs/agent-skills) | MIT | none |
 
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
