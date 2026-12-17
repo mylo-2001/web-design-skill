@@ -65,7 +65,7 @@ They differ only in how a row opens. The sites are the user's names for the idea
 **588. Unfolding rows (Graphic Hunters)**:
 - Looks like: scrolling down, each service row literally unfolds like a folded sheet.
 - Build: each row has `transform-origin: top; rotateX(-90deg → 0)` under a parent `perspective: 1200px`, scrubbed from "top 90%" to "top 45%", with a dark overlay fading from 35 % to 0 to read as a fold. For a two-panel fold, split the row in halves that turn ±90°.
-- Rule: the row's space is reserved, so the page does not grow while scrolling. Version seen in their markup: deck drop, #467.
+- Rule: the row's space is reserved, so the page does not grow while scrolling. Version seen in their markup: deck drop, #467. Ready code, second version: `references/design-terms/demos/services-seven.html`.
 
 **589. Diagonal entry with scaling rows (Grail)**:
 - Looks like: the section arrives on a diagonal, its rows scale into place and the images react to the cursor.
@@ -90,7 +90,7 @@ They differ only in how a row opens. The sites are the user's names for the idea
 **593. Content shift with appearing button (Kaleida)**:
 - Looks like: on hover the text moves a little and a button slides in.
 - Build: text `translateX(0 → 16–24px)`, button `opacity 0 → 1, translateX(-8px → 0)`, 200 ms ease-out, 40 ms apart.
-- Rule: the quietest of the eight and the safest default. The whole row is the link, so the button is a cue, not the only target; on touch and keyboard focus it is always visible.
+- Rule: the quietest of the eight and the safest default. The whole row is the link, so the button is a cue, not the only target; on touch and keyboard focus it is always visible. Ready code with an arrow and a changing picture: `references/design-terms/demos/services-seven.html`.
 
 **594. Collapsed rows that open on hover (Estrela Studio)**:
 - Looks like: only the titles show; hovering a row opens more about that service.

@@ -692,6 +692,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/scene-library.md` when** looking for the idea of a first screen, section, footer, loader, 404 or dashboard: 300 scenes by trade (fashion, food, drinks, homes, travel, cars, technology, health, children and more), each with a key to how it is built.
 
+## Effects catalogue XVII (#732–#735): seven services sections
+
+**Load `references/design-terms/effects-catalogue-xvii.md` when** designing a services, expertise or "what we do" section: playing cards that turn over, an oversized list with video on hover, a deck that shuffles by kind of client, notepad pages that flip up, a list that makes room for an arrow, crooked colourful cards that push the last one back, a list that unfolds (**ready tested code** for all seven in `references/design-terms/demos/services-seven.html`, with a table for choosing).
+
 **Load `references/design-terms/palettes.md` when** choosing or reviewing a colour palette: 220 palettes (bg/text/accent, 60·30·10, and one per sector, P-C01–P-C20) with measured contrast, named trios, construction-fit picks, token roles, states and dark mode; ✗ marks a pair that fails contrast.
 
 **Load `references/design-terms/typography-library.md` when** choosing fonts or a pairing: 29 fonts and 20 pairings with Greek support checked (Lato, Space Grotesk, Sora, Outfit, Rubik and IBM Plex Mono have no Greek), picks by site type, size scale (mobile to desktop) and bilingual rules.

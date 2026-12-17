@@ -65,7 +65,30 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: shop scenes for your own products
+## New: seven services sections
+
+All seven are in [one file](skills/agent-design/references/design-terms/demos/services-seven.html): change the list of services and they all follow. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xvii.md).
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-cards-poster.png"><img src="media/svc-cards.webp" width="100%" alt="A card is dragged off a deck and the next one turns over in its place"></picture><br><b>Playing cards</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-pad-poster.png"><img src="media/svc-pad.webp" width="100%" alt="Coloured pages of a notepad flip up and over the binding, each with projects and a quote"></picture><br><b>Notepad</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-deck-poster.png"><img src="media/svc-deck.webp" width="100%" alt="A deck of client types shuffles and different projects come out around it"></picture><br><b>Shuffling deck by client</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-fold-poster.png"><img src="media/svc-fold.webp" width="100%" alt="A plain list unfolds one panel at a time like folded paper"></picture><br><b>Folding list</b></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-list-poster.png"><img src="media/svc-list.webp" width="100%" alt="Very large service names. A small moving preview follows the pointer"></picture><br><b>Oversized list with video</b></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-arrow-poster.png"><img src="media/svc-arrow.webp" width="100%" alt="The text moves aside for an arrow and the picture changes"></picture><br><b>Room for an arrow</b></td>
+<td width="33%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/svc-pile-poster.png"><img src="media/svc-pile.webp" width="100%" alt="Crooked colourful cards land and push the previous one back"></picture><br><b>Crooked cards</b></td>
+</tr>
+</table>
+
+## Shop scenes for your own products
 
 Change one block of data (names, prices, photos) and the scene sells your products. The drawings are only placeholders.
 
