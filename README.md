@@ -65,6 +65,35 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## New: page effects, testimonials and portfolio parts
+
+Seventeen page effects, seven testimonial sections and five things a portfolio needs, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xix.md). Copy the code: [effects](skills/agent-design/references/design-terms/demos/effects-xix.html), [testimonials](skills/agent-design/references/design-terms/demos/testimonials-seven.html), [portfolio](skills/agent-design/references/design-terms/demos/portfolio-five.html).
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-reel-poster.png"><img src="media/x-reel.webp" width="100%" alt="Each project fills the screen while the list of giant names scrolls over it"></picture><br><b>Full-screen showreel</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-globe-poster.png"><img src="media/x-globe.webp" width="100%" alt="A dotted planet turns from place to place as the page scrolls"></picture><br><b>Scroll turns the globe</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-storm-poster.png"><img src="media/x-storm.webp" width="100%" alt="A ball of small squares bursts over the screen and comes together again"></picture><br><b>Pixel storm</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-pip-poster.png"><img src="media/x-pip.webp" width="100%" alt="A small round robot turns a full circle"></picture><br><b>Character turns with the scroll</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-slice-poster.png"><img src="media/x-slice.webp" width="100%" alt="Photos open in vertical slices behind the pointer"></picture><br><b>Sliced image trail</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-elastic-poster.png"><img src="media/x-elastic.webp" width="100%" alt="Letters stretch towards the pointer and snap back"></picture><br><b>Elastic letters</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-xray-poster.png"><img src="media/x-xray.webp" width="100%" alt="A round scope shows the parts inside a radio"></picture><br><b>X-ray hover</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/x-stack-poster.png"><img src="media/x-stack.webp" width="100%" alt="A pile of photos flies to the edges and the name appears"></picture><br><b>Stack flies out</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/t-mask-poster.png"><img src="media/t-mask.webp" width="100%" alt="Full-screen photos change behind a quote through a moving window"></picture><br><b>Testimonials: masked panels</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/t-tilt-poster.png"><img src="media/t-tilt.webp" width="100%" alt="Quote cards land on each other at an angle"></picture><br><b>Testimonials: tilted stack</b></td>
+</tr>
+</table>
+
+Also in the files: spotlight cursor, hover distortion, background shift, a clip in every letter, particle logo, hover index, 3D object trail, card wheel, footer takeover; clip reveal, logo switcher, diagonal slider, stat cards, two in one; one-sentence intro, a small game, real stats, a guestbook you draw in and a portrait that looks at you.
+
 ## New: interface tips and the six UI states
 
 Nine small behaviours that make a product feel fast and careful: blurred image placeholders, old data first and new data after, pre-rendering, predictive back, sheets that close by swipe, codes from SMS, shortcut hints, idempotency keys and continuous corners. With them, a table of the **six states** every screen needs: empty, loading, error, success, disabled and offline. [Read them](skills/agent-design/references/design-terms/interface-tips.md) or [copy the code](skills/agent-design/references/design-terms/demos/interface-tips.html).

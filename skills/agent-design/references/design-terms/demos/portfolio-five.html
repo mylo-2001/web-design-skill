@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five things a portfolio needs</title>
+<!-- Own code and drawings, MIT. Mara Lind, her projects and all numbers are invented examples. -->
+<style>
+:root{--ink:#1a1a17;--ease:cubic-bezier(.2,.8,.2,1);font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f6f4ee}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}button,input{font:inherit;color:inherit}a{color:inherit}canvas{display:block}
+:focus-visible{outline:3px solid #1b4fd8;outline-offset:3px}
+section{padding:clamp(56px,8vw,110px) clamp(18px,5vw,72px)}.w{max-width:1160px;margin:auto}h2{font-size:clamp(1.7rem,3.4vw,2.9rem);letter-spacing:-.03em;line-height:1.08;text-wrap:balance}.sub{max-width:56ch;margin:12px 0 28px;line-height:1.5}
+.btn{min-height:46px;min-width:46px;padding:0 18px;border:1px solid currentColor;border-radius:4px;background:none;font-weight:600;cursor:pointer}.btn[aria-pressed=true]{background:var(--ink);color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{min-height:86svh;display:grid;align-items:center}.hero h1{font-size:clamp(2.1rem,6.2vw,5.6rem);line-height:1.04;letter-spacing:-.045em;max-width:17ch;font-weight:650}.hero h1 a{text-underline-offset:.09em;text-decoration-thickness:.05em}
+.play{background:#f2b93b}.play canvas{width:100%;height:min(68vh,460px);background:#fbe7b4;border-radius:6px;touch-action:manipulation;cursor:pointer}
+.real li{display:grid;grid-template-columns:1.1fr auto 1.4fr;gap:6px 36px;align-items:center;padding:26px 0;border-top:1px solid #1a1a1750}.real li:last-child{border-bottom:1px solid #1a1a1750}.real strong{font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}.real h3{font-size:1.35rem}.real p{line-height:1.5}
+@media(max-width:760px){.real li{grid-template-columns:1fr}}
+.book{background:#2f4a3d;color:#fff}.book :focus-visible{outline-color:#fff}.book .grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:clamp(24px,5vw,64px)}.pad{background:#fffdf6;border-radius:4px;width:100%;aspect-ratio:1;touch-action:none;cursor:crosshair}.book input{width:100%;min-height:46px;padding:0 12px;border:0;border-radius:4px;background:#fff;color:var(--ink);margin:6px 0 12px}
+.ink{width:46px;height:46px;border-radius:50%;border:3px solid #fff6;background:var(--c);cursor:pointer}.ink[aria-checked=true]{border-color:#fff;box-shadow:0 0 0 3px #2f4a3d inset}
+.wall{display:flex;flex-wrap:wrap;gap:22px;align-content:flex-start}.wall li{width:150px;padding:8px 8px 10px;background:#fffdf6;color:var(--ink);transform:rotate(var(--r));box-shadow:0 5px 14px #0005;font-size:.9rem;font-weight:600;animation:pin .4s var(--ease)}.wall svg{display:block;width:100%;aspect-ratio:1}.wall button{min-height:32px;padding:0;border:0;background:none;text-decoration:underline;cursor:pointer;font-size:.85rem}@keyframes pin{from{transform:translateY(-30px) rotate(0) scale(1.12);opacity:0}}
+@media(max-width:760px){.book .grid{grid-template-columns:1fr}}
+.me .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:center}.me canvas{width:100%;aspect-ratio:1;border-radius:6px;background:#dfe4ea;touch-action:pan-y}@media(max-width:760px){.me .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="w"><h1>Mara Lind designs screens for people in a hurry. Now at <a href="#work">North Pier Ferries</a>.</h1></div></section>
+
+<section class="play"><div class="w"><h2>Try one: load the ferry</h2><p class="sub">Press the picture, Space or the button to drop a crate. Each one must land on the last.</p><canvas tabindex="0" role="application" aria-label="Crate game. Space drops a crate."></canvas><div class="row" style="margin-top:16px"><button class="btn" id="drop">Drop a crate</button><button class="btn" id="fresh">Start again</button><p role="status" id="score"></p></div></div></section>
+
+<section class="real" id="work"><div class="w"><h2 style="margin-bottom:34px">Work, with what came of it</h2><ul>
+<li><h3>Ferry tickets</h3><strong>4 min</strong><p>From opening the site to a ticket. It was 11. Measured over June 2026, 2,140 sales.</p></li>
+<li><h3>Clinic calendar</h3><strong>2 in 3</strong><p>Visits are now booked outside working hours. From the clinic's own calendar, first quarter.</p></li>
+<li><h3>Crate, a free icon set</h3><strong>12,408</strong><p>Downloads up to 1 December 2026. Public counter on the download page.</p></li></ul></div></section>
+
+<section class="book"><div class="w"><h2>Leave a drawing</h2><p class="sub">Draw something and pin it to the wall. In this example it stays in your own browser only.</p><div class="grid"><form>
+<canvas class="pad" aria-label="Drawing area. With a keyboard, leave only your name."></canvas><div class="row" role="radiogroup" aria-label="Pen colour" style="margin:12px 0"></div><label>Your name<input maxlength="24" autocomplete="nickname"></label><div class="row"><button class="btn">Pin it</button><button type="button" class="btn" id="undo">Undo</button></div><p role="status" style="margin-top:12px;min-height:1.5em"></p></form><ul class="wall" aria-label="Drawings on the wall"></ul></div></div></section>
+
+<section class="me"><div class="w grid"><canvas role="img" aria-label="Drawn portrait of Mara, short dark hair, round glasses"></canvas><div><h2>Only me</h2><p class="sub">Your own face, drawn your own way. Three looks from one photo, and the eyes follow the pointer.</p><div class="row" role="group" aria-label="Look"></div></div></div></section>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)], TAU=Math.PI*2, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+function live(el,frame){let id=0,seen=false,last=0;const loop=t=>{id=0;const go=frame(t,Math.min(50,t-last||16));last=t;if(seen&&go!==false&&!document.hidden)id=requestAnimationFrame(loop)};const wake=()=>{if(seen&&!id)id=requestAnimationFrame(loop)};new IntersectionObserver(([e])=>{seen=e.isIntersecting;wake()}).observe(el);document.addEventListener('visibilitychange',wake);addEventListener('resize',wake);return wake}
+function fit(c){const k=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*k)||c.height!==Math.round(h*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+
+/* the game: units are crates, so it plays the same on every screen */
+{const c=$('.play canvas'),say=$('#score'),col=['#c8412e','#2f6f7e','#3b4a6b','#8a5a2b'];let S,best=0;
+ const start=()=>{S={stack:[{x:0,w:3}],x:-3,dir:1,w:3,fall:null,cut:[],over:false,cam:0,moving:false};say.textContent='Press to begin';wake()};
+ const drop=()=>{if(S.over)start();if(!S.moving){S.moving=true;say.textContent='0 crates';return wake()}if(S.fall===null)S.fall=0;wake()};
+ const land=()=>{const top=S.stack.at(-1),l=Math.max(S.x-S.w/2,top.x-top.w/2),r=Math.min(S.x+S.w/2,top.x+top.w/2),left=r-l,n=S.stack.length;
+   if(left<=.05){S.over=true;S.cut.push({x:S.x,w:S.w,y:n,v:0});best=Math.max(best,n-1);say.textContent=`${n-1} crates loaded. Best ${best}. Press to play again`;return}
+   const exact=S.w-left<.12;if(!exact)S.cut.push({x:S.x<top.x?l-(S.w-left)/2:r+(S.w-left)/2,w:S.w-left,y:n,v:0});S.stack.push({x:exact?top.x:(l+r)/2,w:exact?S.w:left});S.w=S.stack.at(-1).w;S.dir*=-1;S.x=-3.4*S.dir;S.fall=null;say.textContent=`${n} ${n===1?'crate':'crates'}`};
+ const wake=live(c,(t,dt)=>{const [x,w,h]=fit(c),u=Math.min(w/9,h/8.5),n=S.stack.length;if(S.moving&&!S.over){if(S.fall===null){S.x+=S.dir*dt*(.0031+n*.00009);if(Math.abs(S.x)>3.4){S.x=3.4*Math.sign(S.x);S.dir=-Math.sign(S.x)}}else{S.fall+=dt*.012;if(S.fall>=1.2)land()}}
+   S.cam=mix(S.cam,Math.max(0,n-4),RM?1:.12);const px=X=>w/2+X*u,py=Y=>h-u*(1.9+Y-S.cam);
+   x.fillStyle='#4f93a6';x.fillRect(0,py(-.95),w,h*9);x.fillStyle='#20303a';x.beginPath();x.moveTo(px(-3.9),py(-.02));x.lineTo(px(3.9),py(-.02));x.lineTo(px(3),py(-1.5));x.lineTo(px(-3),py(-1.5));x.fill();
+   const box=(X,Y,W,i)=>{x.fillStyle=col[i%4];x.fillRect(px(X-W/2),py(Y+1),W*u,u*.97);x.fillStyle='#ffffff30';x.fillRect(px(X-W/2),py(Y+1),W*u,u*.12)};S.stack.forEach((b,i)=>box(b.x,i,b.w,i));S.cut=S.cut.filter(b=>b.y>S.cam-4);S.cut.forEach(b=>{b.v+=dt*.00002;b.y-=b.v*dt;box(b.x,b.y,b.w,n)});
+   if(!S.over){const Y=n+1.2-(S.fall||0);x.strokeStyle='#20303a';x.lineWidth=3;if(S.fall===null){x.beginPath();x.moveTo(px(S.x),0);x.lineTo(px(S.x),py(Y+1));x.stroke()}box(S.x,Y,S.w,n)}return(S.moving&&!S.over)||S.cut.length>0||Math.abs(S.cam-Math.max(0,n-4))>.01});
+ c.onpointerdown=e=>{if(!e.button)drop()};$('#drop').onclick=drop;$('#fresh').onclick=start;c.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)drop()}};start()}
+
+/* guestbook: lines are kept as numbers, never as text to be put into the page.
+   On a real site: save on your server, limit size and rate, and look at each drawing before others can see it. */
+{const pad=$('.pad'),form=$('.book form'),wall=$('.wall'),say=$('[role=status]',form),C=['#1a1a17','#c8412e','#1f6f8b','#b5761a'],inks=$('[role=radiogroup]');let pen=0,lines=[],cur=null,all=[];
+ const num=n=>Number.isFinite(n)?clamp(Math.round(n),0,100):0, KEY='demo-guestbook';
+ const clean=d=>({n:String(d?.n||'').slice(0,24),l:(Array.isArray(d?.l)?d.l:[]).slice(0,60).map(l=>({c:C[l?.c]?l.c:0,p:(Array.isArray(l?.p)?l.p:[]).slice(0,800).map(num)}))});
+ try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))all=v.slice(0,30).map(clean)}catch{}
+ const first=[{n:'Example: Ola',l:[{c:1,p:[50,20,30,32,22,52,32,74,52,82,74,72,80,50,70,30,50,20]},{c:0,p:[38,44,39,48]},{c:0,p:[62,44,61,48]},{c:0,p:[36,60,46,68,56,68,66,60]}]},{n:'Example: Bo',l:[{c:2,p:[10,70,25,62,40,70,55,62,70,70,90,62]},{c:3,p:[30,60,36,48,66,48,74,60]},{c:0,p:[50,48,50,18,70,42,50,42]}]}];
+ const svg=l=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('role','img');s.setAttribute('aria-label','Drawing');l.forEach(q=>{const p=document.createElementNS(s.namespaceURI,'polyline');p.setAttribute('points',q.p.join(' '));for(const [k,v] of Object.entries({fill:'none',stroke:C[q.c],'stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'}))p.setAttribute(k,v);s.append(p)});return s};
+ const show=()=>{wall.replaceChildren(...[...all.map((d,i)=>[d,i]),...first.map(d=>[d,-1])].map(([d,i],k)=>{const li=document.createElement('li');li.style.setProperty('--r',[-4,3,-2,5,-5][(all.length+first.length-k)%5]+'deg');li.append(svg(d.l),document.createTextNode(d.n));if(i>=0){const b=document.createElement('button');b.textContent='Take down';b.setAttribute('aria-label',`Take down the drawing by ${d.n}`);b.onclick=()=>{all.splice(i,1);save();show();say.textContent='Taken down';$('input',form).focus()};li.append(document.createElement('br'),b)}return li}))};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(all));return true}catch{return false}};
+ const draw=()=>{const [x,w]=fit(pad);x.lineWidth=w*.026;x.lineCap=x.lineJoin='round';lines.forEach(l=>{x.strokeStyle=C[l.c];x.beginPath();for(let i=0;i<l.p.length;i+=2)x.lineTo(l.p[i]*w/100,l.p[i+1]*w/100);x.stroke()})};addEventListener('resize',draw);
+ inks.innerHTML=['Black','Red','Blue','Ochre'].map((n,i)=>`<button type="button" class="ink" role="radio" aria-label="${n}" style="--c:${C[i]}"></button>`).join('');const pick=(i,f)=>{pen=i;$$('button',inks).forEach((b,k)=>{b.setAttribute('aria-checked',k===i);b.tabIndex=k===i?0:-1;if(f&&k===i)b.focus()})};$$('button',inks).forEach((b,i)=>b.onclick=()=>pick(i));inks.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick((pen+d+4)%4,true)}};pick(0);
+ const pt=e=>{const r=pad.getBoundingClientRect();return[num((e.clientX-r.left)/r.width*100),num((e.clientY-r.top)/r.height*100)]};
+ pad.onpointerdown=e=>{if(e.button||cur||lines.length>=60)return;pad.setPointerCapture(e.pointerId);const p=pt(e);cur={c:pen,p:[...p,...p],id:e.pointerId};lines.push(cur);draw()};pad.onpointermove=e=>{if(cur?.id!==e.pointerId||cur.p.length>=800)return;const p=pt(e),q=cur.p.slice(-2);if(p[0]!==q[0]||p[1]!==q[1]){cur.p.push(...p);draw()}};pad.onpointerup=pad.onpointercancel=()=>cur=null;
+ $('#undo').onclick=()=>{lines.pop();draw()};form.onsubmit=e=>{e.preventDefault();const n=$('input',form).value.trim();if(!lines.length&&!n){say.textContent='Draw something or write your name first';return}all.unshift(clean({n:n||'Someone',l:lines}));all=all.slice(0,30);const kept=save();lines=[];$('input',form).value='';draw();show();say.textContent=kept?'Pinned to the wall':'Pinned, but this browser will not keep it'};draw();show()}
+
+/* own face: draw(x) paints a 200 x 200 portrait. With a photo: x.drawImage(photo, 0, 0, 200, 200) */
+{const c=$('.me canvas'),G=$('.me [role=group]'),o=document.createElement('canvas');o.width=o.height=200;let look=0,ex=0,ey=0,tx=0,ty=0;
+ const E=(x,f,a,b,r,s=r)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,s,0,0,TAU);x.fill()};
+ const face=x=>{x.fillStyle='#dfe4ea';x.fillRect(0,0,200,200);E(x,'#37506a',100,214,84,56);x.fillStyle='#b97d5c';x.fillRect(82,136,36,36);E(x,'#2a1c1a',100,82,60,62);E(x,'#d89a74',100,98,46,56);E(x,'#2a1c1a',78,48,48,22);E(x,'#2a1c1a',140,66,16,32);E(x,'#c98662',100,114,8,11);
+   for(const X of[80,120]){E(x,'#fff',X,94,13,10);E(x,'#1a1210',X+ex*6,94+ey*4,5.5);x.strokeStyle='#1a1210';x.lineWidth=4;x.beginPath();x.arc(X,94,18,0,TAU);x.stroke()}x.beginPath();x.moveTo(98,93);x.lineTo(102,93);x.stroke();x.strokeStyle='#7d2f2a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.arc(100,122,18,.5,Math.PI-.5);x.stroke()};
+ const looks=['Dots','Lines','Letters'];G.innerHTML=looks.map(l=>`<button class="btn">${l}</button>`).join('');$$('button',G).forEach((b,i)=>b.onclick=()=>{look=i;$$('button',G).forEach((q,k)=>q.setAttribute('aria-pressed',k===i));wake()});
+ const wake=live(c,()=>{ex=mix(ex,tx,RM?1:.14);ey=mix(ey,ty,RM?1:.14);const q=o.getContext('2d',{willReadFrequently:true});face(q);const d=q.getImageData(0,0,200,200).data,[x,w]=fit(c),n=look===2?44:58,g=w/n,dark=(X,Y)=>{const i=((clamp(Y*200/n|0,0,199))*200+clamp(X*200/n|0,0,199))*4;return 1-(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255};
+   x.fillStyle=x.strokeStyle=['#1d2f52','#8e2c1f','#1a1a17'][look];x.font=`700 ${g*1.25}px ui-monospace,Consolas,monospace`;x.textAlign='center';x.textBaseline='middle';
+   for(let Y=0;Y<n;Y++)for(let X=0;X<n;X++){const v=clamp((dark(X+.5,Y+.5)-.1)/.8,0,1);if(look===0){if(v>.06){x.beginPath();x.arc((X+.5)*g,(Y+.5)*g,g*.66*Math.sqrt(v),0,TAU);x.fill()}}else if(look===1)x.fillRect(X*g,(Y+.5)*g-g*v*.46,g+.6,Math.max(.6,g*v*.92));else x.fillText(' .:+xoMARA'[Math.min(9,v*10|0)],(X+.5)*g,(Y+.5)*g)}
+   return Math.abs(ex-tx)+Math.abs(ey-ty)>.01});
+ addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;tx=clamp((e.clientX-r.left-r.width/2)/(innerWidth/2),-1,1);ty=clamp((e.clientY-r.top-r.height/2)/(innerHeight/2),-1,1);wake()});$('button',G).click()}
+</script>
+</body>
+</html>

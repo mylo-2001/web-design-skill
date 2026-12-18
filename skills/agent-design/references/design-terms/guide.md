@@ -478,7 +478,7 @@ How: `mask` with radial-gradient holes for perforation; stacked cards with `tran
 **133. Menus** — flowing menu (rows reveal a marquee image band on hover), curtain menu (panels drop like a curtain), orbit nav (items on a circle).
 How: see navigation patterns #74–#101; marquee = duplicated track `translateX(-50%)` loop. **brand**.
 
-**134. Testimonials / galleries** — stagger testimonials, switcher, accordion gallery (panels widen on hover), orbit cards, scroll stack (cards pin and stack while scrolling), skewed carousel, motion ticker.
+**134. Testimonials / galleries** — (seven full sections with code: #767–#773 in `references/design-terms/effects-catalogue-xix.md`) stagger testimonials, switcher, accordion gallery (panels widen on hover), orbit cards, scroll stack (cards pin and stack while scrolling), skewed carousel, motion ticker.
 How: accordion = flex-grow transition; scroll stack = `position: sticky` with increasing `top` + scale on the covered card; ticker = infinite marquee, pause on hover/focus. **brand** (scroll stack OK for onboarding).
 
 ### Pointer, physics & 3D (brand only unless noted)
@@ -703,6 +703,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 ## Effects catalogue XVIII (#737–#744): eighteen text animations
 
 **Load `references/design-terms/effects-catalogue-xviii.md` when** animating a headline, word, paragraph or number: falling text, split-flap, glitch, letter dodge, photo mask, kinetic rows, text on a path, handwriting, outline fill, 3D flip letters, ink bleed, inline photos, split headline, text pressure, weight wave, signature draw, scroll-lit paragraph, number roll (**ready tested code** for all eighteen in `references/design-terms/demos/text-eighteen.html`, with a table for choosing).
+
+## Effects catalogue XIX (#754–#778): page effects, testimonials, portfolio
+
+**Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
 ## Interface tips (#745–#753) and the six UI states
 
