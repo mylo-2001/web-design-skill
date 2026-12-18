@@ -8,6 +8,8 @@ every scene obeys. Named here: Heroes: expanding, shrinking, minimal, bold typog
 dithering passes → `web-backgrounds`; GSAP API detail → `gsap-scrolltrigger`, `gsap-plugins`; UI timing values →
 `emil-design-eng`.
 
+**Twenty complete animated heroes with code** (orb, logo marquee, dashboard rise, globe, prompt box, countdown, bento and more): `references/design-terms/effects-catalogue-xx.md`.
+
 ## Selection table
 
 Build: **CSS** = no JS · **GSAP** = ScrollTrigger/timeline · **canvas** = 2D every frame · **GL** = WebGL/three.js. Brand fit is for a construction or engineering company.

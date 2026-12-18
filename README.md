@@ -65,7 +65,36 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: page effects, testimonials and portfolio parts
+## New: twenty animated hero sections
+
+Whole first screens, each with its own layout, colours and one moving idea, and no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xx.md) or [copy the code](skills/agent-design/references/design-terms/demos/heroes-twenty.html).
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-orb-poster.png"><img src="media/h-orb.webp" width="100%" alt="A glossy ball with flowing colours floats above its shadow"></picture><br><b>Floating orb</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-split-poster.png"><img src="media/h-split.webp" width="100%" alt="Two halves, coffee and wine, slide in from opposite sides and meet"></picture><br><b>Split screen slide-in</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-dash-poster.png"><img src="media/h-dash.webp" width="100%" alt="A product screen rises from below and leans back"></picture><br><b>Dashboard rise</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-globe-poster.png"><img src="media/h-globe.webp" width="100%" alt="A dotted globe turns with lit routes between towns"></picture><br><b>Globe spin</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-orbit-poster.png"><img src="media/h-orbit.webp" width="100%" alt="Tool icons travel on two rings round the headline"></picture><br><b>Orbiting icons</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-rows-poster.png"><img src="media/h-rows.webp" width="100%" alt="Giant words run left and right behind a block with the facts"></picture><br><b>Kinetic type rows</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-code-poster.png"><img src="media/h-code.webp" width="100%" alt="Code is typed and a form appears beside it"></picture><br><b>Code editor typing</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-phone-poster.png"><img src="media/h-phone.webp" width="100%" alt="A phone with thickness floats and turns to the pointer"></picture><br><b>Floating phone</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-waves-poster.png"><img src="media/h-waves.webp" width="100%" alt="Five layers of sea move with a small boat between them"></picture><br><b>Layered waves</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-bento-poster.png"><img src="media/h-bento.webp" width="100%" alt="Blocks fly in and lock into a grid"></picture><br><b>Bento build</b></td>
+</tr>
+</table>
+
+Also in the file: logo marquee, floating UI cards, grid beams, load-in sequence, chart grow, AI prompt box, shooting stars, scrolling card columns, notifications stack and launch countdown. Loops have a pause button and stop when they are out of view.
+
+## Page effects, testimonials and portfolio parts
 
 Seventeen page effects, seven testimonial sections and five things a portfolio needs, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xix.md). Copy the code: [effects](skills/agent-design/references/design-terms/demos/effects-xix.html), [testimonials](skills/agent-design/references/design-terms/demos/testimonials-seven.html), [portfolio](skills/agent-design/references/design-terms/demos/portfolio-five.html).
 
@@ -94,13 +123,13 @@ Seventeen page effects, seven testimonial sections and five things a portfolio n
 
 Also in the files: spotlight cursor, hover distortion, background shift, a clip in every letter, particle logo, hover index, 3D object trail, card wheel, footer takeover; clip reveal, logo switcher, diagonal slider, stat cards, two in one; one-sentence intro, a small game, real stats, a guestbook you draw in and a portrait that looks at you.
 
-## New: interface tips and the six UI states
+## Interface tips and the six UI states
 
 Nine small behaviours that make a product feel fast and careful: blurred image placeholders, old data first and new data after, pre-rendering, predictive back, sheets that close by swipe, codes from SMS, shortcut hints, idempotency keys and continuous corners. With them, a table of the **six states** every screen needs: empty, loading, error, success, disabled and offline. [Read them](skills/agent-design/references/design-terms/interface-tips.md) or [copy the code](skills/agent-design/references/design-terms/demos/interface-tips.html).
 
 Also four more principles beside the 35 UX laws: [visual hierarchy, recognition over recall, progressive disclosure and the feedback loop](skills/agent-design/references/ux-laws/basic-principles.md).
 
-## New: eighteen text animations
+## Eighteen text animations
 
 All eighteen are in [one file](skills/agent-design/references/design-terms/demos/text-eighteen.html), with no library: copy the helpers and the block you want. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xviii.md).
 
