@@ -65,7 +65,36 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: twenty animated hero sections
+## New: thirty small UI and AI motions
+
+Fifteen for forms, lists and buttons and fifteen for assistants and AI tools, only ones the skill did not have yet, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxi.md), or copy the code: [UI motions](skills/agent-design/references/design-terms/demos/ui-motion-fifteen.html) and [AI motions](skills/agent-design/references/design-terms/demos/ai-motion-fifteen.html).
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/u-resize-poster.png"><img src="media/u-resize.webp" width="100%" alt="A payment box grows and shrinks as the method changes"></picture><br><b>Card resize</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/a-dots-poster.png"><img src="media/a-dots.webp" width="100%" alt="A grid of dots turns from a circle into rings, an arc and a tick"></picture><br><b>Dot agent</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/u-sort-poster.png"><img src="media/u-sort.webp" width="100%" alt="Rows slide to their new places when a column is sorted"></picture><br><b>Table sort</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/a-stream-poster.png"><img src="media/a-stream.webp" width="100%" alt="Words of an answer arrive one by one from a soft blur"></picture><br><b>Streaming answer</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/u-stack-poster.png"><img src="media/u-stack.webp" width="100%" alt="Notices land in front and spread out on hover"></picture><br><b>Banner stacking</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/a-cursor-poster.png"><img src="media/a-cursor.webp" width="100%" alt="A named cursor fills in a form field by field"></picture><br><b>Agent cursor</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/u-load-poster.png"><img src="media/u-load.webp" width="100%" alt="A button shrinks to a spinner, shows a tick and comes back"></picture><br><b>Loading button</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/a-paint-poster.png"><img src="media/a-paint.webp" width="100%" alt="The sky of a picture turns from day to sunset through noise"></picture><br><b>Paint to change</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/u-poll-poster.png"><img src="media/u-poll.webp" width="100%" alt="After a vote the bars grow to their share"></picture><br><b>Bar poll</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/a-slash-poster.png"><img src="media/a-slash.webp" width="100%" alt="Typing a slash opens a list of commands above the field"></picture><br><b>Slash menu</b></td>
+</tr>
+</table>
+
+Also in the files: magnetic slider, floating label, clear with dissolve, file drop zone, wet paint, marquee and draw-outline buttons, beam input, bubble text, flyout link, agent eyes, typing indicator, answer versions, model switcher, context meter, three loaders, picture from noise and a soft mascot.
+
+## Twenty animated hero sections
 
 Whole first screens, each with its own layout, colours and one moving idea, and no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xx.md) or [copy the code](skills/agent-design/references/design-terms/demos/heroes-twenty.html).
 

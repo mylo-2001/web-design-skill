@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fifteen AI motions</title>
+<!-- Own code, MIT, no library. Each tile = its CSS block + its markup + its script block, with the base and the helpers. -->
+<style>
+:root{--ink:#eceae4;--soft:#a4a29b;--line:#ffffff1f;--bg:#121315;--card:#1b1c1f;--acc:#9db4ff;--hot:#ffb35c;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);font-family:system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;padding:clamp(18px,4vw,56px)}h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}button,input,textarea{font:inherit;color:inherit}
+h1{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em;line-height:1}.intro{max-width:62ch;margin:12px 0 34px;color:var(--soft);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:320px;min-width:0}
+.tile h2{font-size:1rem;font-weight:650;display:flex;gap:10px}.tile h2 span{color:var(--soft);font-variant-numeric:tabular-nums}.stage{display:grid;place-items:center;align-content:center;gap:12px;min-height:200px;min-width:0}.note{font-size:.875rem;color:var(--soft);line-height:1.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{min-height:40px;padding:0 14px;border:1px solid #ffffff40;border-radius:9px;background:#ffffff0d;cursor:pointer;font-size:.9rem;font-weight:600}.b:hover{background:#ffffff1a}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.row .b[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.field{width:100%;max-width:300px;min-height:44px;padding:10px 12px;border:1px solid #ffffff38;border-radius:10px;background:#0f1012}
+canvas{display:block}
+
+/* 814 eyes */
+.eyes{display:flex;gap:14px}.eye{position:relative;width:54px;height:54px;border-radius:50%;background:#f3f1ea;overflow:hidden}.eye i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:#121315;transform:translate(var(--px,0),var(--py,0));transition:transform .12s ease-out}.eye i::after{content:"";position:absolute;left:5px;top:4px;width:6px;height:6px;border-radius:50%;background:#fff}.eye b{position:absolute;inset:0;background:var(--card);transform:translateY(-100%);transition:transform .09s}.eyes.blink b{transform:none}.eyes.sleep b{transform:translateY(-48%);transition-duration:.6s}
+
+/* 815 dot agent, 825 lissajous, 827 denoise: canvases */
+.dots,.liss{width:180px;height:180px}.dn{width:100%;max-width:300px;aspect-ratio:3/2;border-radius:10px;background:#2a2c31}
+
+/* 816 inpaint */
+.ip{position:relative;width:100%;max-width:300px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;touch-action:none;cursor:crosshair}.ip canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* 817 streaming */
+.ans{width:100%;max-width:300px;min-height:118px;font-size:.95rem;line-height:1.55}.ans span{animation:tok .35s var(--ease) both}@keyframes tok{from{opacity:0;filter:blur(4px)}}.ans.on::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:2px;vertical-align:-2px;background:var(--ink);animation:car 1s steps(1) infinite}@keyframes car{50%{opacity:0}}
+
+/* 818 typing */
+.chat{width:100%;max-width:300px;display:grid;gap:8px;min-height:150px;align-content:end}.msg{justify-self:start;max-width:85%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#2a2c31;font-size:.9rem;animation:pop .3s var(--spring)}.msg.me{justify-self:end;border-radius:14px 14px 4px 14px;background:#3a4d8f}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}.typing{display:flex;gap:4px;padding:13px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:hop 1.1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes hop{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+/* 819 versions */
+.ver{width:100%;max-width:300px}.ver .box{position:relative;overflow:hidden;transition:height .35s var(--ease)}.ver p{font-size:.93rem;line-height:1.55}.ver .bar{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--soft);font-size:.85rem;font-variant-numeric:tabular-nums}.ver .bar button{width:40px;height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-size:1.4rem;line-height:1}.ver .bar button:hover{background:#ffffff14}.ver .bar button:disabled{opacity:.3;cursor:default}
+
+/* 820 agent cursor */
+.form{position:relative;width:100%;max-width:300px;display:grid;gap:8px}.form label{display:grid;gap:3px;font-size:.78rem;color:var(--soft)}.form input{min-height:38px;padding:0 10px;border:1px solid #ffffff38;border-radius:8px;background:#0f1012}.form input.hit{border-color:var(--acc);box-shadow:0 0 0 3px #9db4ff33}.ghost{position:absolute;left:0;top:0;pointer-events:none;transition:transform .55s var(--ease);z-index:3;opacity:0}.ghost.on{opacity:1}.ghost em{position:absolute;left:16px;top:16px;padding:2px 7px;border-radius:6px;background:var(--acc);color:#121315;font:600 .72rem system-ui;font-style:normal;white-space:nowrap}
+
+/* 821 slash menu */
+.sl{position:relative;width:100%;max-width:300px}.sl textarea{width:100%;height:80px;resize:none;padding:10px 12px;border:1px solid #ffffff38;border-radius:10px;background:#0f1012}.sl ul{position:absolute;left:8px;right:8px;bottom:calc(100% + 6px);padding:5px;border-radius:10px;background:#26282d;border:1px solid var(--line);box-shadow:0 16px 40px -10px #000c;transform-origin:50% 100%;animation:menu .16s var(--ease)}.sl ul[hidden]{display:none}@keyframes menu{from{opacity:0;transform:scale(.97) translateY(4px)}}.sl li{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:7px;font-size:.88rem;cursor:pointer}.sl li small{color:var(--soft)}.sl li[aria-selected=true]{background:#ffffff1a}.sl .none{color:var(--soft);cursor:default}
+
+/* 822 model switcher */
+.ms{position:relative}.ms>button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid #ffffff38;border-radius:20px;background:#0f1012;cursor:pointer;transition:width .3s var(--ease)}.ms>button span{white-space:nowrap}.ms>button b{font-weight:650}.ms ul{position:absolute;left:50%;top:calc(100% + 8px);width:240px;translate:-50%;padding:5px;border-radius:12px;background:#26282d;border:1px solid var(--line);box-shadow:0 16px 40px -10px #000c;transform-origin:50% 0;animation:menu .18s var(--ease);z-index:4}.ms ul[hidden]{display:none}.ms li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:8px;cursor:pointer}.ms li small{color:var(--soft);font-size:.78rem}.ms li i{grid-row:1/3;grid-column:2;align-self:center;opacity:0}.ms li[aria-selected=true] i{opacity:1}.ms li.act{background:#ffffff1a}
+
+/* 823 context meter */
+.cm{display:flex;align-items:center;gap:14px}.cm svg{width:84px;height:84px;rotate:-90deg}.cm circle{fill:none;stroke-width:9}.cm .tr{stroke:#ffffff1a}.cm .v{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:var(--d) 999;transition:stroke-dasharray .6s var(--ease),stroke .3s}.cm[data-l=warn] .v{stroke:var(--hot)}.cm[data-l=full] .v{stroke:#ff6b6b}.cm p{font-size:.88rem;line-height:1.4;max-width:15ch}.cm p b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+
+/* 824 newton */
+.nc{display:flex;padding-top:6px}.nc i{position:relative;width:20px;height:86px;transform-origin:50% 0}.nc i::before{content:"";position:absolute;left:9px;top:0;width:1.5px;height:66px;background:#ffffff59}.nc i::after{content:"";position:absolute;left:0;bottom:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9a9893 70%)}.nc i:first-child{animation:swL 1.1s cubic-bezier(.45,0,.55,1) infinite}.nc i:last-child{animation:swR 1.1s cubic-bezier(.45,0,.55,1) infinite}@keyframes swL{0%,50%,100%{rotate:0deg}25%{rotate:32deg}}@keyframes swR{0%,50%,100%{rotate:0deg}75%{rotate:-32deg}}
+
+/* 826 braille */
+.br{font:500 1rem ui-monospace,Consolas,monospace;display:flex;gap:10px;align-items:center}.br b{font-size:1.4rem;width:1.2em;color:var(--acc)}
+
+/* 828 mochi */
+.mochi{width:140px;height:130px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.mochi svg{width:100%;height:100%;overflow:visible}.mochi .body{transform-origin:70px 120px;animation:breathe 3.2s ease-in-out infinite}.mochi.sq .body{animation:squish .6s var(--spring)}@keyframes breathe{50%{transform:scale(1.03,.97)}}@keyframes squish{30%{transform:scale(1.18,.78)}}.mochi .lid{transform-origin:center;transform-box:fill-box;animation:mblink 4.5s infinite}@keyframes mblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.mochi .happy{opacity:0}.mochi.sq .happy{opacity:1}.mochi.sq .lid{opacity:0}
+
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<h1>Fifteen AI motions</h1>
+<p class="intro">Own code, no library. For assistants and AI tools: show that it listens, works, answers, or that it is out of room. Every loop stops when it is off screen or the visitor prefers less motion; every state has words too.</p>
+<div class="grid">
+
+<section class="tile"><h2><span>814</span>Agent eyes</h2><div class="stage"><div class="eyes" aria-hidden="true"><div class="eye"><i></i><b></b></div><div class="eye"><i></i><b></b></div></div><input class="field" id="eyeq" placeholder="Ask the helper" aria-label="Ask the helper"></div><p class="note">The eyes follow the pointer, look at the field while you type, blink now and then and grow sleepy when nothing happens.</p></section>
+
+<section class="tile"><h2><span>815</span>Dot agent</h2><div class="stage"><canvas class="dots" aria-hidden="true"></canvas><div class="row" role="group" aria-label="Agent state"><button class="b" aria-pressed="true">Idle</button><button class="b" aria-pressed="false">Listening</button><button class="b" aria-pressed="false">Thinking</button><button class="b" aria-pressed="false">Done</button></div><p class="sr" role="status" id="dotsay" style="position:absolute;clip-path:inset(50%)">Idle</p></div><p class="note">One grid of dots takes a different shape for each state, so the change is felt without reading.</p></section>
+
+<section class="tile"><h2><span>816</span>Paint to change</h2><div class="stage"><div class="ip"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas></div><div class="row"><button class="b" id="ipsky">Change the sky</button><button class="b" id="ipre">Start over</button></div><p role="status" id="ipsay" class="note"></p></div><p class="note">Paint over a part, let go, and only that part turns into something new. The button does the same without a pointer.</p></section>
+
+<section class="tile"><h2><span>817</span>Streaming answer</h2><div class="stage"><p class="ans" aria-live="off"></p><div class="row"><button class="b" id="ask">Ask again</button><button class="b" id="stop" disabled>Stop</button></div><p class="sr" role="status" id="anssay" style="position:absolute;clip-path:inset(50%)"></p></div><p class="note">Words come in softly from blur, a caret shows it is still writing, and Stop keeps what is there.</p></section>
+
+<section class="tile"><h2><span>818</span>Typing indicator</h2><div class="stage"><div class="chat" aria-live="polite"></div><button class="b" id="send">Send a message</button></div><p class="note">Three dots in a bubble hold the place where the reply will land.</p></section>
+
+<section class="tile"><h2><span>819</span>Answer versions</h2><div class="stage"><div class="ver"><div class="box"><p></p></div><div class="bar"><button aria-label="Previous answer">‹</button><span aria-live="polite"></span><button aria-label="Next answer">›</button></div></div></div><p class="note">Each try is kept. The text slides in the direction you went and the box takes its new height.</p></section>
+
+<section class="tile"><h2><span>820</span>Agent cursor</h2><div class="stage"><div class="form"><label>Name<input id="f1" autocomplete="off"></label><label>Date<input id="f2" autocomplete="off"></label><label>Guests<input id="f3" autocomplete="off"></label><span class="ghost" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1l15 10-7 1.5L5 20z" fill="#9db4ff" stroke="#121315" stroke-width="1.5"/></svg><em>Agent</em></span></div><div class="row"><button class="b" id="fill">Let the agent fill it</button><button class="b" id="halt" disabled>Take over</button></div><p role="status" class="note" id="fsay"></p></div><p class="note">A named cursor shows where the agent is working. You can take over at any moment.</p></section>
+
+<section class="tile" style="overflow:visible"><h2><span>821</span>Slash menu</h2><div class="stage" style="align-content:end"><div class="sl"><ul role="listbox" id="slm" hidden aria-label="Commands"></ul><textarea aria-label="Message" placeholder="Type / for commands" role="combobox" aria-controls="slm" aria-expanded="false" aria-autocomplete="list"></textarea></div></div><p class="note">Type / and a short list opens above the field; keep typing to filter, arrows and Enter to pick.</p></section>
+
+<section class="tile" style="overflow:visible"><h2><span>822</span>Model switcher</h2><div class="stage" style="align-content:start;padding-top:14px"><div class="ms"><button aria-haspopup="listbox" aria-expanded="false"><span><b>Swift</b> · quick</span><span aria-hidden="true">▾</span></button><ul role="listbox" hidden tabindex="-1" aria-label="Model"></ul></div></div><p class="note">A pill names the model and what it is good at; the list opens from it and the pill resizes to the new name.</p></section>
+
+<section class="tile"><h2><span>823</span>Context meter</h2><div class="stage"><div class="cm" data-l="ok"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="tr" cx="42" cy="42" r="36"/><circle class="v" cx="42" cy="42" r="36"/></svg><p role="status"><b>12%</b>of the memory for this chat is used</p></div><div class="row"><button class="b" id="cmadd">Add a long message</button><button class="b" id="cmnew">New chat</button></div></div><p class="note">The ring fills as the chat grows and changes colour before it runs out, with advice at the end.</p></section>
+
+<section class="tile"><h2><span>824</span>Newton cradle</h2><div class="stage"><div class="nc l" role="img" aria-label="Working"><i></i><i></i><i></i><i></i><i></i></div></div><p class="note">A calm wait for steady background work. The two end balls trade the swing.</p></section>
+
+<section class="tile"><h2><span>825</span>Lissajous loader</h2><div class="stage"><canvas class="liss" role="img" aria-label="Working"></canvas></div><p class="note">One point draws a looping figure and leaves a fading tail. Change the two numbers for another shape.</p></section>
+
+<section class="tile"><h2><span>826</span>Braille spinner</h2><div class="stage"><p class="br"><b aria-hidden="true">⠋</b><span role="status">Reading 42 files</span></p></div><p class="note">A text-only spinner for terminals and code tools; it works in any monospace font.</p></section>
+
+<section class="tile"><h2><span>827</span>Picture from noise</h2><div class="stage"><canvas class="dn" aria-hidden="true"></canvas><button class="b" id="dnre">Make it again</button><p role="status" class="note" id="dnsay"></p></div><p class="note">The picture forms from coarse noise to fine detail, the way an image model refines it step by step.</p></section>
+
+<section class="tile"><h2><span>828</span>Soft mascot</h2><div class="stage"><button class="mochi" aria-label="Pat the helper"><svg viewBox="0 0 140 130"><g class="body"><path d="M70 18c34 0 56 32 56 62 0 26-20 40-56 40S14 106 14 80c0-30 22-62 56-62z" fill="#f4d9e4"/><ellipse cx="44" cy="86" rx="9" ry="5" fill="#f2a9c0" opacity=".7"/><ellipse cx="96" cy="86" rx="9" ry="5" fill="#f2a9c0" opacity=".7"/><g class="lid" fill="#2b2230"><ellipse cx="54" cy="72" rx="5" ry="7"/><ellipse cx="86" cy="72" rx="5" ry="7"/></g><g class="happy" fill="none" stroke="#2b2230" stroke-width="3.5" stroke-linecap="round"><path d="M48 74q6-8 12 0M80 74q6-8 12 0"/></g><path d="M64 88q6 5 12 0" fill="none" stroke="#2b2230" stroke-width="3" stroke-linecap="round"/></g></svg></button></div><p class="note">A round helper that breathes, blinks and squishes when pressed. Give it one or two moods, no more.</p></section>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* loops run only on screen and with motion allowed */
+const seen=new WeakMap,io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.target,e.isIntersecting)));
+function loop(el,draw){io.observe(el);let id;const f=t=>{if(seen.get(el)&&!document.hidden)draw(t);id=requestAnimationFrame(f)};if(RM){draw(0);return}id=requestAnimationFrame(f)}
+function fit(c){const k=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);return[x,w,h]}
+/* Only CSS animations that loop (.l, .typing, the caret) are paused off screen */
+$$('.l').forEach(el=>{io.observe(el);new IntersectionObserver(([e])=>$$('i',el).forEach(i=>i.style.animationPlayState=e.isIntersecting?'running':'paused')).observe(el)});
+
+/* 814 eyes: pupil = direction to target, capped to 9px */
+{const E=$('.eyes'),P=$$('.eye i',E),q=$('#eyeq');let idle=0;
+ const look=(x,y)=>P.forEach(p=>{const r=p.parentNode.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(9,d/14);p.style.setProperty('--px',dx/d*m+'px');p.style.setProperty('--py',dy/d*m+'px')});
+ const wake=()=>{idle=performance.now();E.classList.remove('sleep')};
+ addEventListener('pointermove',e=>{if(document.activeElement!==q)look(e.clientX,e.clientY);wake()},{passive:true});
+ q.addEventListener('input',()=>{const r=q.getBoundingClientRect();look(r.left+Math.min(r.width-20,12+q.value.length*8),r.top+r.height/2);wake()});q.addEventListener('focus',()=>q.dispatchEvent(new Event('input')));
+ if(!RM)(function blink(){setTimeout(()=>{E.classList.add('blink');setTimeout(()=>E.classList.remove('blink'),140);blink()},2500+Math.random()*3500)})();
+ setInterval(()=>{if(performance.now()-idle>9000)E.classList.add('sleep')},1000);wake()}
+
+/* 815 dot agent: each dot's size = f(state, x, y, t), eased toward its target */
+{const c=$('.dots'),[x,W,H]=fit(c),N=13,G=W/N,S=[0],B=$$('.row button',c.parentNode),say=$('#dotsay');let st=0,cur=new Float32Array(N*N);
+ const shape=[(u,v,t)=>{const r=Math.hypot(u,v),e=.5+.04*Math.sin(t/600);return .12+.88*clamp((e-r)/.16,0,1)},
+  (u,v,t)=>{const r=Math.hypot(u,v);return .15+.85*Math.max(0,Math.cos((r*7-t/180))**8)*(r<.95)},
+  (u,v,t)=>{const a=Math.atan2(v,u),r=Math.hypot(u,v),d=((a-t/300)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.abs(r-.62)<.16?.15+.85*Math.max(0,1-d/2.4):.1},
+  (u,v)=>{const p=[[-.45,0],[-.12,.32],[.48,-.32]],seg=(a,b)=>{const[ax,ay]=a,[bx,by]=b,t=clamp(((u-ax)*(bx-ax)+(v-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2),0,1);return Math.hypot(u-ax-t*(bx-ax),v-ay-t*(by-ay))};return Math.min(seg(p[0],p[1]),seg(p[1],p[2]))<.11?1:.1}];
+ const draw=t=>{x.clearRect(0,0,W,H);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=(i+.5)/N*2-1,v=(j+.5)/N*2-1,k=j*N+i,goal=shape[st](u,v,t);cur[k]+=RM?goal-cur[k]:(goal-cur[k])*.14;x.fillStyle=st===3?'#8fe3b0':'#dfe5ff';x.globalAlpha=.35+.65*cur[k];x.beginPath();x.arc((i+.5)*G,(j+.5)*G,Math.max(.6,cur[k]*G*.42),0,7);x.fill()}x.globalAlpha=1};loop(c,draw);
+ B.forEach((b,i)=>b.onclick=()=>{st=i;B.forEach(q=>q.setAttribute('aria-pressed',q===b));say.textContent=b.textContent;if(RM)draw(0)})}
+
+/* 816 paint to change: A = now, B = new; the mask picks where B shows, through noise */
+const scene=(x,w,h,kind)=>{const g=x.createLinearGradient(0,0,0,h);if(kind){g.addColorStop(0,'#1d1a4a');g.addColorStop(.6,'#d8577a');g.addColorStop(1,'#ffb35c')}else{g.addColorStop(0,'#6fb2ee');g.addColorStop(1,'#d8ecfb')}x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.fillStyle=kind?'#ffe2a8':'#fff6cf';x.beginPath();x.arc(w*.7,h*(kind?.56:.26),h*(kind?.13:.09),0,7);x.fill();
+ if(kind){x.fillStyle='#fff';for(let i=0;i<40;i++){x.globalAlpha=.3+.6*((i*37)%10)/10;x.fillRect((i*97)%w,(i*53)%(h*.4),1.4,1.4)}x.globalAlpha=1}
+ x.fillStyle=kind?'#3b2346':'#5a9a5c';x.beginPath();x.moveTo(0,h*.72);for(let i=0;i<=8;i++)x.lineTo(w*i/8,h*(.66+.08*Math.sin(i*1.7)));x.lineTo(w,h);x.lineTo(0,h);x.fill();
+ x.fillStyle=kind?'#24182e':'#3e7a45';x.beginPath();x.moveTo(0,h*.86);for(let i=0;i<=6;i++)x.lineTo(w*i/6,h*(.8+.06*Math.cos(i*2.1)));x.lineTo(w,h);x.lineTo(0,h);x.fill()};
+{const box=$('.ip'),[out,paint]=$$('canvas',box),say=$('#ipsay');let W,H,A,Bc,M,ox,mx,drawing=false,busy=false;
+ const off=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+ const reset=()=>{W=Math.round(box.clientWidth);H=Math.round(box.clientHeight);out.width=paint.width=W;out.height=paint.height=H;A=off();scene(A.getContext('2d'),W,H,0);Bc=off();scene(Bc.getContext('2d'),W,H,1);M=off();mx=M.getContext('2d');ox=out.getContext('2d');ox.drawImage(A,0,0);paint.getContext('2d').clearRect(0,0,W,H);say.textContent=''};
+ const dab=(e)=>{const r=box.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;mx.fillStyle='#fff';mx.beginPath();mx.arc(px,py,18,0,7);mx.fill();const p=paint.getContext('2d');p.fillStyle='#ff5fa266';p.beginPath();p.arc(px,py,18,0,7);p.fill()};
+ const run=async()=>{if(busy)return;busy=true;say.textContent='Changing the painted part';const a=A.getContext('2d').getImageData(0,0,W,H).data,b=Bc.getContext('2d').getImageData(0,0,W,H).data,m=mx.getImageData(0,0,W,H).data,img=ox.getImageData(0,0,W,H),d=img.data,T=RM?1:22;paint.getContext('2d').clearRect(0,0,W,H);
+  for(let s=1;s<=T;s++){const k=s/T,n=(1-k)*120;for(let i=0;i<d.length;i+=4){if(m[i+3]<20)continue;const r=(Math.random()-.5)*n;for(let c=0;c<3;c++)d[i+c]=a[i+c]*(1-k)*(1-k)+b[i+c]*(1-(1-k)*(1-k))+r}ox.putImageData(img,0,0);if(!RM)await new Promise(requestAnimationFrame)}
+  const nA=A.getContext('2d');nA.drawImage(out,0,0);mx.clearRect(0,0,W,H);busy=false;say.textContent='Done. The painted part changed.'};
+ paint.parentNode.addEventListener('pointerdown',e=>{if(busy)return;drawing=true;box.setPointerCapture(e.pointerId);dab(e)});box.addEventListener('pointermove',e=>drawing&&dab(e));box.addEventListener('pointerup',()=>{if(drawing){drawing=false;run()}});
+ $('#ipsky').onclick=()=>{mx.fillStyle='#fff';mx.fillRect(0,0,W,H*.62);run()};$('#ipre').onclick=reset;reset()}
+
+/* 817 streaming: one word per tick, Stop keeps what came */
+{const p=$('.ans'),ask=$('#ask'),stop=$('#stop'),say=$('#anssay'),T='Leave by 17:10 to catch the 17:40 ferry. The quay is a twelve minute walk from the square, and tickets are sold on board, so there is no need to buy one first.'.split(' ');let run=0;
+ const go=async()=>{const me=++run;p.textContent='';p.classList.add('on');p.setAttribute('aria-busy','true');stop.disabled=false;say.textContent='Writing an answer';if(RM){p.textContent=T.join(' ');return end('Answer ready')}for(const w of T){if(me!==run)return;const s=document.createElement('span');s.textContent=w+' ';p.append(s);await wait(70+Math.random()*60)}end('Answer ready')};
+ const end=m=>{p.classList.remove('on');p.removeAttribute('aria-busy');stop.disabled=true;say.textContent=m+': '+p.textContent};
+ ask.onclick=go;stop.onclick=()=>{run++;end('Stopped')};go()}
+
+/* 818 typing indicator */
+{const c=$('.chat'),b=$('#send'),Q=['Is the market open on Sunday?','Can I bring a dog?','Where do I park?'],A=['Yes, from 9 to 14.','Yes, on a lead.','Behind the old school, it is free.'];let n=0;
+ const add=(t,me)=>{const m=document.createElement('p');m.className='msg'+(me?' me':'');m.textContent=t;c.append(m);while(c.children.length>4)c.firstChild.remove();return m};
+ b.onclick=async()=>{b.disabled=true;const k=n++%3;add(Q[k],1);await wait(300);const t=add('',0);t.classList.add('typing');t.setAttribute('aria-label','The helper is typing');t.innerHTML='<i></i><i></i><i></i>';await wait(RM?300:1600);t.remove();add(A[k],0);b.disabled=false};b.click()}
+
+/* 819 answer versions: direction-aware slide plus height */
+{const box=$('.ver .box'),[pv,nx]=$$('.ver .bar button'),lab=$('.ver .bar span'),V=['Book a table for four at 20:30 on Friday. The terrace is first come, first served.','Friday works best: the kitchen is calmer before 21:00. Ask for the terrace when you arrive.','Try Thursday instead: the same menu, and you can book the terrace ahead.'];let i=0;
+ const show=(d)=>{const old=$('p',box),from=box.offsetHeight,np=document.createElement('p');np.textContent=V[i];lab.textContent=`${i+1} / ${V.length}`;pv.disabled=i===0;nx.disabled=i===V.length-1;
+  if(!d||RM){old.replaceWith(np);return}old.style.cssText='position:absolute;inset:0 0 auto';box.append(np);const to=np.offsetHeight;box.style.height=from+'px';void box.offsetHeight;box.style.height=to+'px';
+  old.animate([{transform:'none',opacity:1},{transform:`translateX(${-d*24}px)`,opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>old.remove();np.animate([{transform:`translateX(${d*24}px)`,opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
+ box.ontransitionend=()=>box.style.height='';pv.onclick=()=>{i--;show(-1)};nx.onclick=()=>{i++;show(1)};show(0)}
+
+/* 820 agent cursor: move, mark, type; Take over stops it */
+{const f=$('.form'),g=$('.ghost'),go=$('#fill'),halt=$('#halt'),say=$('#fsay'),D=[['#f1','Mira Kostas'],['#f2','Fri 14 March'],['#f3','4']];let run=0;
+ go.onclick=async()=>{const me=++run;go.disabled=true;halt.disabled=false;D.forEach(([s])=>$(s).value='');g.classList.add('on');say.textContent='The agent is filling in the form';
+  for(const[s,v]of D){if(me!==run)return;const el=$(s),r=el.getBoundingClientRect(),fr=f.getBoundingClientRect();g.style.transform=`translate(${r.left-fr.left+r.width*.35}px,${r.top-fr.top+r.height*.4}px)`;await wait(RM?0:620);el.classList.add('hit');for(const ch of v){if(me!==run)return;el.value+=ch;await wait(RM?0:55)}await wait(RM?0:200);el.classList.remove('hit')}
+  done('Filled in. Check it before you send.')};
+ const done=m=>{run++;g.classList.remove('on');go.disabled=false;halt.disabled=true;$$('.form input').forEach(i=>i.classList.remove('hit'));say.textContent=m};
+ halt.onclick=()=>{done('You have control. Nothing more was typed.');$('#f1').focus()}}
+
+/* 821 slash menu: an ARIA combobox on the textarea */
+{const t=$('.sl textarea'),u=$('#slm'),C=[['summarize','Shorten the text above'],['translate','Into another language'],['table','Make a table'],['image','Describe a picture'],['code','Write code']];let act=0,list=[];
+ const word=()=>{const s=t.value.slice(0,t.selectionStart),m=s.match(/(?:^|\s)\/(\w*)$/);return m?m[1]:null};
+ const close=()=>{u.hidden=true;t.setAttribute('aria-expanded','false');t.removeAttribute('aria-activedescendant')};
+ const draw=()=>{const w=word();if(w===null)return close();list=C.filter(c=>c[0].startsWith(w.toLowerCase()));act=Math.min(act,Math.max(0,list.length-1));u.innerHTML='';
+  if(!list.length){const l=document.createElement('li');l.className='none';l.textContent='No command';u.append(l)}
+  list.forEach(([n,d],i)=>{const l=document.createElement('li');l.id='sl'+i;l.setAttribute('role','option');l.setAttribute('aria-selected',i===act);l.innerHTML=`<span>/${n}</span><small></small>`;l.lastChild.textContent=d;l.onpointerdown=e=>{e.preventDefault();act=i;pick()};u.append(l)});
+  u.hidden=false;t.setAttribute('aria-expanded','true');list.length?t.setAttribute('aria-activedescendant','sl'+act):t.removeAttribute('aria-activedescendant')};
+ const pick=()=>{if(!list[act])return;const p=t.selectionStart,s=t.value.slice(0,p).replace(/\/\w*$/,'/'+list[act][0]+' ');t.value=s+t.value.slice(p);t.selectionStart=t.selectionEnd=s.length;close()};
+ t.addEventListener('input',()=>{act=0;draw()});t.addEventListener('keydown',e=>{if(u.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+list.length)%Math.max(1,list.length);draw()}else if(e.key==='Enter'||e.key==='Tab'){if(list.length){e.preventDefault();pick()}}else if(e.key==='Escape'){e.preventDefault();close()}});t.addEventListener('blur',close)}
+
+/* 822 model switcher: listbox, the pill animates its width */
+{const w=$('.ms'),b=$('button',w),u=$('ul',w),M=[['Swift','quick','Short answers, lowest wait'],['Steady','balanced','Good for most work'],['Deep','careful','Long thinking, slower']];let sel=0,act=0;
+ u.innerHTML=M.map(([n,s,d],i)=>`<li role="option" id="m${i}" aria-selected="${i===0}"><span><b>${n}</b> · ${s}</span><small>${d}</small><i aria-hidden="true">✓</i></li>`).join('');const L=$$('li',u);
+ const open=o=>{u.hidden=!o;b.setAttribute('aria-expanded',o);if(o){act=sel;mark();u.focus()}};const mark=()=>{L.forEach((l,i)=>l.classList.toggle('act',i===act));u.setAttribute('aria-activedescendant','m'+act)};
+ const choose=i=>{sel=i;L.forEach((l,k)=>l.setAttribute('aria-selected',k===i));const from=b.offsetWidth;b.firstChild.innerHTML=`<b>${M[i][0]}</b> · ${M[i][1]}`;const to=b.offsetWidth;if(!RM)b.animate([{width:from+'px'},{width:to+'px'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});open(false);b.focus()};
+ b.onclick=()=>open(u.hidden);L.forEach((l,i)=>{l.onclick=()=>choose(i);l.onpointermove=()=>{act=i;mark()}});
+ u.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+M.length)%M.length;mark()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(act)}else if(e.key==='Escape'||e.key==='Tab'){open(false);b.focus()}};
+ document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))open(false)})}
+
+/* 823 context meter: dash length = share of 2πr */
+{const m=$('.cm'),v=$('.v',m),txt=$('p',m),C=2*Math.PI*36;let used=12;
+ const draw=()=>{m.style.setProperty('--d',(used/100*C).toFixed(1));m.dataset.l=used>=95?'full':used>=80?'warn':'ok';txt.innerHTML='';const b=document.createElement('b');b.textContent=used+'%';txt.append(b,used>=95?'Full. Start a new chat and paste a summary.':used>=80?'Almost full. Old messages will be shortened soon.':'of the memory for this chat is used')};
+ $('#cmadd').onclick=()=>{used=Math.min(100,used+9+Math.round(Math.random()*8));draw()};$('#cmnew').onclick=()=>{used=3;draw()};draw()}
+
+/* 825 lissajous: x = sin(a·t + δ), y = sin(b·t) */
+{const c=$('.liss'),[x,W,H]=fit(c),a=3,b=2;loop(c,t=>{x.clearRect(0,0,W,H);const s=t/900;for(let k=60;k>=0;k--){const u=s-k*.03;x.globalAlpha=(1-k/60)*.9;x.fillStyle='#9db4ff';x.beginPath();x.arc(W/2+W*.38*Math.sin(a*u+Math.PI/2),H/2+H*.38*Math.sin(b*u),3.4*(1-k/70),0,7);x.fill()}x.globalAlpha=1})}
+
+/* 826 braille */
+{const el=$('.br b'),F='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';let i=0;if(!RM){io.observe(el);setInterval(()=>{if(seen.get(el)&&!document.hidden)el.textContent=F[i=(i+1)%F.length]},80)}}
+
+/* 827 picture from noise: block size shrinks, noise fades */
+{const c=$('.dn'),say=$('#dnsay'),btn=$('#dnre');let busy=false;
+ const make=async()=>{if(busy)return;busy=true;btn.disabled=true;const[x,W,H]=fit(c),src=document.createElement('canvas');src.width=W;src.height=H;scene(src.getContext('2d'),W,H,1);const sx=src.getContext('2d').getImageData(0,0,W,H).data;say.textContent='Making the picture';
+  const out=x.createImageData(W,H),o=out.data,T=RM?1:24;x.setTransform(1,0,0,1,0,0);
+  /* work in CSS pixels, then scale the small picture up to the canvas */
+  const sm=document.createElement('canvas');sm.width=W;sm.height=H;const sc=sm.getContext('2d');
+  for(let s=1;s<=T;s++){const k=s/T,bs=Math.max(1,Math.round(24*(1-k)**2)),n=(1-k)**1.5*255;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const cy=Math.min(H-1,y-y%bs+(bs>>1)),cx=Math.min(W-1,X-X%bs+(bs>>1)),i=(cy*W+cx)*4,j=(y*W+X)*4,r=(Math.random()-.5)*n;for(let c=0;c<3;c++)o[j+c]=sx[i+c]*k+128*(1-k)+r;o[j+3]=255}sc.putImageData(out,0,0);x.drawImage(sm,0,0,c.width,c.height);if(!RM)await wait(60)}
+  say.textContent='Picture ready.';busy=false;btn.disabled=false};
+ btn.onclick=make;new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();make()}}).observe(c)}
+
+/* 828 mochi: press to squish */
+{const m=$('.mochi');m.onclick=()=>{m.classList.remove('sq');void m.offsetWidth;m.classList.add('sq');clearTimeout(m.t);m.t=setTimeout(()=>m.classList.remove('sq'),1100)};io.observe(m);new IntersectionObserver(([e])=>$$('.body,.lid',m).forEach(g=>g.style.animationPlayState=e.isIntersecting?'running':'paused')).observe(m)}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fifteen small UI motions</title>
+<!-- Own code, MIT, no library. Each tile = its CSS block + its markup + its script block, with the base and the helpers. -->
+<style>
+:root{--ink:#17181c;--soft:#5b5f6b;--line:#17181c26;--bg:#f4f3ef;--card:#fff;--acc:#2a54d6;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);font-family:system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;padding:clamp(18px,4vw,56px)}h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}button,input{font:inherit;color:inherit}
+h1{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em;line-height:1}.intro{max-width:60ch;margin:12px 0 34px;color:var(--soft);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:300px}
+.tile h2{font-size:1rem;font-weight:650;display:flex;gap:10px}.tile h2 span{color:var(--soft);font-variant-numeric:tabular-nums}.tile .stage{display:grid;place-items:center;align-content:center;gap:12px;min-height:180px}.tile .note{font-size:.875rem;color:var(--soft);line-height:1.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}.b.o{background:none;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 1 card resize */
+.seg{display:flex;padding:4px;border-radius:10px;background:#ecebe6;gap:2px}.seg button{flex:1;min-height:38px;border:0;border-radius:7px;background:none;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--soft)}.seg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0002}
+.rs{width:100%;max-width:300px;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden;transition:height .38s var(--ease)}.rs .in{display:grid;gap:8px;padding-top:12px}.rs .in>*{animation:fadeup .3s .08s var(--ease) backwards}.rs .f{border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:.88rem;color:var(--soft)}@keyframes fadeup{from{opacity:0;transform:translateY(6px)}}
+
+/* 2 banner stacking */
+.stack{position:relative;width:100%;max-width:300px;height:170px}.stack li{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px -12px #0004;font-size:.9rem;transform:translateY(calc(var(--k)*-12px)) scale(calc(1 - var(--k)*.05));opacity:calc(1 - var(--k)*.25);z-index:calc(9 - var(--k));transition:transform .4s var(--ease),opacity .4s}.stack:is(:hover,:focus-within) li{transform:translateY(calc(var(--k)*-58px));opacity:1}.stack li[data-k="3"]{opacity:0}.stack li.in{animation:drop .45s var(--spring)}.stack li.out{transform:translateX(110%)!important;opacity:0!important}@keyframes drop{from{transform:translateY(30px);opacity:0}}.stack li button{width:32px;height:32px;border:0;border-radius:6px;background:none;cursor:pointer;flex:none}
+
+/* 3 magnetic slider */
+.mag{width:100%;max-width:300px}.mag .rail{position:relative;height:44px}.mag .tr{position:absolute;inset:20px 0 auto;height:4px;border-radius:9px;background:#e1e0da}.mag .fill{position:absolute;left:0;top:20px;height:4px;border-radius:9px;background:var(--ink);width:calc(var(--v)*1%)}.mag i{position:absolute;top:22px;width:8px;height:8px;margin:-4px;border-radius:50%;background:#c9c8c1;transition:transform .2s var(--spring),background-color .2s}.mag i.near{transform:scale(1.8);background:var(--ink)}.mag .th{position:absolute;top:22px;left:calc(var(--v)*1%);width:24px;height:24px;margin:-12px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 2px 6px #0003;transition:left .16s var(--spring)}.mag.drag .th{transition:none}.mag.snap .th{transition:left .22s var(--spring)}.mag input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;margin:0}.mag input:focus-visible~.th{outline:3px solid var(--acc);outline-offset:2px}.mag p{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft)}.mag output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 4 floating label */
+.fl{position:relative;width:100%;max-width:300px}.fl input{width:100%;height:56px;padding:22px 14px 6px;border:1px solid #17181c66;border-radius:10px;background:#fff;outline:0;transition:border-color .2s}.fl input:focus{border-color:var(--acc);box-shadow:0 0 0 3px #2a54d633}.fl label{position:absolute;left:15px;top:18px;color:var(--soft);pointer-events:none;transform-origin:0 0;transition:transform .2s var(--ease),color .2s}.fl input:is(:focus,:not(:placeholder-shown))+label{transform:translateY(-11px) scale(.78)}.fl input:focus+label{color:var(--acc)}.fl small{display:block;margin-top:6px;color:var(--soft);font-size:.8rem}
+
+/* 5 loading button */
+.lb{position:relative;min-width:150px;height:48px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-weight:650;cursor:pointer;transition:min-width .35s var(--ease),width .35s var(--ease),background-color .3s}.lb span{display:inline-block;transition:opacity .15s,transform .2s}.lb[data-s=busy],.lb[data-s=done]{min-width:48px;width:48px}.lb[data-s=done]{background:#167a45}.lb:not([data-s=idle]) span{opacity:0;transform:translateY(-8px)}.lb svg{position:absolute;inset:12px;width:24px;height:24px;opacity:0;transition:opacity .2s}.lb[data-s=busy] .spin{opacity:1;animation:rot .8s linear infinite}.lb[data-s=done] .ok{opacity:1}.lb .ok path{stroke-dasharray:24;stroke-dashoffset:24}.lb[data-s=done] .ok path{stroke-dashoffset:0;transition:stroke-dashoffset .35s .1s ease-out}@keyframes rot{to{rotate:360deg}}
+
+/* 6 clear with dissolve */
+.cl{position:relative;width:100%;max-width:300px}.cl input{width:100%;height:48px;padding:0 48px 0 14px;border:1px solid #17181c66;border-radius:10px;background:#fff}.cl button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-size:1.2rem;color:var(--soft)}.cl canvas{position:absolute;left:0;top:-40px;width:100%;height:128px;pointer-events:none}
+
+/* 7 table sort */
+.tb{width:100%;max-width:320px;border-collapse:collapse;font-size:.9rem}.tb th{text-align:left;padding:0}.tb th button{width:100%;min-height:40px;border:0;background:none;text-align:inherit;font-weight:650;cursor:pointer;display:flex;gap:6px;align-items:center}.tb th:last-child,.tb td:last-child{text-align:right}.tb th:last-child button{justify-content:flex-end}.tb th b{font-size:.7rem;color:var(--soft);transition:rotate .25s}.tb th[aria-sort=descending] b{rotate:180deg}.tb th[aria-sort=none] b{opacity:.25}.tb td{padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;background:#fff}.tb tr{position:relative}
+
+/* 8 dropzone */
+.dz{width:100%;max-width:300px}.dz label{display:grid;place-items:center;gap:6px;height:130px;border-radius:12px;background:#fafaf7;text-align:center;font-size:.9rem;color:var(--soft);cursor:pointer;background-image:repeating-linear-gradient(90deg,#17181c80 0 8px,#0000 8px 14px),repeating-linear-gradient(0deg,#17181c80 0 8px,#0000 8px 14px),repeating-linear-gradient(90deg,#17181c80 0 8px,#0000 8px 14px),repeating-linear-gradient(0deg,#17181c80 0 8px,#0000 8px 14px);background-size:100% 1.5px,1.5px 100%,100% 1.5px,1.5px 100%;background-position:0 0,100% 0,0 100%,0 0;background-repeat:no-repeat;transition:transform .25s var(--spring),background-color .2s}.dz.over label{transform:scale(1.03);background-color:#e9eefc;color:var(--acc);animation:march .5s linear infinite}@keyframes march{to{background-position:14px 0,100% 14px,-14px 100%,0 -14px}}.dz label b{color:var(--ink)}.dz input{position:absolute;opacity:0;width:1px;height:1px}.dz input:focus-visible+label{outline:3px solid var(--acc)}
+.dz ul{display:grid;gap:6px;margin-top:8px}.dz li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.82rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;animation:fadeup .3s var(--ease)}.dz li i{grid-column:1/-1;height:4px;border-radius:9px;background:#e6e5df;overflow:hidden}.dz li i::after{content:"";display:block;height:100%;width:100%;background:var(--ink);transform-origin:0;animation:load 1.4s var(--d) ease-in-out backwards}@keyframes load{from{transform:scaleX(0)}}
+
+/* 9 wet paint */
+.wet{position:relative;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:#d9381e;color:#fff;font-weight:700;cursor:pointer}.wet i{position:absolute;top:calc(100% - 6px);left:var(--x);width:var(--w);height:var(--h);border-radius:0 0 99px 99px;background:#d9381e;transform-origin:50% 0;transform:scaleY(0);transition:transform .25s ease-in}.wet:is(:hover,:focus-visible) i{transform:scaleY(1);transition:transform calc(.7s + var(--d)) var(--d) cubic-bezier(.3,.7,.3,1)}.wet i::after{content:"";position:absolute;bottom:-4px;left:50%;width:calc(var(--w) + 4px);aspect-ratio:1;translate:-50%;border-radius:50%;background:inherit}
+
+/* 10 marquee button */
+.mq{position:relative;width:200px;height:52px;border:1.5px solid var(--ink);border-radius:26px;background:#f0e64a;font-weight:750;cursor:pointer;overflow:hidden}.mq>span{display:block;transition:transform .3s var(--ease)}.mq .run{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;transform:translateY(100%);transition:transform .3s var(--ease)}.mq .run b{flex:none;padding-right:18px;animation:run 3.2s linear infinite paused}.mq:is(:hover,:focus-visible)>span{transform:translateY(-140%)}.mq:is(:hover,:focus-visible) .run{transform:none}.mq:is(:hover,:focus-visible) .run b{animation-play-state:running}@keyframes run{to{transform:translateX(-100%)}}
+
+/* 11 draw outline */
+.do{position:relative;min-height:52px;padding:0 28px;border:0;background:none;font-weight:650;cursor:pointer}.do::before{content:"";position:absolute;inset:0;border:1.5px solid #17181c33}.do i{position:absolute;background:var(--ink);transition:transform .16s linear}.do i:nth-child(1){inset:0 0 auto;height:1.5px;transform-origin:0;transform:scaleX(0)}.do i:nth-child(2){inset:0 0 0 auto;width:1.5px;transform-origin:50% 0;transform:scaleY(0);transition-delay:.16s}.do i:nth-child(3){inset:auto 0 0;height:1.5px;transform-origin:100%;transform:scaleX(0);transition-delay:.32s}.do i:nth-child(4){inset:0 auto 0 0;width:1.5px;transform-origin:50% 100%;transform:scaleY(0);transition-delay:.48s}.do:is(:hover,:focus-visible) i{transform:none}.do:not(:hover):not(:focus-visible) i{transition-delay:0s}
+
+/* 12 beam input */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.bm{position:relative;width:100%;max-width:300px;border-radius:12px;padding:1.5px;background:conic-gradient(from var(--a),#17181c22 0 70%,#7aa2ff 80%,#2a54d6 88%,#17181c22 96%);animation:beam 2.6s linear infinite paused}.bm:focus-within{animation-play-state:running}.bm input{display:block;width:100%;height:48px;border:0;border-radius:11px;padding:0 14px;background:#fff;outline:0}@keyframes beam{to{--a:360deg}}
+
+/* 13 bubble text */
+.bub{font-size:clamp(2rem,5vw,2.9rem);font-weight:250;letter-spacing:-.02em;cursor:default;user-select:none}.bub span{transition:font-weight .3s,color .3s}.bub span.h0{font-weight:850;color:var(--acc)}.bub span.h1{font-weight:600}.bub span.h2{font-weight:420}
+
+/* 14 bar poll */
+.poll{width:100%;max-width:300px;display:grid;gap:8px}.poll button{position:relative;display:flex;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;overflow:hidden;font-size:.92rem}.poll button::before{content:"";position:absolute;inset:0;background:#e3e9fb;transform-origin:0;transform:scaleX(var(--p,0));transition:transform .7s var(--ease)}.poll button>*{position:relative}.poll button b{opacity:0;transition:opacity .3s .3s;font-variant-numeric:tabular-nums}.poll.voted button b{opacity:1}.poll button[aria-pressed=true]{border-color:var(--acc)}.poll button[aria-pressed=true]::before{background:#bfcdf6}.poll p{font-size:.8rem;color:var(--soft)}
+
+/* 15 flyout */
+.fly{display:flex;gap:4px}.fly>div{position:relative}.fly a{color:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600;border-radius:8px}.fly a:hover{background:#0000000a}.fly .pan{position:absolute;left:50%;top:calc(100% + 10px);width:240px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -16px #0005;translate:-50%;transform-origin:50% 0;opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s;display:grid;gap:4px;z-index:5}.fly .pan::before{content:"";position:absolute;inset:-12px 0 auto;height:12px}.fly .pan::after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;rotate:45deg;background:#fff;border:1px solid var(--line);border-width:1px 0 0 1px}.fly>div:is(:hover,:focus-within) .pan{opacity:1;visibility:visible;transform:none;transition-delay:0s}.fly .pan a{min-height:40px;font-weight:500}.fly .pan small{display:block;color:var(--soft);font-size:.8rem}
+
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<h1>Fifteen small UI motions</h1>
+<p class="intro">Own code, no library. Each one does a job: tells what changed, shows where something went, or confirms. Use them in forms, menus and lists; keep them under 400 ms unless a person is watching something happen.</p>
+<div class="grid">
+
+<section class="tile"><h2><span>799</span>Card resize</h2><div class="stage"><div class="seg" role="group" aria-label="Pay with"><button aria-pressed="true">Card</button><button aria-pressed="false">Bank</button><button aria-pressed="false">Wallet</button></div><div class="rs"><b>Pay €42.00</b><div class="in"></div></div></div><p class="note">The box grows or shrinks to the new content instead of jumping.</p></section>
+
+<section class="tile"><h2><span>800</span>Banner stacking</h2><div class="stage"><ul class="stack" aria-label="Notices"></ul><button class="b o" id="addb">Add a notice</button></div><p class="note">New notices land in front; the older ones sit behind. Hover or Tab spreads them out.</p></section>
+
+<section class="tile"><h2><span>801</span>Magnetic slider</h2><div class="stage"><div class="mag" style="--v:40"><div class="rail"><div class="tr"></div><div class="fill"></div><input type="range" min="0" max="100" value="40" aria-label="Volume"><span class="th"></span></div><p><span>Quiet</span><output>40%</output><span>Loud</span></p></div></div><p class="note">Near a mark the handle is pulled onto it. Arrows move by 1, Page keys by 25.</p></section>
+
+<section class="tile"><h2><span>802</span>Floating label</h2><div class="stage"><div class="fl"><input id="em" type="email" placeholder=" " autocomplete="email"><label for="em">Email</label><small>We send the receipt here.</small></div></div><p class="note">The label moves up and stays visible while you type. CSS only.</p></section>
+
+<section class="tile"><h2><span>803</span>Loading button</h2><div class="stage"><button class="lb" data-s="idle"><span>Save changes</span><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><p role="status" class="sr" id="lbs"></p></div><p class="note">Shrinks to a spinner while it works, shows a tick, then comes back.</p></section>
+
+<section class="tile"><h2><span>804</span>Clear with dissolve</h2><div class="stage"><div class="cl"><input aria-label="Search" value="ferry times to Skarv"><button aria-label="Clear">×</button><canvas aria-hidden="true"></canvas></div></div><p class="note">The words blow away as dust; the field is empty at once.</p></section>
+
+<section class="tile"><h2><span>805</span>Table sort</h2><div class="stage"><table class="tb"><thead><tr><th aria-sort="none"><button>Town <b>▲</b></button></th><th aria-sort="descending"><button>Riders <b>▲</b></button></th></tr></thead><tbody></tbody></table></div><p class="note">Rows slide to their new place, so you can follow one.</p></section>
+
+<section class="tile"><h2><span>806</span>File drop zone</h2><div class="stage"><div class="dz"><input type="file" id="fz" multiple><label for="fz"><span><b>Drop files</b> or press to choose</span><span>PDF or image, up to 10 MB</span></label><ul aria-live="polite"></ul></div></div><p class="note">The edge starts to march when a file is over it. Demo: nothing is uploaded.</p></section>
+
+<section class="tile"><h2><span>807</span>Wet paint button</h2><div class="stage" style="padding-bottom:40px"><button class="wet">Fresh paint</button></div><p class="note">Drips run down on hover and focus, each at its own pace.</p></section>
+
+<section class="tile"><h2><span>808</span>Marquee button</h2><div class="stage"><button class="mq"><span>Get tickets</span><span class="run" aria-hidden="true"></span></button></div><p class="note">The label slips away and a running line takes its place.</p></section>
+
+<section class="tile"><h2><span>809</span>Draw outline</h2><div class="stage"><button class="do"><i></i><i></i><i></i><i></i>Read the story</button></div><p class="note">The frame is drawn round the button, one side after the other.</p></section>
+
+<section class="tile"><h2><span>810</span>Beam input</h2><div class="stage"><div class="bm"><input aria-label="Ask anything" placeholder="Ask anything"></div></div><p class="note">A light runs round the field only while it has focus.</p></section>
+
+<section class="tile"><h2><span>811</span>Bubble text</h2><div class="stage"><p class="bub" aria-label="Weightless"></p></div><p class="note">Letters near the pointer grow heavier. Needs a variable font.</p></section>
+
+<section class="tile"><h2><span>812</span>Bar poll</h2><div class="stage"><div class="poll" role="group" aria-label="Where should the next market be?"><button><span>Harbour</span></button><button><span>Old school</span></button><button><span>Station square</span></button><p aria-live="polite">Press one to vote. Demo numbers.</p></div></div><p class="note">After a vote the bars grow to their share and the numbers appear.</p></section>
+
+<section class="tile" style="overflow:visible"><h2><span>813</span>Flyout link</h2><div class="stage" style="align-content:start;padding-top:20px"><nav class="fly" aria-label="Demo"><div><a href="#">Work</a></div><div><a href="#" aria-haspopup="true">Pricing</a><div class="pan"><a href="#">For one person<small>€8 a month</small></a><a href="#">For a team<small>€6 a person</small></a></div></div><div><a href="#">Help</a></div></nav></div><p class="note">The panel opens from its link with a small rise; a bridge keeps it open on the way down.</p></section>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* 799 card resize: measure, swap, measure, animate the height between the two */
+{const box=$('.rs'),inn=$('.in',box),C={Card:['Card number','MM / YY','CVC','Name on card'],Bank:['IBAN'],Wallet:['You will confirm in your wallet app.','Phone number']};
+ const show=k=>{const from=box.offsetHeight;inn.innerHTML=C[k].map(t=>`<div class="f">${t}</div>`).join('');box.style.height='auto';const to=box.offsetHeight;if(RM)return;box.style.height=from+'px';void box.offsetHeight;box.style.height=to+'px'};box.ontransitionend=()=>box.style.height='auto';
+ $$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.textContent)});show('Card')}
+
+/* 800 banner stacking: the newest is k=0; more than 3 are hidden behind */
+{const u=$('.stack'),T=['Your table is confirmed for 20:30.','Ferry delayed by 10 minutes.','Two new photos were added.','Invoice 1042 was paid.','Marta joined the board.'];let n=0;
+ const place=()=>[...u.children].forEach((l,k)=>{l.style.setProperty('--k',Math.min(k,3));l.dataset.k=Math.min(k,3)});
+ const add=()=>{const l=document.createElement('li'),t=document.createElement('span'),x=document.createElement('button');t.textContent=T[n++%T.length];x.textContent='×';x.setAttribute('aria-label','Dismiss');l.className='in';l.append(t,x);u.prepend(l);place();x.onclick=()=>{l.classList.add('out');setTimeout(()=>{l.remove();place()},RM?0:300)};if(u.children.length>5)u.lastChild.remove()};
+ $('#addb').onclick=add;add();add();add()}
+
+/* 801 magnetic slider: values within 4 of a mark become the mark */
+{const m=$('.mag'),r=$('input',m),o=$('output',m),S=[0,25,50,75,100],rail=$('.rail',m);S.forEach(s=>{const i=document.createElement('i');i.style.left=s+'%';rail.insertBefore(i,r)});const dots=$$('i',m);
+ const set=(v,snap)=>{m.style.setProperty('--v',v);o.textContent=v+'%';r.value=v;r.setAttribute('aria-valuetext',v+'%');dots.forEach((d,k)=>d.classList.toggle('near',Math.abs(S[k]-v)<=4));m.classList.toggle('snap',snap)};
+ r.oninput=()=>{let v=+r.value;const s=S.find(s=>Math.abs(s-v)<=4);set(s??v,s!==undefined)};r.onpointerdown=()=>m.classList.add('drag');r.onpointerup=()=>m.classList.remove('drag');
+ r.onkeydown=e=>{if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();const v=+r.value,up=e.key==='PageUp';set(up?S.find(s=>s>v)??100:[...S].reverse().find(s=>s<v)??0,true)}};set(40,false)}
+
+/* 803 loading button: the real work goes where the timeout is */
+{const b=$('.lb'),s=$('#lbs');b.onclick=()=>{if(b.dataset.s!=='idle')return;b.dataset.s='busy';b.setAttribute('aria-busy','true');s.textContent='Saving';setTimeout(()=>{b.dataset.s='done';b.removeAttribute('aria-busy');s.textContent='Saved';setTimeout(()=>b.dataset.s='idle',1600)},1300)}}
+
+/* 804 clear with dissolve: the text is drawn on a canvas once, then its pixels drift up */
+{const w=$('.cl'),i=$('input',w),c=$('canvas',w),x=c.getContext('2d');let P=[],id=0;
+ $('button',w).onclick=()=>{const t=i.value;i.value='';i.focus();if(!t||RM)return;const k=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);x.font=getComputedStyle(i).font;x.fillStyle='#17181c';x.textBaseline='middle';x.fillText(t,15,64);
+  const d=x.getImageData(0,0,c.width,c.height).data;P=[];for(let y=0;y<c.height;y+=2*k|0||2)for(let X=0;X<c.width;X+=2*k|0||2)if(d[(y*c.width+X)*4+3]>120)P.push({x:X/k,y:y/k,vx:Math.random()*1.2+.3,vy:-Math.random()*1.2-.2,a:1,w:X/k/W});
+  cancelAnimationFrame(id);let t0=performance.now();const f=n=>{const s=(n-t0)/16;x.clearRect(0,0,W,H);let live=0;for(const p of P){const go=s-p.w*22;if(go>0){p.x+=p.vx;p.y+=p.vy;p.vy-=.01;p.a-=.022}if(p.a>0){live++;x.globalAlpha=p.a;x.fillRect(p.x,p.y,1.6,1.6)}}x.globalAlpha=1;if(live)id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}}
+
+/* 805 table sort with FLIP: First, Last, Invert, Play */
+{const t=$('.tb'),b=$('tbody',t),D=[['Skarv',2140],['Northgate',980],['Lume',3310],['Teral',1460],['Aska',620]];b.innerHTML=D.map(([a,n])=>`<tr><td>${a}</td><td>${n.toLocaleString('en')}</td></tr>`).join('');
+ const sort=(col,dir)=>{const rows=[...b.rows],first=new Map(rows.map(r=>[r,r.getBoundingClientRect().top]));rows.sort((p,q)=>{const a=p.cells[col].textContent,z=q.cells[col].textContent,v=col?parseInt(a.replace(/,/g,''))-parseInt(z.replace(/,/g,'')):a.localeCompare(z);return dir==='ascending'?v:-v}).forEach(r=>b.append(r));
+  if(!RM)rows.forEach(r=>{const d=first.get(r)-r.getBoundingClientRect().top;if(d)r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})})};
+ $$('th',t).forEach((h,col)=>$('button',h).onclick=()=>{const dir=h.getAttribute('aria-sort')==='ascending'?'descending':'ascending';$$('th',t).forEach(x=>x.setAttribute('aria-sort','none'));h.setAttribute('aria-sort',dir);sort(col,dir)});sort(1,'descending')}
+
+/* 806 drop zone: names go in with textContent */
+{const z=$('.dz'),inp=$('input',z),u=$('ul',z);const take=fs=>{[...fs].slice(0,5).forEach((f,i)=>{const l=document.createElement('li'),n=document.createElement('span'),s=document.createElement('span'),bar=document.createElement('i');n.textContent=f.name;s.textContent=Math.max(1,Math.round(f.size/1024))+' KB';l.style.setProperty('--d',i*.15+'s');l.append(n,s,bar);u.prepend(l)});while(u.children.length>4)u.lastChild.remove()};
+ inp.onchange=()=>take(inp.files);let n=0;z.ondragenter=e=>{e.preventDefault();n++;z.classList.add('over')};z.ondragover=e=>e.preventDefault();z.ondragleave=()=>{if(--n<=0){n=0;z.classList.remove('over')}};z.ondrop=e=>{e.preventDefault();n=0;z.classList.remove('over');take(e.dataTransfer.files)}}
+
+/* 807 drips, 808 marquee, 811 bubble */
+{const w=$('.wet');[[8,8,18,0],[22,5,30,.12],[41,9,16,.05],[63,6,26,.2],[80,8,20,.08]].forEach(([x,W,h,d])=>{const i=document.createElement('i');i.style.cssText=`--x:${x}%;--w:${W}px;--h:${h}px;--d:${d}s`;w.append(i)})}
+$('.mq .run').innerHTML='<b>Get tickets ✦ </b>'.repeat(4);
+{const p=$('.bub');p.innerHTML=[...p.getAttribute('aria-label')].map(l=>`<span aria-hidden="true">${l}</span>`).join('');const L=$$('span',p);L.forEach((s,i)=>s.onpointerenter=()=>L.forEach((q,k)=>q.className='h'+Math.abs(k-i)));p.onpointerleave=()=>L.forEach(q=>q.className='')}
+
+/* 812 poll: share = votes / total. Demo votes */
+{const g=$('.poll'),B=$$('button',g),V=[41,27,18],say=$('p',g);B.forEach((b,i)=>{const s=document.createElement('b');b.append(s);b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;B.forEach((x,k)=>{if(x.getAttribute('aria-pressed')==='true')V[k]--;x.setAttribute('aria-pressed',x===b)});V[i]++;const T=V.reduce((a,c)=>a+c);B.forEach((x,k)=>{const p=V[k]/T;x.style.setProperty('--p',p.toFixed(3));$('b',x).textContent=Math.round(p*100)+'%'});g.classList.add('voted');say.textContent=`Thanks. ${b.firstChild.textContent} has ${Math.round(V[i]/T*100)}% of ${T} votes.`}})}
+</script>
+</body>
+</html>

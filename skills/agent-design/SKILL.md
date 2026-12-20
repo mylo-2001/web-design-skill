@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # Agent Design
@@ -32,7 +32,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | Module | Open its `references/<module>/guide.md` when |
 |---|---|
 | `site-style-director` | choosing the visual direction, style and motion level; briefs for 20 sectors |
-| `design-terms` | any craft rule, palette, font, navigation, footer, loading state, animated hero, testimonials, portfolio, "how it works" section, button, transition, UI style recipe, or a scene idea by trade |
+| `design-terms` | any craft rule, palette, font, navigation, footer, loading state, AI and UI motion, animated hero, testimonials, portfolio, "how it works" section, button, transition, UI style recipe, or a scene idea by trade |
 | `hero-and-scroll-scenes` | building a hero, page intro or pinned scroll scene |
 | `product-stages` | a shop, product or campaign page needs a first screen that sells: looks, flavours, colours, sets, build your own |
 | `scroll-effects` | adding one scroll effect, CSS first |
