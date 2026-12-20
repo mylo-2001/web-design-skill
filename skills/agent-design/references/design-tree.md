@@ -116,6 +116,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `shadcn` - shadcn components and registries. **Bundled:** `companions/shadcn/SKILL.md`
 - `ui-styling` - shadcn plus Tailwind styling. **Bundled:** `companions/ui-styling/SKILL.md`
 - `react-bits` - ready animated React components. **Module:** `references/react-bits/guide.md`
+- `liquid-glass` - React glass controls drawn in WebGL2 (buttons, tabs, slide to confirm, menus, dialogs, page sweep), installed as the real files. **Bundled:** `companions/liquid-glass/SKILL.md`
 - `building-components` - reusable component APIs. **Bundled:** `companions/building-components/SKILL.md`
 - `design-system` - token architecture and component specs. **Bundled:** `companions/design-system/SKILL.md`
 - `astryx` - only in projects that already use it. **Bundled:** `companions/astryx/SKILL.md`

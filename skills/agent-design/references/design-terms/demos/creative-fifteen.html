@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fifteen creative effects</title>
+<!-- Own code, MIT, no library. The pictures are drawn by the page itself. Each tile = its CSS block + its markup + its script block, with the base and the helpers. -->
+<style>
+@property --c{syntax:"<length>";inherits:true;initial-value:34px}
+:root{--ink:#eeece6;--soft:#a3a19a;--line:#ffffff1c;--bg:#0f1012;--card:#18191c;--acc:#f4c560;--ease:cubic-bezier(.2,.8,.2,1);font-family:system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;padding:clamp(18px,4vw,56px)}h1,h2,p{margin:0}button{font:inherit;color:inherit}
+h1{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em;line-height:1}.intro{max-width:62ch;margin:12px 0 34px;color:var(--soft);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-width:0}
+.tile h2{font-size:1rem;font-weight:650;display:flex;gap:10px}.tile h2 span{color:var(--soft);font-variant-numeric:tabular-nums}
+.stage{position:relative;display:grid;place-items:center;align-content:center;gap:10px;min-height:230px;min-width:0}.note{font-size:.875rem;color:var(--soft);line-height:1.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{min-height:40px;padding:0 14px;border:1px solid #ffffff3a;border-radius:9px;background:#ffffff0d;cursor:pointer;font-size:.88rem;font-weight:600}.b:hover{background:#ffffff1a}.row{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cv{width:100%;max-width:320px;aspect-ratio:4/3;border-radius:12px;display:block;touch-action:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 844 photo globe */
+.globe-w{width:260px;height:230px;perspective:700px;display:grid;place-items:center;cursor:grab;touch-action:none}.globe{position:relative;width:0;height:0;transform-style:preserve-3d}.globe i{position:absolute;left:-23px;top:-17px;width:46px;height:34px;border-radius:6px;background-size:cover;backface-visibility:hidden;box-shadow:0 2px 8px #0008}
+
+/* 845 page curl */
+.book{position:relative;width:240px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;cursor:pointer;--c:34px;transition:--c .45s var(--ease)}.book:hover,.book:focus-visible{--c:96px}.book.turn{--c:600px;transition:--c .75s cubic-bezier(.5,0,.3,1)}.book.snap{transition:none}
+.pg{position:absolute;inset:0;background-size:cover;display:grid;align-content:end;padding:16px;font-weight:700;font-size:1.3rem;text-shadow:0 1px 10px #0009}.pg.top{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.flap{position:absolute;right:0;bottom:0;width:var(--c);height:var(--c);background:linear-gradient(to top left,#0000 50%,#d9d3c6 50%,#f6f2ea 78%,#cfc8b8);filter:drop-shadow(-4px -4px 8px #0006);pointer-events:none}
+
+/* 846 zipper */
+.zip{position:relative;width:240px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;touch-action:none;--p:0}.zip .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;background:radial-gradient(circle at 50% 40%,#f4c560,#c1541f);color:#2a1305;font-weight:800;font-size:1.5rem}.zip .in small{font-size:.85rem;font-weight:600}
+.half{position:absolute;inset:0;background:#2b2e36 repeating-linear-gradient(90deg,#ffffff07 0 2px,#0000 2px 9px);transition:transform .5s var(--ease)}.half.l{clip-path:polygon(0 0,calc(50% - var(--p)*32%) 0,50% calc(var(--p)*100%),50% 100%,0 100%)}.half.r{clip-path:polygon(calc(50% + var(--p)*32%) 0,100% 0,100% 100%,50% 100%,50% calc(var(--p)*100%))}.zip.open .l{transform:translateX(-100%)}.zip.open .r{transform:translateX(100%)}
+.teeth{position:absolute;left:calc(50% - 5px);width:10px;top:calc(var(--p)*100%);bottom:0;background:repeating-linear-gradient(#c9ccd4 0 3px,#0000 3px 6px);transition:opacity .3s}.zip.open .teeth{opacity:0}
+.pull{position:absolute;left:50%;top:calc(var(--p)*100%);width:26px;height:44px;margin:-6px 0 0 -13px;border-radius:8px 8px 12px 12px;background:linear-gradient(#e9ebef,#9aa0ab);box-shadow:0 4px 10px #0008;cursor:grab;transition:opacity .3s}.pull::after{content:"";position:absolute;left:8px;right:8px;top:16px;height:16px;border-radius:4px;background:#5b606b}.zip.open .pull{opacity:0}
+
+/* 847 counter rings */
+.lock{width:230px;height:230px}.lock .r{transform-origin:115px 115px;transition:transform var(--d) cubic-bezier(.3,1.2,.4,1)}.lock text{font:700 13px ui-monospace,Consolas,monospace;fill:#cfccc3;text-anchor:middle;dominant-baseline:central}
+
+/* 848 circle wipe, 849 puzzle */
+.wipe{position:relative;width:100%;max-width:300px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;cursor:pointer}.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz{position:relative;width:240px;aspect-ratio:1;border-radius:10px;background:#0b0c0e}.pz button{position:absolute;width:calc(33.333% - 4px);height:calc(33.333% - 4px);margin:2px;border:0;border-radius:6px;background-size:300% 300%;cursor:pointer;transition:left .18s var(--ease),top .18s var(--ease),margin .4s,border-radius .4s;font:700 .8rem system-ui;color:#fff;text-shadow:0 1px 4px #000;display:grid;place-items:start;padding:5px}.pz.won button{margin:0;width:33.334%;height:33.334%;border-radius:0}
+
+/* 850 long shadow */
+.ls{font:900 clamp(3rem,9vw,4.6rem)/1 system-ui;letter-spacing:-.03em;color:#f4c560;user-select:none}
+
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<h1>Fifteen creative effects</h1>
+<p class="intro">Own code, no library, and the pictures are drawn by the page. For portfolios, studios, launches and playful brands: one per page is plenty. Loops stop off screen and with reduced motion; anything you can play with also works with keys.</p>
+<div class="grid">
+
+<section class="tile"><h2><span>844</span>Photo globe</h2><div class="stage"><div class="globe-w" tabindex="0" role="img" aria-label="A turning globe of 30 photos. Drag, or use the arrow keys, to turn it."><div class="globe"></div></div></div><p class="note">Photos sit on a sphere that turns slowly; drag to spin it, and it keeps the push and slows down.</p></section>
+
+<section class="tile"><h2><span>845</span>Page curl</h2><div class="stage"><div class="book" tabindex="0" role="button" aria-label="Turn the page"><div class="pg under"></div><div class="pg top"></div><div class="flap"></div></div></div><p class="note">The corner lifts on hover; a press turns the whole page and shows the next one.</p></section>
+
+<section class="tile"><h2><span>846</span>Zipper reveal</h2><div class="stage"><div class="zip"><div class="in">Doors open<small>Saturday, 10:00</small></div><div class="half l"></div><div class="half r"></div><div class="teeth"></div><div class="pull" tabindex="0" role="slider" aria-label="Zip open" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div><button class="b" id="zre">Close it again</button></div><p class="note">Pull the tab down (or use the arrow keys) and the two halves part in a V; near the end they open all the way.</p></section>
+
+<section class="tile"><h2><span>847</span>Counter rings</h2><div class="stage"><svg class="lock" viewBox="0 0 230 230" aria-hidden="true"></svg><div class="row"><button class="b" id="spin">New code</button><span aria-live="polite" id="code" style="font:700 1.1rem ui-monospace,monospace"></span></div></div><p class="note">Four rings of digits turn like a combination lock, each at its own pace, until the number sits under the mark.</p></section>
+
+<section class="tile"><h2><span>848</span>Circle wipe gallery</h2><div class="stage"><div class="wipe" role="img" aria-label="Photo 1 of 5"></div><div class="row"><button class="b" id="wprev" aria-label="Previous photo">‹</button><span id="wn" style="font-variant-numeric:tabular-nums">1 / 5</span><button class="b" id="wnext" aria-label="Next photo">›</button></div></div><p class="note">The next photo grows as a circle from the point you pressed; the buttons grow it from the middle.</p></section>
+
+<section class="tile"><h2><span>849</span>Slide puzzle</h2><div class="stage"><div class="pz" role="group" aria-label="Slide puzzle, 3 by 3"></div><div class="row"><button class="b" id="pzs">Shuffle</button><span id="pzm" aria-live="polite" style="font-size:.88rem;color:var(--soft)"></span></div></div><p class="note">Press a tile next to the gap to slide it, or use the arrow keys. When solved, the gaps close into one picture.</p></section>
+
+<section class="tile"><h2><span>850</span>Long shadow</h2><div class="stage"><p class="ls">Shadow</p></div><p class="note">A long flat shadow falls away from the pointer, like low sun on a sign.</p></section>
+
+<section class="tile"><h2><span>851</span>Wave grid</h2><div class="stage"><canvas class="cv" id="wg" aria-hidden="true"></canvas></div><p class="note">A field of dots rolls with a slow wave from the middle; the pointer pushes a bump through it.</p></section>
+
+<section class="tile"><h2><span>852</span>Cursor ring field</h2><div class="stage"><canvas class="cv" id="rf" aria-hidden="true"></canvas></div><p class="note">Small rings all turn to face the pointer and swell as it comes near, like iron filings to a magnet.</p></section>
+
+<section class="tile"><h2><span>853</span>Dot image reveal</h2><div class="stage"><canvas class="cv" id="dr" role="img" aria-label="A mountain photo drawn as dots; the real photo shows under the pointer"></canvas></div><p class="note">The photo is drawn as dots; under the pointer the real picture shows through a soft circle.</p></section>
+
+<section class="tile"><h2><span>854</span>Droplet lens</h2><div class="stage"><canvas class="cv" id="dl" role="img" aria-label="A photo with a round water-drop lens that magnifies where it sits"></canvas></div><p class="note">A drop of water slides over the picture and magnifies it, with a bright rim and a coloured edge.</p></section>
+
+<section class="tile"><h2><span>855</span>Light cables</h2><div class="stage"><canvas class="cv" id="lc" aria-hidden="true"></canvas></div><p class="note">Glowing cables hang from the top; push them with the pointer and they swing and settle.</p></section>
+
+<section class="tile"><h2><span>856</span>Line ripple</h2><div class="stage"><canvas class="cv" id="lr" aria-hidden="true"></canvas></div><p class="note">Lines bend away from the pointer; a press sends a ring of ripples through them.</p></section>
+
+<section class="tile"><h2><span>857</span>Dandelion</h2><div class="stage"><canvas class="cv" id="dd" aria-hidden="true"></canvas><button class="b" id="blow">Blow</button></div><p class="note">Sweep the pointer over the head, or press Blow: the seeds drift off on the wind, and it grows back.</p></section>
+
+<section class="tile"><h2><span>858</span>Zen sand</h2><div class="stage"><canvas class="cv" id="zs" aria-hidden="true"></canvas><button class="b" id="smooth">Smooth the sand</button></div><p class="note">Drag to rake curves into the sand; the lines cut through the straight ones already there.</p></section>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
+/* pictures drawn here: a sky, a sun and three ridges in one of six palettes */
+const PAL=[['#1d2b5a','#e9785a','#ffd08a','#3c2a4f','#24193a'],['#7fc4ef','#dff1fb','#fff3c4','#4f8f5a','#2f5e3d'],['#2a1036','#d24e72','#ffb36b','#5a2140','#2c0f22'],['#0f2c33','#2f8a83','#e8f0c0','#1e5249','#0d2a26'],['#f2c9a0','#fbe7d0','#fff8ea','#b8855f','#7a5236'],['#16213e','#3a4f8f','#dfe6ff','#25305c','#121a33']];
+const pic=(k,w=480,h=360)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),P=PAL[k%6],g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,P[0]);g.addColorStop(.7,P[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.fillStyle=P[2];x.beginPath();x.arc(w*(.25+.5*((k*37)%10)/10),h*.42,h*.11,0,7);x.fill();
+ [[P[3],.62,.09,1.3],[P[4],.78,.07,2.1]].forEach(([col,b,a,f],j)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,h);for(let i=0;i<=24;i++)x.lineTo(w*i/24,h*(b+a*Math.sin(i/24*6*f+k+j*2)+.03*Math.sin(i*1.7+k)));x.lineTo(w,h);x.fill()});return c};
+const URL_=[0,1,2,3,4,5].map(k=>pic(k).toDataURL('image/jpeg',.86));
+/* a loop runs only while its element is on screen; with reduced motion it draws one frame */
+const seen=new WeakMap,io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.target,e.isIntersecting)));
+const loop=(el,draw)=>{io.observe(el);if(RM){requestAnimationFrame(()=>draw(0));return()=>draw(0)}let last=0;const f=t=>{if(seen.get(el)&&!document.hidden)draw(t,Math.min(50,t-last||16));last=t;requestAnimationFrame(f)};requestAnimationFrame(f);return()=>{}};
+const fit=c=>{const k=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);return[x,w,h]};
+const ptr=c=>{const p={x:-999,y:-999,on:false,down:false};c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();p.px=p.x;p.py=p.y;p.x=e.clientX-r.left;p.y=e.clientY-r.top;p.on=true});c.addEventListener('pointerleave',()=>{p.on=false;p.x=p.y=-999});c.addEventListener('pointerdown',e=>{p.down=true;const r=c.getBoundingClientRect();p.x=e.clientX-r.left;p.y=e.clientY-r.top;c.dispatchEvent(new CustomEvent('press',{detail:{x:p.x,y:p.y}}))});addEventListener('pointerup',()=>p.down=false);return p};
+
+/* 844 photo globe: 30 points spread evenly on a sphere (golden angle) */
+{const w=$('.globe-w'),g=$('.globe'),N=30,R=96;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,lat=Math.asin(y)*180/Math.PI,lon=i*137.508%360,el=document.createElement('i');el.style.backgroundImage=`url(${URL_[i%6]})`;el.style.transform=`rotateY(${lon}deg) rotateX(${lat}deg) translateZ(${R}px)`;g.append(el)}
+ let rx=-12,ry=0,vy=RM?0:.18,vx=0,drag=null;const set=()=>g.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+ w.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};w.setPointerCapture(e.pointerId)};w.onpointermove=e=>{if(!drag)return;vy=(e.clientX-drag.x)*.35;vx=-(e.clientY-drag.y)*.25;ry+=vy;rx=clamp(rx+vx,-60,60);drag={x:e.clientX,y:e.clientY};set()};w.onpointerup=()=>drag=null;
+ w.onkeydown=e=>{const k={ArrowLeft:[0,-12],ArrowRight:[0,12],ArrowUp:[8,0],ArrowDown:[-8,0]}[e.key];if(!k)return;e.preventDefault();rx=clamp(rx+k[0],-60,60);ry+=k[1];set()};
+ loop(w,()=>{if(drag)return;ry+=vy;rx=clamp(rx+vx,-60,60);vy+= (.18-vy)*.03;vx*=.92;set()});set()}
+
+/* 845 page curl: --c is the size of the turned-up corner */
+{const b=$('.book'),[un,top]=$$('.pg',b),T=['Chapter one','Chapter two','Chapter three','Chapter four'];let i=0;
+ const paint=()=>{top.style.backgroundImage=`url(${URL_[i%6]})`;top.textContent=T[i%4];un.style.backgroundImage=`url(${URL_[(i+1)%6]})`;un.textContent=T[(i+1)%4]};
+ const turn=()=>{if(b.classList.contains('turn'))return;if(RM){i++;paint();return}b.classList.add('turn');setTimeout(()=>{i++;b.classList.add('snap');b.classList.remove('turn');paint();void b.offsetWidth;b.classList.remove('snap')},780)};
+ b.onclick=turn;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}};paint()}
+
+/* 846 zipper: --p is how far the pull has come down (0 to 1) */
+{const z=$('.zip'),p=$('.pull',z);let v=0,drag=false;
+ const set=n=>{v=clamp(n,0,1);z.style.setProperty('--p',v.toFixed(3));p.setAttribute('aria-valuenow',Math.round(v*100));if(v>.94){z.classList.add('open');p.setAttribute('aria-valuetext','open')}};
+ p.onpointerdown=e=>{drag=true;p.setPointerCapture(e.pointerId)};p.onpointermove=e=>{if(!drag)return;const r=z.getBoundingClientRect();set((e.clientY-r.top)/r.height)};p.onpointerup=()=>drag=false;
+ p.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();set(v+.1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();set(v-.1)}};
+ $('#zre').onclick=()=>{z.classList.remove('open');p.removeAttribute('aria-valuetext');set(0);p.focus()}}
+
+/* 847 counter rings: ring k turns so digit d sits under the mark at the top */
+{const s=$('.lock'),NS='http://www.w3.org/2000/svg',RINGS=[100,78,56,34],rot=[0,0,0,0],out=$('#code');
+ const mark=document.createElementNS(NS,'path');mark.setAttribute('d','M115,2 l-6,-0 6,9 6,-9z');mark.setAttribute('fill','#f4c560');
+ RINGS.forEach((r,k)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',115);c.setAttribute('cy',115);c.setAttribute('r',r);c.setAttribute('fill','none');c.setAttribute('stroke','#ffffff12');c.setAttribute('stroke-width',20);s.append(c);
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','r');g.style.setProperty('--d',1.1+k*.35+'s');for(let d=0;d<10;d++){const a=d*36*Math.PI/180,t=document.createElementNS(NS,'text');t.setAttribute('x',115+r*Math.sin(a));t.setAttribute('y',115-r*Math.cos(a));t.textContent=d;g.append(t)}s.append(g)});s.append(mark);
+ const go=n=>{const D=String(n).padStart(4,'0').split('').map(Number);$$('.r',s).forEach((g,k)=>{const want=-D[k]*36;let cur=rot[k];cur+=((want-cur)%360+360)%360+360*(RM?0:1+k%2);rot[k]=cur;g.style.transform=`rotate(${cur}deg)`});out.textContent=D.join('')};
+ $('#spin').onclick=()=>go(Math.floor(rnd()*10000));go(2026)}
+
+/* 848 circle wipe: the new image grows as a circle from the press */
+{const w=$('.wipe');let i=0,busy=false;const im=document.createElement('img');im.alt='';im.src=URL_[0];w.append(im);
+ const to=(n,x,y)=>{if(busy)return;i=(n%5+5)%5;const nx=document.createElement('img');nx.alt='';nx.src=URL_[i];w.append(nx);$('#wn').textContent=`${i+1} / 5`;w.setAttribute('aria-label',`Photo ${i+1} of 5`);
+  if(RM){w.firstChild.remove();return}busy=true;nx.animate([{clipPath:`circle(0% at ${x}% ${y}%)`},{clipPath:`circle(150% at ${x}% ${y}%)`}],{duration:750,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=()=>{while(w.children.length>1)w.firstChild.remove();busy=false}};
+ w.onclick=e=>{const r=w.getBoundingClientRect();to(i+1,(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};$('#wnext').onclick=()=>to(i+1,50,50);$('#wprev').onclick=()=>to(i-1,50,50)}
+
+/* 849 slide puzzle: shuffled by legal moves only, so it can always be solved */
+{const z=$('.pz'),msg=$('#pzm');let pos=[...Array(9).keys()],moves=0;const tiles=[];
+ for(let t=0;t<8;t++){const b=document.createElement('button');b.style.backgroundImage=`url(${URL_[2]})`;b.style.backgroundPosition=`${t%3*50}% ${Math.floor(t/3)*50}%`;b.textContent=t+1;b.onclick=()=>move(t);tiles.push(b);z.append(b)}
+ const place=()=>{tiles.forEach((b,t)=>{const p=pos.indexOf(t);b.style.left=p%3*33.333+'%';b.style.top=Math.floor(p/3)*33.333+'%';b.setAttribute('aria-label',`Tile ${t+1}`)})},empty=()=>pos.indexOf(8);
+ const adj=(a,b)=>Math.abs(a%3-b%3)+Math.abs(Math.floor(a/3)-Math.floor(b/3))===1;
+ const move=(t,quiet)=>{const p=pos.indexOf(t),e=empty();if(!adj(p,e)||z.classList.contains('won'))return false;[pos[p],pos[e]]=[pos[e],pos[p]];if(!quiet){moves++;place();check()}return true};
+ const check=()=>{if(pos.every((v,i)=>v===i)){z.classList.add('won');msg.textContent=`Solved in ${moves} moves`}else msg.textContent=`${moves} moves`};
+ z.onkeydown=e=>{const e0=empty(),d={ArrowLeft:1,ArrowRight:-1,ArrowUp:3,ArrowDown:-3}[e.key];if(d===undefined)return;e.preventDefault();const p=e0+d;if(p<0||p>8||!adj(p,e0))return;const t=pos[p];move(t);tiles[t].focus()};
+ const shuffle=()=>{z.classList.remove('won');pos=[...Array(9).keys()];let last=-1;for(let k=0;k<80;k++){const e=empty(),opts=[e-1,e+1,e-3,e+3].filter(p=>p>=0&&p<9&&adj(p,e)&&pos[p]!==last);const p=opts[Math.floor(rnd()*opts.length)];last=pos[p];move(pos[p],1)}moves=0;place();msg.textContent='0 moves'};
+ $('#pzs').onclick=shuffle;shuffle()}
+
+/* 850 long shadow: 36 copies of the shadow along the angle away from the pointer */
+{const t=$('.ls'),tile=t.closest('.tile');const draw=a=>{const dx=Math.cos(a),dy=Math.sin(a);t.style.textShadow=Array.from({length:36},(_,i)=>`${(dx*(i+1)).toFixed(1)}px ${(dy*(i+1)).toFixed(1)}px 0 hsl(28 60% ${30-i*.5}%)`).join(',')};
+ draw(Math.PI/4);if(!RM)tile.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();draw(Math.atan2(r.top+r.height/2-e.clientY,r.left+r.width/2-e.clientX))})}
+
+/* 851 wave grid */
+{const c=$('#wg'),[x,W,H]=fit(c),p=ptr(c),C=26,R=18;loop(c,t=>{x.clearRect(0,0,W,H);for(let j=0;j<R;j++)for(let i=0;i<C;i++){const gx=(i+.5)/C*W,gy=(j+.5)/R*H,d=Math.hypot(gx-W/2,gy-H/2),pd=Math.hypot(gx-p.x,gy-p.y),z=Math.sin(d/16-t/500)*.6+(p.on?1.6*Math.exp(-pd*pd/1800):0);x.fillStyle=`hsl(${200+z*30} 80% ${50+z*18}%)`;x.globalAlpha=.35+.35*(z+1)/2;x.beginPath();x.arc(gx,gy-z*7,1.3+1.2*(z+1),0,7);x.fill()}x.globalAlpha=1})}
+
+/* 852 ring field: each ring is an ellipse turned toward the pointer */
+{const c=$('#rf'),[x,W,H]=fit(c),p=ptr(c),C=16,R=12;let ax=W/2,ay=H/2;loop(c,t=>{const tx=p.on?p.x:W/2+W*.3*Math.cos(t/1400),ty=p.on?p.y:H/2+H*.3*Math.sin(t/1100);ax+=(tx-ax)*.15;ay+=(ty-ay)*.15;x.clearRect(0,0,W,H);x.strokeStyle='#f4c560';
+ for(let j=0;j<R;j++)for(let i=0;i<C;i++){const gx=(i+.5)/C*W,gy=(j+.5)/R*H,a=Math.atan2(ay-gy,ax-gx),d=Math.hypot(ax-gx,ay-gy),k=Math.max(0,1-d/150);x.globalAlpha=.25+.75*k;x.lineWidth=1+k;x.beginPath();x.ellipse(gx,gy,4+5*k,2+1.5*(1-k),a,0,7);x.stroke()}x.globalAlpha=1})}
+
+/* 853 dot reveal: dots sized by brightness; the real picture inside a soft circle */
+{const c=$('#dr'),[x,W,H]=fit(c),p=ptr(c),src=pic(2,W,H),d=src.getContext('2d').getImageData(0,0,W,H).data,S=7;
+ const mask=document.createElement('canvas');mask.width=W;mask.height=H;const mx=mask.getContext('2d');
+ loop(c,t=>{x.fillStyle='#0d0e10';x.fillRect(0,0,W,H);for(let y=S/2;y<H;y+=S)for(let X=S/2;X<W;X+=S){const i=((y|0)*W+(X|0))*4,l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;x.fillStyle=`rgb(${d[i]},${d[i+1]},${d[i+2]})`;x.beginPath();x.arc(X,y,.6+l*2.9,0,7);x.fill()}
+  const cx=p.on?p.x:RM?W*.6:W/2+W*.28*Math.sin(t/1700),cy=p.on?p.y:RM?H*.5:H/2+H*.22*Math.sin(t/1300);mx.globalCompositeOperation='source-over';mx.clearRect(0,0,W,H);const g=mx.createRadialGradient(cx,cy,0,cx,cy,70);g.addColorStop(.6,'#000');g.addColorStop(1,'#0000');mx.fillStyle=g;mx.fillRect(0,0,W,H);mx.globalCompositeOperation='source-in';mx.drawImage(src,0,0);x.drawImage(mask,0,0,W,H)})}
+
+/* 854 droplet lens: the picture again, 1.7 times larger, clipped to a circle */
+{const c=$('#dl'),[x,W,H]=fit(c),p=ptr(c),src=pic(1,W,H),r=48;let lx=W/2,ly=H/2;
+ loop(c,t=>{const tx=p.on?p.x:RM?W*.55:W/2+W*.3*Math.sin(t/2100),ty=p.on?p.y:RM?H*.5:H/2+H*.2*Math.sin(t/1500);lx+=(tx-lx)*.2;ly+=(ty-ly)*.2;x.drawImage(src,0,0,W,H);
+  x.save();x.beginPath();x.arc(lx,ly,r,0,7);x.clip();const m=1.7;x.drawImage(src,lx-lx*m+2,ly-ly*m,W*m,H*m);x.globalCompositeOperation='screen';x.strokeStyle='#ff4d6d55';x.lineWidth=5;x.beginPath();x.arc(lx-1.5,ly,r-2,0,7);x.stroke();x.strokeStyle='#4dc9ff55';x.beginPath();x.arc(lx+1.5,ly,r-2,0,7);x.stroke();x.restore();
+  const g=x.createRadialGradient(lx-r*.35,ly-r*.4,2,lx,ly,r);g.addColorStop(0,'#ffffff90');g.addColorStop(.25,'#ffffff10');g.addColorStop(.85,'#0000');g.addColorStop(1,'#00000055');x.fillStyle=g;x.beginPath();x.arc(lx,ly,r,0,7);x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=1.2;x.stroke()})}
+
+/* 855 light cables: verlet ropes pinned at the top */
+{const c=$('#lc'),[x,W,H]=fit(c),p=ptr(c),N=7,S=14,L=(H*.72)/S,C=Array.from({length:N},(_,k)=>{const x0=W*(k+.5)/N;return Array.from({length:S},(_,i)=>({x:x0,y:i*L,ox:x0,oy:i*L}))});
+ loop(c,(t,dt)=>{for(const r of C){for(let i=1;i<S;i++){const q=r[i],vx=(q.x-q.ox)*.985,vy=(q.y-q.oy)*.985;q.ox=q.x;q.oy=q.y;q.x+=vx;q.y+=vy+.25;if(p.on){const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<36){q.x+=dx/d*(36-d)*.5;q.y+=dy/d*(36-d)*.5}}}
+   for(let it=0;it<6;it++)for(let i=1;i<S;i++){const a=r[i-1],b=r[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-L)/d;if(i===1){b.x-=dx*f;b.y-=dy*f}else{a.x+=dx*f/2;a.y+=dy*f/2;b.x-=dx*f/2;b.y-=dy*f/2}}r[0].x=r[0].ox;r[0].y=0}
+  x.clearRect(0,0,W,H);C.forEach((r,k)=>{const hue=30+k*22;x.strokeStyle=`hsl(${hue} 90% 65%)`;x.lineWidth=2;x.shadowColor=`hsl(${hue} 90% 60%)`;x.shadowBlur=10;x.beginPath();r.forEach((q,i)=>i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y));x.stroke();const e=r[S-1];x.fillStyle=`hsl(${hue} 100% 80%)`;x.beginPath();x.arc(e.x,e.y,5,0,7);x.fill()});x.shadowBlur=0})}
+
+/* 856 line ripple: pointer bump + rings of ripples from each press */
+{const c=$('#lr'),[x,W,H]=fit(c),p=ptr(c),L=16,rings=[];c.addEventListener('press',e=>rings.push({x:e.detail.x,y:e.detail.y,t:performance.now()}));
+ let idle=0;loop(c,t=>{if(!p.on&&!RM&&t-idle>2600){idle=t;rings.push({x:W*(.2+.6*rnd()),y:H*(.2+.6*rnd()),t:performance.now()})}x.clearRect(0,0,W,H);x.strokeStyle='#cfd6e6';x.lineWidth=1.2;for(let j=0;j<L;j++){const y0=(j+.5)/L*H;x.globalAlpha=.35+.5*j/L;x.beginPath();for(let i=0;i<=64;i++){const X=i/64*W;let dy=0;if(p.on){const dx=X-p.x,dd=y0-p.y,g=Math.exp(-(dx*dx+dd*dd)/1400);dy+=Math.sign(dd||1)*g*14}
+   for(const r of rings){const age=(t-r.t)/1000,d=Math.hypot(X-r.x,y0-r.y),front=age*160;dy+=Math.sin((d-front)/9)*7*Math.exp(-Math.abs(d-front)/22)*Math.max(0,1-age/2)}i?x.lineTo(X,y0+dy):x.moveTo(X,y0+dy)}x.stroke()}x.globalAlpha=1;while(rings.length&&t-rings[0].t>2000)rings.shift()})}
+
+/* 857 dandelion: seeds leave when the pointer sweeps fast over the head */
+{const c=$('#dd'),[x,W,H]=fit(c),p=ptr(c),hx=W/2,hy=H*.36,N=70;let S,gone=0,regrow=0;
+ const grow=()=>{S=Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2+rnd()*.05,l=26+rnd()*6;return{a,l,x:hx,y:hy,vx:0,vy:0,on:true,life:1}});gone=0};grow();
+ const blow=(fx)=>{S.forEach(s=>{if(s.on&&rnd()<.85){s.on=false;s.vx=(fx||1)*(.6+rnd()*1.4)+Math.cos(s.a)*.6;s.vy=-.3-rnd()*.8+Math.sin(s.a)*.4;gone++}})};$('#blow').onclick=()=>{blow(1);if(RM)draw(0)};
+ const draw=t=>{x.clearRect(0,0,W,H);x.strokeStyle='#7d9a5a';x.lineWidth=2.5;x.beginPath();x.moveTo(hx,H);x.quadraticCurveTo(hx-10,H*.7,hx,hy);x.stroke();x.fillStyle='#b9a77a';x.beginPath();x.arc(hx,hy,5,0,7);x.fill();
+  if(p.on&&Math.hypot(p.x-hx,p.y-hy)<45&&Math.hypot(p.x-(p.px??p.x),p.y-(p.py??p.y))>6)blow(Math.sign(p.x-p.px)||1);
+  for(const s of S){let sx,sy,ang;if(s.on){sx=hx+Math.cos(s.a)*s.l;sy=hy+Math.sin(s.a)*s.l;ang=s.a}else{s.vx+=.012+Math.sin(t/700+s.a)*.01;s.vy+=Math.cos(t/500+s.a*3)*.01-.004;s.x=(s.x===hx?hx+Math.cos(s.a)*s.l:s.x)+s.vx;s.y=(s.y===hy?hy+Math.sin(s.a)*s.l:s.y)+s.vy;s.life-=.004;sx=s.x;sy=s.y;ang=Math.atan2(s.vy,s.vx)+Math.PI}
+   if(s.life<=0)continue;x.globalAlpha=s.life;x.strokeStyle='#f1efe6';x.lineWidth=.8;const bx=sx-Math.cos(ang)*(s.on?s.l-6:12),by=sy-Math.sin(ang)*(s.on?s.l-6:12);x.beginPath();x.moveTo(bx,by);x.lineTo(sx,sy);x.stroke();for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(ang+k*.35)*6,sy+Math.sin(ang+k*.35)*6);x.stroke()}}x.globalAlpha=1;
+  if(gone>N*.7&&S.every(s=>s.on||s.life<=0||s.x<-20||s.x>W+20||s.y<-20)){if(!regrow)regrow=t;if(t-regrow>1500){grow();regrow=0}}};loop(c,draw)}
+
+/* 858 zen sand: the raked lines are drawn into a buffer and stay */
+{const c=$('#zs'),[x,W,H]=fit(c),buf=document.createElement('canvas'),k=Math.min(devicePixelRatio||1,2);buf.width=W*k;buf.height=H*k;const b=buf.getContext('2d');b.setTransform(k,0,0,k,0,0);
+ const base=()=>{b.fillStyle='#d9cdb2';b.fillRect(0,0,W,H);for(let y=6;y<H;y+=8){b.strokeStyle='#bfb092';b.lineWidth=2;b.beginPath();b.moveTo(0,y);b.lineTo(W,y);b.stroke();b.strokeStyle='#efe6cf';b.lineWidth=1;b.beginPath();b.moveTo(0,y-2);b.lineTo(W,y-2);b.stroke()}b.fillStyle='#8d8577';b.beginPath();b.ellipse(W*.72,H*.62,26,18,.3,0,7);b.fill();b.fillStyle='#a49b8b';b.beginPath();b.ellipse(W*.7,H*.58,18,11,.3,0,7);b.fill()};
+ const show=()=>{x.clearRect(0,0,W,H);x.drawImage(buf,0,0,W,H)};let last=null;
+ const rake=(a,q)=>{const dx=q.x-a.x,dy=q.y-a.y,d=Math.hypot(dx,dy);if(d<2)return false;const nx=-dy/d,ny=dx/d;b.lineCap='round';b.strokeStyle='#d9cdb2';b.lineWidth=40;b.beginPath();b.moveTo(a.x,a.y);b.lineTo(q.x,q.y);b.stroke();
+  for(let i=-2;i<=2;i++){const o=i*8;b.strokeStyle='#b8a888';b.lineWidth=2.2;b.beginPath();b.moveTo(a.x+nx*o,a.y+ny*o);b.lineTo(q.x+nx*o,q.y+ny*o);b.stroke();b.strokeStyle='#f2e9d3';b.lineWidth=1;b.beginPath();b.moveTo(a.x+nx*(o-2),a.y+ny*(o-2));b.lineTo(q.x+nx*(o-2),q.y+ny*(o-2));b.stroke()}return true};
+ c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();last={x:e.clientX-r.left,y:e.clientY-r.top};c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!last)return;const r=c.getBoundingClientRect(),q={x:e.clientX-r.left,y:e.clientY-r.top};if(rake(last,q)){last=q;show()}});c.addEventListener('pointerup',()=>last=null);
+ $('#smooth').onclick=()=>{base();show()};base();
+ /* a first curve so the idea is clear before anyone touches it */
+ let pv=null;for(let a=0;a<=Math.PI*1.6;a+=.08){const q={x:W*.72+Math.cos(a+2.2)*58,y:H*.6+Math.sin(a+2.2)*44};if(pv)rake(pv,q);pv=q}show()}
+</script>
+</body>
+</html>

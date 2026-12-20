@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 147
+direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 148
 open-source design skills in one tree.
 
 <p>
@@ -65,7 +65,36 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: thirty small UI and AI motions
+## New: animated charts and creative effects
+
+Fifteen charts for dashboards and reports and fifteen playful effects for portfolios and launches, only ones the skill did not have yet, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxii.md), or copy the code: [charts](skills/agent-design/references/design-terms/demos/charts-fifteen.html) and [creative effects](skills/agent-design/references/design-terms/demos/creative-fifteen.html). The skill now also bundles [liquid-glass](skills/agent-design/companions/liquid-glass/SKILL.md), React glass controls drawn in WebGL2.
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-area-poster.png"><img src="media/c-area.webp" width="100%" alt="An area chart wipes in and a line and value follow the pointer"></picture><br><b>Area with crosshair</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/k-globe-poster.png"><img src="media/k-globe.webp" width="100%" alt="Photos on a turning sphere spin when dragged"></picture><br><b>Photo globe</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-barlist-poster.png"><img src="media/c-barlist.webp" width="100%" alt="Ranked bars change length and rows slide to new ranks"></picture><br><b>Bar list</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/k-zip-poster.png"><img src="media/k-zip.webp" width="100%" alt="A zipper opens in a V and shows a poster"></picture><br><b>Zipper reveal</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-donut-poster.png"><img src="media/c-donut.webp" width="100%" alt="Segments sweep round and a legend item puts its number in the middle"></picture><br><b>Donut</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/k-wipe-poster.png"><img src="media/k-wipe.webp" width="100%" alt="Each new photo grows as a circle from the press"></picture><br><b>Circle wipe gallery</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-radar-poster.png"><img src="media/c-radar.webp" width="100%" alt="A six-score shape morphs between two years"></picture><br><b>Radar</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/k-cables-poster.png"><img src="media/k-cables.webp" width="100%" alt="Glowing cables swing when the pointer pushes them"></picture><br><b>Light cables</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-sankey-poster.png"><img src="media/c-sankey.webp" width="100%" alt="Flows draw from source to result and one is followed alone"></picture><br><b>Sankey</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/k-dandelion-poster.png"><img src="media/k-dandelion.webp" width="100%" alt="Seeds blow off a dandelion and drift away"></picture><br><b>Dandelion</b></td>
+</tr>
+</table>
+
+Also in the files: glowing line, stacked bars, activity rings, gauge, funnel, contribution heatmap, bump chart, actual and forecast, range brush, KPI with sparkline, page curl, counter rings, slide puzzle, long shadow, wave grid, cursor ring field, dot image reveal, droplet lens, line ripple and zen sand.
+
+## Thirty small UI and AI motions
 
 Fifteen for forms, lists and buttons and fifteen for assistants and AI tools, only ones the skill did not have yet, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxi.md), or copy the code: [UI motions](skills/agent-design/references/design-terms/demos/ui-motion-fifteen.html) and [AI motions](skills/agent-design/references/design-terms/demos/ai-motion-fifteen.html).
 
@@ -382,7 +411,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-147 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+148 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
