@@ -15,7 +15,7 @@ is our reading of the name. Motion values come from `emil-design-eng`; every ent
 - F. Website effects (#549–#553)
 - G. Text animations (#554)
 - H. Terms (#555–#558)
-- I. Named carousels and components (#559–#561) †
+- I. Named carousels and components (#559–#561)
 - J. More terms (#562–#569)
 - K. Cookie banner styles (#570–#582)
 - Already covered elsewhere
@@ -288,22 +288,41 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 
 **558. Lightbox**: an overlay that shows an image (or gallery) large over a dimmed page. Built on `<dialog>` with focus trap, Esc and a close button, arrow keys for next/previous, swipe on touch, the image's alt text kept; open with a FLIP from the thumbnail (#437).
 
-## I. Named carousels and components (#559–#561) †
-The notes list these by name only (likely from component galleries); kept so the names are findable.
+## I. Named carousels and components (#559–#561)
+The notes list these by name. The names come from components of a paid library, horizonx.so (Glass Exit Carousel,
+Reel Flux, Fold Carousel, Axle Bloom, Glyph Rocker). The descriptions below come from its public pages and preview
+frames. Our builds are #903–#907 in catalogue XXV (`effects-catalogue-xxv.md`, demo `demos/carousels-ten.html`).
+Take the behaviour only: the library's licence forbids reusing or redistributing its component code. Every one of
+its carousels shares one post effect, a speed smear with a colour fringe; ours is #902.
 
-**559. Glass exit carousel / reel flux carousel** †:
-- Glass exit: slides are frosted-glass cards (#222); the leaving card blurs and refracts away as it exits.
-- Reel flux: slides run as a continuous film reel (strip with sprocket edges) that speeds up during a swipe and settles on one frame.
-- Build both on one carousel engine (`t = i − focus`, as in #288–#306); only the per-card transform changes.
+**559. Glass exit carousel / reel flux carousel**:
+- Glass exit: poster cards ride a **diagonal conveyor** from top left to bottom right, drifting by themselves, and
+  drag scrubs it. The cards are slightly rotated and overlap. At the frame edge a card does not just slide off: it
+  **flares like light through glass**. It swells, blurs, brightens and splits into red and blue. The centre cards stay
+  sharp. Build: #904.
+- Reel flux: one **endless photo ribbon** that **bends into a travelling sine wave** with drag or scroll speed and
+  **relaxes flat** when the input stops. It is not a film reel with sprockets. Build: #905, from the same speed idea as
+  #517 Bending images.
+- Both move with the shared speed smear (#902): a streak along the motion and a colour fringe, sharp at rest.
 
-**560. Fold carousel / axle bloom carousel** †:
-- Fold: neighbouring slides fold away like a paper accordion (`rotateY` around their shared edge) while the centre slide stays flat.
-- Axle bloom: cards are fixed on a central axle and bloom open around it like petals as you drag (close to the peacock fan, #289).
+**560. Fold carousel / axle bloom carousel**:
+- Fold: a looping strip. The **centre card lies flat**, and its neighbours **fold away about their shared edges**,
+  each fold shaded, and smear with a colour fringe while moving. Ours folds them as a paper accordion (away, back,
+  away), chained edge to edge. Build: #906.
+- Axle bloom: portrait cards **hinged on one glowing horizontal axle** turn over it **like a rolodex**. Cards above and
+  below the axle fan into an X or bow-tie, the wheel is turned on a diagonal, and it eases into each card. Up/down
+  buttons, drag and keys. It is not petals opening around a centre. Build: #903. Nearest older entry: #302 Rolodex.
 
-**561. Rocker switch** †:
-- A toggle drawn as a physical rocker switch that tilts to the "on" side with a shadow change and a click.
-- Build: a real `<button role="switch" aria-checked>` with a 3D-tilted face (`rotateX ±12deg`) and inner shadow; 120 ms. Style recipe: skeuomorphic hardware (#349).
-
+**561. Rocker switch** (Glyph Rocker):
+- A day/night theme switch built as a small 3D scene. A rounded slab, seen from three-quarters, **seesaws on a
+  hinge**. Warm light **leaks from under the raised end as falling ASCII characters**. On toggle, **the sun arcs over
+  the hinge and lands as the moon**, and the stage turns from cream to near-black with a violet glow, in about 1.1 s.
+  Build: #907.
+- Build rule: a real `<button role="switch" aria-checked>` with an accessible name ("Dark mode"). Announce the change.
+  Press `scale(.97)` over 160 ms (emil-design-eng). Reduced motion swaps at once. A Pause button covers the falling
+  glyphs. For a plain physical rocker without the scene, keep the earlier recipe: a 3D-tilted face (`rotateX ±12deg`)
+  with an inner shadow, 120 ms, in skeuomorphic hardware style (#349). Related: #118/#245 theme switch, #248 night
+  switch scene.
 
 ## J. More terms (#562–#569)
 

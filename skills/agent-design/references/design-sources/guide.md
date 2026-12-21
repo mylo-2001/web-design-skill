@@ -58,7 +58,7 @@ These are *sources*, not a design system. The rule for all of them:
 
 ## Galleries: for looking, not for copying
 
-Looked through on 2026-12-17; designspells.com and refero.design checked 2026-12-21. They show what is possible; they do not give anything to paste.
+Looked through on 2026-12-17; designspells.com, refero.design, sceneai.art, land-book.com, recent.design, landdding.com and horizonx.so checked 2026-12-21. They show what is possible; they do not give anything to paste.
 
 | Source | What it shows | Limits found on the site |
 |---|---|---|
@@ -68,6 +68,11 @@ Looked through on 2026-12-17; designspells.com and refero.design checked 2026-12
 | **reactbits.dev** | animated React components | MIT + Commons Clause, see `react-bits` |
 | **designspells.com** | about 360 short clips of small UI details (micro-interactions, easter eggs, seasonal touches) from real apps, tagged; free, no login; `llms.txt` and a sitemap list every clip | no terms page, only privacy; the clips are the apps' own footage: take the idea, never the clip; credit and link a spell when citing it; plain `curl` gets a bot check (HTTP 429) while a browser loads; checked 2026-12-21 |
 | **refero.design** | 145,000+ real web and iOS product screens and 12,000+ flows, tagged by page type, pattern and element; Styles pages with DESIGN.md downloads; an MCP for agents (skill: `refero-design`) | free tier shows a small share; Pro is paid and includes the MCP; terms forbid scraping, datasets and model training, allow normal design and client work; checked 2026-12-21 |
+| **sceneai.art** | 220+ landing pages and hero sections and 80+ animated backgrounds as looping preview videos, mostly scroll-scrubbed AI product films (exploded products, camera fly-ins); each item sells an AI prompt | $49/month or $199 lifetime, no free tier on the pricing page; licence forbids reselling prompts, competing libraries and AI training, terms forbid scraping; robots `ai-train=no, use=reference`: look at previews only, never copy a prompt; checked 2026-12-21 |
+| **land-book.com** | curated real websites by page type (landing, pricing, career, product…), plus Sections, Mobile, Motion (screen recordings), OG images and headlines; updated daily, 100,000+ entries | free Basic is limited, Pro from $6/month (downloads, full Motion); Cloudflare blocks scripts on terms and pro pages: open it in a normal browser, do not automate; terms (search excerpt) forbid AI training and commercial reuse without consent; checked 2026-12-21 |
+| **recent.design** | daily feed of design work from X, Instagram and the web, with Motion, Launch Videos, website recordings, app icons and screenshots; successor to Godly | free, sponsors only; no terms page, each item links to its author: credit and link the author, never reuse the clip; robots `ai-train=no, use=reference`, ClaudeBot disallowed; checked 2026-12-21 |
+| **landdding.com** | 2.8k community-upvoted website designs (mostly SaaS and AI landing pages, studios) from Webflow, Framer, WordPress, Wix and Squarespace; static screenshots, no motion | free is limited, PRO $4/month; terms (2023, unfinished) allow personal, non-commercial use only; open the live site to see motion; checked 2026-12-21 |
+| **horizonx.so** | 354 tunable animated components (carousels, switches, loaders, 3D, pointer and scroll effects) with live editor and HTML/React/Svelte/Figma/MCP export; origin of Glass Exit, Reel Flux, Fold, Axle Bloom, Spiral Flux and Glyph Rocker | paid membership for commercial use ($24.99/month up); free use is personal only; terms forbid redistributing component code, scraping and any AI training: take the idea, write our own code; checked 2026-12-21 |
 
 Our own versions, in our own words and code: `product-stages`, `film-techniques`, `code-motion`,
 `references/design-terms/effects-catalogue-xvi.md`, `references/design-terms/scene-library.md`.

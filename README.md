@@ -81,6 +81,29 @@ Each tool now has its own guide, written from its current version and official d
 
 The guides also say what each tool gets wrong by default: Babylon keeps rendering off-screen and gives the canvas a positive tabindex, Rive downloads its engine from a public CDN unless you host it, none of the tested Aceternity components respects reduced motion.
 
+## Carousels with speed and scroll product films
+
+Ten effects: five carousels that share one speed smear, a theme switch with a light leak, two scroll product films and a badge unlock. All our own code, no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxv.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-rolodex-poster.png"><img src="media/c-rolodex.webp" width="100%" alt="A stack of tilted cards flips past like a rolodex as the pointer drags up and down, each card blurring along its path while it moves"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-glass-poster.png"><img src="media/c-glass.webp" width="100%" alt="Cards ride a conveyor and catch a glass flare as they leave; a quick drag speeds the row up and smears the cards sideways"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-ribbon-poster.png"><img src="media/c-ribbon.webp" width="100%" alt="A strip of landscape panels bends into a wave while it is dragged and flattens out again once it is released"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-fold-poster.png"><img src="media/c-fold.webp" width="100%" alt="A row of portrait panels folds like a paper screen; the arrows and a drag move it, and the panels fold tighter as it moves"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-rocker-poster.png"><img src="media/c-rocker.webp" width="100%" alt="A rocker switch tips from day to night: the warm glow turns into a violet light leak, the sun becomes a moon, then it switches back"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-badge-poster.png"><img src="media/c-badge.webp" width="100%" alt="A locked badge outline fills with colour as rays burst behind it, and the title First Light appears under the unlocked badge"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-explode-poster.png"><img src="media/c-explode.webp" width="100%" alt="Scrolling takes a speaker apart into labelled layers, from tweeter to battery, with one short text per step, then closes it again"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/c-flyin-poster.png"><img src="media/c-flyin.webp" width="100%" alt="Scrolling moves the camera from the street through the door of a house into the hall, the kitchen and the studio"></picture></td>
+</tr>
+</table>
+
 ## Scene effects and small details
 
 Seven scene effects in WebGL, canvas and SVG and fifteen small interface details, our own code with no library, plus a checked version of the Fibonacci colour rule. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxiv.md)
