@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.16.0"
+  version: "1.16.1"
 ---
 
 # Agent Design
@@ -66,7 +66,10 @@ user to choose tokens, plugins or effects that the project itself can settle.
 - Judge the business model, audience, brand position, conversion goal, visual identity, technical limits and user
   journey before any design decision.
 - Put originality, usability, visual hierarchy, commercial effect, accessibility and performance first.
-- Never fall back on repetitive AI-looking layouts.
+- Never fall back on repetitive AI-looking layouts: the defaults named in `design-terms` #326–#343 (cream
+  background, one italic headline word, numbered 01/02/03 section labels, pills above the headline, three icon cards
+  in a row, sparkle icons, made-up stats, everything fading on scroll). When a first result shows another default,
+  name it and replace it.
 - Keep approved design systems and the existing technical architecture.
 - Weigh several creative directions, select the strongest suitable one, and build it.
 - Run the Anti-AI Design Inspector (R11) and the Quality Assurance Director (R12) before delivery; find weaknesses,
