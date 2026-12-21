@@ -179,7 +179,7 @@ Reduced motion keeps the state change and drops the travel. Web builds use CSS s
 - Build: GSAP `x: -(track.scrollWidth - innerWidth)` with `scrub` and `pin`, or a CSS sticky container plus a scroll-driven `translateX`.
 - The track's content stays in DOM order and is reachable by Tab (focus scrolls it). Show progress.
 - On mobile, prefer native horizontal `scroll-snap` without pinning.
-- Section hash links need the pin fix (0029).
+- Section hash links need the pin fix ("Pinned scroll and fragment links" in `effects-catalogue-v.md`).
 
 **439. Curved wipe transition**:
 - A page or section transition where the covering panel's leading edge is a curve. An SVG path morphs from a bulging Bézier to flat as the panel crosses, then flattens again as it leaves.
@@ -198,7 +198,7 @@ Reduced motion keeps the state change and drops the travel. Web builds use CSS s
 | Hover image reveal | #175, #219, #362 |
 | Reveal footer | #357 |
 | CRT effect | #354 (style recipe), #247 (CRT dive) |
-| Pinning | skills `gsap-scrolltrigger` and `lenis` (sticky pinning section); 0029 for hash links |
+| Pinning | skills `gsap-scrolltrigger` and `lenis` (sticky pinning section); for hash links, "Pinned scroll and fragment links" in `effects-catalogue-v.md` |
 | ASCII cutouts | #195 (glyphs only inside the subject mask) |
 | Greyscale dither | #196 (multi-level ordered screen) |
 
