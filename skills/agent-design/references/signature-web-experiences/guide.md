@@ -36,8 +36,8 @@ Effort: days of build. Risk = chance it ships worse than a plain page (perf, a11
 2. **Price the content, not the code.** Nine of the ten need assets that do not exist yet: panels drawn,
    isometric scenes illustrated, three scales photographed, an interior scanned, a model made. The build is
    usually the smaller half. Ask who is producing the assets and by when *before* agreeing to the concept.
-3. **One signature per site.** A second one does not double the impression, it halves the first and doubles the
-   budget. Everything else on the site is then deliberately quiet.
+3. **One main signature effect per page, at most two supporting.** A second main one does not double the
+   impression, it halves the first and doubles the budget. Everything else is then deliberately quiet.
 4. **The plain route must exist and be complete.** Every concept here is an enhancement over a page that works
    with no JS, no pointer, no WebGL and no motion. If the information lives only inside the experience, the
    experience is the site, and it will fail for a share of real visitors on principle.

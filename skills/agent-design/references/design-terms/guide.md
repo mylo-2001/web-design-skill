@@ -3,6 +3,7 @@
 Each term: **meaning** → **rule** → **how** (CSS/React unless noted). Apply them by default when building
 or reviewing UI; name the term when you report a fix ("tabular numbers on the totals column").
 Project rules win over these defaults (theme tokens, existing components, reduced-motion policy).
+Timings in the catalogues are tested starting values; where one differs from `emil-design-eng`, emil decides.
 
 ## Full index (what this skill holds)
 
@@ -436,7 +437,7 @@ How: `role="switch"` + `aria-checked`, thumb `translateX` with spring ease, icon
 How: animate `width`/`grid-template-columns` 40px→100%, focus the input after expand, Esc collapses and returns focus (#51 expand the same element). **app UI**: toolbars on mobile.
 
 **120. AI chat input / prompt composer** — auto-growing textarea with attachments, model/tool chips and a send button that morphs to stop while generating.
-How: `field-sizing: content` (fallback: scrollHeight), max ~8 lines; send→stop icon crossfade; drafts persisted (see useDraft). **app UI**.
+How: `field-sizing: content` (fallback: scrollHeight), max ~8 lines; send→stop icon crossfade; drafts persisted (a draft-saving hook). **app UI**.
 
 **121. Spring tag input** — typed values become chips that pop in with a small spring.
 How: Enter/comma creates a chip, Backspace on empty removes last; chip enter `scale(.6→1)` spring 250 ms. **app UI**: skills, keywords, CPV codes.

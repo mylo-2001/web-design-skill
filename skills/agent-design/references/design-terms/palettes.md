@@ -11,7 +11,8 @@ ratios are computed here (WCAG 2 relative luminance), so a palette can be judged
 - **The accent marks what is clicked**: primary buttons, active links, the selected state. Not decoration, not body
   text, not big areas. One accent per view (`ux-laws`, Von Restorff).
 - **No pure black or pure white next to saturated colours**, unless the style is brutalism (#346). Prefer a broken
-  white (`#F8FAFC`, `#FAF6F0`) and a deep charcoal (`#111827`, `#18181B`).
+  white (`#F8FAFC`, `#FAF6F0`) and a deep charcoal (`#111827`, `#18181B`). A cream or warm off-white background only
+  when the chosen style or brand asks for it, never as the default (catalogue IV lists it as an AI-made default).
 - **Check contrast before use** (#38): body text ≥ 4.5:1, large text (≥ 24 px, or ≥ 18.7 px bold) and UI parts ≥ 3:1.
   An accent under 4.5 on its background can still fill a button if the button's label has ≥ 4.5 against the accent.
 - **Build the rest of the scale from the three**, in OKLCH (#9): hover = accent lightness −6 %, borders = text colour

@@ -94,6 +94,6 @@ For a serious business UI, use the style only in illustrations, empty states, lo
 - [ ] Reduced-motion still exists and looks intentional.
 - [ ] No brand, studio or character names in prompts or output.
 - [ ] Off-screen animation pauses.
-- [ ] For the G&V app UI: SVG only, no emojis, light and dark checked.
+- [ ] For an app UI: SVG only, no emojis, light and dark checked.
 
 Related: `motion-design`, `animate`, `emil-design-eng` (UI timing), `threejs-*`, `gsap-*`, `scroll-effects`.

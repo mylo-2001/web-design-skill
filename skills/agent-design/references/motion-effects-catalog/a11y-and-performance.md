@@ -70,7 +70,7 @@ Read before shipping any effect. Per-effect fallbacks are in each recipe; this f
 - **Pause what is not visible:** IntersectionObserver / ScrollTrigger `toggleActions: "play pause resume pause"` and
   `visibilitychange` for every loop.
 - **Mobile:** halve particle density, shorten pins, drop pointer effects (`(hover: hover) and (pointer: fine)` gate),
-  cap DPR at 2 for canvas.
+  cap DPR at 2 for canvas (1.5 for heavy 3D/shader scenes).
 - **LCP/CLS:** do not hide the LCP element (hero image/headline) behind a long intro; reserve space for animated text
   and counters; start states set from JS so no-JS users see content.
 

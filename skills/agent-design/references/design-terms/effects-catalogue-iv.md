@@ -82,7 +82,7 @@ from the button's origin. How: transform-origin at the button, items staggered (
 
 **240. Live search** (**app UI**): results update as you type (debounced), matches highlighted, a skeleton keeps the
 height stable, and recent searches show when the field is empty. Greek folding (tonos/case) is required
-(`lib/greekSearch.ts`). Results are announced with `aria-live` counts. Never shift the layout.
+(an accent-insensitive search helper). Results are announced with `aria-live` counts. Never shift the layout.
 
 **241. Cart stepper** (**app UI**: quantities in procurement/warehouse): a −/number/+ control. The number rolls (owner:
 roll numbers, don't swap). At 0 the control collapses back into an "Add" button. Holding +/− repeats with
@@ -181,7 +181,7 @@ used as the main visual. How: `font-size: clamp(..., 18vw, ...)`, fit-text, tigh
 ## C. Mascot-led brand page (#266–#287)
 
 This is a pattern seen on a playful snack-brand site. **Adapt it to the site's own brand and its own mascot, never
-copy its characters, artwork or copy.** For G&V that could be a hard-hat character or a small crane. It fits a
+copy its characters, artwork or copy.** For a construction company that could be a hard-hat character or a small crane. It fits a
 public or recruitment site, never the app UI.
 
 **266. Animated winking mascot**: the mascot idles (blink, breathe) and winks at random intervals or on hover. How:
@@ -196,9 +196,9 @@ transforms on SVG parts).
 
 **269. Full-screen flavour blast**: selecting a variant (flavour, colour, product line) floods the whole screen with
 its colour and material (ingredients or textures flying in), and the page re-themes. How: a radial `clip-path`
-from the click point with theme tokens swapped underneath. For G&V: material families (concrete, steel, wood).
+from the click point with theme tokens swapped underneath. For a building-materials supplier: material families (concrete, steel, wood).
 
-**270. Live 3D pack flip**: the product pack (bag, pouch, box; for G&V a brochure or sample box) rotates in 3D with
+**270. Live 3D pack flip**: the product pack (bag, pouch, box; for a building-materials supplier a brochure or sample box) rotates in 3D with
 drag and flips to show the back (spec sheet). How: a glTF with drag rotation, or a two-face CSS 3D card for the
 fake-3D version (#314).
 

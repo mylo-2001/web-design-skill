@@ -5,7 +5,7 @@ an empty page, a login wall, a parked domain — and an empty result reads as "n
 finding rather than a failure. So every entry here was fetched and identified before it was written down, and
 every entry carries the one thing that matters six months from now: **how to re-check it**.
 
-**At last check, all ten entries returned HTTP 200 with the identity described below.** That is a statement about
+**At last check (2026-12-17), all ten entries returned HTTP 200 with the identity described below.** That is a statement about
 a moment, not a property of the web. Before any of these goes into client work, re-check it —
 `references/design-sources/verification.md` has the one-line command and the protocol for adding or retiring an entry.
 

@@ -98,21 +98,30 @@ const badgeColors = {
 ```
 
 ### Modal / Dialog
+Native `<dialog>` opened with `showModal()`: the page behind becomes inert, focus stays inside, Escape closes it.
+Return focus to the button that opened it. Semantics and testing: `frontend-a11y`.
 ```jsx
-{/* Backdrop */}
-<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-  <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-  {/* Panel */}
-  <div className="relative z-10 w-full max-w-md rounded-2xl border border-zinc-800
-                  bg-zinc-900 p-6 shadow-2xl">
-    <h2 className="text-lg font-semibold text-white">Title</h2>
+const dialog = useRef(null);
+const opener = useRef(null);
+// open: <button ref={opener} onClick={() => dialog.current.showModal()}>Open</button>
+
+<dialog
+  ref={dialog}
+  aria-labelledby="dialog-title"
+  onClose={() => opener.current?.focus()}
+  onClick={(e) => { if (e.target === e.currentTarget) dialog.current.close(); }} // backdrop click
+  className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-0 shadow-2xl
+             backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+>
+  <div className="p-6">
+    <h2 id="dialog-title" className="text-lg font-semibold text-white">Title</h2>
     <p className="mt-2 text-sm text-zinc-400">Content</p>
     <div className="mt-6 flex justify-end gap-3">
-      <button className="..." onClick={onClose}>Cancel</button>
+      <button className="..." onClick={() => dialog.current.close()}>Cancel</button>
       <button className="...">Confirm</button>
     </div>
   </div>
-</div>
+</dialog>
 ```
 
 ### Sidebar Navigation

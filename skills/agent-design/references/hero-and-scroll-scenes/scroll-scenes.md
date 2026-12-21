@@ -110,7 +110,7 @@ step swaps the background colour, title and details.
 see `motion-effects-catalog` "Image sequence") and crossfades the copy.
 ```js
 const tl = gsap.timeline({ scrollTrigger: { trigger: ".spin", start: "top top", end: `+=${steps * 100}%`, pin: true, scrub: 0.5,
-  snap: 1 / (steps - 1) } });
+  snap: 1 / (steps - 1) } }); // with Lenis on the page use scrub: true (numeric scrub doubles the lag)
 variants.forEach((v, i) => { if (!i) return;
   tl.to(".spin__product", { rotateY: `+=${360 / steps}`, ease: "none" })
     .to(".spin", { backgroundColor: v.color, ease: "none" }, "<")

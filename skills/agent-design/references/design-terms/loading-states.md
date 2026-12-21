@@ -9,7 +9,7 @@ What to show while something real is being waited for, chosen by the kind of wai
 - **Choose by what is known:** layout known → skeleton with the final size; total known → determinate progress; nothing
   known → a status line naming the task; long job → real stages, cancel where it exists, retry without losing work.
 - **Delay before showing anything:** 300 ms (#44). When the work finishes the indicator goes at once, with no minimum
-  display time.
+  display time. The one exception is a save-status line ("Saving…", #645): it holds at least 400 ms so it can be read.
 - **Keep the identity of each request.** When a filter changes, abort the previous fetch or ignore its late answer.
 - **A payment with an uncertain outcome is never retried blindly:** fetch its state first, so nobody is charged twice.
 - **The loader always leaves:** test slow network, offline, timeout, stale response, double click and failed image.

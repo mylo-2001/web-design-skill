@@ -37,7 +37,7 @@ respects reduced motion. Answer in the user's language.
      transitions (V, IX), text reveals (V, IX), buttons and micro-interactions (IX), footers (#356–#362, `footers-by-job.md`), 404 page (VIII),
      everyday patterns such as cookie banner, FAQ, search and back to top (VIII). Industry conventions: catalogue V.
    - **Rules that always apply:** the UX rules and polish rules in `design-terms`, the AI-made tells to avoid
-     (#326–#343), one living hero moment, 2–3 signature effects per page at most.
+     (#326–#343), one living hero moment, one main signature effect per page and at most two supporting.
    Present the result as one plan (what goes where and why), not as a list of questions. Ask only when two picks
    are genuinely equal for the brand, or when an asset is missing (a 3D model, brand colours, photos).
 4. **Build with the lightest tool that does the job** (decision table in `references/site-style-director/scroll.md`). Reuse what the
@@ -48,7 +48,7 @@ respects reduced motion. Answer in the user's language.
    - [ ] `prefers-reduced-motion: reduce` -> no scroll-jacking, no parallax, no autoplay loops; content fully readable.
    - [ ] Only `transform`/`opacity` animated on scroll; no layout shift (CLS) when effects load.
    - [ ] Text over any effect meets WCAG AA contrast (4.5:1 body, 3:1 large) in light AND dark mode.
-   - [ ] One hero-grade effect per viewport at most; WebGL is lazy-started, paused off-screen, capped at device pixel ratio 2, and has a static fallback (image/gradient) if WebGL fails.
+   - [ ] One hero-grade effect per viewport at most; WebGL is lazy-started, paused off-screen, capped at device pixel ratio 2 (1.5 for heavy 3D/shader scenes), and has a static fallback (image/gradient) if WebGL fails.
    - [ ] Mobile/touch: pins and horizontal scroll either work with native scroll or degrade to vertical stacks; no hijacked scrolling on small screens.
    - [ ] Pinned/scrubbed sections are still reachable by keyboard and screen reader in DOM order.
    - [ ] Motion has purpose (guides attention, explains, gives feedback) - remove any animation that does none.
@@ -59,8 +59,8 @@ respects reduced motion. Answer in the user's language.
 - **Content and audience outrank trend.** A dashboard, app UI or public-service page gets clarity styles (swiss,
   minimal, material, bento) with subtle motion; expressive styles (maximalism, y2k, brutalism, cyberpunk, pop art)
   need a brand that wants attention more than efficiency.
-- **One signature, everything else quiet.** One strong idea (a shader hero, a pinned story, a horizontal gallery)
-  beats five medium ones.
+- **One signature, everything else quiet.** One main signature effect per page, at most two supporting; one strong
+  idea (a shader hero, a pinned story, a horizontal gallery) beats five medium ones.
 - **Motion budget:** UI durations and stagger come from `emil-design-eng`; section reveals 400-800 ms; scrub only for
   storytelling sections. Ease-out for entrances, ease-in-out for state changes.
 - **Never block content behind animation.** Everything visible and usable without JS and with reduced motion.

@@ -125,6 +125,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   gsap.ticker.lagSmoothing(0);
 }
 ```
+With Lenis on the page, every scrubbed trigger uses `scrub: true` (the recipes above with `scrub: 0.5` or `scrub: 1`
+included): Lenis already smooths, and a numeric scrub on top doubles the lag.
 
 ### Framer Motion (React)
 ```jsx

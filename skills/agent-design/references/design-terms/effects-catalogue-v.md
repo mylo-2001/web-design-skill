@@ -189,7 +189,7 @@ with `site-style-director`.
 - **Luxury / real estate**: serif capitals on black or deep green or purple, night photography, cylinder galleries, contextual zoom.
 - **Playful / food**: pills, stickers, tilted cards, pink or lime, handwritten accents, chunky capitals, marquees.
 - **Retro / dev tools**: dot grids, ASCII, colour-block glitch, mono boxes.
-- **Industrial**: road and fleet video, grey with one red accent, technical drawings, highlighter reveals (#387). Closest to G&V.
+- **Industrial**: road and fleet video, grey with one red accent, technical drawings, highlighter reveals (#387). Closest to a construction or industrial supplier.
 - **Studio / portfolio / music / fashion**: the most intros and page transitions. These are the sectors where #363–#385 belong.
 - **Architecture**: cream, small grotesk, large photography, image carried between pages (#20), scattered project grids (#377).
 

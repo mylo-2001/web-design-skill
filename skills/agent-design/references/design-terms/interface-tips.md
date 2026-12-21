@@ -84,7 +84,7 @@ Every screen, list, form and button that depends on data or on an action is draw
 | State | Shows | Must not |
 |---|---|---|
 | **Empty** | what will be here, why it is empty and the one next step. Three kinds: first time, no results (keep the search, offer to clear filters), all done | a bare "No data"; a drawing without an action |
-| **Loading** | under 300 ms nothing; then a **skeleton** in the final layout when the layout is known, real progress when the total is known (#44, #106) | a spinner over the whole page; a skeleton that differs from what arrives |
+| **Loading** | under 300 ms nothing, and no minimum display time once done (except a save-status line, `loading-states.md`); then a **skeleton** in the final layout when the layout is known, real progress when the total is known (#44, #106) | a spinner over the whole page; a skeleton that differs from what arrives |
 | **Error** | what happened, what is safe, what to do: "Your order was not sent. Nothing was charged. Try again". Beside what failed, with everything typed kept | "Something went wrong"; a code without words; only a toast that leaves |
 | **Success** | what was done, with the result itself (the new row, the order number) and the next step. Small for small actions | a celebration for a routine save; a success before the server agreed, unless it can be undone (#16) |
 | **Disabled** | why, and what unlocks it (#48). Prefer a button that can be pressed and points at what is missing | pale text nobody can read; disabled with no reason |

@@ -1,8 +1,8 @@
 # React Bits
 
-An open-source library of **237 animated React components**. Not a design system — a collection of self-contained effects you copy into a project and own outright.
+An open-source library of **238 animated React components**. Not a design system — a collection of self-contained effects you copy into a project and own outright.
 
-All 237 names were compared with the live site on 2026-12-17: none missing.
+All 238 names were compared with the live site on 2026-12-17: none missing.
 
 Docs: <https://reactbits.dev> · Repo: `DavidHDev/react-bits`
 

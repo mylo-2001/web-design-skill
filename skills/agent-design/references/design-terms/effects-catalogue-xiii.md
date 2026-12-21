@@ -86,7 +86,7 @@ written from the description and are UNTESTED. **ERP** = also right for business
 
 **645. Save status in the editor** (**ERP**):
 - States: Editing → Saving… → Saved 14:32 → Offline, 3 changes waiting → Could not save, retry.
-- Build: one small line in a fixed place by the title. Save 800 ms after the last key and on `blur`/`visibilitychange`; hold "Saving…" at least 400 ms so it can be read. Count what waits while offline.
+- Build: one small line in a fixed place by the title. Save 800 ms after the last key and on `blur`/`visibilitychange`; hold "Saving…" at least 400 ms so it can be read (the one exception to the no-minimum rule in `loading-states.md`). Count what waits while offline.
 - Rule: no tick every second: show "Saved" once and let it go quiet. Announce only failure and recovery to screen readers. Tested here: the toast states of #644, not the saving itself.
 
 **646. Undo with a burning fuse** (**ERP**):
@@ -131,7 +131,7 @@ card that shows exactly what will happen. Stop is always on screen. Nothing move
 | 657 | Approval card | What will run, on what, with which rights; Allow once / Always for this / Deny | a destructive call needs hold (#235) or typing; "Always" names its limits; denial is not an error. After a decision the card shrinks to one line that records it |
 | 658 | Review of edits | Word-level or line-level differences, accept or reject each, then undo | added and removed differ by sign and not only by colour; "Accept all" only after everything was shown |
 | 659 | Sources beside the claim | Small numbered chips; one preview glides from chip to chip and the sentence it supports lights up | the link opens the exact passage; a claim without a source has no chip, and that is visible |
-| 660 | Room left in the conversation | A ring by the composer; opens to what takes the space (files, history, instructions) | quiet until 70 %; says what "compact" will lose before doing it |
+| 660 | Room left in the conversation | A ring by the composer; opens to what takes the space (files, history, instructions) | quiet until 70 %, amber at 80 %, red at 95 % (#823); says what "compact" will lose before doing it |
 | 661 | Queue while it works | Messages typed meanwhile wait above the composer; reorder, edit, delete or send now | clearly "waiting", never shown as sent |
 | 662 | Going back | A point you can restore, or a new branch when an old message is edited; the later turns stay as a stack you can redo | say what is not undone: sent emails, changed files |
 | 663 | Draft that waits | An email, booking or order the assistant prepared, editable in place; Send starts a short fuse (#646) | recipient, amount and date shown large; the confirmation comes from the server, not from the model |

@@ -35,7 +35,7 @@ using a light and a dark shadow.
 **346. Neo-brutalism**: flat bright colours, thick black outlines, hard offset shadows with no blur, chunky type;
 friendly-raw, not the bare HTML of classic brutalism.
 - Tokens: `border: 3px solid #000`; `box-shadow: 6px 6px 0 #000`; radius 0–12px; saturated fills (yellow, pink,
-  mint, blue) on a white or cream page; a grotesk or mono for headings.
+  mint, blue) on a white page, or cream when the brand asks for it (never cream as the default); a grotesk or mono for headings.
 - Interaction: on press the element moves into its shadow (`translate(6px,6px)` and the shadow goes to 0). Tactile
   and very clear.
 - Black outlines give contrast almost for free; check the colour fills behind text.

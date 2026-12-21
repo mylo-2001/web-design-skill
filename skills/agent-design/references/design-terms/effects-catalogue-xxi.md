@@ -154,7 +154,8 @@ Escape closes. Build: the textarea is an ARIA combobox (`aria-expanded`, `aria-a
 smoothly to the new name. Build: a button and a listbox, arrows and Enter, Escape or Tab close; the width is animated
 from the old to the new measure. Rule: describe models by use (quick, careful), not only by name.
 
-**823. Context meter**: a ring fills as the chat grows, turns amber at 80 % and red at 95 %, with advice in words.
+**823. Context meter**: a ring fills as the chat grows: quiet until 70 %, amber at 80 %, red at 95 % (as #660),
+with advice in words.
 Build: an SVG circle with `stroke-dasharray` = share × 2πr; a status line. Rule: the advice says what to do (start a
 new chat with a summary), not only that it is full.
 

@@ -5,7 +5,7 @@ gzip, bundled and measured here.
 
 | Asked for | What to use | Licence | Size |
 |---|---|---|---|
-| liquid-glass-js (dashersw) | CSS glass first (`design-terms` #344); this library for one button over a still background | MIT | two scripts plus html2canvas |
+| liquid-glass-js (dashersw) | CSS glass first (`design-terms` #344, or the installed `liquid-glass` skill); this library for one button over a still background | MIT | two scripts plus html2canvas |
 | liquid-logo (Paper) | `LiquidMetal` from `@paper-design/shaders` | the **app** is PolyForm Shield, the **library** Apache-2.0 | 11 KB plain, about 13 KB on top of React |
 | liquid-logo (collidingScopes) | its browser tool, to export a PNG or MP4 | MIT | 0 on your page if you ship the export |
 | ShaderGradient (ruucm) | `@shadergradient/react` with three **0.186 or lower** | MIT | 360 KB with React and three |
@@ -55,7 +55,7 @@ const metal = new ShaderMount(document.querySelector('#logo'), liquidMetalFragme
 
 ## Liquid glass
 
-**First choice: CSS.** `design-terms` #344 works over moving content, costs nothing and stays a real button.
+**First choice: CSS.** `design-terms` #344 (and the `liquid-glass` skill for the full recipe) works over moving content, costs nothing and stays a real button.
 
 `github.com/dashersw/liquid-glass-js` bends what is behind it with WebGL. Know the limits before choosing it:
 

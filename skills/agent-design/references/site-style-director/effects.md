@@ -18,7 +18,7 @@ generators use similar names for presets); verify any specific preset's licence 
 - **three.js scene** (high): only when real 3D geometry, lights or models are needed.
 
 Rules: one effect per viewport; pause when off-screen (`IntersectionObserver`) or tab hidden; cap pixel ratio at
-`Math.min(devicePixelRatio, 2)` (or render at 0.5-0.75 scale and upscale for soft effects); stop the animation
+`Math.min(devicePixelRatio, 2)`, 1.5 for heavy 3D/shader scenes (or render at 0.5-0.75 scale and upscale for soft effects); stop the animation
 loop entirely under `prefers-reduced-motion` and render one still frame.
 
 ## 2. Effect catalogue

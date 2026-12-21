@@ -292,7 +292,7 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 The notes list these by name only (likely from component galleries); kept so the names are findable.
 
 **559. Glass exit carousel / reel flux carousel** †:
-- Glass exit: slides are frosted-glass cards (#344); the leaving card blurs and refracts away as it exits.
+- Glass exit: slides are frosted-glass cards (#222); the leaving card blurs and refracts away as it exits.
 - Reel flux: slides run as a continuous film reel (strip with sprocket edges) that speeds up during a swipe and settles on one frame.
 - Build both on one carousel engine (`t = i − focus`, as in #288–#306); only the per-card transform changes.
 

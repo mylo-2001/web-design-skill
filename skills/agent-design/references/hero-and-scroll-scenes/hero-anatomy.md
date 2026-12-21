@@ -70,7 +70,7 @@ Recipe: `heroes.md` → bold typography reveal.
 Rule: a switch must be user-driven or clearly controllable: visible pause/play for any autoplay (WCAG 2.2.2,
 `design-terms` #146), prev/next and position that are real buttons, crossfade not slide-and-bounce, preload the
 next image only. The headline stays the same while the media changes — swapping the message per slide is
-the slideshow problem from part 3. Hover-driven switches (link list → image) follow split-screen preview (#96).
+the slideshow problem from part 3. Hover-driven switches (link list → image) follow the hover-reveal list (#175).
 
 ---
 

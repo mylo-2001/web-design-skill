@@ -46,17 +46,17 @@ Build: **CSS** = no JS · **GSAP** = ScrollTrigger/timeline · **canvas** = 2D e
 
 1. **Content is readable at first paint.** Headline, CTA and key image never wait for an animation; the intro
    decorates what is already there. No preloader gates the page.
-2. **One signature scene per viewport, two or three per page.** Everything else stays plain, or the page reads as
+2. **One signature scene per viewport; one main per page, at most two supporting.** Everything else stays plain, or the page reads as
    a demo reel.
 3. **Scrubbed scenes use `ease: "none"`**; the scroll is the easing. Pinned sections end within 150-250% of the
-   viewport height, and nothing traps or hijacks the scroll.
+   viewport height by default, about 100% per step when a scene has several steps, and nothing traps or hijacks the scroll.
 4. **The static layout is the base.** Reduced motion, no JS, no WebGL and small screens get the final frame, fully
    laid out. Animate from a state, never into the only usable one.
 5. **Pointer-driven effects follow `motion-effects-catalog` rule 9.** They live inside
    `(hover: hover) and (pointer: fine)` and the page is complete without them.
 6. **Use real elements for real content.** Buttons, links, text and range inputs stay in the DOM; canvas and GL
    are decorative and `aria-hidden`.
-7. **Budget before building.** Canvas/GL scenes pause off-screen, cap DPR at 1.5, and are tested at 4× CPU
+7. **Budget before building.** Canvas/GL scenes pause off-screen, cap DPR at 2 (1.5 for heavy 3D/shader scenes), and are tested at 4× CPU
    throttle. If it drops frames there, use the cheaper build from the table.
 
 ## References (load on demand)
@@ -71,7 +71,7 @@ Build: **CSS** = no JS · **GSAP** = ScrollTrigger/timeline · **canvas** = 2D e
 
 - [ ] Picked from the table for a stated reason; brand fit checked; at most one signature scene per viewport.
 - [ ] Headline and CTA visible and usable at first paint, before any JS runs.
-- [ ] Scrubbed tweens are linear; pins end within 250% of the viewport; scroll never trapped.
+- [ ] Scrubbed tweens are linear; pins end within 250% of the viewport (about 100% per step for multi-step scenes); scroll never trapped.
 - [ ] Reduced motion, no-JS and mobile show the finished static layout.
 - [ ] Interactive parts are real elements, keyboard-reachable; decorative canvas is `aria-hidden`.
 - [ ] Tested at 4× CPU throttle, on a phone, in both languages; pins judged from wheel-stepped settled frames, not scroll jumps; `#id` links below a pin land on target (`references/hero-and-scroll-scenes/scroll-scenes.md`).

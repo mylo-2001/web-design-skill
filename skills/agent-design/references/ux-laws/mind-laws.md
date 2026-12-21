@@ -151,7 +151,7 @@ Already covered elsewhere: chunking is in law 4 (Miller), banner and change blin
 - Consent, marketing e-mails and paid extras are never selected in advance. EU law does not accept a pre-ticked box as consent or as agreement to an extra payment.
 **Bad → good:** travel insurance already ticked at checkout → not ticked, with its price and one line on what it covers.
 **Audit:** list every preselected value. For each: whom does it serve, and does the person see it before paying or sending?
-**Pitfalls:** no default where there is a clear usual answer (more work for everybody); a default that serves only the business. Related: #20, #31.
+**Pitfalls:** no default where there is a clear usual answer (more work for everybody); a default that serves only the business. Related: #20, #22, #31.
 
 ## 35. Decoy effect (asymmetric dominance)
 **Statement:** adding a third option that is clearly worse than one of the other two, but not than both, moves choices towards the one that beats it. (Paraphrased; not a lawsofux entry.)
