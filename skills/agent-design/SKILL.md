@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.18.0"
+  version: "1.19.0"
 ---
 
 # Agent Design
@@ -34,7 +34,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | `site-style-director` | choosing the visual direction, style and motion level; briefs for 20 sectors |
 | `design-terms` | any craft rule, palette, font, navigation, footer, loading state, animated charts, creative effects, AI and UI motion, animated hero, testimonials, portfolio, "how it works" section, button, transition, UI style recipe, or a scene idea by trade |
 | `hero-and-scroll-scenes` | building a hero, page intro or pinned scroll scene |
-| `product-stages` | a shop, product or campaign page needs a first screen that sells: looks, flavours, colours, sets, build your own |
+| `product-stages` | a shop, product or campaign page needs a first screen that sells: looks, flavours, colours, sets, build your own; or a whole small boutique shop (`editorial-boutique-shop.md`) |
 | `scroll-effects` | adding one scroll effect, CSS first |
 | `web-backgrounds` | the page needs a background texture, pattern or shader |
 | `vanta` | a ready animated WebGL background fits a public page |
@@ -44,6 +44,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | `animation-styles` | a drawn look is wanted: clay, anime, pixel, comic, low-poly |
 | `signature-web-experiences` | an immersive or award-level showpiece is on the table |
 | `ux-laws` | justifying or auditing sizes, choices, response times and grouping |
+| `erp-design` | building or reviewing business software: ERP, back office, admin panels, internal tools (tokens, component set, page anatomy, tables as cards on phones) |
 | `film-techniques` | a page or video needs a camera move, cut, focus or film look, or a shot must be described in words |
 | `code-motion` | making a looping or short motion graphic with code, without a video framework |
 | `animated-icons` | choosing or wiring animated icons, with licence checks |
@@ -172,6 +173,9 @@ running the task, return only the part that was asked for. The roles are work to
 
 - [ ] R11 ran on the rendered result, not on the plan, and its findings were fixed or named.
 - [ ] R12 ran on a real build: main route by touch size and by keyboard, the listed widths, failure states.
+- [ ] WebGL or canvas pages: the renderer string was read (`WEBGL_debug_renderer_info`) and the test ran on the real GPU.
+      Headless Chromium uses SwiftShader unless asked; on Windows launch it with `--use-angle=d3d11 --enable-gpu`. Run
+      SwiftShader apart as the low-end check. Every fps figure names its renderer.
 - [ ] Every "works" or "tested" in the report has a check from this session behind it.
 - [ ] Nothing approved was replaced; one palette, one navigation system, one scroll engine.
 - [ ] No invented facts; demo data is labelled.

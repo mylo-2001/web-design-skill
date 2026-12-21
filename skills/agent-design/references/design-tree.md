@@ -50,6 +50,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 - `design-terms` - named rules with values, 220 palettes, fonts with Greek support, footers, navigation, loading states, the six UI states, effects catalogues, 300 scenes by trade. **Module:** `references/design-terms/guide.md`
 - `ux-laws` - 39 laws and concepts: Fitts, Hick, Miller, Doherty, Postel, Jakob, Gestalt grouping, memory, attention, choice, hierarchy, feedback, with target sizes. **Module:** `references/ux-laws/guide.md`
+- `erp-design` - design system for ERP and business software: light/dark tokens, component set, page anatomy, CSS rules and checks from a production ERP. **Module:** `references/erp-design/guide.md`
 - `ui-ux-pro-max` - searchable styles, palettes, font pairs, chart types, UX rules. Separate install: `nextlevelbuilder/ui-ux-pro-max-skill`
 - `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. **Bundled:** `companions/make-interfaces-feel-better/SKILL.md`
 - `web-design-guidelines` - review UI code against interface guidelines. **Bundled:** `companions/web-design-guidelines/SKILL.md`

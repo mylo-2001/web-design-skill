@@ -502,6 +502,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `film-techniques` | Camera, focus, time, cuts and looks of film, and what each becomes on a page |
 | `code-motion` | Short films and loops drawn by code, with 120 scene ideas |
 | `ux-laws` | 39 UX laws and concepts with sources, rules and an audit checklist |
+| `erp-design` | Web design for ERP: tokens, components, page anatomy and checks for business software |
 | `animated-icons` | Choosing animated icons, with licence checks |
 | `react-bits` | Catalogue of ready animated React components |
 | `tailwind-design` | Tailwind CSS patterns |

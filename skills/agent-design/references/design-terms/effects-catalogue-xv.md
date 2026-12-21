@@ -25,7 +25,7 @@ rest plain: eleven different hovers on one page look like a sample sheet.
 
 | Button | Class | What happens | Good for |
 |---|---|---|---|
-| Liquid arrow (#523) | `liquid-arrow` | the shaft stretches, the head leads, small overshoot | "see the work" |
+| Stretch arrow (older version of #523; the real one is a liquid bubble, see catalogue IX) | `liquid-arrow` | the shaft stretches, the head leads, small overshoot | "see the work" |
 | Fast forward (#524) | `fast-forward` | the arrow runs out and a second one runs in | next project, skip |
 | Arrow shift (#397) | `arrow-shift` | the arrow leaves on the left, arrives on the right, the label makes room | booking, contact |
 | Bouncy | `bouncy` | squash, stretch, settle in 480 ms, once | add to basket, playful brands |

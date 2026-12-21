@@ -129,23 +129,28 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 - Clicking the field's clear (×) button makes the typed text dissolve into particles or blur out instead of vanishing.
 - Build: copy the text to a span over the input, clear the input at once, animate the span `filter: blur(4px)` + `opacity 0` + small `translateY` per letter, 250 ms. Focus stays in the input; the clear is instant for the value, the animation is only the ghost.
 
-(Ready tested code for #523–#526: `references/design-terms/demos/button-hovers.html`.)
+(Ready tested code for #524–#526: `references/design-terms/demos/button-hovers.html`. Its demo 1, "liquid arrow", shows the older reading of #523 (a stretching
+arrow shaft) and does not match the corrected entry below.)
 
-**523. Liquid arrow button** †:
-- The arrow in a button stretches like liquid toward the direction of travel on hover and snaps back with a little overshoot.
-- Build: an SVG arrow whose shaft path morphs longer (or `scaleX` with `transform-origin` at the tail) with a spring; the head moves with the tip. Goo between parts is #398.
+**523. Liquid arrow button**:
+- A pill with the label and a separate round arrow bubble at its end, joined by a liquid neck so the two read as one blob. On hover the bubble pulls away to the right, the neck stretches thin and snaps, and the bubble stands free as its own circle while the arrow turns from diagonal (↗) to straight (→). On leave the bubble slides back and the neck flows together again.
+- Build: the pill and the circle are plain shapes inside one wrapper with a goo filter (SVG `feGaussianBlur` then an alpha-contrast `feColorMatrix`, #398); the label and the arrow icon sit above the filtered layer so the text stays sharp. Hover moves the circle with `translateX` and rotates the arrow −45° → 0°, timing from `emil-design-eng`. One link element, the bubble is decoration; reduced motion keeps the joined state and only turns the arrow.
+- Source: details.so Vault, "Liquid Arrow Button" (paid Vault item; public preview clip only), checked 2026-12-21; idea only, our own code.
 
 **524. Fast-forward button** †:
+- Guess from the name; source not found on 2026-12-21.
 - On hover the button's arrow is joined by a second one sliding in behind it, like a ⏩ fast-forward, with a short speed-up feel.
-- Build: two arrows in a clipped box; on hover the first moves right by its width and the second enters from the left, 200 ms ease-out, stagger 40 ms. For "next" or "skip" actions.
+- Build: two arrows in a clipped box; on hover the first moves right by its width and the second enters from the left, with a small stagger (timing from `emil-design-eng`). For "next" or "skip" actions.
 
 **525. Side swap button** †:
+- Guess from the name; source not found on 2026-12-21.
 - The icon and the label swap sides on hover (icon left → right), sliding past each other.
-- Build: a flex row with two copies of the icon at both ends inside `overflow: hidden`; hover moves the label by the icon's width and slides the icons in and out, 250 ms. Related: #397 arrow shift (same idea for arrows only).
+- Build: a flex row with two copies of the icon at both ends inside `overflow: hidden`; hover moves the label by the icon's width and slides the icons in and out (timing from `emil-design-eng`). Related: #397 arrow shift (same idea for arrows only).
 
 **526. Viewfinder button** †:
+- Guess from the name; source not found on 2026-12-21.
 - On hover, four camera-viewfinder corner brackets close in around the button (or a card), like framing a shot.
-- Build: four absolutely positioned L-shaped borders (`::before`/`::after` on two wrappers) moving from `inset: -12px` to `inset: -4px`, 200 ms ease-out. Good for portfolio and photography links, and as a focus style (also on `:focus-visible`).
+- Build: four absolutely positioned L-shaped borders (`::before`/`::after` on two wrappers) moving from a wider inset to a tight one on hover (timing from `emil-design-eng`). Good for portfolio and photography links, and as a focus style (also on `:focus-visible`).
 
 ## D. UX and animation principles (#527–#538)
 
@@ -239,7 +244,7 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 - Apply: update the preview on `input` (debounced 100–200 ms for heavy renders); keep a clear Apply or Save if the change is not yet saved; show the before/after where it helps (#22 before/after).
 
 **548. Urgency in words, not alarms** †:
-- Our reading: when something is time-sensitive, say it in plain words ("Λήγει σε 2 ημέρες", "Τελευταία ημέρα υποβολής") instead of flashing red badges or countdowns.
+- Guess from the name; source not found on 2026-12-21. Our reading: when something is time-sensitive, say it in plain words ("Λήγει σε 2 ημέρες", "Τελευταία ημέρα υποβολής") instead of flashing red badges or countdowns.
 - Never fake urgency (countdown timers that reset, "only 2 left" that is not true): that is a dark pattern (`ux-laws`).
 
 ## F. Website effects (#549–#553)
@@ -253,6 +258,7 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 - Build: a variable font with `wght`/`wdth` axes, per-letter `font-variation-settings` from distance (rAF, clamp to the font's range). Reserve the width so the line does not reflow (#10). Real text stays one element (`aria-label`).
 
 **551. Video ribbon** †:
+- Guess from the name; source not found on 2026-12-21.
 - A strip of video clips moves across the page as a ribbon (curved or tilted), like a film strip through the layout.
 - Build: a marquee of muted, looping, small videos on a 3D-rotated track (`rotateX/rotateZ`), only playing while visible, with a Pause button (WCAG 2.2.2). Poster frames for reduced motion.
 

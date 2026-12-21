@@ -77,6 +77,13 @@ UNTESTED: described from the idea, build and test before use. "Phone" says what 
    bought from there?
 5. Check the speed on a mid-range phone with real photos before showing it: LCP under 2.5 s, no layout shift.
 
+## A whole shop, worked through
+
+`references/product-stages/editorial-boutique-shop.md` is a complete, shipped e-shop written down as a recipe: a
+small premium boutique (handmade candles and home fragrance) in a calm "journal" style. Case, direction, light and
+dark tokens, fonts with the Greek fallback, navigation, page set, product and checkout patterns, images, motion,
+forms, trust and a delivery checklist. Read it when the job is a whole small shop, not one first screen.
+
 ## Related
 
 `site-style-director` (which look) · `design-terms` (palettes, buttons, #648 receipt for the order summary) ·

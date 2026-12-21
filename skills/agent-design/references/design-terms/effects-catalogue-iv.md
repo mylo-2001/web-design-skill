@@ -103,7 +103,7 @@ un-blurs in place.
 
 ## B. Hero scenes & transitions (#246–#265)
 
-**246. Lantern arcade** †: a row of arches or lanterns that light up one by one as you scroll or hover. Each lit
+**246. Lantern arcade** †: Guess from the name; source not found on 2026-12-21. A row of arches or lanterns that light up one by one as you scroll or hover. Each lit
 lantern reveals the image or project inside it (warm glow, dark page). How: masked cards with a radial glow
 layer whose opacity is driven by scroll progress or hover.
 
@@ -115,7 +115,7 @@ a scale on the screen frame. One per site.
 with the theme toggle, so the theme change is a story. How: two palettes as tokens, scene layers crossfade, and
 windows light up staggered (owner values). Must not delay the real theme change (#118: no flash).
 
-**249. Levitating object set** †: a product or object set (tools, materials, helmet) floats with a slow bob and
+**249. Levitating object set** †: Guess from the name; source not found on 2026-12-21. A product or object set (tools, materials, helmet) floats with a slow bob and
 parallax tilt toward the pointer, with soft shadows that shrink as items rise. How: per-object `translateY` sine
 loop with different phases, plus a shadow scale tied to height.
 
@@ -126,21 +126,31 @@ scroll the dots grow into the full photo. Uses #139 (textures) as the material.
 house photo, a tile on a floor). How: the camera stays on-device (`getUserMedia`), with an overlay that can be
 dragged or scaled, or a segmentation model running locally. Nothing is uploaded without explicit consent.
 
-**252. Print ring** †: a ring or circle of printed sheets or labels rotating around a centre, with the front one
-readable. How: items placed by angle on a circle in 3D (`rotateY(θ) translateZ(r)`). Drag or scroll rotates it;
-the front item gets focus.
+**252. Print ring**: a photographer's portfolio where portrait prints stand on a slowly turning ring, seen from the
+front as a curved band: prints near the centre are large and flat to the viewer, prints at the ends turn edge-on and
+shrink. A small index number sits over each print on a dotted track. The pointer or a drag turns the ring. Clicking a
+print flattens the ring away and opens that photo as a detail view (series, mood, year, a short caption, a strip of
+sibling thumbnails, "back to prints"). How: prints placed by angle on a cylinder (`rotateY(θ) translateZ(r)`) inside a
+`perspective` stage, the ring angle eased toward a target set by drag; the open step is a shared-element move (#20)
+of the clicked print into the detail layout. Each print is a button; arrow keys turn the ring. Source:
+motionsites.ai/design/print-ring, checked 2026-12-21; idea only, our own code.
 
-**253. Film box set** †: projects presented as a boxed set of films. Box spines line up on a shelf; hover pulls a box
+**253. Film box set** †: Guess from the name; source not found on 2026-12-21. Projects presented as a boxed set of films. Box spines line up on a shelf; hover pulls a box
 out and click opens it (the cover flips to show details). How: 3D boxes from 6 faces or a fake 3D (#314), with a
 pull-out `translateZ`.
 
-**254. Specimen corridor** †: a perspective corridor of glass cases (specimens: materials, samples) that the camera
+**254. Specimen corridor** †: Guess from the name; source not found on 2026-12-21. A perspective corridor of glass cases (specimens: materials, samples) that the camera
 walks through as you scroll. Each case labels its item. How: cards on two walls in CSS 3D, with camera
 `translateZ` driven by scroll.
 
-**255. Furnace gate** †: a section entrance where a heavy gate or door opens with a warm, fiery glow from behind
-(heat haze) to reveal the next section. How: two door panels sliding apart, a radial orange glow, and an SVG
-`feTurbulence` haze. One per site.
+**255. Furnace gate**: a dark storytelling hero built around one glowing gate: a lattice gate in a stone hall, lit
+orange from inside, braziers burning on both sides, the glow reflected in a wet floor. The gate does not open: the
+light is the subject. On scroll the camera pushes in a little, a giant cream word rises from behind a dark ridge at
+the bottom, then a short text block and a row of three image cards slide in over the same scene. How: one still or
+looping scene image as the stage, a slow `scale` push tied to scroll, the big word revealed by `clip-path`/`translateY`
+from below the ridge mask, the glow kept alive with a slow opacity flicker on a blurred orange layer (off under reduced
+motion). One per site. Source: motionsites.ai/design/forge-gate (listed there as "forge gate", so the match is
+probable, not certain), checked 2026-12-21; idea only, our own code.
 
 **256. Record wall**: a wall of record-like covers (projects, clients). Hover pulls one out and spins its disc
 half-out of the sleeve. How: a grid of sleeves, with the disc `translateX` plus `rotate` on hover.
@@ -153,7 +163,7 @@ point sets of equal size).
 then resolves to the real text. How: a canvas grid sampled from text rendered offscreen. The real text exists in
 the DOM (`aria-label`).
 
-**259. Floral scramble** †: a headline whose letters scramble through decorative glyphs or flourishes (ornaments,
+**259. Floral scramble** †: Guess from the name; source not found on 2026-12-21. A headline whose letters scramble through decorative glyphs or flourishes (ornaments,
 leaves) before settling. A decorative variant of the text scramble in #192/#111. The final text sits in the DOM
 from the start.
 
@@ -210,10 +220,10 @@ Each tab is a button with `aria-expanded`.
 back when scrolled past. How: an arch mask (`border-radius` top) with the mascot `translateY` scrubbed by section
 progress.
 
-**273. Rotating gossip deck** †: a deck of speech-bubble cards (reviews, testimonials, "what people say") that
+**273. Rotating gossip deck** †: Guess from the name; source not found on 2026-12-21. A deck of speech-bubble cards (reviews, testimonials, "what people say") that
 rotates: the top card tilts off and the next comes up. Auto-advance pauses on hover or focus, with manual controls.
 
-**274. Censored diva finale** †: a cheeky end section where a word or image is "censored" (a black bar or pixel
+**274. Censored diva finale** †: Guess from the name; source not found on 2026-12-21. A cheeky end section where a word or image is "censored" (a black bar or pixel
 block) until hover or click reveals it. The punchline CTA. How: a pixelate/bar mask (#217) removed on interaction.
 Keep it tasteful and on brand.
 
@@ -297,7 +307,7 @@ spotlight that follows the pointer.
 
 **298. Breathing deck**: a loose stack that slowly expands and contracts (breathes) at idle, and fans open on hover.
 
-**299. Tide** †: rows of cards that rise and fall in a travelling wave, like a tide, as you scroll. Delay is set by
+**299. Tide** †: Guess from the name; source not found on 2026-12-21. Rows of cards that rise and fall in a travelling wave, like a tide, as you scroll. Delay is set by
 column; the speed comes from scroll velocity (#315).
 
 **300. Double helix**: two strands of cards winding around a vertical axis. Scroll rotates the helix (cards
@@ -321,17 +331,17 @@ images.
 
 ## E. Direction rules (#307–#325)
 
-**307. Built for the apps world** †: design the site like a native app (bottom tab bar on mobile, sheets instead of
+**307. Built for the apps world** †: Guess from the name; source not found on 2026-12-21. Design the site like a native app (bottom tab bar on mobile, sheets instead of
 pages, gestures, instant transitions), because people now judge every interface against their phone apps.
 
-**308. Next stop** †: end every page or project with a big "next" teaser (next project, next step) that previews and
+**308. Next stop** †: Guess from the name; source not found on 2026-12-21. End every page or project with a big "next" teaser (next project, next step) that previews and
 leads into the following page, like the next station on a line. No dead ends.
 
-**309. Frog** †: "frog leap" transition: an element jumps along an arc to its new place (shared element following a
+**309. Frog** †: Guess from the name; source not found on 2026-12-21. "Frog leap" transition: an element jumps along an arc to its new place (shared element following a
 curved path, #20 + #64) rather than sliding in a straight line. If the user's reference meant a design studio's
 style, replace this entry.
 
-**310. Spotlight** †: one thing per section gets the light (size, contrast, motion); everything else steps back.
+**310. Spotlight** †: Guess from the name; source not found on 2026-12-21. One thing per section gets the light (size, contrast, motion); everything else steps back.
 Visually: a soft cursor spotlight on a dark surface (see hero effect "spotlight reveal").
 
 **311. Liquid glass**: translucent material that refracts and bends the content behind it at its edges (lens-like

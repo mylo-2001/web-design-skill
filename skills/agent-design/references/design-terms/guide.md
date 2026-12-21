@@ -743,7 +743,7 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/typography-library.md` when** choosing fonts or a pairing: 29 fonts and 20 pairings with Greek support checked (Lato, Space Grotesk, Sora, Outfit, Rubik and IBM Plex Mono have no Greek), picks by site type, size scale (mobile to desktop) and bilingual rules.
 
-**Adding entries from a gallery or studio site:** collect them with `references/design-sources/harvesting.md` (machine-readable layer first, raw source for motion, SEEN vs INFERRED), then check every name against these catalogues before numbering anything new.
+**Adding entries from a gallery or studio site:** collect them with `references/design-sources/harvesting.md` (machine-readable layer first, raw source for motion, SEEN vs INFERRED), then check every name against these catalogues before numbering anything new. **Never write an entry from its name alone.** Search for the real source first (the gallery, studio or post that named it) and describe what is seen there. If nothing is found, the entry carries † and starts with "Guess from the name; source not found on <date>", and nothing in it may look tested. In past checks most name-only entries turned out wrong once the source was found.
 
 ## Quick review checklist
 
