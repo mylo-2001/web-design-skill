@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>anime.js 5.1.0 skill examples</title>
+<!-- run.py serves the installed ESM bundle at ./anime.esm.js; the examples import 'animejs' as in the skill. -->
+<script type="importmap">{ "imports": { "animejs": "./anime.esm.js" } }</script>
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; }
+  section { padding: 16px; border-bottom: 1px solid #ddd; }
+  .card, .chip, .box, .panel { width: 80px; height: 40px; background: #345; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(6, 20px); gap: 4px; }
+  .grid .cell { width: 20px; height: 20px; background: #c63; }
+  .track { position: relative; width: 300px; height: 40px; background: #eee; }
+  .knob { width: 40px; height: 40px; background: #36c; touch-action: none; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 60px); gap: 8px; list-style: none; padding: 0; }
+  .gallery.is-list { grid-template-columns: 200px; }
+  .gallery li { height: 30px; background: #6a3; }
+  .progress-bar { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: #c00;
+    transform-origin: 0 50%; transform: scaleX(0); }
+  .article { height: 3000px; background: linear-gradient(#fff, #ccd); }
+  .reveal { width: 120px; height: 60px; background: #933; opacity: 0; }
+  svg path { fill: none; stroke: #222; stroke-width: 2; }
+</style>
+</head>
+<body>
+<div class="progress-bar"></div>
+<section id="s-animate"><div class="card">card</div></section>
+<section id="s-timeline">
+  <h1 class="title">Title</h1><p class="subtitle">Subtitle</p><button class="cta">Go</button>
+</section>
+<section id="s-stagger"><div class="grid"></div></section>
+<section id="s-spring"><div class="chip">chip</div></section>
+<section id="s-split"><h2 class="headline">Split this headline</h2></section>
+<section id="s-svg">
+  <svg width="300" height="150" viewBox="0 0 200 100">
+    <path class="line" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80"/>
+    <path id="shape-a" d="M20 20 L60 20 L60 60 L20 60 Z"/>
+    <path id="shape-b" d="M40 10 L70 70 L10 70 Z" style="visibility:hidden"/>
+    <path id="track" d="M100 50 C 120 10, 160 10, 180 50 S 140 90, 100 50"/>
+    <circle class="dot" r="4" fill="#c00"/>
+  </svg>
+</section>
+<section id="s-drag"><div class="track"><div class="knob"></div></div></section>
+<section id="s-layout"><ul class="gallery"><li>1</li><li>2</li><li>3</li><li>4</li></ul></section>
+<section id="s-waapi"><div class="chip waapi-chip">waapi</div></section>
+<section id="s-scope"><div class="scope-root"><div class="box">box</div></div></section>
+<section id="s-revert"><div class="panel" style="opacity: .5">revert</div></section>
+<div class="article"><div class="reveal" style="margin-top: 1800px"></div></div>
+
+<script type="module">
+// Test-only setup: 24 grid cells for the stagger example.
+document.querySelector('.grid').innerHTML = '<div class="cell"></div>'.repeat(24);
+
+import {
+  animate, createTimeline, stagger, spring, cubicBezier, steps, onScroll, splitText,
+  createDrawable, morphTo, createMotionPath, createDraggable, createLayout,
+  waapi, createScope, utils,
+} from 'animejs';
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const style = (sel, p) => getComputedStyle(document.querySelector(sel))[p];
+const ex = {};
+
+// ---- 1. animate() ----
+ex.animate = async () => {
+  const before = style('.card', 'transform');
+  // [skill] animate
+  const anim = animate('.card', {
+    x: 240,
+    rotate: '1turn',
+    opacity: [0, 1],
+    duration: 800,
+    ease: 'outQuad',
+  });
+  await anim;
+  return { before, after: style('.card', 'transform'), opacity: style('.card', 'opacity'),
+           x: utils.get('.card', 'x'), duration: anim.duration };
+};
+
+// ---- 2. timeline ----
+ex.timeline = async () => {
+  // [skill] timeline
+  const tl = createTimeline({ defaults: { duration: 600, ease: 'outExpo' } });
+  tl.add('.title', { y: [40, 0], opacity: [0, 1] })
+    .add('.subtitle', { y: [20, 0], opacity: [0, 1] }, '-=300')
+    .label('cta')
+    .add('.cta', { scale: [0.8, 1], opacity: [0, 1] }, 'cta');
+  const duration = tl.duration, labels = { ...tl.labels };
+  await tl;
+  return { duration, labels, ctaOpacity: style('.cta', 'opacity'), titleOpacity: style('.title', 'opacity') };
+};
+
+// ---- 3. stagger ----
+ex.stagger = async () => {
+  // [skill] stagger
+  const anim = animate('.grid .cell', {
+    scale: [0, 1],
+    rotate: stagger([-20, 20]),
+    delay: stagger(40, { grid: [6, 4], from: 'center' }),
+    duration: 400,
+  });
+  await sleep(150);
+  const cells = [...document.querySelectorAll('.grid .cell')];
+  const mid = cells.map(c => utils.get(c, 'scale', false));
+  await anim;
+  return { midDistinct: new Set(mid.map(v => Math.round(v * 100))).size,
+           firstRotate: utils.get(cells[0], 'rotate'), lastRotate: utils.get(cells[23], 'rotate'),
+           endScale: utils.get(cells[0], 'scale', false) };
+};
+
+// ---- 4. easings ----
+ex.easings = async () => {
+  // [skill] spring
+  const pop = animate('.chip', { scale: [0.6, 1], ease: spring({ bounce: 0.4, duration: 500 }) });
+  // [skill] other easings
+  const a = animate('.title', { x: 20, ease: 'inOut(3)', duration: 300 });
+  const b = animate('.subtitle', { x: 20, ease: cubicBezier(0.2, 0, 0, 1), duration: 300 });
+  const c = animate('.cta', { x: 20, ease: steps(4), duration: 300 });
+  await Promise.all([pop, a, b, c]);
+  return { springDuration: pop.duration, chipScale: utils.get('.chip', 'scale', false),
+           xs: ['.title', '.subtitle', '.cta'].map(s => utils.get(s, 'x', false)) };
+};
+
+// ---- 5. onScroll: progress bar sync + one-shot reveal ----
+ex.scroll = async () => {
+  // [skill] scroll sync
+  const bar = animate('.progress-bar', {
+    scaleX: [0, 1],
+    ease: 'linear',
+    autoplay: onScroll({ target: '.article', enter: 'top top', leave: 'bottom bottom', sync: true }),
+  });
+  // [skill] scroll reveal
+  const reveal = animate('.reveal', {
+    y: [40, 0],
+    opacity: [0, 1],
+    duration: 500,
+    autoplay: onScroll({ target: '.reveal', enter: 'bottom-=15% top', repeat: false }),
+  });
+  window.__scroll = { bar, reveal };
+  await sleep(100);
+  window.__articleTop = document.querySelector('.article').getBoundingClientRect().top + scrollY;
+  return { barBefore: utils.get('.progress-bar', 'scaleX', false), revealBefore: style('.reveal', 'opacity') };
+};
+ex.scrollAfter = async () => {
+  await sleep(700);
+  return { barAfter: utils.get('.progress-bar', 'scaleX', false), revealAfter: style('.reveal', 'opacity') };
+};
+
+// ---- 6. splitText ----
+ex.split = async () => {
+  const original = document.querySelector('.headline').innerHTML;
+  // [skill] split
+  const split = splitText('.headline', { words: { wrap: 'clip' }, chars: true });
+  const anim = animate(split.chars, {
+    y: ['100%', '0%'],
+    opacity: [0, 1],
+    delay: stagger(20),
+    duration: 500,
+    ease: 'out(3)',
+  });
+  const counts = { chars: split.chars.length, words: split.words.length,
+                   ariaLabel: document.querySelector('.headline').getAttribute('aria-label'),
+                   firstCharClass: split.chars[0].className, html: document.querySelector('.headline').innerHTML.slice(0, 300) };
+  await anim;
+  // [skill] split revert
+  anim.revert();
+  split.revert();
+  return { ...counts, restored: document.querySelector('.headline').innerHTML === original };
+};
+
+// ---- 7. SVG ----
+ex.svg = async () => {
+  const lineEl = document.querySelector('.line');
+  const dBefore = document.querySelector('#shape-a').getAttribute('d');
+  // [skill] svg draw
+  const draw = animate(createDrawable('.line'), { draw: ['0 0', '0 1'], duration: 600, ease: 'inOut(2)' });
+  // [skill] svg morph
+  const morph = animate('#shape-a', { d: morphTo('#shape-b'), duration: 600 });
+  // [skill] svg motion path
+  const { translateX, translateY, rotate } = createMotionPath('#track');
+  const ride = animate('.dot', { translateX, translateY, rotate, duration: 600, ease: 'linear' });
+  await Promise.all([draw, morph, ride]);
+  return { dasharray: getComputedStyle(lineEl).strokeDasharray, dashoffset: lineEl.style.strokeDashoffset,
+           drawAttr: lineEl.getAttribute('draw'), dBefore, dAfter: document.querySelector('#shape-a').getAttribute('d'),
+           dotTransform: document.querySelector('.dot').getAttribute('transform') || document.querySelector('.dot').style.transform };
+};
+
+// ---- 8. draggable ----
+ex.drag = async () => {
+  // [skill] draggable
+  const knob = createDraggable('.knob', {
+    container: '.track',
+    y: false,
+    snap: 20,
+    releaseEase: spring({ bounce: 0.3 }),
+    onDrag: self => { document.querySelector('.knob').textContent = Math.round(self.progressX * 100); },
+  });
+  window.__knob = knob;
+  document.querySelector('.knob').scrollIntoView({ block: 'center' });
+  const r = document.querySelector('.knob').getBoundingClientRect();
+  return { x: knob.x, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+};
+ex.dragAfter = async () => {
+  await sleep(1200);
+  const k = window.__knob;
+  return { x: k.x, y: k.y, label: document.querySelector('.knob').textContent, snapped: Math.abs(k.x - Math.round(k.x / 20) * 20) < 0.01 };
+};
+
+// ---- 9. layout ----
+ex.layout = async () => {
+  const li = document.querySelector('.gallery li:nth-child(2)');
+  const before = li.getBoundingClientRect();
+  // [skill] layout
+  const layout = createLayout('.gallery', { duration: 500, ease: 'outExpo' });
+  const toggle = () => layout.update(({ root }) => root.classList.toggle('is-list'));
+  const tl = toggle();
+  await sleep(120);
+  const midTranslate = getComputedStyle(li).translate;
+  await tl;
+  const after = li.getBoundingClientRect();
+  return { tlDuration: tl.duration, midTranslate, moved: Math.abs(after.top - before.top) + Math.abs(after.left - before.left),
+           isList: document.querySelector('.gallery').classList.contains('is-list') };
+};
+
+// ---- 10. waapi ----
+ex.waapi = async () => {
+  // [skill] waapi
+  const a = waapi.animate('.waapi-chip', {
+    scale: [0.9, 1],
+    opacity: [0, 1],
+    duration: 400,
+    ease: 'out(3)',
+  });
+  const isNative = document.querySelector('.waapi-chip').getAnimations().length > 0;
+  await a;
+  return { isNative, duration: a.duration, opacity: style('.waapi-chip', 'opacity'), scale: style('.waapi-chip', 'scale') };
+};
+
+// ---- 11. createScope with media queries and reduced motion ----
+ex.scope = async () => {
+  const rootEl = document.querySelector('.scope-root');
+  // [skill] scope
+  const scope = createScope({
+    root: rootEl,
+    mediaQueries: { reduce: '(prefers-reduced-motion: reduce)', wide: '(min-width: 800px)' },
+  }).add(self => {
+    const { reduce, wide } = self.matches;
+    animate('.box', reduce
+      ? { opacity: [0, 1], duration: 200 }
+      : { opacity: [0, 1], x: wide ? 200 : 80, duration: 800 });
+  });
+  window.__scope = scope;
+  await sleep(1000);
+  return { during: { opacity: style('.box', 'opacity'), x: utils.get('.box', 'x', false), matches: { ...scope.matches } } };
+};
+ex.scopeNow = async () => {
+  await sleep(600);
+  return { x: utils.get('.box', 'x', false), opacity: style('.box', 'opacity'), matches: { ...window.__scope.matches } };
+};
+ex.scopeRevert = async () => {
+  const rootEl = document.querySelector('.scope-root');
+  const scope = window.__scope;
+  // [skill] scope revert
+  scope.revert();
+  return { afterRevertInline: rootEl.querySelector('.box').style.cssText };
+};
+
+// ---- 12. revert / cancel ----
+ex.revert = async () => {
+  const el = document.querySelector('.panel');
+  const inlineBefore = el.style.cssText;
+  // [skill] cleanup
+  const anim = animate('.panel', { x: 100, opacity: 1, duration: 400 });
+  await sleep(200);
+  const mid = el.style.cssText;
+  anim.revert();
+  const afterRevert = el.style.cssText;
+  const anim2 = animate('.panel', { x: 100, duration: 400 });
+  await sleep(100);
+  anim2.cancel();
+  const cancelled = { x: utils.get('.panel', 'x', false), isCancelled: anim2.cancelled };
+  utils.set('.panel', { opacity: 0.5 });
+  utils.remove('.panel');
+  return { inlineBefore, mid, afterRevert, cancelled, setOpacity: style('.panel', 'opacity') };
+};
+
+window.ex = ex;
+window.ready = true;
+</script>
+</body>
+</html>

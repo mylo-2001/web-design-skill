@@ -81,6 +81,10 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `motion-patterns` - React: modal, toast, stagger, page patterns. **Bundled:** `companions/motion-patterns/SKILL.md`
 - `motion-advanced` - React: drag, gestures, text, SVG. **Bundled:** `companions/motion-advanced/SKILL.md`
 - `react-view-transitions` - React: shared elements and route transitions. **Bundled:** `companions/react-view-transitions/SKILL.md`
+- `animejs` - anime.js 5: animate, timelines, stagger, scroll sync, text split, SVG draw and morph, drag, layout; tested. **Module:** `references/animejs/guide.md`
+- `theatre-js` - Theatre.js: keyframed sequences edited visually, saved as JSON, played or scrubbed by scroll; Studio only in development; tested. **Module:** `references/theatre-js/guide.md`
+- `rive-web` - putting a Rive .riv file on a web page: loading, inputs and data binding, events, resize, off-screen pause, wasm self-hosting, cleanup; tested. **Module:** `references/rive-web/guide.md`
+- `rive` - Rive files and the Rive CLI (official skill); pair with rive-web for the web runtime. **Bundled:** `companions/rive/SKILL.md`
 
 ## 6 GSAP
 
@@ -109,6 +113,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `sprite-stacking` - rotatable fake-3D pixel art from four views, for Canvas, Godot, Unity or Phaser. **Bundled:** `companions/sprite-stacking/SKILL.md`
 - `algorithmic-art` - seeded p5.js art. **Bundled:** `companions/algorithmic-art/SKILL.md`
 - `pixelfx` - pixel-art effects and sprites. Separate install: `patch-gg/pixelfx`
+- `babylonjs` - Babylon.js 9: a full 3D engine for configurators, games and heavy 3D apps; imports, WebGPU fallback, glTF, picking, pause, dispose; tested. **Module:** `references/babylonjs/guide.md`
+- `ogl` - OGL: a tiny WebGL library for one shader effect, image distortion or a small 3D scene where three.js is too big; tested. **Module:** `references/ogl/guide.md`
 
 ## 8 Build and components
 
@@ -116,6 +122,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `shadcn` - shadcn components and registries. **Bundled:** `companions/shadcn/SKILL.md`
 - `ui-styling` - shadcn plus Tailwind styling. **Bundled:** `companions/ui-styling/SKILL.md`
 - `react-bits` - ready animated React components. **Module:** `references/react-bits/guide.md`
+- `aceternity-ui` - Aceternity UI animated React components through the shadcn CLI; own licence (no redistribution), reduced-motion gaps; build tested. **Module:** `references/aceternity-ui/guide.md`
+- `magic-ui` - Magic UI animated React components (MIT) through the shadcn CLI; reduced-motion gaps; build tested. **Module:** `references/magic-ui/guide.md`
 - `liquid-glass` - React glass controls drawn in WebGL2 (buttons, tabs, slide to confirm, menus, dialogs, page sweep), installed as the real files. **Bundled:** `companions/liquid-glass/SKILL.md`
 - `pixijs` - 2D WebGL and WebGPU canvas apps, games and effects with PixiJS v8 (official skill). **Bundled:** `companions/pixijs/SKILL.md`
 - `pixijs-3d` - 3D scenes, models and cameras inside a PixiJS app with @pixi/3d (official skill). **Bundled:** `companions/pixijs-3d/SKILL.md`

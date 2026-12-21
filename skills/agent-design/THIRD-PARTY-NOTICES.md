@@ -130,6 +130,7 @@ Modified by mylo-2001 for use in this set:
 | `pixijs-3d` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
 | `pixijs-sound` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
 | `spline` | [splinetool/spline-skills (commit 4c52102)](https://github.com/splinetool/spline-skills) | MIT | the MCP server settings and plugin files (connect the Spline MCP server yourself) |
+| `rive` | [rive-app/skills (commit 5f2a8e2)](https://github.com/rive-app/skills) | MIT | the plugin and marketplace files |
 | `loop-cover` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `make-interfaces-feel-better` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
 | `migrate-radix-to-base` | [shadcn-ui/ui (commit a934a52)](https://github.com/shadcn-ui/ui) | MIT | none |

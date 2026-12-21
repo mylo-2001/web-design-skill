@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 152
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 153
 open-source design skills in one tree.
 
 <p>
@@ -65,7 +65,23 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: menus, button states and image sections
+## New: seven animation tools, tested
+
+Each tool now has its own guide, written from its current version and official docs. Every code example in it was run in a browser:
+
+| Tool | Version | When to use it | Checks |
+|---|---|---|---|
+| [anime.js](skills/agent-design/references/animejs/guide.md) | 5.1.0 | a light JS animation engine: timelines, stagger, scroll sync, text, SVG, drag | 91 |
+| [Babylon.js](skills/agent-design/references/babylonjs/guide.md) | 9.40 | a full 3D engine: configurators, games, heavy 3D apps | 86 |
+| [Rive on the web](skills/agent-design/references/rive-web/guide.md) | 2.61 | putting a Rive file on a page, with the official [Rive](skills/agent-design/companions/rive/SKILL.md) skill for making files | 55 |
+| [Theatre.js](skills/agent-design/references/theatre-js/guide.md) | 0.7.2 | long keyframed sequences edited visually; the editor stays out of production | 36 |
+| [OGL](skills/agent-design/references/ogl/guide.md) | 1.0.11 | one WebGL shader or a small 3D scene where three.js is too heavy | 32 |
+| [Magic UI](skills/agent-design/references/magic-ui/guide.md) | registry | ready animated React components, MIT | build and browser |
+| [Aceternity UI](skills/agent-design/references/aceternity-ui/guide.md) | registry | ready animated React sections; its own licence forbids redistribution | build and browser |
+
+The guides also say what each tool gets wrong by default: Babylon keeps rendering off-screen and gives the canvas a positive tabindex, Rive downloads its engine from a public CDN unless you host it, none of the tested Aceternity components respects reduced motion.
+
+## Menus, button states and image sections
 
 Thirteen menus and states and seven image sections that move with the scroll, only ones the skill did not have yet, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxiii.md), or copy the code: [menus and states](skills/agent-design/references/design-terms/demos/menus-and-states-thirteen.html) and [image sections](skills/agent-design/references/design-terms/demos/image-sections-seven.html). The same file says which skill covers each of twenty animation tools and lists component sites by licence. The skill now also bundles the official [PixiJS](skills/agent-design/companions/pixijs/SKILL.md) skills (2D canvas, 3D and sound) and the official [Spline](skills/agent-design/companions/spline/SKILL.md) skill, which needs the Spline MCP server and a Spline sign-in.
 
@@ -444,7 +460,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-152 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+153 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
