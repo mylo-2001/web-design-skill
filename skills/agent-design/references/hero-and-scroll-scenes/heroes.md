@@ -96,7 +96,7 @@ gsap.timeline()
   .to(".logo path", { fillOpacity: 1, duration: 0.4 }, "-=0.2")
   .to(".intro", { autoAlpha: 0, duration: 0.4, onComplete: () => sessionStorage.setItem("introSeen", "1") });
 ```
-**Rules:** play once per session (`sessionStorage`), keep it 1.2-1.8 s, let a click or key skip it, and never
+**Rules:** play once per session (`sessionStorage`), keep it within ~1 s (`hero-anatomy.md` part 8), let a click or key skip it, and never
 block the page's own loading behind it. Without DrawSVGPlugin, use `stroke-dasharray` equal to
 `getTotalLength()`. **Reduced motion:** no intro at all. **Brand fit:** fine for a construction brand if the mark
 is drawn like a blueprint line, not bounced.

@@ -1,6 +1,6 @@
 # Effects catalogue VI (#413–#439): mobile app motion, textures, landing-page effects
 
-Added 2026-12-10 from three lists the user named: 10 mobile app motions, 10 textures and 19 landing-page web effects.
+Mobile app motions, textures and landing-page web effects from the user's lists.
 Items the catalogue already held are not repeated: they are mapped in the last section to their existing entry, and a
 numbered entry here says "extends #N" where it adds a missing build. Motion values come from `emil-design-eng`:
 - press feedback 100–160 ms

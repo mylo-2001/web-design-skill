@@ -1,6 +1,6 @@
 # Typography library: fonts, pairings, picks by site type, size scale, Greek check
 
-Added 2026-12-14 from the author's own notes. The **Greek** column is not from the notes: it comes
+Fonts and pairings from the author's own notes. The **Greek** column is not from the notes: it comes
 from the Google Fonts subsets in `ui-ux-pro-max/data/google-fonts.csv` (`greek` / `greek-ext`). It corrects two
 points of the notes: **Lato has no Greek** (the notes list it without a warning), and **Syne does have Greek** (the
 notes mark it as needing a fallback). Craft rules for setting type (tracking, leading, line length, tabular numbers,

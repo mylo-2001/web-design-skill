@@ -1,6 +1,6 @@
 # Effects catalogue V (#363–#412): page and section transitions, intros, text reveals, buttons, pointer, galleries
 
-Harvested 2026-12-09 from the public previews of details.so Inspo (3,451 clips from 771 sites) and Vault (77 items).
+Patterns from the public previews of details.so Inspo and Vault.
 Only patterns NOT already in catalogues I–IV, `footers.md` or `hero-and-scroll-scenes` are listed; an entry that
 extends an older one names it. Every entry was seen in preview frames. The build notes are inferred from those frames:
 no source code was read (the Vault code is paid and was not fetched). Motion values come from `emil-design-eng`, not
@@ -156,7 +156,7 @@ Pointer effects only under `(hover: hover) and (pointer: fine)`. None of them ma
   ASCII characters that decays each frame (canvas buffer, travel gate #148). Combines #135 trails with #139 glyph fields.
 - **#406 Shared morphing menu panel** (vault navigation-01, flood-navigation). One dropdown panel serves all top-level items and
   morphs its size between them; the flood variant fills the panel with a full-bleed image per tab and crossfades links and image.
-  Extends #75/#87/#96. Per #74, keep the panel inside the 150–250 ms dropdown band.
+  Extends #75/#87/#96. Per #59, keep the panel inside the 150–250 ms dropdown band.
 - **#407 Sliding indicator in a vertical menu** (vault section-03, morphing-drawer). An inverted pill (or a round chevron bubble
   for rows with children) slides between hovered rows of a drawer menu; submenus open inline or as a second floating card.
   The vertical sibling of the sliding tab indicator.

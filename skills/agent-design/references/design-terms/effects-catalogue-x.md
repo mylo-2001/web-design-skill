@@ -1,6 +1,6 @@
 # Effects catalogue X (#583–#605): portfolio sections, services rows, second versions of footers, heroes and menus
 
-Added 2026-12-15 from a list of portfolio, footer, hero, services and navigation designs. Everything here is
+Portfolio, footer, hero, services and navigation designs from a written list. Everything here is
 written **from a written description**; the studio sites named were not opened for it, so values are our starting
 points, not measurements. Technique only: never a studio's copy, images or code.
 
@@ -155,7 +155,7 @@ They differ only in how a row opens. The sites are the user's names for the idea
 **603. Layered drawer from the top**:
 - Looks like: the menu comes down from the top in several layers of colour, one after another.
 - Build: 3–4 full-width panels, `translateY(-100% → 0)`, 70–90 ms apart, 450–550 ms strong ease-out; the last layer holds the links, which rise from masks when it lands. Close in reverse, faster.
-- Rule: layers are tints from the site's own palette, not new colours. Shared menu rules (focus trap, Esc, `aria-expanded`) as in the navigation section of SKILL.md.
+- Rule: layers are tints from the site's own palette, not new colours. Shared menu rules (focus trap, Esc, `aria-expanded`) as in the navigation patterns of `guide.md` (#74–#101).
 
 **604. Whole-site diagonal**:
 - Looks like: the entire website slides away diagonally and the menu arrives on the same diagonal.

@@ -1,11 +1,11 @@
 # Effects catalogue XXII (#829–#858): fifteen animated charts and fifteen creative effects
 
-Added 2026-12-21. The second half of the libraries named in catalogue XXI: evilcharts.com and boardui.com for charts and
+The second half of the libraries named in catalogue XXI: evilcharts.com and boardui.com for charts and
 dashboards, originkit.dev and awesmos.com for creative effects. Only their public names and free previews were looked
 at; no paid or signed-in code was opened, and nothing was copied. **Code, drawings and wording here are ours**, no chart
 or animation library.
 
-Already here before, and so left out: sparkline, count-up number, bar race, line draw, KPI glow cards (#119), the
+Already here before, and so left out: sparkline, count-up number, bar race, line draw, KPI glow cards (#131), the
 animated chart skill (`animated-chart`), tilt cards, magnetic buttons, marquee, image trail, cursor spotlight, liquid
 distortion and particle portrait. This catalogue keeps **only what was missing**.
 
@@ -20,11 +20,9 @@ key, drag and field was tried by a script (55 checks for the charts, 65 for the 
 puzzle from its shuffle). Other browsers, real phones and screen readers are UNTESTED.
 
 **Slide, lean in, colour wave.** "Slide the button and the whole page leans in while a wave of colour sweeps across to
-take you inside" is the slide to confirm (#130) followed by a page transition. Ready React code for it lives in the
-companion skill `liquid-glass` (its slide to confirm and page sweep). Without React: on release, give `body` a
-`transform: perspective(1200px) rotateX(2deg) scale(.98)` for 250 ms, and grow a fixed full-screen layer with
-`clip-path: circle(0 at <thumb>)` to `circle(150% at <thumb>)` in 600 ms; navigate when it covers the screen. With
-reduced motion: a 150 ms fade.
+take you inside" is the slide to confirm (#115) followed by a page transition. Ready React code for it lives in the
+companion skill `liquid-glass` (its slide to confirm and page sweep). Without React: #871 in
+`effects-catalogue-xxiii.md`, with tested code.
 
 ## Which one to choose
 

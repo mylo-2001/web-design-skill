@@ -1,6 +1,6 @@
 # Effects catalogue XX (#779–#798): twenty animated hero sections
 
-Added 2026-12-18 from a list of the user. Every entry is a **whole first screen**: header, headline, one line of text, one
+From a list of the user. Every entry is a **whole first screen**: header, headline, one line of text, one
 button and one moving idea. Two of the techniques were here already as parts (globe #137 and #756, kinetic rows #738);
 here they are complete heroes. **Code, drawings, brands and wording are ours**, no library.
 
@@ -71,7 +71,7 @@ Start from what the visitor must believe after three seconds, not from the effec
 
 **792. Kinetic type rows**: the name in giant rows that run left and right, the middle one in outline, and a solid block with the facts. Scrolling pushes them faster. Build: one width measured per row, position modulo that width, extra speed that fades in 300 ms. Rule: rows are decoration (`aria-hidden`); date, place and button stand still in the block.
 
-**793. Notifications stack**: messages arrive one by one on top, push the others down, and the oldest slip behind. Build: five elements at most; place by order with `transform`, 550 ms, a new one every 2.3 s. Rule: short messages that show the use, from invented but believable people. Not in a live region, because a screen reader would never stop talking.
+**793. Notifications stack**: messages arrive one by one on top, push the others down, and the oldest slip behind. Build: five elements at most; place by order with `transform`, 550 ms, a new one every 2.3 s. Rule: short messages that show the use: real ones, or samples marked "sample". Not in a live region, because a screen reader would never stop talking.
 
 **794. Code editor typing**: code is typed, and after each finished line the result beside it changes. Build: 24 to 58 ms per character, 260 ms at the end of a line, colours by one small pattern; the result is real HTML. Rule: under 8 lines, code that really runs, once and not in a loop. There is a way to copy it.
 

@@ -1,13 +1,13 @@
 # Effects catalogue XXIII (#859–#878): menus, states, image sections, and where the tools are
 
-Added 2026-12-21. The user's long list: ten transitions, twenty micro-interactions, twenty menu animations, seven button
+From the user's long list: ten transitions, twenty micro-interactions, twenty menu animations, seven button
 states, seven image sections, one page entry, twenty tools, about thirty websites and thirteen GitHub projects.
 **Code, drawings and wording here are ours**, no library. Only public pages were looked at; nothing was copied.
 
 Most of the list was here already, so it is not built again: bottom sheet spring, floating label (#802), accordion,
 badge pop, scroll reveal stagger, OTP auto-advance, underline sweep, bell ring, liquid tabs, dynamic island, velocity
 slider, voice record, reaction picker, toast stack, pull to refresh, drag to reorder, undo countdown, slide to confirm
-(#130), typing bubble, tilt card, long-press menu, streak flame, command palette, swipe to delete, hamburger to X,
+(#115), typing bubble, tilt card, long-press menu, streak flame, command palette, swipe to delete, hamburger to X,
 bubble tab bar, collapsible sidebar rail (#84), radial menu, breadcrumb expand, bottom sheet menu, 3D flip menu,
 hide-on-scroll bar, dock magnify, worm pagination, animated tab icons (#417), side rail marker and swipe between tabs
 (catalogue VI). Search this skill for the name.
@@ -157,19 +157,19 @@ column at its own rate (×1, ×.82, ×1.12). Rule: small numbers; it should feel
 | Motion (motion.dev) | React and JS animation, layout and exit motion | `motion-foundations`, `motion-advanced` |
 | Lenis | smooth scroll, one loop with GSAP | `lenis` (official) |
 | Lottie | After Effects animations as JSON | `animated-icons`, `reanimate` |
-| Rive | interactive vector animation with states | no skill yet; use its runtimes (MIT) |
+| Rive | interactive vector animation with states | `rive-web` (a .riv file in a web page), `rive` (official) |
 | Spline | 3D and 2D scenes made in an editor | `spline` (official; needs the Spline MCP server and sign-in) |
 | PixiJS | fast 2D canvas: games, particles, filters | `pixijs`, `pixijs-3d`, `pixijs-sound` (official) |
 | WebGL, shaders | backgrounds, distortion, effects | `threejs-shaders`, `web-backgrounds`, `vanta` |
-| OGL | small WebGL library for one effect | no skill; for one shader where three.js is too big |
-| Theatre.js | timeline editor for 3D and DOM | no skill; for long hand-made sequences |
-| Babylon.js | full 3D engine, games, physics | no skill; for heavy 3D apps |
+| OGL | small WebGL library for one effect | `ogl`; for one shader where three.js is too big |
+| Theatre.js | timeline editor for 3D and DOM | `theatre-js`; for long hand-made sequences |
+| Babylon.js | full 3D engine, games, physics | `babylonjs`; for heavy 3D apps |
 | p5.js | sketches, generative art | `algorithmic-art`, `vanta` |
-| anime.js | light JS animation | mentioned in `awwwards`; Motion or GSAP cover it |
+| anime.js | light JS animation | `animejs`; where Motion or GSAP is already in the project, keep that one |
 | Vanta.js | animated 3D backgrounds | `vanta` |
 | React Bits | animated React components | `react-bits` |
 | shadcn/ui | accessible React components to own | `shadcn`, `shadcn-ui` |
-| Aceternity UI, Magic UI | animated landing components | no skill; Magic UI has an MCP server (MIT) |
+| Aceternity UI, Magic UI | animated landing components | `aceternity-ui` (own licence, not MIT), `magic-ui` (MIT; has an MCP server) |
 
 Pick one animation library and one scroll engine per project (the `web-design-supermind` rule).
 

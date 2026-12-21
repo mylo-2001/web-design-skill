@@ -1,7 +1,7 @@
 # Practical hacks and layout tips (#207–#215)
 
-Same format as SKILL.md, plus **Why** and **Check**: each term → meaning → rule → why → how → check. Numbering
-continues SKILL.md so a review can cite "design-terms #209". Motion timings are not restated here; where a
+Same format as the entries in `guide.md`, plus **Why** and **Check**: each term → meaning → rule → why → how → check. Numbering
+continues those entries so a review can cite "design-terms #209". Motion timings are not restated here; where a
 number of milliseconds would be needed, the entry points to the term or skill that owns it.
 
 ## Design hacks (forms, theming)

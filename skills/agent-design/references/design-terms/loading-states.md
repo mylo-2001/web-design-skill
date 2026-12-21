@@ -8,8 +8,8 @@ What to show while something real is being waited for, chosen by the kind of wai
   entry is not a reason to add a loader. Page intros: `hero-and-scroll-scenes`, hero anatomy part 8.
 - **Choose by what is known:** layout known → skeleton with the final size; total known → determinate progress; nothing
   known → a status line naming the task; long job → real stages, cancel where it exists, retry without losing work.
-- **Delay before showing anything:** the atlas suggests about 200 ms as a first try, #44 says 300 ms. #44 stays the rule;
-  either way, when the work finishes the indicator goes at once, with no minimum display time.
+- **Delay before showing anything:** 300 ms (#44). When the work finishes the indicator goes at once, with no minimum
+  display time.
 - **Keep the identity of each request.** When a filter changes, abort the previous fetch or ignore its late answer.
 - **A payment with an uncertain outcome is never retried blindly:** fetch its state first, so nobody is charged twice.
 - **The loader always leaves:** test slow network, offline, timeout, stale response, double click and failed image.

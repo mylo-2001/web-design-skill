@@ -32,9 +32,9 @@ respects reduced motion. Answer in the user's language.
    - **Fonts:** `references/design-terms/typography-library.md` (picks by site type, pairings, Greek support
      checked: a Greek site never gets a font without Greek).
    - **Hero and intro:** `hero-and-scroll-scenes` selection table (brand-fit column) and the intro entries in
-     `design-terms` catalogues V, VII and IX (#363–#412, #446–#455, #500–#513), once per visit and ≤ 1 s.
+     `design-terms` catalogues V, VII and IX (#380–#385, #446–#455, #500–#513), once per visit and ≤ 1 s.
    - **Per section:** the matching `design-terms` catalogue — services sections (VIII), galleries (IV), page
-     transitions (V, IX), text reveals (V, IX), buttons and micro-interactions (IX), footers, 404 page (VIII),
+     transitions (V, IX), text reveals (V, IX), buttons and micro-interactions (IX), footers (#356–#362, `footers-by-job.md`), 404 page (VIII),
      everyday patterns such as cookie banner, FAQ, search and back to top (VIII). Industry conventions: catalogue V.
    - **Rules that always apply:** the UX rules and polish rules in `design-terms`, the AI-made tells to avoid
      (#326–#343), one living hero moment, 2–3 signature effects per page at most.
@@ -61,7 +61,7 @@ respects reduced motion. Answer in the user's language.
   need a brand that wants attention more than efficiency.
 - **One signature, everything else quiet.** One strong idea (a shader hero, a pinned story, a horizontal gallery)
   beats five medium ones.
-- **Motion budget:** micro-interactions 120-250 ms, reveals 400-800 ms, staggers 40-90 ms per item; scrub only for
+- **Motion budget:** UI durations and stagger come from `emil-design-eng`; section reveals 400-800 ms; scrub only for
   storytelling sections. Ease-out for entrances, ease-in-out for state changes.
 - **Never block content behind animation.** Everything visible and usable without JS and with reduced motion.
 

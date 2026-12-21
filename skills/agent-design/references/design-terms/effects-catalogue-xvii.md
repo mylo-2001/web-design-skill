@@ -1,6 +1,6 @@
 # Effects catalogue XVII (#732–#735): seven services sections with ready code
 
-Added 2026-12-17 from a list of seven services sections. Four were not held here and are numbered. Three were held as
+From a list of seven services sections. Four were not held here and are numbered. Three were held as
 instructions only and now have code. **All code, drawings and wording are ours.**
 
 **Ready code, open and copy:** `references/design-terms/demos/services-seven.html`. Change two lists (services, client

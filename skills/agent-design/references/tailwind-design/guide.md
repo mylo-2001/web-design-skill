@@ -5,7 +5,7 @@ You are an expert at building modern, responsive UIs with Tailwind CSS. Apply th
 ## Core Design Principles
 
 - **Mobile-first**: default styles = mobile, `sm:` / `md:` / `lg:` for larger screens
-- **Design tokens**: use `theme.extend` to define your palette — never hardcode hex values
+- **Design tokens**: define your palette in `@theme` (v4) or `theme.extend` (v3) — never hardcode hex values
 - **Component extraction**: when you repeat 3+ classes → `@apply` or component abstraction
 - **Dark mode**: always support `dark:` variants for professional apps
 
@@ -26,7 +26,7 @@ const sizes = {
   lg: 'text-base px-6 py-3',
 }
 <button className={cn(
-  'inline-flex items-center gap-2 rounded-lg font-medium transition-all duration-150',
+  'inline-flex items-center gap-2 rounded-lg font-medium transition-colors duration-150',
   'disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-cyan-500',
   variants[variant], sizes[size]
 )}>
@@ -151,7 +151,7 @@ const badgeColors = {
 // Fade in
 className="animate-in fade-in duration-200"
 
-// Slide from below (with tailwindcss-animate)
+// Slide from below (tw-animate-css; tailwindcss-animate in v3)
 className="animate-in slide-in-from-bottom-2 duration-300"
 
 // Pulse skeleton
@@ -161,21 +161,18 @@ className="animate-pulse rounded bg-zinc-800"
 <div className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-600 border-t-cyan-500" />
 ```
 
-## tailwind.config.js Baseline
+## Theme baseline (Tailwind v4)
 
-```js
-module.exports = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        brand: { 500: '#00d4ff', 600: '#00b8e0' },
-      },
-      fontFamily: {
-        mono: ['JetBrains Mono', 'monospace'],
-      },
-    },
-  },
-  plugins: [require('@tailwindcss/forms'), require('tailwindcss-animate')],
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/forms";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-500: #00d4ff;
+  --color-brand-600: #00b8e0;
+  --font-mono: "JetBrains Mono", monospace;
 }
 ```
+Check the version first (`npm ls tailwindcss`): a v3 project keeps its `tailwind.config.js` (`theme.extend`, `darkMode: 'class'`, `tailwindcss-animate`).

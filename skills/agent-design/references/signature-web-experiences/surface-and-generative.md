@@ -142,7 +142,7 @@ removes the banding that gives a CSS gradient away.
 
 **Route C — shader.** Fragment shader over a full-screen quad: layered simplex/curl noise driving a colour ramp,
 plus dithering. This is the only route that gets liquid metal, glass and fluid right. Ready-made, copy-paste
-shader backgrounds with React/HTML variants and MP4 exports are at **scrollshaders.com** (checked and reachable);
+shader backgrounds with React/HTML variants and MP4 exports are at **scrollshaders.com** (listed in `design-sources`; re-check it there before use);
 take the shader and swap the ramp for your palette rather than shipping someone's colours.
 
 **Key values:** 3–4 colour stops from the brand palette plus one accent; movement period 20–40 s (anything faster

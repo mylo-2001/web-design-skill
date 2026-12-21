@@ -1,6 +1,6 @@
 # Effects catalogue XIV (#665–#684): sections that answer with a movement
 
-Added 2026-12-16 after looking at the public examples of details.so in 48 categories, two moments each, and at four
+From the public examples of details.so in 48 categories, two moments each, and at four
 section pages of MaxiBestOf. Only patterns these catalogues did not hold are numbered, described as general ideas.
 **All code and wording is ours**; no site's graphics, texts or code were copied.
 

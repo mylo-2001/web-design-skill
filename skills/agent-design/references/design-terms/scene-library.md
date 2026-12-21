@@ -1,7 +1,7 @@
 # Scene library: ideas by trade (SL001–SL300)
 
-Three hundred scenes for first screens, sections, footers, loaders and dashboards, grouped by trade. Written on 2026-12-17
-after looking through a large public gallery of web designs. Each distinct idea is written once, in our words, as a general
+Three hundred scenes for first screens, sections, footers, loaders and dashboards, grouped by trade, drawn from
+a large public gallery of web designs. Each distinct idea is written once, in our words, as a general
 pattern; names, texts, images and prompts of the gallery are not here.
 
 **Status: ideas, UNTESTED**, except where a ready file is named. Take the idea, then build it with the recipe the key

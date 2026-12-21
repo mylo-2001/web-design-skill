@@ -53,7 +53,7 @@ edges of the UI.
 - Tokens: near-black base `oklch(0.16 0.02 270)`; 2–3 saturated glow hues; borders as gradients
   (`border-image` or a masked gradient layer).
 - CSS: a plasma shader or animated blurred radial gradients behind the content; glowing borders via a conic
-  gradient rotating slowly (border glow ring, effects catalogue I).
+  gradient rotating slowly (border glow ring, #110).
 - Glow is never behind body text, which sits on a solid dark panel. Pause off-screen. Very slow ambient motion.
 - Mind the "blurry glows" tell (#335): the glow must carry meaning (an AI state, live energy), not decoration.
 
@@ -80,7 +80,7 @@ accents.
   every render); `feTurbulence` + `feDisplacementMap` for a wobble; marker highlight behind words
   (`background: linear-gradient(transparent 60%, color 60%)`, slightly rotated).
 - Handwriting font for headings or annotations only, never body text (see "Hand-written" in site-style-director).
-- Good for explaining a process (how a project goes from sketch to building; see #219 sketch→photo).
+- Good for explaining a process (how a project goes from sketch to building; see #187 sketch→photo).
 
 **352. Bauhaus**: geometric primaries and pure shapes: circles, squares, triangles, quarter-circles; red, yellow,
 blue, black on off-white; asymmetric balance; bold sans type.

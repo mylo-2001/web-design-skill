@@ -1,6 +1,6 @@
 # Effects catalogue XI (#606–#617): "how it works" sections and high-craft micro-transitions
 
-Added 2026-12-16 from a list of 7 process sections and 10 transitions. Written **from a written description**,
+Process sections and transitions from a written list. Written **from a written description**,
 so looks and values are our starting points. Every entry except #611 was built on a test page and rendered in Chrome at
 1280 and 390 px and with reduced motion; the code below is from that page. #611 is written from the description only.
 

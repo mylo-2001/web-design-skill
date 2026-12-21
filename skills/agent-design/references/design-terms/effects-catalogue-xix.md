@@ -1,6 +1,6 @@
 # Effects catalogue XIX (#754–#778): page effects, seven testimonial sections, five portfolio parts
 
-Added 2026-12-18 from four lists of the user: seven ideas with a site for each, seven testimonial sections, five things a
+From four lists of the user: seven ideas with a site for each, seven testimonial sections, five things a
 portfolio must have, ten website effects. Twenty-five were not held here and are numbered. Four were held as
 instructions and now have code (last table). **All code, drawings, names and wording are ours.** No library.
 

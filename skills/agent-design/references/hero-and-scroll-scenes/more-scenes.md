@@ -1,4 +1,4 @@
-# More scenes — components and website effects (added 2026-12-09)
+# More scenes — components and website effects
 
 Seven components (Dot Matrix Reveal, Particle Morph, Rift Transition, Grid Collage, Book Flip, Warped Grid,
 Walkthrough Zoom) and seven website effects (Liquid Cursor Reveal, 3D Page Flythrough, Particle Disintegration,

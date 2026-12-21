@@ -77,7 +77,7 @@ Names are exact and case-sensitive.
 `RippleGrid` `Scanner` `ShapeGrid` `SideRays` `Silk` `SlicedWaves` `SoftAurora`
 `Threads` `Topography` `Waves` `WebThreads`
 
-### Added since the first list (checked 2026-12-16)
+### More components (checked 2026-12-16)
 Text (1): `TechText`
 Animations & cursors (6): `CrystalizedBall` `DitherVeil` `ElectricLogo` `GlowCursor` `NeonLogo` `PixelSwap`
 UI components (4): `CircularCarousel` `FlexCarousel` `HoloCard` `InfiniteSpiral`
@@ -102,7 +102,7 @@ paid library (blocks, app screens, templates): never present its names as free.
 
 **React only.** Several components are WebGL/Three.js or canvas-based — they do not port to a plain-HTML project by copying JSX. For a non-React codebase, read the component for its *technique* and reimplement, rather than pretending it drops in.
 
-**Backgrounds are expensive.** Most of the 53 run a shader or particle loop every frame. One per page, never behind text that must stay readable, and always paired with a `prefers-reduced-motion` bail-out — none of them ship that decision for you.
+**Backgrounds are expensive.** Most of them run a shader or particle loop every frame. One per page, never behind text that must stay readable, and always paired with a `prefers-reduced-motion` bail-out — none of them ship that decision for you.
 
 **Prefer the plainest thing that works.** These components are memorable precisely because they are rare. A page carrying `Aurora` plus `SplashCursor` plus `TextPressure` reads as a demo, not a product. Pick one focal effect.
 

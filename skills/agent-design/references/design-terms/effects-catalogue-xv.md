@@ -1,6 +1,6 @@
 # Effects catalogue XV (#685–#699): eleven button hovers, edges, ribbons and living demos
 
-Added 2026-12-16 after looking at seven public sites (a software company, an animation studio, a bakery, a food grower,
+From seven public sites (a software company, an animation studio, a bakery, a food grower,
 a housing development, a coffee brand, an open-source design tool). Only patterns these catalogues did not hold are
 numbered, described as general ideas. **All code and wording is ours**; nothing was copied from a site.
 

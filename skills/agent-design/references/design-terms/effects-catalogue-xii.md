@@ -1,7 +1,7 @@
 # Effects catalogue XII (#618–#632): text, portfolio ideas, website scenes, styles, copy tells
 
-Added 2026-12-16 from the user's lists: 18 text animations, 5 portfolio ideas, 5 website effects, 10 design styles and
-5 figures of speech. Only what was missing is numbered; the rest is mapped at the end. Written **from names and short
+Text animations, portfolio ideas, website effects, design styles and figures of speech from the user's lists. Only what
+was missing is numbered; the rest is mapped at the end. Written **from names and short
 descriptions**, so looks and values are our starting points. #618–#622 and #627 were built on a test page and rendered in
 Chrome at 1280 and 390 px, with reduced motion too. The others are written from the description and are UNTESTED.
 

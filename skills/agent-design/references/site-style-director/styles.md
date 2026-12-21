@@ -10,7 +10,8 @@
 
 ## 1. Fit matrix
 
-Score each candidate 1-5 on five axes, multiply by the weight, sum. Show the table to the user.
+Score each candidate 1-5 on five axes, multiply by the weight, sum. Show the table to the user when they
+are comparing options; otherwise score without presenting it (SKILL.md step 2).
 
 | Axis | Weight | 5 means |
 |---|---|---|

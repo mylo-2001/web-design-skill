@@ -1,6 +1,6 @@
 # Effects catalogue XVIII (#737–#744): eighteen text animations with ready code
 
-Added 2026-12-17 from a list of eighteen names. Eight were not held here and are numbered. Ten were held as instructions
+From a list of eighteen names. Eight were not held here and are numbered. Ten were held as instructions
 and now have code. **All code, drawings, letters and wording are ours.** No library.
 
 **Ready code, open and copy:** `references/design-terms/demos/text-eighteen.html`. Three small helpers (`split`, `frame`, `play`) serve all

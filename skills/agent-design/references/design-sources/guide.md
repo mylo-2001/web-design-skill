@@ -65,7 +65,7 @@ Looked through on 2026-12-17. They show what is possible; they do not give anyth
 | **motionsites.ai** | hundreds of animated web page designs with previews | many prompts are paid; its terms forbid republishing prompts or source and bulk automated access |
 | **prompt-motion.com** | motion graphics made with prompts | its robots file allows search and reference, not AI training; each prompt belongs to its author |
 | **eyecannndy.com** | film and music video techniques by name | the clips belong to their makers: never use the footage |
-| **reactbits.dev** | 237 animated React components | MIT + Commons Clause, see `react-bits` |
+| **reactbits.dev** | animated React components | MIT + Commons Clause, see `react-bits` |
 
 Our own versions, in our own words and code: `product-stages`, `film-techniques`, `code-motion`,
 `references/design-terms/effects-catalogue-xvi.md`, `references/design-terms/scene-library.md`.

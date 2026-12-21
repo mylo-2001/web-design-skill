@@ -32,7 +32,7 @@ Per-source facts (commands, props, triggers, license quotes) are in `references/
 6. **Max two icon families on a site** (the static set + one animated family that matches it). Three or more reads as a collage.
 7. **Weight budget:** a CSS/SMIL SVG is a few hundred bytes. useanimations is 8 kB player + ~2 kB per icon. lottie-web and Motion are much larger (sizes not stated by these sites, so measure with the network panel). Don't pay for a player to animate one icon.
 8. **Self-host assets.** Download the Lottie JSON or SVG into the repo. Lordicon CDN embeds are capped at 1M requests. Pin exact versions of any CDN script and add SRI, or vendor the file.
-9. **Motion restraint:** play on intent (hover, click, entering view once), loops only for status/empty states, ≤ ~600 ms for UI feedback, and nothing animating in the reading path.
+9. **Motion restraint:** play on intent (hover, click, entering view once), loops only for status/empty states, UI feedback timing from `emil-design-eng` (under 300 ms; set it with the `speed` prop), and nothing animating in the reading path.
 10. **Record the license with the asset:** source URL, pack/tier, license, and attribution text (e.g. a comment in the HTML or a `CREDITS` file). For Lordicon free and Flaticon free, put the visible credit where their terms require it (exact format unverified, so check the icon page).
 
 ## Vanilla HTML (no build)

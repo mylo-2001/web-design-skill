@@ -1,7 +1,6 @@
 # Effects catalogue VII (#440–#463): UX rules, scroll types, loading screens, website effects
 
-Added 2026-12-10 from six lists the user named: 5 design rules, 19 landing-page effects, 9 website effects, 8 scroll
-types, 10 loading screens, 10 website effects and 20 design words. Only what no design skill held yet is numbered
+UX rules, scroll types, loading screens and website effects from the user's lists. Only what no design skill held yet is numbered
 here; everything else is mapped in "Already covered elsewhere" at the end. Motion values come from `emil-design-eng`.
 Pointer effects live inside `(hover: hover) and (pointer: fine)`; canvas/WebGL is `aria-hidden`, paused off-screen,
 DPR capped at 1.5, and replaced by its final static frame under `prefers-reduced-motion: reduce`.
@@ -183,4 +182,4 @@ Rules for every loader here (from `hero-and-scroll-scenes` rule 1 and catalogue 
 | Flashlight mode | #27 (spotlight reveal) |
 | Book flip | #242 |
 | Liquid glass | #344 (style recipe), #311 |
-| 20 design words (kerning, optical centre, tabular numbers, layout shift, tracking, optimistic update, x-height, touch target, leading, origin-aware animation, OKLCH, widow, safe area, stagger, line length, affordance, combobox, interruptible animation, progressive disclosure, shared element transition) | the craft-term sections at the top of SKILL.md (Typography → Motion) |
+| 20 design words (kerning, optical centre, tabular numbers, layout shift, tracking, optimistic update, x-height, touch target, leading, origin-aware animation, OKLCH, widow, safe area, stagger, line length, affordance, combobox, interruptible animation, progressive disclosure, shared element transition) | `guide.md` #1–#20 (Typography → Motion) |

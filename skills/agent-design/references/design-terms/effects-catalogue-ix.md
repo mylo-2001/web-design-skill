@@ -1,6 +1,6 @@
 # Effects catalogue IX (#500–#582): preloaders, transitions, micro-interactions, UX principles, polish, effects, text animations, terms
 
-Added 2026-12-14 from the author's own notes. Palettes went to `palettes.md` and fonts to
+From the author's own design notes. Palettes from the same notes are in `palettes.md` and fonts in
 `typography-library.md`. Only what no design skill held yet is numbered here; everything else is mapped in
 "Already covered elsewhere" at the end. † = defined from the name only (the notes give no description), so the build
 is our reading of the name. Motion values come from `emil-design-eng`; every entry falls back to its final state under
@@ -101,7 +101,7 @@ and AI; image mosaic (#509) for portfolios; project card stack (#382) for creati
 
 **516. Logo cover**:
 - The logo mark grows from its place until it covers the screen, the new page loads behind it, and the mark then shrinks or masks out to reveal it.
-- Build: the logo as a `mask-image` on a full-screen panel, `mask-size` from 40 px to 4000 px (or `scale` on an SVG), 500 ms ease-in; reverse on arrival. Works only with a solid, compact mark.
+- Build: the logo as a `mask-image` on a full-screen panel, `mask-size` from 40 px to 4000 px (or `scale` on an SVG), 500 ms ease-out; reverse on arrival. Works only with a solid, compact mark.
 
 **517. Bending images**:
 - Images curve like paper while the page scrolls fast, then flatten when the scroll stops.
@@ -381,8 +381,8 @@ per category and can be withdrawn as easily as given (the footer link reopens th
   policy version changes.
 - The texts say what each category does in plain words, link to the cookie policy, and exist in every site language.
 
-**Library pointer**: `magicuidesign/magicui` (GitHub) is a React/Tailwind collection of animated components; treat it
-like `react-bits`: take the technique, adapt to the project's tokens, and check its licence before copying code.
+**Library pointer**: Magic UI (`magicuidesign/magicui`) has its own skill, `magic-ui` (install, licence, reduced motion,
+contrast). Take the technique, adapt it to the project's tokens, and check the licence (MIT vs Pro) before copying code.
 
 ## Already covered elsewhere
 | Asked for | Where it is |
@@ -479,10 +479,10 @@ like `react-bits`: take the technique, adapt to the project's tokens, and check 
 | Cloth flag | #460 silk page |
 | Metaball lava | `hero-and-scroll-scenes` effects (gooey), #398 |
 | Particle galaxy | #109 state orb, #136 particle shapes |
-| Hamburger menu, command palette, bottom sheet, breadcrumbs | navigation patterns (#72–#99) |
-| Layout shift, tabular numbers, x-height, OKLCH, widow, safe area, combobox, optimistic update | craft terms at the top of SKILL.md |
+| Hamburger menu, command palette, bottom sheet, breadcrumbs | navigation patterns #74–#101 (#85 command palette, #90 breadcrumbs), #564 bottom sheet |
+| Layout shift, tabular numbers, x-height, OKLCH, widow, safe area, combobox, optimistic update | craft entries #1–#20 in `guide.md` |
 | Pull to refresh | #129 |
-| Dark pattern | `ux-laws` |
+| Dark pattern | `ux-laws` (dark patterns), #548 |
 | Typewriter, word stagger | `motion-effects-catalog` text and numbers |
 | Mask rise | #54 |
 | Scramble decode | #389 |
@@ -495,13 +495,6 @@ like `react-bits`: take the technique, adapt to the project's tokens, and check 
 | Visual hierarchy | #538 |
 | Peak-end rule | `ux-laws` |
 | Von Restorff | `ux-laws` |
-| Dark pattern | `ux-laws` (dark patterns), #548 |
-| Layout shift | #10 |
-| Command palette | navigation patterns (app nav) |
 | Hanging punctuation | #543 |
-| Optimistic update | craft terms at the top of SKILL.md |
 | Truncation | #557 |
-| Pull to refresh | #129 |
-| Breadcrumbs | navigation patterns (app nav) |
 | Hamburger menu | navigation patterns, `ux-laws` |
-| Combobox | #14 |

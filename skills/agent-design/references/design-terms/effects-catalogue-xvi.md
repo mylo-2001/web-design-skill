@@ -1,6 +1,6 @@
 # Effects catalogue XVI (#700–#731): pictures that rebuild, doors, focus, camera moves and new scenes
 
-Added 2026-12-17 after looking through three public galleries of web designs, animated components and motion graphics, and
+From three public galleries of web designs, animated components and motion graphics, and
 a library of film techniques. Only patterns these catalogues did not hold are numbered, described as general ideas.
 **All code, drawings and wording are ours**; nothing was copied from a site.
 

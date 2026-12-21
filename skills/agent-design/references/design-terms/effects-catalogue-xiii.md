@@ -1,6 +1,6 @@
 # Effects catalogue XIII (#633–#664): scroll ideas, form and photo tools, live status, AI chat and agents
 
-Added 2026-12-16 after going through eight sources: anime.js, Apache ECharts, KokonutUI, Watermelon UI, React Bits,
+Ideas from eight sources: anime.js, Apache ECharts, KokonutUI, Watermelon UI, React Bits,
 details.so, Annnimate and MaxiBestOf (what each offers, licence and price: `references/design-sources/libraries.md`). Only what these
 catalogues did not hold is numbered. **Every recipe and every line of code here is ours**, written from public names,
 one-line descriptions and public previews; nothing was copied, and for paid sources no code was opened.

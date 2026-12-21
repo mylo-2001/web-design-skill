@@ -47,7 +47,7 @@ sheet that closes by swipe and by Back, continuous corners, the six states). The
 - "Unsaved changes?" only when there really are some; better, keep a draft and let the person go.
 
 **749. Swipe to dismiss a sheet**: a bottom sheet (#564) follows the finger and closes when pulled far enough or flicked.
-- Rule: it follows 1:1 downwards and resists upwards (#143, rubber band). Close at more than about 35 % of its height **or** a flick faster than about 0.5 px/ms; otherwise it returns. The backdrop fades with the distance.
+- Rule: it follows 1:1 downwards and resists upwards (#53, rubber band). Close at more than about 35 % of its height **or** a flick faster than about 0.5 px/ms; otherwise it returns. The backdrop fades with the distance.
 - Scrolling inside: only the handle and header drag, or the sheet starts to move only when its content is at the top. `touch-action: none` on the handle alone, `overscroll-behavior: contain` on the content.
 - Interruptible (#19): catching it on the way back continues from where it is.
 - Always a close button, Escape, Back (#748) and a press on the backdrop: a gesture is never the only way. With typed text inside, do not throw it away: keep it for the next opening.
@@ -118,7 +118,7 @@ Every screen, list, form and button that depends on data or on an action is draw
 | Safe area insets | #11 |
 | One-time code autofill | **#750**, #226 |
 | Tabular numbers | #8 |
-| Balanced headlines | #6 |
+| Balanced headlines | #71 |
 | Continuous corners | **#753** |
 | Idempotency keys | **#752**, #207 |
 | Amazon triangle | #88 (safe triangle) |

@@ -107,7 +107,7 @@ gsap.timeline()
 
 ## 7. Snappy timing
 **Definition:** the number of frames sets weight and mood; for UI, faster is almost always better.
-**In UI:** press feedback in ≤ 100ms; dropdown 150–200ms; modal 200–300ms; exits shorter; repeated actions (keyboard, command palette) not animated at all.
+**In UI:** press feedback 100–160ms; dropdown 150–250ms (owner `emil-design-eng`); modal 200–300ms; exits shorter; repeated actions (keyboard, command palette) not animated at all.
 **Values:** see Timing table. Distance scales duration: +~30ms per 100px of travel, capped ~500ms. Large surfaces (full-screen) may take 400–500ms.
 ```css
 .menu { transition: opacity 150ms ease, transform 180ms var(--ease-out); }
@@ -184,10 +184,11 @@ Reduced means **fewer and gentler, not none**: keep opacity/colour that explains
 
 | Category | Examples | Duration | Easing |
 | --- | --- | --- | --- |
-| Instant feedback | press, focus ring, checkbox tick | 0–100ms | ease-out |
+| Instant feedback | focus ring, checkbox tick | 0–100ms | ease-out |
+| Press | button pressed state | 100–160ms | ease-out |
 | Micro | hover, tooltip, icon swap, toggle | 100–200ms | ease-out / ease |
-| Small | dropdown, popover, chip, toast enter | 200–300ms | ease-out |
-| Medium/large | modal, drawer, sheet, card expand | 300–500ms | ease-out / spring |
+| Small | dropdown, popover, chip | 150–250ms | ease-out |
+| Medium/large | modal, drawer, sheet, card expand, toast enter (Sonner 400ms) | 300–500ms | ease-out / spring |
 | Page / route | full-view transition, shared element | 400–700ms | ease-in-out |
 | Exit | any of the above | ~70–80% of enter | ease-in / ease-out |
 | Stagger step | list items | 30ms rows (up to 80ms for a few large items), cap total ≤ 300ms; owner `emil-design-eng` | — |
@@ -198,7 +199,7 @@ Under ~100ms reads as instantaneous; motion over ~500ms on a frequent action rea
 ## Review checklist
 
 - [ ] Every animation has a stated purpose (feedback / orientation / state); none on keyboard-driven or 100+/day actions.
-- [ ] Press feedback on pointer-down, ≤ 100ms, scale 0.96–0.98.
+- [ ] Press feedback on pointer-down, 100–160ms, scale 0.96–0.98.
 - [ ] Entrances ease-out, exits shorter, on-screen moves ease-in-out, scrub linear.
 - [ ] Durations fit the timing table and scale with distance/size.
 - [ ] Only `transform`/`opacity` (and cheap `filter`) animate; no layout properties.

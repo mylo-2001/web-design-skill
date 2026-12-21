@@ -1,6 +1,6 @@
 # Code libraries and repositories
 
-Five open-source libraries, kept apart from the site registry in SKILL.md because they are *dependencies or code
+Code libraries and component sets, kept apart from the site registry in SKILL.md because they are *dependencies or code
 to study*, not catalogues to browse — so the licence matters more, and it is recorded here. The rules in SKILL.md
 still apply: take structure and behaviour, leave the visual style, read the licence before the code.
 
@@ -46,7 +46,7 @@ Re-check before adoption — licences and maintenance status change.
   libraries.
 - Whether each library builds against the project's framework versions — check at adoption, per `verification.md`.
 
-## Added 2026-12-16: two engines, three component sets, three galleries
+## Animation engines, component sets and recording galleries
 
 Checked 2026-12-16 through the GitHub API, the LICENSE files, the npm registry and each site's `llms.txt` or pages in a browser.
 
@@ -110,15 +110,15 @@ Both snippets ran in Chrome with these versions; `aria.enabled` put a full sente
 
 **anime.js modules, take only what is needed:** `animate`, `createTimeline`, `stagger` (also from the centre or over a grid),
 `onScroll` (linked or triggered), `createDraggable` (snap, inertia), `createLayout` (cards, accordions and lists that change
-place), `splitText`, `svg` (draw a line, morph, follow a path), `createSpring`, `waapi` (lighter, runs on the browser's engine).
-Only `animate` and `stagger` were run here; check the others in the official documentation before use.
+place), `splitText`, `svg` (draw a line, morph, follow a path), `spring`, `waapi` (lighter, runs on the browser's engine).
+Tested code for each of these: the `animejs` skill.
 
 **What was seen, so nobody thinks it was everything (2026-12-16):** React Bits, KokonutUI and Annnimate: every public name
 and description. Watermelon UI: all 131 animated components, the blocks by category only. ECharts: all example names.
 details.so: the roughly 8 public examples in each of 48 categories, of more than 3,700. MaxiBestOf: the interactions page
 and four of its section pages. The rest is behind payment and was not opened.
 
-## Added 2026-12-16 (second pass): maps, node editors, data grids, chart and section libraries
+## Maps, node editors, data grids, chart and section libraries
 
 Checked 2026-12-16 through the GitHub API, the LICENSE files, the npm registry and each site's docs. Nothing here was
 installed or run: the commands are the ones the docs give, **UNTESTED**. All but React Flow are copy-in code for React with

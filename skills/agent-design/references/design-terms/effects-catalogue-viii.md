@@ -1,7 +1,7 @@
 # Effects catalogue VIII (#464–#499): motion hacks, services sections, everyday site patterns, surface details, background materials, playful 404 pages
 
-Added 2026-12-10 from three lists the user named (10 animation hacks, 5 UX laws, 10 "services section" studio
-references), a second batch of 20 everyday UI patterns a third batch of 9 surface details a fourth batch of 15 background designs and a fifth of 7 playful 404-page patterns. Only what no design skill held yet is numbered here;
+Motion hacks, UX laws, services-section studio references, everyday UI patterns, surface details, background designs and
+playful 404-page patterns from the user's lists. Only what no design skill held yet is numbered here;
 everything else is mapped in "Already covered elsewhere" at the end. Motion values come from `emil-design-eng`.
 Every entry: `prefers-reduced-motion: reduce` → the final state with no movement.
 
@@ -34,7 +34,7 @@ Every entry: `prefers-reduced-motion: reduce` → the final state with no moveme
 
 ## B. Services-section references (#467–#474)
 
-Patterns read from each studio's live markup, CSS and inline scripts on 2026-12-10 (not from screenshots, so
+Patterns read from each studio's live markup, CSS and inline scripts (not from screenshots, so
 colour and feel are not judged). Technique only, in our own words: never their copy, images or code. A services
 section answers "what do you do?": the list must stay readable as plain text (headings + short lines) with the
 effect switched off.
@@ -95,11 +95,8 @@ when a section is visually rendered by script or canvas, keep the real heading +
 readers and search.
 Row version: #595 in `effects-catalogue-x.md` (extra images on hover).
 
-Not entered: **Grail** (grail-app.com is a 3D app landing page with quests, stats and guilds; no services section
-was found) and **Kaleida** (kaleida.com now redirects to an education product page; the studio site could not be
-identified). Nothing was written for them.
-Since 2026-12-15 both have an entry written from a written description, not from the sites: #589 and #593 in
-`effects-catalogue-x.md`.
+**Grail** and **Kaleida** have no entry in this section: no services section could be read from their sites.
+#589 and #593 in `effects-catalogue-x.md` are written from a written description of them instead.
 
 ## C. Everyday site patterns (#475–#483)
 
@@ -263,7 +260,7 @@ Rules for all seven:
 |---|---|
 | Scale from 0.97, never 0 | #18 (start popovers at ~0.95), #443 (never `scale(0)`), #73 |
 | Press feedback (`:active` scale ~0.97, ~100 ms) | #73 tactile buttons, #13, #113 |
-| Directional slides (next from the right, back from the left) | #157 stepper with directional content, #421/#422 (catalogue VI) |
+| Directional slides (next from the right, back from the left) | #157 stepper with directional content, #416/#422 (catalogue VI) |
 | Smooth `height: auto` (`interpolate-size`, `grid-template-rows 0fr → 1fr`) | #83 push-down drawer (the technique), used again by #478 |
 | Transform, not top/left/width | #10 layout shift ("animate transform/opacity, never top/height") |
 | Tooltip skip delay (first waits, the next open instantly) | #125 tooltips |
@@ -276,7 +273,7 @@ Rules for all seven:
 | Dark mode toggle | #118 switch, #208 no theme flash, #248 night switch scene, #465 instant switch |
 | Loading animations | #102–#108, #206, #446–#455 |
 | Sticky headers | #75, #93 hide-on-scroll, #182 section-aware, #413 shrinks on scroll |
-| Hover states | #13 affordance, #38 contrast every state, #73, #400 dim siblings (catalogue V) |
+| Hover states | #13 affordance, #38 contrast every state, #73, #404 dim siblings (catalogue V) |
 | Progress bars | #44 show progress, #123 stepper, #150 tick ring, #445 scroll progress bar |
 | Password toggle (show/hide) | #33 (extended with the toggle's how) |
 | Mobile menus | #74–#101, #89 bottom tab bar, #413–#422 |

@@ -77,7 +77,7 @@ parallax, light sweep on one CTA, kinetic headline once.** Everything else needs
    Supporting motion is plain fade/translate.
 2. **One easing family per site.** Pick an expo/power family (e.g. `power3.out` entrances, `power2.inOut` on-screen
    moves) and use `back.out` / `elastic.out` only for small feedback elements. Never mix bouncy and crisp in one section.
-3. **Max ~2 simultaneous motions** in the user's focus area. Stagger them instead: 0.1–0.3 s between *distinct motions*; items of a UI list use the row stagger owned by `emil-design-eng` (30ms).
+3. **Max ~2 simultaneous motions** in the user's focus area. Stagger them instead: 0.1–0.3 s between *distinct motions*; items of a UI list use the row stagger owned by `emil-design-eng` (30–80 ms, non-uniform).
 4. **Scroll-linked (scrub) vs triggered (play once):** pick one per element. Scrub for parallax/zoom-through/line
    draw tied to reading; play-once for reveals and counters.
 5. **Same duration ladder everywhere:** 0.15–0.25 s feedback, 0.4–0.8 s entrances, 0.8–1.4 s section transitions,

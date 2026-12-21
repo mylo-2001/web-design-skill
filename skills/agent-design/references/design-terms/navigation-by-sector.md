@@ -1,6 +1,6 @@
 # Navigation by job and sector (N001–N100)
 
-What goes **in** the navigation for each kind of site. How a menu opens and moves is in `SKILL.md` #74–#101; this file
+What goes **in** the navigation for each kind of site. How a menu opens and moves is in `guide.md` #74–#101; this file
 is about content, order and structure. Source: the Web Design Atlas (2026-12-15).
 
 **Rules for all of them**

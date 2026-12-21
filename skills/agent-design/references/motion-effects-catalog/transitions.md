@@ -131,7 +131,7 @@ must not show a stuck curtain (reset on `pageshow`).
 **Accessibility:** reduced motion → instant navigation or 150 ms opacity fade. Move focus to `<main>`/`h1` after load.
 Curtain is `aria-hidden` and `pointer-events: none`.
 **Video:** Remotion `@remotion/transitions` (`wipe()`, `slide()`) inside `<TransitionSeries>`; HyperFrames → its
-transitions catalog (`hyperframes-animation` → transitions).
+transitions catalog (`hyperframes:hyperframes-animation` → transitions).
 
 ---
 

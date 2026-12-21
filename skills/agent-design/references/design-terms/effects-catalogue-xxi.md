@@ -1,6 +1,6 @@
 # Effects catalogue XXI (#799–#828): fifteen small UI motions and fifteen AI motions
 
-Added 2026-12-21. The user named eight libraries of animated components to study: transitions.dev, hover.dev,
+The user named eight libraries of animated components to study: transitions.dev, hover.dev,
 orbui.dev, awesmos.com, originkit.dev, boardui.com, evilcharts.com and effectui.com. Only their public names and free
 previews were looked at; no paid or signed-in code was opened, and nothing was copied. **Code, drawings and wording here
 are ours**, no library. effectui.com sells iOS design files, not web animations, so nothing came from it.
@@ -112,7 +112,7 @@ count of votes; demo numbers must be marked as such.
 
 **813. Flyout link**: a panel opens from its link with a short rise and a small arrow, and stays open on the way down.
 Build: `:hover, :focus-within` on the item; an invisible 12 px bridge above the panel; `visibility` with a delay so it
-does not close at once. Rule: for two to five links with one line each; bigger menus are #26 mega menus.
+does not close at once. Rule: for two to five links with one line each; bigger menus are mega menus (#87).
 
 ## AI motions (#814–#828)
 

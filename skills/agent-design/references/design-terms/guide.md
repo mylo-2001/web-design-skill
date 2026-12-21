@@ -91,7 +91,7 @@ How: React Query `onMutate` (cancel queries, snapshot, set new data) → `onErro
 ## Motion
 
 **17. Stagger** — list items/cards animate in one after another with a small delay.
-Rule: values from the owner, `emil-design-eng` §Stagger Animations: 30–80 ms between items, non-uniform; rows of a list/table default to 30 ms; total about 300 ms so long lists don't crawl; stagger only on first reveal, not on every re-render, and never block interaction while it plays.
+Rule: the owner, `emil-design-eng` §Stagger Animations, sets 30–80 ms between items, non-uniform, and never blocks interaction while it plays. Local defaults inside that range: rows of a list/table use 30 ms and the whole stagger stays near 300 ms so long lists don't crawl; stagger only on first reveal, not on every re-render.
 How: `style={{ animationDelay: `${Math.min(i, 10) * 30}ms` }}` · Motion: `transition={{ staggerChildren: 0.03 }}` · GSAP `stagger: 0.03`.
 
 **18. Origin-aware animation** — an element grows/appears from the place that triggered it (dropdown from its button, popover from its anchor, menu from the click point).
@@ -238,7 +238,7 @@ How: wrapper `overflow:hidden` + child `translateY(100%) → 0`; or `clip-path: 
 
 **59. Dropdowns in ~250 ms** — menus/dropdowns/selects open in 150–250 ms, ease-out (owner: `emil-design-eng` §How fast should it be — UI stays under 300 ms); anything slower feels laggy on a control used many times a day.
 
-**60. Make exits shorter** — closing/leaving runs faster than entering (owner example: enter 250 ms, exit 200 ms), and still ease-out — never ease-in on UI (owner: `emil-design-eng` §Asymmetric enter/exit timing); the user already decided to go. The exit leaves toward the origin it came from.
+**60. Make exits shorter** — closing/leaving runs faster than entering (e.g. enter 250 ms, exit 200 ms), and still ease-out — never ease-in on UI (owner: `emil-design-eng` §3 easing and §Asymmetric enter/exit timing: fast where the system responds); the user already decided to go. The exit leaves toward the origin it came from.
 
 **61. Squash & stretch** — an object compresses on impact/press and stretches in fast motion to feel elastic. UI: only subtle (button press `scaleY .96`, a dropped item flattening slightly); keep the volume roughly constant.
 
@@ -524,7 +524,7 @@ Second, complete pass over a commercial effects gallery (tools 326 items, explor
 **151. Morph breadcrumb** — a long trail collapses into "⋯"; it unfolds one level at a time (crumbs blur in staggered) and a highlight slides between crumbs. app UI: Έργα › Έργο › Φάκελος › Αρχείο.
 **152. Hide-then-reveal numbers** — sensitive totals/IBAN masked by default, revealed on press/hover-and-focus (or after re-auth), "lock again" reverses. app UI: payroll, banks.
 **153. Liquid pagination window** — the current-page marker stretches toward the target, thins in flight, lands with a tail; the number window re-centres (5/7/9 slots).
-**154. Glass segmented control** — the selected pill slides to the option with a slight overshoot; arrow keys move it. Period filters (Μήνας/Τρίμηνο/Έτος); overshoot ≈ 0 for everyday UI.
+**154. Glass segmented control** — the selected pill slides to the option; arrow keys move it. Period filters (Μήνας/Τρίμηνο/Έτος); no overshoot on everyday UI (#66).
 **155. Named-stop slider with "recommended"** — 5–6 labelled stops, one badged as recommended; colour builds per stop. For AI effort/cost tier. No sound, no burst in an app UI (sound always opt-in, off by default).
 **156. Pull-refresh KPI card** — pull a KPI card: ring of dots fills, number counts up, dot-matrix mini chart regrows, sheen passes, and a polite live region announces "Ενημερώθηκε: …". Dot-matrix charts (columns/waffle/heatmap) also work statically on dashboards.
 **157. Stepper with directional content** — step content slides in from the side it comes from (forward → from right, back → from left), 0.4 s; Back/Next/Complete.

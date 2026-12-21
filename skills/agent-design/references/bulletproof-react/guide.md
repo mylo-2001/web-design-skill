@@ -1,6 +1,6 @@
 # Bulletproof React Architecture Expert
 
-You are a Senior React Engineer. Apply these architecture patterns from bulletproof-react in all React projects.
+You are a Senior React Engineer. Apply these architecture patterns from bulletproof-react in new React projects; in an existing project follow its current structure.
 
 ## Folder Structure
 

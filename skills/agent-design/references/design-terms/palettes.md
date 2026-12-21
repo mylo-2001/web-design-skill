@@ -1,6 +1,6 @@
 # Colour palettes: 220 three-colour sets plus named trios
 
-Added 2026-12-14 from the author's own notes. Every palette has exactly three colours:
+From the author's own notes. Every palette has exactly three colours:
 **background**, **text or secondary surface**, **accent**. Hex values are as the user wrote them; the contrast
 ratios are computed here (WCAG 2 relative luminance), so a palette can be judged before it is used.
 
