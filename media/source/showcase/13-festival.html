@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSCILLA 27 — three nights at Pier 9 Gasworks</title>
+<style>
+:root{--k:#050505;--acid:#c8ff1a;--uv:#8b3dff;--uv2:#b98bff;--w:#f2f2ee;--mute:#a9a9a2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--k);color:var(--w);font-family:Bahnschrift,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 40px;z-index:10;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.logo{font-weight:700;font-stretch:condensed;font-size:22px;letter-spacing:.02em}
+.logo b{color:var(--acid)}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{color:var(--mute)}nav ul a:hover{color:var(--acid)}
+.tix{border:2px solid var(--acid);color:var(--acid);padding:10px 18px;font-weight:700}
+.tix:hover{background:var(--acid);color:var(--k)}
+
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 42%,rgba(139,61,255,.35),rgba(139,61,255,0) 45%);pointer-events:none}
+.stack{position:absolute;left:36px;top:104px;z-index:3}
+.word{display:block;font-family:Bahnschrift,"Arial Narrow",sans-serif;font-weight:700;font-stretch:condensed;font-size:130px;line-height:.78;letter-spacing:-.01em;text-transform:uppercase;transform-origin:0 0;
+  transform:scale(1,.04);animation:stretch 1.7s .3s ease-in-out both}
+.word.a{color:var(--acid)}
+.word.b{color:transparent;-webkit-text-stroke:2px var(--w);animation-delay:.6s;margin-top:76px}
+@keyframes stretch{0%{transform:scale(1,.04)}35%{transform:scale(1.35,.25)}65%{transform:scale(.94,1.95)}82%{transform:scale(1.02,1.55)}100%{transform:scale(1,1.65)}}
+.word.a{animation:stretch 1.7s .2s ease-in-out both, glitch 6s 3s steps(1) infinite}
+@keyframes glitch{0%,92%,100%{transform:scale(1,1.65) skewX(0);text-shadow:none}93%{transform:scale(1.02,1.65) skewX(-12deg);text-shadow:6px 0 var(--uv)}95%{transform:scale(1,1.7) skewX(8deg);text-shadow:-6px 0 var(--uv)}97%{transform:scale(1,1.65) skewX(0);text-shadow:3px 0 var(--uv)}}
+.meta{position:absolute;left:40px;top:476px;z-index:3;display:flex;gap:44px;align-items:flex-end;clip-path:inset(0 100% 0 0);animation:wipe .7s 1.7s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.meta .d{font-weight:700;font-stretch:condensed;font-size:44px;line-height:1;letter-spacing:.01em}
+.meta .d small{display:block;font-size:15px;font-weight:400;font-stretch:normal;letter-spacing:.12em;color:var(--mute);margin-bottom:8px;text-transform:uppercase}
+.meta p{max-width:300px;font-size:17px;line-height:1.5;color:var(--mute)}
+.buy{display:inline-block;background:var(--acid);color:var(--k);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:18px 26px;transition:background .2s,transform .2s}
+.buy:hover{background:var(--w);transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uv)}
+
+/* rotating badge */
+.badge{position:absolute;right:70px;top:110px;width:400px;height:400px;z-index:2;animation:badgeIn 1.3s .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes badgeIn{from{transform:scale(.2) rotate(-180deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.badge .ring{width:100%;height:100%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge text{font-family:Bahnschrift,sans-serif;font-weight:700;font-stretch:condensed;font-size:27px;letter-spacing:5px;fill:var(--acid);text-transform:uppercase}
+.core{position:absolute;inset:78px;border-radius:50%;background:var(--uv);display:grid;place-items:center;text-align:center;overflow:hidden}
+.core::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle,rgba(0,0,0,0) 0 9px,rgba(0,0,0,.22) 9px 11px);animation:pulse 0.469s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+.core span{position:relative;z-index:1;font-weight:700;font-stretch:condensed;font-size:84px;line-height:.85;color:var(--k)}
+.core span small{display:block;font-size:17px;letter-spacing:.2em;margin-top:10px}
+
+canvas#eq{position:absolute;left:0;right:0;bottom:0;width:100%;height:140px;z-index:1}
+
+/* lineup */
+.lineup{position:relative;padding:100px 40px 130px;border-top:2px solid var(--acid)}
+.l-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+.l-head h2{font-weight:700;font-stretch:condensed;font-size:96px;line-height:.85;text-transform:uppercase;transform:scaleY(1.3);transform-origin:0 100%}
+.l-head p{color:var(--mute);font-size:17px;max-width:340px;line-height:1.5}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.day{padding:0 24px;border-left:1px solid #2a2a28}
+.day:first-child{padding-left:0;border-left:0}
+.day h3{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--uv2);margin-bottom:18px;font-weight:400}
+.day ul{list-style:none}
+.day li{font-weight:700;font-stretch:condensed;text-transform:uppercase;line-height:1.02;opacity:.06;color:var(--w)}
+.day li.big{font-size:52px;color:var(--acid)}
+.day li.mid{font-size:34px}
+.day li.sm{font-size:22px;color:var(--mute);margin-top:4px}
+.lineup.in .day li{animation:flick 1s var(--d) steps(1) forwards}
+@keyframes flick{0%{opacity:.06}10%{opacity:1}18%{opacity:.15}26%{opacity:1}34%{opacity:.3}40%,100%{opacity:1}}
+.lineup.in .day li.big{animation:flick 1s var(--d) steps(1) forwards, glow 2.6s calc(var(--d) + 1s) ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 0 rgba(200,255,26,0)}to{text-shadow:0 0 18px rgba(200,255,26,.45)}}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:24px;align-items:center;padding:56px 40px 90px;border-top:1px solid #2a2a28}
+.room b{display:block;font-weight:700;font-stretch:condensed;font-size:30px;text-transform:uppercase;color:var(--uv2)}
+.room span{display:block;margin-top:6px;color:var(--mute);font-size:15px;line-height:1.4}
+footer{padding:36px 40px;display:flex;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid #2a2a28;letter-spacing:.06em}
+
+@media (max-width:700px){
+  nav{padding:16px}nav ul{display:none}
+  .stack{left:16px;top:84px}
+  .word{font-size:84px}.word.b{margin-top:50px}
+  .badge{width:220px;height:220px;right:-40px;top:auto;bottom:190px}
+  .core{inset:44px}.core span{font-size:40px}.core span small{font-size:10px}
+  .meta{left:16px;right:16px;top:330px;flex-direction:column;align-items:flex-start;gap:16px}
+  .meta p{display:none}
+  .lineup{padding:70px 16px}
+  .l-head{flex-direction:column;gap:20px}.l-head h2{font-size:60px}
+  .days{grid-template-columns:1fr;gap:30px}.rooms{grid-template-columns:1fr;padding:40px 16px}.day{padding:0;border:0}
+  footer{flex-direction:column;gap:8px;padding:28px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .day li{opacity:1}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#">OSCILLA<b>/27</b></a>
+  <ul><li><a href="#lineup">Line-up</a></li><li><a href="#">Site map</a></li><li><a href="#">Travel</a></li><li><a href="#">FAQ</a></li></ul>
+  <a class="tix" href="#">Tickets</a>
+</nav>
+
+<header class="hero">
+  <div class="stack" aria-label="Oscilla 27">
+    <span class="word a">Oscilla</span>
+    <span class="word b">Pier 9</span>
+  </div>
+
+  <div class="meta">
+    <div class="d"><small>Three nights</small>13–15 Aug 2027</div>
+    <p>Forty-one acts across four rooms of a disused gasworks. Doors 20:00, last track 06:00.</p>
+    <a class="buy" href="#">Weekend pass · €149</a>
+  </div>
+
+  <div class="badge" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 400 400">
+      <defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
+      <text><textPath href="#circ" textLength="1060" lengthAdjust="spacing">Three nights ✕ four rooms ✕ one gasworks ✕ no phones on the floor ✕ </textPath></text>
+    </svg>
+    <div class="core"><span>128<small>BPM AT DOORS</small></span></div>
+  </div>
+
+  <canvas id="eq" aria-hidden="true"></canvas>
+</header>
+
+<section class="lineup" id="lineup">
+  <div class="l-head">
+    <h2>Line-up</h2>
+    <p>Names in green headline each night. Set times go up two weeks before doors.</p>
+  </div>
+  <div class="days">
+    <div class="day"><h3>Fri 13 Aug · Retort Hall</h3><ul>
+      <li class="big" style="--d:.1s">Vesna Halloran</li>
+      <li class="mid" style="--d:.5s">Grid Ritual</li>
+      <li class="mid" style="--d:.7s">Ottoline b2b Kuro</li>
+      <li class="sm" style="--d:1s">Pale Static · Ines Varga · Sublunar Choir · Dock Kid</li>
+    </ul></div>
+    <div class="day"><h3>Sat 14 Aug · Gasholder</h3><ul>
+      <li class="big" style="--d:.3s">Low Orbit Club</li>
+      <li class="mid" style="--d:.6s">Maren Szabo</li>
+      <li class="mid" style="--d:.85s">Teeth of Tide</li>
+      <li class="sm" style="--d:1.15s">Halfmoon Unit · Ada Reyes · Kiln Sound · Wexo</li>
+    </ul></div>
+    <div class="day"><h3>Sun 15 Aug · Valve Room</h3><ul>
+      <li class="big" style="--d:.5s">Saltwire</li>
+      <li class="mid" style="--d:.75s">Noor &amp; the Pumps</li>
+      <li class="mid" style="--d:.95s">Juno Adebayo-Kell</li>
+      <li class="sm" style="--d:1.3s">Fernglass · Static Ceremony · Luma Ash · Ox</li>
+    </ul></div>
+  </div>
+</section>
+<section class="rooms" aria-label="Rooms">
+  <div class="room"><b>Retort Hall</b><span>Main room, biggest stage, full rig</span></div>
+  <div class="room"><b>Gasholder</b><span>Round room under the old steel frame</span></div>
+  <div class="room"><b>Valve Room</b><span>Long sets, low light, no stage</span></div>
+  <div class="room"><b>The Yard</b><span>Open air until 23:00, food and water</span></div>
+  <a class="buy" href="#">Weekend pass · €149</a>
+</section>
+<footer><span>OSCILLA 27 · Pier 9 Gasworks · 18+ with ID</span><span>Pass holders get first pick of 2028</span></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('eq'),x=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W,H,N=64;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener('resize',size);
+  var beat=60/128, t0=performance.now();
+  // fixed pseudo-random profile per bar so the rhythm repeats exactly
+  var prof=[];for(var i=0;i<N;i++){prof.push(.35+.65*Math.abs(Math.sin(i*12.9898)*.5+Math.sin(i*.37)*.5));}
+  function draw(now){
+    var t=(now-t0)/1000, intro=Math.min(1,t/1.6), ease=reduce?1:1-Math.pow(1-intro,3);
+    var ph=(t%beat)/beat, kick=Math.exp(-ph*5), bar=Math.floor(t/beat)%4;
+    x.clearRect(0,0,W,H);
+    var gap=4,bw=(W-gap*(N-1))/N;
+    for(var i=0;i<N;i++){
+      var low=i<N*.3?kick:kick*.45, wob=.5+.5*Math.sin(t*6.3+i*.55+bar);
+      var h=reduce?prof[i]*.6:(prof[i]*(.25+.55*low+.25*wob));
+      h=Math.max(.04,Math.min(1,h))*H*ease;
+      var px=i*(bw+gap);
+      var g=x.createLinearGradient(0,H-h,0,H);
+      g.addColorStop(0,h>H*.72?'#8b3dff':'#c8ff1a');g.addColorStop(1,'rgba(200,255,26,.15)');
+      x.fillStyle=g;
+      for(var y=H;y>H-h;y-=9){x.fillRect(px,y-6,bw,6);}
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  var s=document.getElementById('lineup');
+  var io=new IntersectionObserver(function(e){e.forEach(function(k){if(k.isIntersecting){s.classList.add('in');io.disconnect();}})},{threshold:.15});
+  io.observe(s);
+})();
+</script>
+</body>
+</html>

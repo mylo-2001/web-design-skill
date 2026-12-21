@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardcount — Boxing &amp; Strength</title>
+<style>
+  :root{--bg:#0a0a0a;--acid:#d4ff1a;--ink:#f2f2ee;--mute:#a3a39b;--line:#2a2a2a;
+        --heavy:"Arial Black","Arial Bold",Impact,sans-serif;--ui:"Segoe UI",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--ui)}
+  a{color:inherit;text-decoration:none}
+
+  .hero{position:relative;height:720px;overflow:hidden;padding:0 40px}
+  header{height:72px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+  .logo{font-family:var(--heavy);font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .logo span{background:var(--acid);color:#000;padding:2px 7px;transform:skewX(-10deg);display:inline-block}
+  nav{display:flex;gap:30px;font-size:14px;font-weight:600;align-items:center}
+  nav a:hover{color:var(--acid)}
+  nav .join{background:var(--acid);color:#000;padding:10px 16px;font-weight:800}
+
+  .stack{position:absolute;left:40px;top:92px;font-family:var(--heavy);line-height:.82;letter-spacing:-.045em;z-index:2}
+  .w{display:block;font-size:132px;text-transform:uppercase;transform-origin:left center}
+  .w.y{color:var(--acid)}
+  .w.o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .w.s{font-size:132px;margin-left:170px}
+
+  .side{position:absolute;right:40px;top:110px;width:280px;z-index:2}
+  .clock{border:2px solid var(--acid);padding:16px 18px 14px}
+  .clock small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);font-weight:700}
+  .clock b{display:block;font-family:"Consolas",monospace;font-size:58px;letter-spacing:-.02em;line-height:1.05}
+  .side p{font-size:16px;line-height:1.5;color:#d9d9d2;margin:20px 0 22px}
+  .book{display:flex;justify-content:space-between;align-items:center;background:var(--acid);color:#000;font-family:var(--heavy);font-size:17px;padding:17px 18px;text-transform:uppercase}
+  .book:hover{background:#fff}
+  .side .meta{font-size:13px;color:var(--mute);margin-top:12px}
+
+  .beat{position:absolute;left:0;right:0;bottom:46px;height:120px;z-index:1}
+  .beat svg{width:100%;height:100%;display:block}
+  .beat .base{fill:none;stroke:#2c2c2c;stroke-width:2}
+  .beat .pulse{fill:none;stroke:var(--acid);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(212,255,26,.7))}
+  .tape{position:absolute;left:40px;right:40px;bottom:18px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);z-index:2}
+
+  /* timetable */
+  .week{padding:70px 40px 60px;border-top:6px solid var(--acid)}
+  .week .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+  .week h2{font-family:var(--heavy);font-size:64px;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+  .legend{display:flex;gap:18px;font-size:13px;color:#d0d0c8}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+  .tt{display:grid;grid-template-columns:90px repeat(7,1fr);gap:6px}
+  .tt .h{font-family:var(--heavy);font-size:15px;text-transform:uppercase;padding:8px 10px;color:var(--acid)}
+  .tt .t{font-family:Consolas,monospace;font-size:15px;color:var(--mute);padding:14px 0}
+  .c{position:relative;min-height:64px;background:#151515;overflow:hidden}
+  .c span{position:relative;z-index:1;display:block;padding:10px 11px;font-size:14px;font-weight:700;line-height:1.25}
+  .c span em{display:block;font-style:normal;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+  .c::before{content:"";position:absolute;inset:0;transform-origin:left}
+  .c.box::before{background:var(--acid)} .c.box span{color:#000}
+  .c.str::before{background:#f2f2ee} .c.str span{color:#000}
+  .c.con::before{background:#3a3a3a}
+  .c.empty::before{display:none}
+  .note{margin-top:22px;display:flex;justify-content:space-between;font-size:14px;color:#cfcfc7}
+  .note a{color:var(--acid);font-weight:700;border-bottom:2px solid var(--acid)}
+
+  .foot{padding:80px 40px 100px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line)}
+  .foot h3{font-family:var(--heavy);font-size:44px;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+  .foot p{font-size:15px;color:#cfcfc7;line-height:1.6;text-align:right}
+
+  /* motion: base = final */
+  @keyframes slam{0%{transform:scale(2.6) translateY(-12px);opacity:0}55%{opacity:1}70%{transform:scale(.96)}100%{transform:none}}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes slideL{from{opacity:0;transform:translateX(40px)}}
+  @keyframes fill{from{transform:scaleX(0)}}
+  @keyframes txt{from{opacity:0}}
+  .anim .w{animation:slam .42s cubic-bezier(.3,0,.2,1) both}
+  .anim .w:nth-child(1){animation-delay:.2s}.anim .w:nth-child(2){animation-delay:.6s}
+  .anim .w:nth-child(3){animation-delay:1s}.anim .w:nth-child(4){animation-delay:1.4s}
+  .anim .stack{animation:shake .25s .5s,shake .25s .9s,shake .25s 1.3s,shake .3s 1.7s}
+  .anim header{animation:fade .5s both}
+  .anim .side{animation:slideL .6s 1.8s cubic-bezier(.2,.8,.2,1) both}
+  .anim .tape{animation:fade .6s 2s both}
+  .anim .beat .base{animation:fade .8s .1s both}
+  .anim .week:not(.in) .c::before{transform:scaleX(0)}
+  .anim .week:not(.in) .c span{opacity:0}
+  .anim .week.in .c::before{transition:transform .32s cubic-bezier(.7,0,.2,1);transition-delay:var(--d)}
+  .anim .week.in .c span{transition:opacity .25s;transition-delay:calc(var(--d) + .2s)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  @media (max-width:700px){
+    .hero{height:auto;min-height:760px;padding:0 18px}
+    nav a:not(.join){display:none}
+    .stack{left:18px;top:90px}
+    .w,.w.s{font-size:54px}.w.s{margin-left:44px}
+    .side{position:relative;right:auto;top:auto;width:auto;margin-top:250px}
+    .beat{bottom:0;height:70px}.tape{display:none}
+    .week{padding:50px 18px}
+    .week .top{flex-direction:column;align-items:flex-start;gap:14px}.week h2{font-size:40px}
+    .tt-wrap{overflow-x:auto}.tt{min-width:760px}
+    .foot{flex-direction:column;align-items:flex-start;gap:16px;padding:40px 18px}.foot p{text-align:left}
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="logo" href="#"><span>HC</span>HARDCOUNT</a>
+    <nav><a href="#week">Timetable</a><a href="#">Coaches</a><a href="#">Prices</a><a href="#">Find us</a><a class="join" href="#book">Free first session</a></nav>
+  </header>
+
+  <h1 class="stack" aria-label="Hit harder. Lift heavier.">
+    <span class="w">Hit</span>
+    <span class="w y s">Harder.</span>
+    <span class="w o">Lift</span>
+    <span class="w y s">Heavier.</span>
+  </h1>
+
+  <aside class="side" id="book">
+    <div class="clock"><small>Round 1 · next class</small><b id="clock">03:00</b></div>
+    <p>Boxing and barbell work under one roof. Coached rounds, small groups, beginners on every timetable slot.</p>
+    <a class="book" href="#week">Book a free session <span aria-hidden="true">→</span></a>
+    <p class="meta">Mon–Sat 06:00–22:00 · Sun 09:00–14:00</p>
+  </aside>
+
+  <div class="beat" aria-hidden="true">
+    <svg viewBox="0 0 1280 120" preserveAspectRatio="none">
+      <path class="base" id="ecg" d="M0 70 H180 L200 70 L212 52 L224 70 H262 L276 70 L288 8 L304 112 L318 70 H360 L384 56 L408 70 H600 L620 70 L632 52 L644 70 H682 L696 70 L708 8 L724 112 L738 70 H780 L804 56 L828 70 H1020 L1040 70 L1052 52 L1064 70 H1102 L1116 70 L1128 8 L1144 112 L1158 70 H1200 L1224 56 L1248 70 H1280"/>
+    </svg>
+  </div>
+  <div class="tape" aria-hidden="true"><span>Unit 3, Foundry Lane</span><span>Gloves and wraps on loan</span><span>No contracts, cancel any month</span></div>
+</section>
+
+<section class="week" id="week">
+  <div class="top">
+    <h2>This week<br>on the mats</h2>
+    <div class="legend"><span><i style="background:var(--acid)"></i>Boxing</span><span><i style="background:#f2f2ee"></i>Strength</span><span><i style="background:#3a3a3a"></i>Conditioning</span></div>
+  </div>
+  <div class="tt-wrap"><div class="tt" id="tt"></div></div>
+  <div class="note"><span>Classes run 50 minutes. Max 12 people per class.</span><a href="#book">Reserve a spot</a></div>
+</section>
+
+<section class="foot">
+  <h3>First session<br>is on us.</h3>
+  <p>Hardcount Boxing &amp; Strength<br>Unit 3, Foundry Lane · hello@hardcount.example<br>Showers, lockers, bike racks</p>
+</section>
+
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // timetable data: [time, [mon..sun]] type|name|detail
+  var days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var rows = [
+    ['06:30', ['box|Bagwork|All levels','str|Barbell basics|Squat, press','box|Bagwork|All levels','str|Barbell basics|Deadlift, row','con|Engine room|Intervals','box|Pads &amp; partners|All levels','']],
+    ['12:15', ['con|Lunch burn|30 min','box|Footwork|All levels','con|Lunch burn|30 min','box|Footwork|All levels','str|Open barbell|Coached','','con|Mobility|Easy pace']],
+    ['18:00', ['box|Fundamentals|Beginners','str|Strength 5×5|Intermediate','box|Fundamentals|Beginners','str|Strength 5×5|Intermediate','box|Fight night prep|Level 2','str|Strongman|Sleds, yoke','']],
+    ['19:30', ['box|Technical sparring|Level 2','con|Engine room|Intervals','box|Technical sparring|Level 2','con|Engine room|Intervals','','','']]
+  ];
+  var tt = document.getElementById('tt'), h = '<div></div>';
+  days.forEach(function(d){ h += '<div class="h">'+d+'</div>'; });
+  rows.forEach(function(r, ri){
+    h += '<div class="t">'+r[0]+'</div>';
+    r[1].forEach(function(c, ci){
+      var d = ((ri + ci) * 0.045).toFixed(3) + 's';
+      if(!c){ h += '<div class="c empty" style="--d:'+d+'"></div>'; return; }
+      var p = c.split('|');
+      h += '<div class="c '+p[0]+'" style="--d:'+d+'"><span>'+p[1]+'<em>'+p[2]+'</em></span></div>';
+    });
+  });
+  tt.innerHTML = h;
+
+  // round clock: counts down, loops
+  var el = document.getElementById('clock'), s = 180;
+  if (!rm) setInterval(function(){ s = s > 0 ? s - 1 : 180; el.textContent = ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2); }, 1000);
+
+  if (rm) return;
+  document.documentElement.classList.add('anim');
+
+  // travelling pulse on the heartbeat line
+  var path = document.getElementById('ecg'), pulse = path.cloneNode();
+  pulse.removeAttribute('id'); pulse.setAttribute('class','pulse'); path.parentNode.appendChild(pulse);
+  var L = path.getTotalLength(), seg = 260;
+  pulse.style.strokeDasharray = seg + ' ' + (L + seg);
+  pulse.animate([{strokeDashoffset: seg}, {strokeDashoffset: -L}], {duration: 2600, iterations: Infinity, easing: 'linear'});
+
+  var week = document.querySelector('.week');
+  new IntersectionObserver(function(es, o){
+    es.forEach(function(e){ if(e.isIntersecting){ week.classList.add('in'); o.disconnect(); } });
+  }, {threshold: .12}).observe(week);
+})();
+</script>
+</body>
+</html>

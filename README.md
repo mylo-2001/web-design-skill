@@ -19,6 +19,19 @@ open-source design skills in one tree.
 *A page for an invented lamp, built with recipes from this skill: spotlight headline, dial, stacking cards, sticky list.
 [See the code](media/source/film.html).*
 
+## 20 websites, one skill
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/showcase-20-grid.jpg">
+  <img src="media/showcase-20.webp" width="100%" alt="Twenty different website first screens in turn: a candle shop, a developer tool, a barbershop, an AI assistant, a Greek taverna, an architecture studio, a boxing gym, a real estate map, a law firm, a Greek dental clinic, a streetwear label, a coffee roaster, a music festival, a finance app, Greek island travel, a film photographer, a cliffside hotel, an electric car, a patisserie and a tree-planting charity.">
+</picture>
+
+*Twenty invented brands, each with its own palette, type, layout and motion, from the same skill. Every page is one
+HTML file built from code: no templates, no stock images, no web fonts. Four are in Greek.
+[Watch the full 100-second video with the scroll into each second section](media/showcase-20.mp4).*
+
+Open any of them: [E-shop](media/source/showcase/01-eshop.html) · [SaaS](media/source/showcase/02-saas.html) · [Barbershop](media/source/showcase/03-barbershop.html) · [AI assistant](media/source/showcase/04-ai.html) · [Taverna (Greek)](media/source/showcase/05-restaurant.html) · [Architecture](media/source/showcase/06-architecture.html) · [Boxing gym](media/source/showcase/07-gym.html) · [Real estate](media/source/showcase/08-realestate.html) · [Law firm](media/source/showcase/09-lawfirm.html) · [Dental (Greek)](media/source/showcase/10-dental.html) · [Streetwear](media/source/showcase/11-fashion.html) · [Coffee roaster](media/source/showcase/12-coffee.html) · [Music festival](media/source/showcase/13-festival.html) · [Finance app](media/source/showcase/14-fintech.html) · [Island travel (Greek)](media/source/showcase/15-travel.html) · [Photographer](media/source/showcase/16-photographer.html) · [Hotel](media/source/showcase/17-hotel.html) · [Electric car](media/source/showcase/18-ev.html) · [Patisserie](media/source/showcase/19-bakery.html) · [Non-profit](media/source/showcase/20-nonprofit.html).
+
 ## Install
 
 You need [Node.js](https://nodejs.org). Run this in a terminal:

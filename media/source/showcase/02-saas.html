@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forkbay — a live preview for every branch</title>
+<style>
+:root{--bg:#0a0c0a;--bg2:#111411;--line:#1d221d;--line2:#2a312a;--fg:#e6ebe4;--mut:#8d998b;--lime:#c8f53c;--mono:Consolas,"Cascadia Mono","Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--mono);font-size:15px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.grid-bg{position:absolute;inset:0;height:720px;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;mask-image:radial-gradient(ellipse 80% 90% at 60% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 90% at 60% 40%,#000 30%,transparent 80%);
+  animation:gridIn 1.2s ease-out both}
+@keyframes gridIn{from{opacity:0;background-position:0 -32px}}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo svg{display:block}
+nav{display:flex;gap:30px;color:var(--mut);font-size:14px}
+nav a:hover{color:var(--fg)}
+.hdr-r{display:flex;gap:18px;align-items:center;font-size:14px}
+.hdr-r .gh{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#0a0c0a;font-family:var(--mono);font-weight:700;font-size:14px;padding:11px 18px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 0 0 4px rgba(200,245,60,.18)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.toggle:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+.hero{position:relative;height:651px;display:grid;grid-template-columns:480px 1fr;gap:40px;padding:56px 48px 0}
+.left{position:relative;z-index:2}
+.prompt{color:var(--lime);font-size:14px;margin-bottom:22px}
+.prompt::before{content:"$ ";color:var(--mut)}
+h1{font-size:56px;line-height:1.02;letter-spacing:-.03em;font-weight:700}
+h1 .w{display:inline-block;clip-path:inset(0 100% 0 0);animation:wipe .5s steps(12) both}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+h1 .hl{color:var(--lime)}
+.sub{color:var(--mut);margin-top:22px;max-width:410px;animation:show .4s 1.3s both}
+@keyframes show{from{opacity:0}}
+.ctas{margin-top:30px;display:flex;gap:18px;align-items:center;animation:show .4s 1.5s both}
+.ctas code{color:var(--mut);border:1px dashed var(--line2);padding:10px 14px;font-size:13px}
+.ctas code b{color:var(--fg);font-weight:400}
+
+.term-wrap{position:relative;z-index:1}
+.term{position:relative;background:#0d100d;border:1px solid var(--line2);box-shadow:0 30px 80px -20px rgba(0,0,0,.8);width:620px;transform:translateY(16px);opacity:0;animation:termIn .5s .15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes termIn{to{transform:none;opacity:1}}
+.term .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2);color:var(--mut);font-size:12.5px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--line2);display:block}
+.term .bar span{margin-left:auto}
+.term pre{font-family:var(--mono);font-size:14px;line-height:1.75;padding:18px 20px 22px;min-height:215px;white-space:pre-wrap}
+.c-mut{color:var(--mut)}.c-lime{color:var(--lime)}.c-ok{color:var(--lime)}
+.caret{display:inline-block;width:8px;height:16px;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wire{position:absolute;left:300px;top:268px;width:2px;height:0;background:var(--lime);z-index:0}
+.wire.on{animation:wire .35s ease-out forwards}
+@keyframes wire{to{height:56px}}
+.card{position:absolute;left:150px;top:324px;width:490px;background:var(--bg2);border:1px solid var(--lime);padding:16px 18px;display:grid;grid-template-columns:120px 1fr;gap:16px;transform:scale(.6) translateY(-30px);opacity:0;transform-origin:120px 0;z-index:3}
+.card.on{animation:pop .5s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes pop{to{transform:none;opacity:1}}
+.thumb{height:82px;background:#e9ece6;position:relative;overflow:hidden}
+.thumb::before{content:"";position:absolute;left:8px;top:8px;width:50px;height:7px;background:#0a0c0a}
+.thumb::after{content:"";position:absolute;left:8px;right:8px;top:24px;height:46px;background:linear-gradient(#c8d1c4 0 0) 0 0/60% 9px no-repeat,linear-gradient(#c8d1c4 0 0) 0 16px/80% 6px no-repeat,linear-gradient(#c8d1c4 0 0) 0 28px/45% 6px no-repeat,linear-gradient(var(--lime) 0 0) 0 40px/34% 8px no-repeat}
+.card .url{font-size:13.5px;color:var(--fg);word-break:break-all}
+.card .url b{color:var(--lime);font-weight:400}
+.card .meta{display:flex;gap:14px;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px;box-shadow:0 0 0 0 rgba(200,245,60,.6);animation:ping 2s 3s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(200,245,60,.5)}70%,100%{box-shadow:0 0 0 8px rgba(200,245,60,0)}}
+.card .open{margin-top:10px;font-size:13px;color:var(--lime)}
+
+/* pricing */
+.pricing{overflow-x:clip;border-top:1px solid var(--line);padding:110px 48px 170px;position:relative}
+.p-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.p-head h2{font-size:40px;letter-spacing:-.02em;line-height:1.1}
+.p-head p{color:var(--mut);margin-top:10px}
+.switch{display:flex;align-items:center;gap:14px;font-size:14px}
+.switch span{color:var(--mut);transition:color .2s}
+.switch span.on{color:var(--fg)}
+.toggle{width:62px;height:30px;border:1px solid var(--line2);background:var(--bg2);position:relative;cursor:pointer;padding:0}
+.toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--lime);transition:transform .35s cubic-bezier(.4,1.4,.5,1)}
+.toggle[aria-checked="true"] i{transform:translateX(32px)}
+.save{color:var(--lime);border:1px solid var(--lime);padding:2px 7px;font-size:12px}
+.plans{border-top:1px solid var(--line2)}
+.plan{display:grid;grid-template-columns:200px 230px 1fr 170px;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line2);position:relative;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.plan::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--lime);transition:width .9s cubic-bezier(.7,0,.2,1)}
+.plans.in .plan{opacity:1;transform:none}
+.plans.in .plan::before{width:100%}
+.plans.in .plan:nth-child(2){transition-delay:.12s}.plans.in .plan:nth-child(2)::before{transition-delay:.12s}
+.plans.in .plan:nth-child(3){transition-delay:.24s}.plans.in .plan:nth-child(3)::before{transition-delay:.24s}
+.plan h3{font-size:20px}
+.plan .for{color:var(--mut);font-size:13px}
+.amt{font-size:40px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:baseline;gap:2px}
+.amt small{margin-left:6px}
+.amt .num{display:inline-block;min-width:2ch}
+.amt small{font-size:13px;color:var(--mut);font-weight:400}
+.plan ul{list-style:none;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.plan li::before{content:"+ ";color:var(--lime)}
+.plan.feat h3{color:var(--lime)}
+.ghost{background:none;border:1px solid var(--line2);color:var(--fg);font-family:var(--mono);font-size:14px;padding:11px 16px;cursor:pointer}
+.ghost:hover{border-color:var(--lime)}
+footer{padding:30px 48px 50px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between}
+
+@media (max-width:700px){
+  header{padding:16px 20px}nav,.hdr-r .gh{display:none}
+  .hero{grid-template-columns:1fr;height:auto;padding:36px 20px 60px}
+  h1{font-size:38px}
+  .term{width:100%}
+  .card{position:relative;left:0;top:0;width:100%;margin-top:20px;grid-template-columns:1fr}
+  .wire{display:none}
+  .pricing{padding:70px 20px}
+  .p-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .plan{grid-template-columns:1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .w{clip-path:none}.term{opacity:1;transform:none}
+  .card{opacity:1;transform:none}.wire{height:56px}
+  .plan{opacity:1;transform:none}.plan::before{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3v16M5 11c0-5 12-3 12-8M17 3v4" stroke="#c8f53c" stroke-width="2.4" fill="none"/></svg>forkbay</a>
+  <nav aria-label="Main"><a href="#">Docs</a><a href="#">Changelog</a><a href="#pricing">Pricing</a><a href="#">CLI</a></nav>
+  <div class="hdr-r"><a class="gh" href="#">Sign in</a><a class="btn" href="#pricing">Start free</a></div>
+</header>
+<main>
+<section class="hero">
+  <div class="left">
+    <p class="prompt">git push, get a URL</p>
+    <h1><span class="w" style="animation-delay:.25s">Every</span> <span class="w" style="animation-delay:.42s">branch</span><br><span class="w" style="animation-delay:.6s">gets its</span> <span class="w hl" style="animation-delay:.78s">own</span><br><span class="w hl" style="animation-delay:.95s">live URL.</span></h1>
+    <p class="sub">Forkbay builds each pull request in an isolated container and posts a preview link to the review, usually in under forty seconds.</p>
+    <div class="ctas"><a class="btn" href="#pricing">Connect a repo →</a><code><b>npx</b> forkbay init</code></div>
+  </div>
+  <div class="term-wrap">
+    <div class="term" role="img" aria-label="Terminal: pushing a branch creates a preview">
+      <div class="bar"><i></i><i></i><i></i><span>~/shop-web — zsh</span></div>
+      <pre id="out"><span class="c-mut">~/shop-web</span> <span class="c-lime">feat/checkout</span> $ <span id="cmd"></span><span class="caret" id="caret"></span></pre>
+    </div>
+    <i class="wire" id="wire"></i>
+    <div class="card" id="card">
+      <div class="thumb" aria-hidden="true"></div>
+      <div><p class="url"><b>https://</b>feat-checkout.shop-web.forkbay.dev</p>
+        <div class="meta"><span><i class="dot"></i>Ready</span><span>built in 34 s</span><span>PR #218</span></div>
+        <p class="open">open preview ↗</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="p-head">
+    <div><h2>Pay per seat,<br>not per build.</h2><p>Unlimited previews on every plan. Builds sleep after 2 h idle.</p></div>
+    <div class="switch"><span id="lm" class="on">monthly</span><button class="toggle" id="tog" role="switch" aria-checked="false" aria-label="Bill yearly"><i></i></button><span id="ly">yearly</span><em class="save" style="font-style:normal">2 months free</em></div>
+  </div>
+  <div class="plans" id="plans">
+    <div class="plan"><div><h3>Solo</h3><p class="for">side projects</p></div><div class="amt"><span>€</span><span class="num" data-m="0" data-y="0">0</span><small>/seat/mo</small></div><ul><li>3 repos</li><li>1 concurrent build</li><li>7-day preview life</li></ul><button class="ghost" type="button">Start free</button></div>
+    <div class="plan feat"><div><h3>Team</h3><p class="for">product teams</p></div><div class="amt"><span>€</span><span class="num" data-m="18" data-y="15">18</span><small>/seat/mo</small></div><ul><li>unlimited repos</li><li>5 concurrent builds</li><li>password-protected URLs</li><li>Slack + GitHub comments</li></ul><button class="btn" type="button">Try Team 14 days</button></div>
+    <div class="plan"><div><h3>Scale</h3><p class="for">many services</p></div><div class="amt"><span>€</span><span class="num" data-m="42" data-y="35">42</span><small>/seat/mo</small></div><ul><li>own cloud region</li><li>20 concurrent builds</li><li>SSO and audit log</li></ul><button class="ghost" type="button">Talk to us</button></div>
+  </div>
+</section>
+</main>
+<footer><span>forkbay · deploy previews for git hosts</span><span>status: all systems normal</span></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cmd='forkbay push';
+  var out=document.getElementById('out'),cmdEl=document.getElementById('cmd'),caret=document.getElementById('caret');
+  var logs=[
+    ['<span class="c-mut">→ uploading 214 files</span>',1350],
+    ['<span class="c-mut">→ install  </span>pnpm, cache hit',1550],
+    ['<span class="c-mut">→ build    </span>next build ......... 31.8 s',1750],
+    ['<span class="c-ok">✓ preview ready</span>',1950]
+  ];
+  function addLine(h){var s=document.createElement('span');s.innerHTML='\n'+h;out.appendChild(s);}
+  function finish(){caret.remove();out.appendChild(caret);}
+  if(reduce){cmdEl.textContent=cmd;logs.forEach(function(l){addLine(l[0])});finish();return;}
+  var i=0;var start=350;
+  for(var k=0;k<cmd.length;k++){(function(k){setTimeout(function(){cmdEl.textContent=cmd.slice(0,k+1)},start+k*55)})(k)}
+  setTimeout(function(){caret.style.display='none'},start+cmd.length*55+120);
+  logs.forEach(function(l){setTimeout(function(){addLine(l[0])},l[1])});
+  setTimeout(function(){finish();caret.style.display='';document.getElementById('wire').classList.add('on')},2000);
+  setTimeout(function(){document.getElementById('card').classList.add('on')},2200);
+})();
+(function(){
+  var plans=document.getElementById('plans');
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){plans.classList.add('in');io.disconnect()}},{threshold:.2});
+  io.observe(plans);
+  var tog=document.getElementById('tog'),lm=document.getElementById('lm'),ly=document.getElementById('ly');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tog.addEventListener('click',function(){
+    var y=tog.getAttribute('aria-checked')!=='true';
+    tog.setAttribute('aria-checked',y);lm.classList.toggle('on',!y);ly.classList.toggle('on',y);
+    document.querySelectorAll('.num').forEach(function(n){
+      var from=+n.textContent,to=+(y?n.dataset.y:n.dataset.m);
+      if(reduce){n.textContent=to;return}
+      var t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/450);p=1-Math.pow(1-p,3);n.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})(t0);
+    });
+  });
+  // show the toggle working once when pricing enters view
+  var demo=new IntersectionObserver(function(es){if(es[0].isIntersecting){demo.disconnect();if(!reduce)setTimeout(function(){tog.click()},900)}},{threshold:.5});
+  demo.observe(document.querySelector('.switch'));
+})();
+</script>
+</body>
+</html>

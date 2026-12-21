@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μέντα Οδοντιατρική — Ραντεβού χωρίς άγχος</title>
+<style>
+  :root{--mint:#d9f4e9;--mint2:#b6ead6;--mint3:#7fd3b4;--deep:#0d4a3d;--text:#24493f;--mute:#4f6b63;--white:#fff;--sun:#ffd66b;--blush:#ffb3a7;
+        --ui:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;--disp:Bahnschrift,"Segoe UI",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--mint);color:var(--text);font-family:var(--ui)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+  .hero{position:relative;height:720px;overflow:hidden;padding:0 48px}
+  .blob{position:absolute;border-radius:50%;background:var(--mint2)}
+  .blob.a{width:620px;height:620px;right:-60px;top:60px}
+  .blob.b{width:180px;height:180px;right:560px;top:520px;background:#c8f0e0}
+  .blob.c{width:90px;height:90px;right:120px;top:100px;background:var(--sun);opacity:.85}
+  header{position:relative;z-index:2;height:80px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:22px;color:var(--deep)}
+  .logo i{width:34px;height:34px;border-radius:12px;background:var(--deep);display:grid;place-items:center}
+  nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:600;color:var(--deep)}
+  nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  nav .cta{background:var(--deep);color:#fff;padding:11px 18px;border-radius:999px}
+  nav .cta:hover{text-decoration:none;background:#09382e}
+
+  .left{position:relative;z-index:2;width:560px;padding-top:34px}
+  h1{font-family:var(--disp);font-weight:700;font-size:58px;line-height:1.02;letter-spacing:-.02em;color:var(--deep)}
+  h1 span{display:inline-block;background:#fff;border-radius:18px;padding:0 14px;margin-left:-6px;transform:rotate(-2deg)}
+  .left > p{font-size:17px;line-height:1.55;margin:18px 0 24px;max-width:470px;color:var(--text)}
+
+  .book{background:#fff;border-radius:26px;padding:20px 22px 22px;width:520px;box-shadow:0 24px 50px -30px rgba(13,74,61,.55)}
+  .book h2{font-size:15px;font-weight:700;color:var(--deep);display:flex;justify-content:space-between}
+  .book h2 small{font-weight:400;color:var(--mute)}
+  .days{display:flex;gap:8px;margin:14px 0 12px}
+  .day{flex:1;border:2px solid #e2efe9;border-radius:16px;padding:8px 0;text-align:center;line-height:1.15;transition:border-color .2s,background .2s}
+  .day b{display:block;font-family:var(--disp);font-size:22px;color:var(--deep)}
+  .day span{font-size:13px;color:var(--mute)}
+  .day:hover{border-color:var(--mint3)}
+  .day[aria-pressed="true"]{background:var(--deep);border-color:var(--deep)}
+  .day[aria-pressed="true"] b,.day[aria-pressed="true"] span{color:#fff}
+  .times{display:flex;gap:8px;align-items:center}
+  .time{border-radius:999px;background:var(--mint);padding:8px 14px;font-weight:600;font-size:14px;color:var(--deep)}
+  .time[aria-pressed="true"]{background:var(--mint3)}
+  .go{margin-left:auto;background:var(--deep);color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;font-size:14px}
+  .go:hover{background:#09382e}
+  .book .fine{font-size:13px;color:var(--mute);margin-top:12px}
+
+  .mascot{position:absolute;z-index:1;right:110px;top:120px;width:440px;height:500px}
+  .mascot svg{width:100%;height:100%;overflow:visible}
+  .bubble{position:absolute;right:400px;top:150px;z-index:2;background:#fff;color:var(--deep);font-family:var(--disp);font-weight:700;font-size:22px;padding:12px 18px;border-radius:20px 20px 4px 20px;box-shadow:0 12px 30px -18px rgba(13,74,61,.6);transform-origin:100% 100%}
+  .hours{position:absolute;z-index:2;right:48px;bottom:40px;background:#fff;border-radius:18px;padding:12px 16px;font-size:14px;line-height:1.45;color:var(--text)}
+  .hours b{color:var(--deep)}
+
+  /* treatments */
+  .treat{background:#fff;border-radius:48px 48px 0 0;padding:70px 48px 90px;display:grid;grid-template-columns:1fr 600px;gap:56px;align-items:start}
+  .treat h2{font-family:var(--disp);font-size:44px;line-height:1.05;color:var(--deep)}
+  .treat .lead{font-size:16px;line-height:1.55;color:var(--mute);margin:14px 0 24px;max-width:460px}
+  .tl{list-style:none;display:grid;gap:10px}
+  .tl li{display:flex;justify-content:space-between;align-items:center;background:var(--mint);border-radius:18px;padding:14px 18px}
+  .tl li b{font-size:17px;color:var(--deep)}
+  .tl li span{font-size:14px;color:var(--mute)}
+  .tl li em{font-style:normal;font-weight:700;color:var(--deep);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px}
+
+  .ba{position:relative;height:380px;border-radius:32px;overflow:hidden;background:#f6d3d0;--p:50%}
+  .ba .layer{position:absolute;inset:0}
+  .ba .layer svg{width:100%;height:100%;display:block}
+  .ba .after{clip-path:inset(0 0 0 var(--p))}
+  .ba .lab{position:absolute;top:18px;background:#fff;color:var(--deep);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;z-index:2}
+  .ba .lab.l{left:18px}.ba .lab.r{right:18px}
+  .ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;z-index:2;pointer-events:none}
+  .ba .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--deep);font-weight:700;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);font-size:18px}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}
+  .ba-cap{font-size:13px;color:var(--mute);margin-top:10px}
+
+  .foot{background:#fff;padding:20px 48px 90px;display:flex;justify-content:space-between;align-items:center;border-top:2px dashed var(--mint2);margin:0 48px;padding-left:0;padding-right:0}
+  .foot p{font-size:15px;line-height:1.6;color:var(--text)}
+  .foot .big{display:block;font-family:var(--disp);font-size:46px;line-height:1.1;color:var(--deep);margin:26px 0 14px}
+  .foot a{background:var(--deep);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px}
+  .footwrap{background:#fff;padding-top:10px}
+
+  /* motion: base = final */
+  @keyframes popIn{0%{transform:scale(.6) translateY(40px);opacity:0}70%{transform:scale(1.04)}100%{transform:none}}
+  @keyframes blobIn{from{transform:scale(0)}}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}}
+  @keyframes chip{from{opacity:0;transform:translateX(60px)}}
+  @keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(-28deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-24deg)}80%{transform:rotate(4deg)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes bubble{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08)}100%{transform:none}}
+  @keyframes fade{from{opacity:0}}
+  .anim .blob{animation:blobIn .9s cubic-bezier(.2,1.1,.3,1) both}
+  .anim .blob.b{animation-delay:.25s}.anim .blob.c{animation-delay:.4s}
+  .anim header{animation:fade .6s both}
+  .anim .left h1{animation:up .7s .15s cubic-bezier(.2,.8,.2,1) both}
+  .anim .left > p{animation:up .7s .3s cubic-bezier(.2,.8,.2,1) both}
+  .anim .book{animation:up .7s .45s cubic-bezier(.2,.8,.2,1) both}
+  .anim .day{animation:chip .5s cubic-bezier(.2,.9,.25,1.05) both}
+  .anim .day:nth-child(1){animation-delay:.85s}.anim .day:nth-child(2){animation-delay:.93s}.anim .day:nth-child(3){animation-delay:1.01s}
+  .anim .day:nth-child(4){animation-delay:1.09s}.anim .day:nth-child(5){animation-delay:1.17s}.anim .day:nth-child(6){animation-delay:1.25s}
+  .anim .times > *{animation:fade .4s 1.45s both}
+  .anim .mascot{animation:popIn .8s .35s cubic-bezier(.2,.9,.3,1.1) both}
+  .anim .mascot .body{animation:bob 3.6s 2.8s ease-in-out infinite}
+  .anim .arm{animation:wave 1.3s 1.2s ease-in-out both}
+  .anim .eye{animation:blink 4.5s 2.6s infinite}
+  .anim .bubble{animation:bubble .5s 1.15s cubic-bezier(.2,.9,.3,1.2) both}
+  .anim .hours{animation:fade .6s 1.6s both}
+  .arm{transform-box:view-box;transform-origin:332px 262px}
+  .eye{transform-box:fill-box;transform-origin:center}
+  .anim .treat:not(.in) .tl li{opacity:0;transform:translateX(-24px)}
+  .anim .treat.in .tl li{transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.3,1.05);transition-delay:calc(var(--i) * 80ms)}
+  .anim .treat:not(.in) .ba{transform:scale(.94);opacity:0}
+  .anim .treat.in .ba{transition:transform .6s cubic-bezier(.2,.9,.3,1.05),opacity .4s}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  @media (max-width:700px){
+    .hero{height:auto;padding:0 18px 30px}
+    nav a:not(.cta){display:none}
+    .left{width:auto}
+    h1{font-size:38px}
+    .book{width:auto;padding:16px}
+    .days{gap:4px}.day b{font-size:18px}
+    .times{flex-wrap:wrap}.go{margin-left:0;width:100%;text-align:center}
+    .mascot{position:relative;right:auto;top:auto;width:260px;height:300px;margin:20px auto 0}
+    .bubble{right:auto;left:18px;top:auto;bottom:250px}
+    .hours{position:static;margin-top:16px}
+    .blob.a{width:360px;height:360px;right:-120px;top:auto;bottom:40px}.blob.b,.blob.c{display:none}
+    .treat{grid-template-columns:1fr;padding:50px 18px;gap:30px;border-radius:30px 30px 0 0}
+    .treat h2{font-size:32px}.ba{height:260px}
+    .foot{flex-direction:column;align-items:flex-start;gap:16px;margin:0 18px}.foot .big{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span><span class="blob c" aria-hidden="true"></span>
+  <header>
+    <a class="logo" href="#"><i><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3c2 0 3 1 5 1s3-1 5-1c2 0 3 2 3 4 0 3-2 4-2 7 0 2-1 4-2 4s-1-2-2-4c0-1-1-2-2-2s-2 1-2 2c-1 2-1 4-2 4s-2-2-2-4c0-3-2-4-2-7 0-2 1-4 3-4z" fill="#fff"/></svg></i>Μέντα</a>
+    <nav><a href="#treat">Θεραπείες</a><a href="#">Η ομάδα</a><a href="#treat">Τιμές</a><a href="#contact">Επικοινωνία</a><a class="cta" href="#book">Κλείστε ραντεβού</a></nav>
+  </header>
+
+  <div class="left">
+    <h1>Οδοντίατρος <span>χωρίς άγχος,</span><br>για όλη την οικογένεια.</h1>
+    <p>Ήρεμα ραντεβού, εξήγηση πριν από κάθε θεραπεία και τιμή γραμμένη από πριν. Για μικρούς και μεγάλους, στη γειτονιά σας.</p>
+
+    <form class="book" id="book" onsubmit="event.preventDefault()">
+      <h2>Επόμενες ελεύθερες ώρες <small>Ιανουάριος</small></h2>
+      <div class="days" role="group" aria-label="Ημέρα">
+        <button type="button" class="day" aria-pressed="false"><span>Δευ</span><b>12</b></button>
+        <button type="button" class="day" aria-pressed="true"><span>Τρί</span><b>13</b></button>
+        <button type="button" class="day" aria-pressed="false"><span>Τετ</span><b>14</b></button>
+        <button type="button" class="day" aria-pressed="false"><span>Πέμ</span><b>15</b></button>
+        <button type="button" class="day" aria-pressed="false"><span>Παρ</span><b>16</b></button>
+        <button type="button" class="day" aria-pressed="false"><span>Σάβ</span><b>17</b></button>
+      </div>
+      <div class="times" role="group" aria-label="Ώρα">
+        <button type="button" class="time" aria-pressed="false">09:30</button>
+        <button type="button" class="time" aria-pressed="true">11:00</button>
+        <button type="button" class="time" aria-pressed="false">17:45</button>
+        <button type="submit" class="go">Κλείστε ραντεβού</button>
+      </div>
+      <p class="fine">Χωρίς προκαταβολή · ακύρωση έως 24 ώρες πριν</p>
+    </form>
+  </div>
+
+  <div class="mascot" aria-hidden="true">
+    <svg viewBox="0 0 440 500">
+      <ellipse cx="220" cy="470" rx="120" ry="14" fill="#0d4a3d" opacity=".12"/>
+      <g class="body">
+        <!-- arm (behind the tooth) -->
+        <g class="arm">
+          <path d="M332 262 C370 240 384 205 392 170" stroke="#0d4a3d" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <circle cx="394" cy="160" r="20" fill="#fff" stroke="#0d4a3d" stroke-width="8"/>
+        </g>
+        <!-- tooth -->
+        <path d="M220 104 C232 104 238 86 266 86 C318 88 346 146 340 210 C336 262 316 290 312 340 C308 392 296 440 274 440 C250 440 248 390 238 360 C232 342 226 336 220 336 C214 336 208 342 202 360 C192 390 190 440 166 440 C144 440 132 392 128 340 C124 290 104 262 100 210 C94 146 122 88 174 86 C202 86 208 104 220 104Z" fill="#fff" stroke="#0d4a3d" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M150 130 C140 150 136 170 138 196" stroke="#d9f4e9" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- other arm resting -->
+        <path d="M110 268 C86 282 78 300 80 318" stroke="#0d4a3d" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="80" cy="326" r="18" fill="#fff" stroke="#0d4a3d" stroke-width="8"/>
+        <!-- face -->
+        <ellipse class="eye" cx="184" cy="208" rx="13" ry="17" fill="#0d4a3d"/>
+        <ellipse class="eye" cx="258" cy="208" rx="13" ry="17" fill="#0d4a3d"/>
+        <circle cx="189" cy="201" r="4.5" fill="#fff"/><circle cx="263" cy="201" r="4.5" fill="#fff"/>
+        <ellipse cx="160" cy="246" rx="18" ry="11" fill="#ffb3a7" opacity=".85"/>
+        <ellipse cx="282" cy="246" rx="18" ry="11" fill="#ffb3a7" opacity=".85"/>
+        <path d="M190 246 C202 272 240 272 252 246 Z" fill="#0d4a3d"/>
+        <path d="M204 262 C212 268 230 268 238 262 C232 256 210 256 204 262Z" fill="#ff8f86"/>
+        <circle cx="300" cy="130" r="7" fill="#7fd3b4"/>
+      </g>
+    </svg>
+  </div>
+  <p class="bubble" aria-hidden="true">Γεια σας!</p>
+  <p class="hours"><b>Ανοιχτά:</b> Δευ–Παρ 9:00–20:00<br>Σάββατο 10:00–14:00</p>
+</section>
+
+<section class="treat" id="treat">
+  <div>
+    <h2>Θεραπείες, με απλά λόγια</h2>
+    <p class="lead">Πριν ξεκινήσουμε, σας δείχνουμε τι θα γίνει και πόσο θα κοστίσει. Οι τιμές είναι ενδεικτικές και επιβεβαιώνονται στην πρώτη επίσκεψη.</p>
+    <ul class="tl">
+      <li style="--i:0"><div><b>Καθαρισμός</b><br><span>45 λεπτά, με έλεγχο</span></div><em>από 45 €</em></li>
+      <li style="--i:1"><div><b>Λεύκανση δοντιών</b><br><span>στο ιατρείο ή στο σπίτι</span></div><em>από 180 €</em></li>
+      <li style="--i:2"><div><b>Σφραγίσματα</b><br><span>λευκά, στο χρώμα του δοντιού</span></div><em>από 60 €</em></li>
+      <li style="--i:3"><div><b>Παιδοδοντία</b><br><span>πρώτη επίσκεψη με παιχνίδι</span></div><em>από 35 €</em></li>
+    </ul>
+  </div>
+  <div>
+    <div class="ba" id="ba">
+      <div class="layer before"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="380" fill="#f3c7c2"/>
+        <path d="M0 0 H600 V120 C480 150 120 150 0 120Z" fill="#e7a29b"/>
+        <path d="M0 380 H600 V270 C480 240 120 240 0 270Z" fill="#e7a29b"/>
+        <g fill="#e6d29a" stroke="#c9b06e" stroke-width="3">
+          <rect x="62" y="112" width="58" height="84" rx="22"/><rect x="126" y="116" width="66" height="92" rx="24"/><rect x="198" y="120" width="96" height="102" rx="28"/><rect x="306" y="120" width="96" height="102" rx="28"/><rect x="408" y="116" width="66" height="92" rx="24"/><rect x="480" y="112" width="58" height="84" rx="22"/>
+          <rect x="92" y="216" width="62" height="64" rx="20"/><rect x="160" y="222" width="72" height="66" rx="22"/><rect x="238" y="228" width="58" height="64" rx="20"/><rect x="304" y="228" width="58" height="64" rx="20"/><rect x="368" y="222" width="72" height="66" rx="22"/><rect x="446" y="216" width="62" height="64" rx="20"/>
+        </g>
+      </svg></div>
+      <div class="layer after"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="380" fill="#f3c7c2"/>
+        <path d="M0 0 H600 V120 C480 150 120 150 0 120Z" fill="#e7a29b"/>
+        <path d="M0 380 H600 V270 C480 240 120 240 0 270Z" fill="#e7a29b"/>
+        <g fill="#fdfdf8" stroke="#dfe6e2" stroke-width="3">
+          <rect x="62" y="112" width="58" height="84" rx="22"/><rect x="126" y="116" width="66" height="92" rx="24"/><rect x="198" y="120" width="96" height="102" rx="28"/><rect x="306" y="120" width="96" height="102" rx="28"/><rect x="408" y="116" width="66" height="92" rx="24"/><rect x="480" y="112" width="58" height="84" rx="22"/>
+          <rect x="92" y="216" width="62" height="64" rx="20"/><rect x="160" y="222" width="72" height="66" rx="22"/><rect x="238" y="228" width="58" height="64" rx="20"/><rect x="304" y="228" width="58" height="64" rx="20"/><rect x="368" y="222" width="72" height="66" rx="22"/><rect x="446" y="216" width="62" height="64" rx="20"/>
+        </g>
+        <g fill="#fff" opacity=".9"><rect x="216" y="134" width="16" height="30" rx="8"/><rect x="324" y="134" width="16" height="30" rx="8"/></g>
+      </svg></div>
+      <span class="lab l">Πριν</span><span class="lab r">Μετά</span>
+      <span class="handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Σύγκριση πριν και μετά τη λεύκανση" id="baRange">
+    </div>
+    <p class="ba-cap">Ενδεικτική απεικόνιση λεύκανσης. Σύρετε για να συγκρίνετε.</p>
+  </div>
+</section>
+
+<div class="footwrap">
+  <section class="foot" id="contact">
+    <p><strong class="big">Τα λέμε από κοντά.</strong><b>Μέντα Οδοντιατρική</b><br>Οδός Αμαρύλλιδος 8, 1ος όροφος · 210 000 0000</p>
+    <a href="#book">Κλείστε ραντεβού</a>
+  </section>
+</div>
+
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function group(sel){
+    var els = document.querySelectorAll(sel);
+    els.forEach(function(b){ b.addEventListener('click', function(){ els.forEach(function(o){ o.setAttribute('aria-pressed', o === b); }); }); });
+  }
+  group('.day'); group('.time');
+
+  var ba = document.getElementById('ba'), range = document.getElementById('baRange');
+  function setP(v){ ba.style.setProperty('--p', v + '%'); range.value = v; }
+  range.addEventListener('input', function(){ setP(+range.value); });
+
+  if (rm) return;
+  document.documentElement.classList.add('anim');
+
+  var treat = document.querySelector('.treat');
+  function sweep(){
+    // moves by itself once: 50 -> 86 -> 12 -> 38
+    var keys = [[0,50],[380,86],[950,12],[1300,38]], t0 = null;
+    function ease(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var t = ts - t0, v = 50;
+      for (var i = 1; i < keys.length; i++){
+        if (t <= keys[i][0]){ var a = keys[i-1], b = keys[i], k = ease((t - a[0]) / (b[0] - a[0])); v = a[1] + (b[1] - a[1]) * k; break; }
+        v = keys[i][1];
+      }
+      setP(Math.round(v * 10) / 10);
+      if (t < keys[keys.length-1][0]) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  new IntersectionObserver(function(es, o){
+    es.forEach(function(e){ if (e.isIntersecting){ treat.classList.add('in'); o.disconnect(); setTimeout(sweep, 350); } });
+  }, {threshold: .15}).observe(treat);
+})();
+</script>
+</body>
+</html>

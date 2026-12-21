@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halberd &amp; Wren — Solicitors</title>
+<style>
+  :root{--navy:#111c33;--navy2:#1a2744;--ivory:#f3eee2;--ivory2:#d9d2c1;--gold:#b89b62;--gold2:#8a7140;--ink:#18223a;
+        --serif:Cambria,"Palatino Linotype",Georgia,serif;--ui:"Segoe UI",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--ivory);font-family:var(--serif)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+
+  .hero{position:relative;height:720px;display:grid;grid-template-columns:300px 1fr;padding:0 56px}
+  .rule{position:absolute;background:var(--gold);opacity:.75}
+  .rule.h1{left:56px;right:56px;top:88px;height:1px;transform-origin:left}
+  .rule.v{left:356px;top:88px;bottom:56px;width:1px;transform-origin:top}
+  .rule.h2{left:356px;right:56px;bottom:56px;height:1px;transform-origin:right}
+
+  header{grid-column:1/3;height:88px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-size:22px;letter-spacing:.02em}
+  .logo span{color:var(--gold);font-style:italic;padding:0 2px}
+  nav{display:flex;gap:34px;font-family:var(--ui);font-size:14px;letter-spacing:.04em;align-items:center;color:var(--ivory2)}
+  nav a:hover{color:var(--ivory)}
+  nav .cta{color:var(--ivory);border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+  .side{padding:46px 40px 56px 0;display:flex;flex-direction:column;justify-content:space-between}
+  .side .small{font-family:var(--ui);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .side p{font-size:17px;line-height:1.6;color:var(--ivory2);margin-top:14px}
+  .side address{font-style:normal;font-family:var(--ui);font-size:14px;line-height:1.7;color:var(--ivory2)}
+  .side address b{display:block;color:var(--ivory);font-weight:600;font-family:var(--serif);font-size:18px;margin-bottom:4px}
+
+  .quote{padding:40px 0 0 64px;position:relative}
+  .mark{position:absolute;left:28px;top:-10px;font-size:220px;line-height:1;color:var(--gold);opacity:.9;font-family:Georgia,serif}
+  blockquote{font-size:60px;line-height:1.1;letter-spacing:-.01em;margin-top:56px;max-width:760px}
+  .ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.1em}
+  .ln > span{display:block}
+  blockquote em{font-style:italic;color:var(--gold)}
+  .by{display:flex;align-items:center;gap:16px;margin-top:30px;font-family:var(--ui);font-size:14px;color:var(--ivory2);letter-spacing:.03em}
+  .by::before{content:"";width:40px;height:1px;background:var(--gold)}
+  .act{position:absolute;right:0;bottom:92px;display:flex;align-items:center;gap:26px}
+  .act .btn{background:var(--ivory);color:var(--navy);font-family:var(--ui);font-weight:600;font-size:15px;padding:15px 24px}
+  .act .btn:hover{background:var(--gold)}
+  .act small{font-family:var(--ui);font-size:13px;color:var(--ivory2);max-width:200px;line-height:1.4}
+
+  /* practice areas */
+  .areas{background:var(--ivory);color:var(--ink);display:grid;grid-template-columns:300px 1fr;padding:96px 56px 120px;column-gap:56px}
+  .areas h2{font-size:42px;font-weight:400;line-height:1.05}
+  .areas .intro p{font-family:var(--ui);font-size:15px;line-height:1.6;color:#4a5165;margin-top:18px}
+  .acc{border-top:1px solid transparent;position:relative}
+  .item{position:relative}
+  .item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);opacity:.35;transform-origin:left}
+  .item:first-child::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);opacity:.35;transform-origin:left}
+  .item button{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;padding:22px 0;font-size:28px;color:var(--ink)}
+  .item button:hover .t{color:var(--gold2)}
+  .item button:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+  .sign{width:22px;height:22px;position:relative}
+  .sign::before,.sign::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+  .sign::after{transform:rotate(90deg)}
+  .item.open .sign::after{transform:rotate(0)}
+  .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.6,0,.2,1)}
+  .item.open .panel{grid-template-rows:1fr}
+  .panel > div{overflow:hidden}
+  .panel .in{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;padding:0 0 26px;font-family:var(--ui);font-size:15px;line-height:1.6;color:#3d4559}
+  .panel ul{list-style:none}
+  .panel li{padding:6px 0;border-bottom:1px dotted #b7ae9a}
+  .panel .fee{margin-top:12px;color:var(--gold2);font-weight:600}
+
+  .foot{padding:80px 56px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #2a3654}
+  .foot p{font-size:30px;max-width:620px;line-height:1.2}
+  .foot address{font-style:normal;font-family:var(--ui);font-size:14px;color:var(--ivory2);text-align:right;line-height:1.7}
+
+  /* motion: base = final */
+  @keyframes drawX{from{transform:scaleX(0)}}
+  @keyframes drawY{from{transform:scaleY(0)}}
+  @keyframes lineUp{from{transform:translateY(110%)}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes breathe{0%,100%{opacity:.9}50%{opacity:.55}}
+  .anim .rule.h1{animation:drawX 1.1s .1s cubic-bezier(.65,0,.25,1) both}
+  .anim .rule.v{animation:drawY 1.1s .5s cubic-bezier(.65,0,.25,1) both}
+  .anim .rule.h2{animation:drawX 1.1s .9s cubic-bezier(.65,0,.25,1) both}
+  .anim header{animation:fade .8s .1s both}
+  .anim .mark{animation:fade 1s .5s both,breathe 6s 2.8s ease-in-out infinite}
+  .anim .ln > span{animation:lineUp .9s cubic-bezier(.2,.75,.2,1) both}
+  .anim .ln:nth-child(1) > span{animation-delay:.7s}.anim .ln:nth-child(2) > span{animation-delay:.85s}
+  .anim .ln:nth-child(3) > span{animation-delay:1s}.anim .ln:nth-child(4) > span{animation-delay:1.15s}
+  .anim .by{animation:fade .8s 1.7s both}
+  .anim .side > *{animation:fade .9s 1.5s both}
+  .anim .act{animation:fade .8s 1.9s both}
+  .anim .areas:not(.in) .item::after,.anim .areas:not(.in) .item:first-child::before{transform:scaleX(0)}
+  .anim .areas.in .item::after,.anim .areas.in .item:first-child::before{transition:transform .8s cubic-bezier(.65,0,.25,1);transition-delay:calc(var(--i) * 90ms)}
+  .anim .areas:not(.in) .item button,.anim .areas:not(.in) .intro{opacity:0}
+  .anim .areas.in .item button{transition:opacity .6s;transition-delay:calc(var(--i) * 90ms + .1s)}
+  .anim .areas.in .intro{transition:opacity .6s}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  @media (max-width:700px){
+    .hero{grid-template-columns:1fr;padding:0 20px;height:auto}
+    .rule.v,.rule.h2{display:none}.rule.h1{left:20px;right:20px}
+    nav a:not(.cta){display:none}
+    .quote{padding:20px 0 0 0;order:-1}
+    .mark{left:-6px;font-size:140px}
+    blockquote{font-size:34px;margin-top:60px}
+    .act{position:static;margin:30px 0;flex-direction:column;align-items:flex-start;gap:12px}
+    .side{padding:20px 0 40px;gap:24px}
+    .areas{grid-template-columns:1fr;padding:50px 20px;row-gap:24px}
+    .item button{font-size:22px}.panel .in{grid-template-columns:1fr;gap:12px}
+    .foot{flex-direction:column;align-items:flex-start;gap:20px;padding:40px 20px}.foot address{text-align:left}
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <span class="rule h1" aria-hidden="true"></span><span class="rule v" aria-hidden="true"></span><span class="rule h2" aria-hidden="true"></span>
+  <header>
+    <a class="logo" href="#">Halberd <span>&amp;</span> Wren</a>
+    <nav><a href="#areas">Practice areas</a><a href="#">People</a><a href="#">Fixed fees</a><a class="cta" href="#contact">Book a first consultation</a></nav>
+  </header>
+
+  <aside class="side">
+    <div>
+      <p class="small">Solicitors · Five partners</p>
+      <p>Employment, property and family law for people and small companies. We tell you in the first meeting whether your case is worth bringing.</p>
+    </div>
+    <address><b>Halberd &amp; Wren</b>14 Cooper's Yard, first floor<br>Mon–Fri, 9:00–17:30<br>+44 000 000 0000</address>
+  </aside>
+
+  <div class="quote">
+    <span class="mark" aria-hidden="true">“</span>
+    <blockquote>
+      <span class="ln"><span>We take fewer cases,</span></span>
+      <span class="ln"><span>and we see every one</span></span>
+      <span class="ln"><span>of them through to the end.</span></span>
+    </blockquote>
+    <p class="by">The principle the firm was founded on</p>
+    <div class="act"><a class="btn" href="#contact">Book a first consultation</a><small>45 minutes, fixed price, in person or by phone</small></div>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="intro">
+    <h2>Practice areas</h2>
+    <p>Four areas, each led by a partner who has worked in it for most of their career. We refer anything outside them to firms we trust.</p>
+  </div>
+  <div class="acc" id="acc">
+    <div class="item" style="--i:0">
+      <button aria-expanded="false" aria-controls="p1" id="b1"><span class="t">Employment</span><span class="sign" aria-hidden="true"></span></button>
+      <div class="panel" id="p1" role="region" aria-labelledby="b1"><div><div class="in">
+        <p>Dismissal, redundancy, settlement agreements and contract reviews, for employees and for employers with fewer than fifty staff. We read your contract before the first meeting.</p>
+        <div><ul><li>Settlement agreements</li><li>Unfair dismissal claims</li><li>Contracts and handbooks</li></ul><p class="fee">Settlement review from £450, fixed</p></div>
+      </div></div></div>
+    </div>
+    <div class="item" style="--i:1">
+      <button aria-expanded="false" aria-controls="p2" id="b2"><span class="t">Property and leases</span><span class="sign" aria-hidden="true"></span></button>
+      <div class="panel" id="p2" role="region" aria-labelledby="b2"><div><div class="in">
+        <p>Buying and selling homes, commercial leases for shops and workshops, and disputes between landlords and tenants.</p>
+        <div><ul><li>Residential conveyancing</li><li>Commercial leases</li><li>Lease renewals</li></ul><p class="fee">Conveyancing quoted in writing</p></div>
+      </div></div></div>
+    </div>
+    <div class="item" style="--i:2">
+      <button aria-expanded="false" aria-controls="p3" id="b3"><span class="t">Family</span><span class="sign" aria-hidden="true"></span></button>
+      <div class="panel" id="p3" role="region" aria-labelledby="b3"><div><div class="in">
+        <p>Separation, finances on divorce and arrangements for children, with mediation first wherever it is safe.</p>
+        <div><ul><li>Financial settlements</li><li>Child arrangements</li><li>Pre-nuptial agreements</li></ul><p class="fee">First meeting at the fixed fee</p></div>
+      </div></div></div>
+    </div>
+    <div class="item" style="--i:3">
+      <button aria-expanded="false" aria-controls="p4" id="b4"><span class="t">Wills and probate</span><span class="sign" aria-hidden="true"></span></button>
+      <div class="panel" id="p4" role="region" aria-labelledby="b4"><div><div class="in">
+        <p>Wills, lasting powers of attorney and the administration of estates, explained in plain words to the whole family.</p>
+        <div><ul><li>Single and mirror wills</li><li>Powers of attorney</li><li>Estate administration</li></ul><p class="fee">Single will £320, fixed</p></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="foot" id="contact">
+  <p>Tell us what happened, in a few lines. A partner replies the next working day.</p>
+  <address>enquiries@halberdwren.example<br>14 Cooper's Yard, first floor<br>Home visits for wills by arrangement</address>
+</section>
+
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.item');
+  function open(item){
+    items.forEach(function(it){
+      var on = it === item && !it.classList.contains('open');
+      it.classList.toggle('open', on);
+      it.querySelector('button').setAttribute('aria-expanded', on);
+    });
+  }
+  items.forEach(function(it){ it.querySelector('button').addEventListener('click', function(){ open(it); }); });
+
+  if (rm){ open(items[0]); return; }
+  document.documentElement.classList.add('anim');
+  var areas = document.querySelector('.areas');
+  new IntersectionObserver(function(es, o){
+    es.forEach(function(e){
+      if (e.isIntersecting){ areas.classList.add('in'); o.disconnect(); setTimeout(function(){ open(items[0]); }, 550); }
+    });
+  }, {threshold: .15}).observe(areas);
+})();
+</script>
+</body>
+</html>

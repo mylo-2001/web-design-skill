@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pistache &amp; Rose · Patisserie on Harbour Lane</title>
+<style>
+:root{--pink:#f7d9df;--pink2:#efb8c4;--rose:#d9667f;--pist:#b5cf98;--pist2:#8fb26c;--choc:#3d2218;--choc2:#5b3426;--cream:#fff6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--pink);color:var(--choc);font-family:Georgia,Cambria,serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:2px dashed var(--choc);outline-offset:4px}
+.hand{font-family:'Ink Free','Segoe Print',cursive}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 56px;position:relative;z-index:3}
+.logo{font-family:'Ink Free','Segoe Print',cursive;font-size:30px;text-decoration:none;font-weight:bold}
+.logo span{color:var(--rose)}
+nav{display:flex;gap:30px;font-size:17px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline wavy var(--rose)}
+.open{font-size:15px;background:var(--cream);padding:8px 14px;border-radius:20px;border:1.5px solid var(--choc)}
+.open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4f8a2f;margin-right:8px;vertical-align:middle}
+
+.hero{position:relative;height:720px;margin-top:-86px;padding-top:86px;overflow:hidden}
+.blob{position:absolute;right:60px;top:80px;width:600px;height:600px;border-radius:50%;background:var(--pist);opacity:.65;animation:pop 1s cubic-bezier(.3,1.4,.5,1) .05s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.copy{position:absolute;left:56px;top:150px;width:520px}
+.copy h1{font-family:'Ink Free','Segoe Print',cursive;font-size:84px;line-height:.98;font-weight:bold;transform:rotate(-2deg);transform-origin:left}
+.copy h1 span{display:block;animation:stamp .5s cubic-bezier(.3,1.5,.5,1) both}
+.copy h1 span:nth-child(1){animation-delay:.3s}.copy h1 span:nth-child(2){animation-delay:.6s;color:var(--rose)}
+@keyframes stamp{from{opacity:0;transform:scale(1.4) rotate(-4deg)}to{opacity:1;transform:none}}
+.copy p{margin-top:26px;font-size:20px;line-height:1.55;max-width:440px;animation:show .6s ease 1.1s both}
+@keyframes show{from{opacity:0}}
+.btns{display:flex;gap:18px;align-items:center;margin-top:30px;animation:show .6s ease 1.3s both}
+.btn{display:inline-block;background:var(--choc);color:var(--cream);text-decoration:none;padding:15px 26px;border-radius:40px;font-size:17px;box-shadow:0 5px 0 #1f100a;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #1f100a}
+.link{font-size:17px;text-decoration:underline wavy var(--rose);text-underline-offset:6px}
+
+/* cake */
+.stage{position:absolute;right:120px;top:120px;width:480px;height:560px}
+.plate{position:absolute;left:30px;right:30px;bottom:56px;height:46px;border-radius:50%;background:var(--cream);box-shadow:0 10px 0 #e6c9c0,0 26px 30px -10px rgba(61,34,24,.35)}
+.stand{position:absolute;left:200px;width:80px;bottom:12px;height:60px;background:linear-gradient(90deg,#e9d2c8,var(--cream),#e9d2c8);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.tier{position:absolute;left:50%;border-radius:12px 12px 18px 18px/12px 12px 18px 18px;animation:drop .8s cubic-bezier(.5,0,.6,1) both}
+.tier::before{content:"";position:absolute;left:0;right:0;top:-16px;height:32px;border-radius:50%;background:inherit;filter:brightness(1.12)}
+.tier .drip{position:absolute;left:0;right:0;top:-2px;height:38px;transform-origin:top;animation:drip .6s ease-out both;
+  background:radial-gradient(circle at 50% 100%,var(--d) 0 9px,transparent 10px) 0 6px/28px 32px repeat-x,linear-gradient(var(--d),var(--d)) 0 0/100% 18px no-repeat;border-radius:12px 12px 0 0}
+.tier .drip::before{content:"";position:absolute;left:0;right:0;top:-16px;height:32px;border-radius:50%;background:var(--d)}
+.t1{width:360px;height:130px;margin-left:-180px;bottom:84px;background:var(--choc2);--d:var(--pink2);animation-delay:.25s;z-index:1}
+.t2{width:270px;height:112px;margin-left:-135px;bottom:208px;background:var(--pist);--d:var(--cream);animation-delay:.75s;z-index:2}
+.t3{width:180px;height:96px;margin-left:-90px;bottom:314px;background:var(--pink2);--d:var(--choc2);animation-delay:1.25s;z-index:3}
+.t1 .drip{animation-delay:1.0s}.t2 .drip{animation-delay:1.5s}.t3 .drip{animation-delay:2.0s}
+.tier .band{position:absolute;left:0;right:0;bottom:16px;height:10px;background:repeating-linear-gradient(90deg,var(--cream) 0 10px,transparent 10px 18px);opacity:.75}
+@keyframes drop{0%{transform:translateY(-640px)}70%{transform:translateY(0)}82%{transform:translateY(-14px) scaleX(1.02)}92%{transform:translateY(0) scaleY(.97)}100%{transform:none}}
+@keyframes drip{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.cherry{position:absolute;left:226px;bottom:410px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a95,#c0182f 60%);z-index:5;animation:cherry .6s cubic-bezier(.3,1.6,.5,1) 2.15s both}
+.cherry::before{content:"";position:absolute;left:14px;top:-22px;width:18px;height:24px;border-left:3px solid #5b3a1a;border-radius:60% 0 0 0;transform:rotate(18deg)}
+@keyframes cherry{from{transform:translateY(-160px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.sprinkle{position:absolute;width:12px;height:4px;border-radius:2px;z-index:6;animation:fall .6s cubic-bezier(.5,0,.8,.6) both}
+@keyframes fall{from{transform:translateY(-560px) rotate(0)}to{transform:translateY(0) rotate(var(--r))}}
+.sprinkle{transform:rotate(var(--r))}
+.tag{position:absolute;right:-40px;top:70px;background:var(--cream);padding:12px 16px;border-radius:6px;transform:rotate(6deg);font-size:15px;line-height:1.35;box-shadow:0 6px 18px -8px rgba(61,34,24,.5);animation:show .5s ease 2.3s both;z-index:7}
+.tag b{font-family:'Ink Free','Segoe Print',cursive;font-size:20px;display:block}
+
+/* chalkboard */
+.specials{background:var(--pist);padding:110px 56px 150px;display:grid;grid-template-columns:1.35fr 1fr;gap:60px;align-items:center}
+.board{background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(255,255,255,.05),transparent 40%),#263029;
+  border:18px solid #8a5a38;border-radius:6px;box-shadow:inset 0 0 0 2px #6d4429,0 24px 40px -18px rgba(40,30,20,.6);padding:40px 46px 44px;color:#f3f1ea;font-family:'Segoe Print','Ink Free',cursive;position:relative}
+.board h2{padding-right:70px;font-size:32px;font-weight:normal;margin-bottom:8px}
+.board .sub{font-size:15px;color:#c9d6c2;margin-bottom:22px}
+.item{display:flex;align-items:baseline;gap:12px;font-size:19px;padding:9px 0;clip-path:inset(0 100% 0 0);transition:clip-path .6s steps(16)}
+.item .day{color:#ffc7d3;width:54px;flex:none}
+.item .dots{flex:1;border-bottom:2px dotted rgba(243,241,234,.45);transform:translateY(-5px)}
+.item .pr{color:#d7ecbf}
+.board.in .item{clip-path:inset(0 0 0 0)}
+.board.in .item:nth-of-type(2){transition-delay:.15s}.board.in .item:nth-of-type(3){transition-delay:.3s}.board.in .item:nth-of-type(4){transition-delay:.45s}
+.board.in .item:nth-of-type(5){transition-delay:.6s}.board.in .item:nth-of-type(6){transition-delay:.75s}
+.doodle{position:absolute;right:26px;top:22px;width:64px;height:54px}
+.doodle path{fill:none;stroke:#f3f1ea;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease .2s}
+.board.in .doodle path{stroke-dashoffset:0}
+.chalk{position:absolute;left:40px;bottom:-30px;width:60px;height:12px;background:#f6f4ee;border-radius:3px;transform:rotate(-8deg)}
+.side h3{font-family:'Ink Free','Segoe Print',cursive;font-size:44px;line-height:1.05;margin-bottom:18px}
+.side p{font-size:18px;line-height:1.6;margin-bottom:14px}
+.side .btn{margin-top:12px}
+footer{background:var(--choc);color:var(--cream);padding:40px 56px;display:flex;justify-content:space-between;font-size:16px}
+
+@media (max-width:700px){
+  header{padding:18px 20px}nav{display:none}.open{display:none}
+  .copy{left:20px;right:20px;width:auto;top:110px}.copy h1{font-size:50px}.copy p{font-size:17px}
+  .stage{right:50%;margin-right:-240px;top:330px;transform:scale(.62);transform-origin:50% 100%}
+  .blob{width:340px;height:340px;right:-60px;top:420px}.tag{display:none}.btns{flex-wrap:wrap}
+  .hero{height:860px}
+  .specials{grid-template-columns:1fr;padding:80px 20px}.board{padding:28px 22px;border-width:12px}.doodle{display:none}.item{font-size:16px}
+  footer{flex-direction:column;gap:8px;padding:30px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .item{clip-path:none}.doodle path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Pistache <span>&amp;</span> Rose</a>
+  <nav aria-label="Main"><a href="#">Cakes</a><a href="#week">This week</a><a href="#">Tarts to order</a><a href="#">Find us</a></nav>
+  <span class="open">Open today 7:00–16:00</span>
+</header>
+<main>
+<section class="hero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="copy">
+    <h1><span>Baked at five.</span><span>Gone by four.</span></h1>
+    <p>A small patisserie on Harbour Lane. Croissants, fruit tarts and layer cakes, made in the back room every morning.</p>
+    <div class="btns"><a class="btn" href="#">Order a celebration cake</a><a class="link" href="#week">What's on the counter</a></div>
+  </div>
+  <div class="stage" id="stage" aria-label="A three-tier cake with chocolate, pistachio and rose layers" role="img">
+    <div class="stand"></div><div class="plate"></div>
+    <div class="tier t1"><div class="drip"></div><div class="band"></div></div>
+    <div class="tier t2"><div class="drip"></div><div class="band"></div></div>
+    <div class="tier t3"><div class="drip"></div></div>
+    <div class="cherry"></div>
+    <div class="tag"><b>Rose &amp; pistachio</b>three tiers, serves 30<br>order 4 days ahead</div>
+  </div>
+</section>
+
+<section class="specials" id="week">
+  <div class="board" data-io>
+    <svg class="doodle" viewBox="0 0 96 80" aria-hidden="true"><path pathLength="1" d="M8,60 C10,30 34,14 48,14 C62,14 86,30 88,60 Z M20,60 C26,40 36,30 48,28 M76,60 C70,40 60,30 48,28 M48,14 L48,60 M14,70 L82,70"/></svg>
+    <h2>This week at the counter</h2>
+    <p class="sub">week of 20 December · while it lasts</p>
+    <div class="item"><span class="day">Tue</span><span>Pistachio-rose éclair</span><span class="dots"></span><span class="pr">€3.80</span></div>
+    <div class="item"><span class="day">Wed</span><span>Blood orange tart</span><span class="dots"></span><span class="pr">€4.20</span></div>
+    <div class="item"><span class="day">Thu</span><span>Cardamom knots</span><span class="dots"></span><span class="pr">€2.90</span></div>
+    <div class="item"><span class="day">Fri</span><span>Chestnut Mont Blanc</span><span class="dots"></span><span class="pr">€5.10</span></div>
+    <div class="item"><span class="day">Sat</span><span>Rose layer cake, by the slice</span><span class="dots"></span><span class="pr">€4.60</span></div>
+    <div class="item"><span class="day">Sun</span><span>Brown butter madeleines ×6</span><span class="dots"></span><span class="pr">€5.50</span></div>
+    <span class="chalk" aria-hidden="true"></span>
+  </div>
+  <div class="side">
+    <h3>New board every Monday.</h3>
+    <p>Marta writes it up before the doors open. Specials are made in small batches, so the afternoon queue sometimes misses out.</p>
+    <p>Whole tarts can be pre-ordered until 18:00 the day before.</p>
+    <a class="btn" href="#">Pre-order a tart</a>
+  </div>
+</section>
+</main>
+<footer><span>Pistache &amp; Rose · 14 Harbour Lane</span><span>Tuesday to Sunday, 7:00–16:00</span></footer>
+<script>
+(function(){
+  const st=document.getElementById('stage');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cols=['#d9667f','#fff6ee','#8fb26c','#f2c14e','#7cc3e0','#5b3426'];
+  // landing spots on the three tier tops (x range, y from stage bottom)
+  const tops=[[[66,138],[342,414],214],[[110,148],[332,370],320],[[156,324],null,410]];
+  let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let i=0;i<40;i++){
+    const t=tops[i%3];const s=document.createElement('span');s.className='sprinkle';
+    const seg=(t[1]&&rnd()<.5)?t[1]:t[0];const x=seg[0]+rnd()*(seg[1]-seg[0]);const y=t[2]-4+rnd()*14;
+    s.style.left=x+'px';s.style.bottom=y+'px';s.style.background=cols[i%cols.length];
+    s.style.setProperty('--r',(rnd()*180-90).toFixed(0)+'deg');
+    s.style.animationDelay=(reduce?0:1.75+rnd()*0.4).toFixed(2)+'s';
+    st.appendChild(s);
+  }
+})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('[data-io]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

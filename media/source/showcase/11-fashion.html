@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NULLFORM — Drop 07: Static Season</title>
+<style>
+:root{--ink:#0f0f0e;--ink2:#1a1a18;--chalk:#ecebe4;--mute:#b4b3aa;--red:#ff2b1c;--red2:#d91f12;--red3:#a8150b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{color:var(--chalk);font-family:"Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:22px 44px 22px 84px;z-index:30;mix-blend-mode:difference;color:#fff}
+.logo{font-family:"Arial Black",Impact,sans-serif;font-size:18px;letter-spacing:.04em}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:currentColor;transition:right .25s ease}
+nav ul a:hover::after{right:0}
+
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;isolation:isolate}
+.mega{position:absolute;left:0;top:15vh;white-space:nowrap;font-family:"Arial Black",Impact,sans-serif;font-size:22vw;line-height:.82;letter-spacing:-.045em;color:var(--chalk);z-index:1;
+  animation:megaIn 2.5s cubic-bezier(.16,1,.3,1) both, megaDrift 14s 2.5s ease-in-out infinite alternate}
+.mega .o{color:transparent;-webkit-text-stroke:2px var(--chalk)}
+@keyframes megaIn{from{transform:translateX(34vw)}to{transform:translateX(-9vw)}}
+@keyframes megaDrift{from{transform:translateX(-9vw)}to{transform:translateX(-17vw)}}
+
+/* side marquee */
+.side{position:absolute;left:0;top:0;bottom:0;width:52px;border-right:1px solid #2e2e2a;overflow:hidden;z-index:5;background:var(--ink)}
+.side .track{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-family:"Arial Black",Impact,sans-serif;font-size:15px;letter-spacing:.18em;color:var(--chalk);animation:sideRun 16s linear infinite}
+.side .track b{color:var(--red);font-weight:inherit}
+@keyframes sideRun{from{transform:translate(-50%,0) rotate(180deg)}to{transform:translate(-50%,-50%) rotate(180deg)}}
+
+/* CSS hoodie */
+.hoodie{position:absolute;left:54%;top:50%;width:330px;height:400px;margin:-196px 0 0 -165px;z-index:3;transform-origin:50% 0;
+  animation:hoodDrop 1.6s .5s cubic-bezier(.34,1.3,.5,1) both, hoodSway 5s 2.4s ease-in-out infinite alternate}
+@keyframes hoodDrop{from{transform:translateY(-110vh) rotate(-14deg)}to{transform:translateY(0) rotate(-3deg)}}
+@keyframes hoodSway{from{transform:rotate(-3deg)}to{transform:rotate(-1deg)}}
+.hoodie>*{position:absolute}
+.hd-sleeve{top:92px;width:78px;height:250px;background:var(--red2);border-radius:38px 38px 16px 16px}
+.hd-sleeve::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;border-radius:0 0 16px 16px;background:var(--red3);background-image:repeating-linear-gradient(90deg,transparent 0 5px,rgba(0,0,0,.18) 5px 7px)}
+.hd-sleeve.l{left:12px;transform:rotate(14deg);transform-origin:100% 0}
+.hd-sleeve.r{right:12px;transform:rotate(-14deg);transform-origin:0 0}
+.hd-body{left:58px;top:80px;width:214px;height:290px;background:var(--red);border-radius:46px 46px 12px 12px;box-shadow:inset -18px 0 0 rgba(0,0,0,.08)}
+.hd-rib{left:58px;top:336px;width:214px;height:34px;border-radius:0 0 12px 12px;background:var(--red3);background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.2) 6px 8px)}
+.hd-hood{left:96px;top:22px;width:138px;height:118px;background:var(--red2);border-radius:70px 70px 46px 46px}
+.hd-hood::after{content:"";position:absolute;left:24px;top:26px;width:90px;height:80px;border-radius:50% 50% 44% 44%;background:#3a0904}
+.hd-pocket{left:96px;top:246px;width:138px;height:72px;background:rgba(0,0,0,.1);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);border-top:3px solid rgba(0,0,0,.25)}
+.hd-cord{top:128px;width:4px;height:56px;background:var(--chalk);border-radius:2px}
+.hd-cord::after{content:"";position:absolute;left:-2px;bottom:-6px;width:8px;height:12px;border-radius:2px;background:var(--chalk)}
+.hd-cord.a{left:146px;transform:rotate(4deg)}.hd-cord.b{left:182px;transform:rotate(-5deg);height:64px}
+.hd-print{left:96px;top:204px;width:138px;text-align:center;font-family:"Arial Black",Impact,sans-serif;font-size:22px;letter-spacing:.06em;color:var(--chalk);line-height:1}
+.hd-print small{display:block;font-size:9px;letter-spacing:.3em;margin-top:6px}
+.tag{right:-46px;top:196px;background:var(--chalk);color:var(--ink);padding:10px 14px 10px 22px;font-size:13px;letter-spacing:.06em;line-height:1.25;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);transform:rotate(6deg);animation:tagIn .5s 2.1s cubic-bezier(.34,1.56,.64,1) both}
+.tag b{font-family:"Arial Black",Impact,sans-serif;display:block;font-size:15px}
+@keyframes tagIn{from{transform:rotate(30deg) scale(.4);opacity:0}to{transform:rotate(6deg) scale(1);opacity:1}}
+
+.hero-foot{position:absolute;left:84px;right:44px;bottom:38px;display:flex;justify-content:space-between;align-items:flex-end;z-index:6;gap:40px}
+.drop{max-width:400px}
+.drop h1{font-family:"Arial Black",Impact,sans-serif;font-size:30px;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+.drop h1 span{color:var(--red)}
+.drop p{margin-top:12px;font-size:16px;line-height:1.45;color:var(--mute);max-width:360px}
+.drop,.cta-wrap{clip-path:inset(0 100% 0 0);animation:wipe .7s 1.9s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.cta-wrap{text-align:right}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--chalk);color:var(--ink);font-family:"Arial Black",Impact,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:18px 26px;transition:background .2s,color .2s}
+.cta:hover{background:var(--red);color:var(--ink)}
+.cta i{font-style:normal;color:var(--red);transition:color .2s}
+.cta:hover i{color:var(--ink)}
+.cta-wrap p{margin-top:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* lookbook */
+.look{position:relative;padding:110px 0 90px;overflow:hidden;border-top:1px solid #2e2e2a}
+.look-head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 44px 0 84px;margin-bottom:46px}
+.look-head h2{font-family:"Arial Black",Impact,sans-serif;font-size:76px;line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+.look-head h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--red)}
+.look-head p{max-width:300px;font-size:16px;line-height:1.5;color:var(--mute)}
+.strip{display:flex;gap:22px;padding-left:84px;will-change:transform}
+.frame{flex:0 0 280px;height:380px;position:relative;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.65,0,.35,1)}
+.look.in .frame{clip-path:inset(0 0 0 0)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame figcaption{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.f-chalk{background:var(--chalk);color:var(--ink)}
+.f-ink{background:var(--ink2);color:var(--chalk);outline:1px solid #34342f;outline-offset:-1px}
+.f-red{background:var(--red);color:var(--ink)}
+.strip2{margin-top:56px;white-space:nowrap;font-family:"Arial Black",Impact,sans-serif;font-size:120px;line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px #55554e;will-change:transform}
+footer{padding:46px 84px;display:flex;justify-content:space-between;font-size:14px;color:var(--mute);border-top:1px solid #2e2e2a;letter-spacing:.06em}
+
+@media (max-width:700px){
+  nav{padding:16px 18px}nav ul{display:none}
+  .side{display:none}
+  .mega{font-size:34vw;top:12vh}
+  .hoodie{left:50%;top:44%;transform:scale(.62)!important;animation:none}
+  .hero-foot{left:18px;right:18px;flex-direction:column;align-items:flex-start;gap:18px;bottom:24px}
+  .cta-wrap{text-align:left}
+  .look-head{flex-direction:column;align-items:flex-start;gap:16px;padding:0 18px}
+  .look-head h2{font-size:48px}
+  .strip{padding-left:18px}
+  footer{padding:30px 18px;flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .frame{clip-path:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#">NULLFORM</a>
+  <ul>
+    <li><a href="#look">Drop 07</a></li>
+    <li><a href="#">Archive</a></li>
+    <li><a href="#">Stockists</a></li>
+    <li><a href="#">Bag (0)</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="side" aria-hidden="true"><div class="track">DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> DROP 07 <b>/</b> STATIC SEASON <b>/</b> </div></div>
+  <div class="mega" aria-hidden="true">NULL<span class="o">FORM</span></div>
+
+  <div class="hoodie" aria-hidden="true">
+    <span class="hd-sleeve l"></span><span class="hd-sleeve r"></span>
+    <span class="hd-body"></span><span class="hd-rib"></span>
+    <span class="hd-hood"></span>
+    <span class="hd-pocket"></span>
+    <span class="hd-cord a"></span><span class="hd-cord b"></span>
+    <span class="hd-print">NF/07<small>STATIC</small></span>
+    <span class="tag"><b>Static Hoodie</b>560 gsm · €140</span>
+  </div>
+
+  <div class="hero-foot">
+    <div class="drop">
+      <h1>Drop 07:<br><span>Static Season</span></h1>
+      <p>Fourteen pieces in 560 gsm loopback cotton, boxy and cropped at the hip. Online Friday, 18:00 CET.</p>
+    </div>
+    <div class="cta-wrap">
+      <a class="cta" href="#look">Join the drop list <i>→</i></a>
+      <p>One email the hour it opens</p>
+    </div>
+  </div>
+</header>
+
+<section class="look" id="look">
+  <div class="look-head">
+    <h2>Static<br><em>Lookbook</em></h2>
+    <p>Shot on the roof of our Porto workshop. Every piece in the drop, worn the way we wear it.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure class="frame f-red"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M95 70h90l50 40-24 40-22-14v170H91V136l-22 14-24-40z" fill="#0f0f0e"/><path d="M118 70q22 22 44 0" stroke="#ff2b1c" stroke-width="5" fill="none"/></svg><figcaption><span>Static Tee</span><span>€65</span></figcaption></figure>
+    <figure class="frame f-ink"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M92 54h96l8 34-12 250h-40l-4-200-4 200H96L84 88z" fill="#ecebe4"/><rect x="92" y="54" width="96" height="16" fill="#ff2b1c"/><rect x="186" y="180" width="18" height="44" fill="#b4b3aa"/></svg><figcaption><span>Field Cargo</span><span>€160</span></figcaption></figure>
+    <figure class="frame f-chalk"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M80 80h120l46 44-26 36-18-12v178H78V148l-18 12-26-36z" fill="#ff2b1c"/><path d="M140 80v258" stroke="#0f0f0e" stroke-width="4"/><circle cx="128" cy="130" r="4" fill="#0f0f0e"/><circle cx="128" cy="180" r="4" fill="#0f0f0e"/><circle cx="128" cy="230" r="4" fill="#0f0f0e"/><path d="M110 80l30 34 30-34" fill="none" stroke="#0f0f0e" stroke-width="4"/></svg><figcaption><span>Coach Jacket</span><span>€210</span></figcaption></figure>
+    <figure class="frame f-ink"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M76 200a64 60 0 0 1 128 0z" fill="#ff2b1c"/><path d="M150 196h90q-10 22-90 16z" fill="#ff2b1c"/><text x="140" y="186" fill="#0f0f0e" font-family="Arial Black" font-size="16" text-anchor="middle">NF</text></svg><figcaption><span>Six-Panel Cap</span><span>€45</span></figcaption></figure>
+    <figure class="frame f-red"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M70 96h140l40 46-28 30-12-10v168H70V162l-12 10-28-30z" fill="#ecebe4"/><path d="M104 96q36 40 72 0" fill="#ff2b1c"/><text x="140" y="230" fill="#0f0f0e" font-family="Arial Black" font-size="26" text-anchor="middle">NULL</text></svg><figcaption><span>Crew, Chalk</span><span>€120</span></figcaption></figure>
+    <figure class="frame f-chalk"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M96 60h88l10 30-8 248h-36l-10-190-10 190H94L86 90z" fill="#0f0f0e"/><path d="M96 92h88" stroke="#ff2b1c" stroke-width="6"/></svg><figcaption><span>Wide Trouser</span><span>€140</span></figcaption></figure>
+    <figure class="frame f-ink"><svg viewBox="0 0 280 380" aria-hidden="true"><rect x="80" y="110" width="120" height="150" rx="10" fill="#ecebe4"/><path d="M110 110q0-50 30-50t30 50" fill="none" stroke="#ecebe4" stroke-width="10"/><rect x="80" y="170" width="120" height="14" fill="#ff2b1c"/></svg><figcaption><span>Tote, Heavy</span><span>€38</span></figcaption></figure>
+    <figure class="frame f-red"><svg viewBox="0 0 280 380" aria-hidden="true"><path d="M95 70h90l50 40-24 40-22-14v170H91V136l-22 14-24-40z" fill="#ecebe4"/><text x="140" y="200" fill="#ff2b1c" font-family="Arial Black" font-size="34" text-anchor="middle">07</text></svg><figcaption><span>Number Tee</span><span>€65</span></figcaption></figure>
+  </div>
+  <div class="strip2" id="strip2" aria-hidden="true">STATIC SEASON — HEAVY COTTON — CUT IN PORTO — STATIC SEASON — HEAVY COTTON</div>
+</section>
+<footer><span>NULLFORM, Porto. Ships worldwide.</span><span>Drop 08 lands in spring.</span></footer>
+
+<script>
+(function(){
+  var look=document.getElementById('look'),strip=document.getElementById('strip'),strip2=document.getElementById('strip2');
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){look.classList.add('in');io.disconnect();}})},{threshold:.15});
+  io.observe(look);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
+  function upd(){
+    ticking=false;
+    var r=look.getBoundingClientRect(),p=innerHeight-r.top; // px since section entered
+    if(p<0)p=0;
+    strip.style.transform='translateX('+(-p*0.55)+'px)';
+    strip2.style.transform='translateX('+(-200+p*0.35)+'px)';
+  }
+  if(!reduce){addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();}
+})();
+</script>
+</body>
+</html>

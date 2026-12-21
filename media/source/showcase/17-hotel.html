@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anavra Cliff House · Twelve rooms above the Aegean</title>
+<style>
+:root{--sand:#ece2cf;--sand2:#e2d4bb;--olive:#4f5a2c;--olive2:#6b7740;--ink:#2a2a1f;--white:#fbf9f4;--mute:#5d5a48}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sand);color:var(--ink);font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 56px;position:relative;z-index:4}
+.brand{font-size:22px;letter-spacing:.04em;text-decoration:none}
+.brand small{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+nav{display:flex;gap:30px;font-size:16px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.lang{font-size:13px;letter-spacing:.2em;color:var(--mute)}
+
+.hero{position:relative;height:720px;margin-top:-82px;padding-top:82px;overflow:hidden}
+/* window */
+.wall{position:absolute;left:56px;top:104px;width:560px;height:470px}
+.win{position:absolute;inset:0;border:16px solid var(--white);border-radius:240px 240px 4px 4px;overflow:hidden;
+  box-shadow:inset 0 0 0 2px #d8cbb1,0 1px 0 #cdbf9f,14px 22px 0 -6px rgba(79,90,44,.12);background:#cfe3ea}
+.view{position:absolute;inset:0;transform-origin:50% 60%;animation:viewzoom 3s cubic-bezier(.2,.7,.2,1) .4s both}
+@keyframes viewzoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+.view svg{width:100%;height:100%;display:block}
+.waves{animation:wave 9s ease-in-out 2.6s infinite alternate}
+@keyframes wave{to{transform:translateX(-26px)}}
+.boat{animation:sail 40s linear 2.6s infinite}
+@keyframes sail{to{transform:translateX(-140px)}}
+.shutter{position:absolute;top:0;bottom:0;width:50%;background:
+  repeating-linear-gradient(180deg,#5c6834 0 10px,#46511f 10px 12px,#6f7c44 12px 18px);
+  border:6px solid #3f4a1c;box-shadow:inset 0 0 0 4px #66733a}
+.shutter.l{left:0;transform-origin:0 50%;animation:openL 1.7s cubic-bezier(.5,0,.2,1) .35s both}
+.shutter.r{right:0;transform-origin:100% 50%;animation:openR 1.7s cubic-bezier(.5,0,.2,1) .45s both}
+.win-persp{position:absolute;inset:0;perspective:1100px;border-radius:224px 224px 0 0;overflow:hidden;pointer-events:none}
+@keyframes openL{from{transform:rotateY(0)}to{transform:rotateY(-112deg);opacity:.0}}
+@keyframes openR{from{transform:rotateY(0)}to{transform:rotateY(112deg);opacity:.0}}
+.sill{position:absolute;left:-26px;right:-26px;bottom:-14px;height:20px;background:var(--white);border-radius:3px;box-shadow:0 8px 0 -2px #d6c8ab}
+.pot{position:absolute;right:30px;bottom:6px;width:46px;height:40px;background:#c06f45;border-radius:4px 4px 12px 12px}
+.pot::before{content:"";position:absolute;left:-14px;top:-50px;width:74px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 60%,#7c8b45 0 22%,transparent 23%),radial-gradient(circle at 64% 40%,#5f6d30 0 26%,transparent 27%),radial-gradient(circle at 50% 70%,#6f7c3a 0 30%,transparent 31%);
+  transform-origin:50% 100%;animation:sway 5s ease-in-out 2.6s infinite alternate}
+@keyframes sway{to{transform:rotate(3deg)}}
+
+.copy{position:absolute;left:690px;top:150px;width:520px}
+.copy .where{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive);margin-bottom:18px;animation:rise .9s ease 1.1s both}
+.copy h1{font-weight:normal;font-size:58px;line-height:1.04;letter-spacing:-.01em;animation:rise 1s ease 1.25s both}
+.copy p{margin-top:22px;font-size:19px;line-height:1.6;color:var(--mute);max-width:440px;animation:rise 1s ease 1.45s both}
+@keyframes rise{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+
+/* booking bar */
+.book{position:absolute;left:56px;right:56px;bottom:34px;display:grid;grid-template-columns:1fr 1fr 1fr auto;background:var(--white);
+  box-shadow:0 20px 40px -20px rgba(42,42,31,.4);animation:up .9s cubic-bezier(.2,.8,.2,1) 1.8s both;border-top:3px solid var(--olive)}
+@keyframes up{from{transform:translateY(140%)}to{transform:none}}
+.book label{display:flex;flex-direction:column;padding:14px 24px;border-right:1px solid #e6dcc8;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.book input,.book select{margin-top:6px;border:0;background:transparent;font:inherit;font-size:18px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.book button{background:var(--olive);color:var(--white);border:0;padding:0 40px;font:inherit;font-size:18px;cursor:pointer;transition:background .2s}
+.book button:hover{background:#3d4620}
+
+/* rooms */
+.rooms{overflow:hidden;padding:96px 56px 120px;background:var(--white)}
+.rooms h2{font-weight:normal;font-size:44px;max-width:700px;line-height:1.1}
+.rooms .lead{color:var(--mute);font-size:19px;margin:14px 0 48px;max-width:560px;line-height:1.6}
+.room{display:grid;grid-template-columns:1.3fr 1fr;gap:70px;align-items:center;margin-bottom:90px}
+.room.flip{grid-template-columns:1fr 1.3fr}
+.room.flip .pic{order:2}
+.pic{height:380px;overflow:hidden;position:relative;border-radius:2px}
+.pic .img{position:absolute;inset:0;transform:scale(1.16);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
+.room.in .pic .img{transform:scale(1)}
+.txt{opacity:0;transform:translateX(-40px);transition:opacity .8s ease .3s,transform 1.1s cubic-bezier(.2,.8,.2,1) .3s}
+.room.flip .txt{transform:translateX(40px)}
+.room.in .txt{opacity:1;transform:none}
+.txt .kind{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive)}
+.txt h3{font-weight:normal;font-size:36px;margin:10px 0 14px}
+.txt p{color:var(--mute);font-size:18px;line-height:1.6}
+.txt .price{margin-top:22px;font-size:17px;border-top:1px solid #e0d6c2;padding-top:16px;display:flex;justify-content:space-between}
+.txt .price a{color:var(--olive)}
+.img svg{width:100%;height:100%;display:block}
+footer{background:var(--olive);color:#f4efe2;padding:44px 56px;display:flex;justify-content:space-between;font-size:16px}
+
+@media (max-width:700px){
+  header{padding:18px 20px}nav{display:none}
+  .hero{height:900px}
+  .wall{left:20px;right:20px;width:auto;top:96px;height:300px}
+  .copy{left:20px;right:20px;width:auto;top:420px}.copy h1{font-size:34px}.copy p{display:none}
+  .book{left:0;right:0;bottom:0;grid-template-columns:1fr 1fr}.book label{padding:10px 14px}.book button{grid-column:1/-1;padding:14px}
+  .rooms{padding:90px 20px}.room,.room.flip{grid-template-columns:1fr;gap:26px}.room.flip .pic{order:0}.pic{height:240px}
+  footer{flex-direction:column;gap:10px;padding:30px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .shutter{display:none}.pic .img{transform:none}.txt{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Anavra Cliff House<small>Est. on the north cliffs</small></a>
+  <nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#">Table</a><a href="#">The island</a><a href="#">Getting here</a></nav>
+  <span class="lang">EN · ΕΛ</span>
+</header>
+<main>
+<section class="hero">
+  <div class="wall" aria-hidden="true">
+    <div class="win">
+      <div class="view">
+        <svg viewBox="0 0 560 470" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc9d9"/><stop offset=".7" stop-color="#e9e3cf"/><stop offset="1" stop-color="#f4d9b0"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d8aa3"/><stop offset="1" stop-color="#1f5a76"/></linearGradient>
+          </defs>
+          <rect width="560" height="470" fill="url(#sky)"/>
+          <circle cx="400" cy="232" r="30" fill="#fff4d6" opacity=".9"/>
+          <path d="M0,262 C60,250 110,246 170,254 C210,240 250,238 300,256 L560,262 L560,470 L0,470Z" fill="#8f9fa6" opacity=".55"/>
+          <rect y="262" width="560" height="208" fill="url(#sea)"/>
+          <g class="waves" stroke="#d7ecf2" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round">
+            <path d="M40,300 q14,-6 28,0 t28,0"/><path d="M220,320 q14,-6 28,0 t28,0"/><path d="M420,296 q14,-6 28,0 t28,0"/>
+            <path d="M120,360 q18,-7 36,0 t36,0"/><path d="M340,380 q18,-7 36,0 t36,0"/><path d="M500,350 q18,-7 36,0 t36,0"/>
+          </g>
+          <path d="M380,286 L400,286 L396,292 L384,292Z" fill="#fbf9f4" opacity="0"/>
+          <g class="boat"><path d="M452,292 L486,292 L480,299 L458,299Z" fill="#fbf9f4"/><path d="M468,290 L468,262 L482,288Z" fill="#fbf9f4"/></g>
+          <path d="M0,470 L0,360 C40,340 70,352 96,392 C120,420 150,440 160,470Z" fill="#b7a17a"/>
+          <path d="M0,470 L0,400 C30,392 60,410 80,440 L96,470Z" fill="#9c8660"/>
+          <path d="M560,470 L560,330 C520,330 498,360 480,400 C466,430 440,452 420,470Z" fill="#c8b48c"/>
+          <rect x="500" y="318" width="38" height="26" fill="#fbf9f4"/><rect x="514" y="300" width="22" height="18" fill="#fbf9f4"/>
+          <path d="M520,300 a8,8 0 0 1 16,0" fill="#6f9bb8"/>
+        </svg>
+      </div>
+      <div class="win-persp"><div class="shutter l"></div><div class="shutter r"></div></div>
+    </div>
+    <div class="sill"></div><div class="pot"></div>
+  </div>
+
+  <div class="copy">
+    <div class="where">Anavra · Cyclades</div>
+    <h1>Twelve rooms on a cliff, and the whole sea through the window.</h1>
+    <p>Lime-washed walls, olive wood, linen. Breakfast on the terrace until noon, and nothing louder than the wind after that.</p>
+  </div>
+
+  <form class="book" onsubmit="return false" aria-label="Check availability">
+    <label>Arrive<input type="date" value="2027-06-12"></label>
+    <label>Leave<input type="date" value="2027-06-17"></label>
+    <label>Guests<select><option>2 adults</option><option>1 adult</option><option>2 adults, 1 child</option><option>3 adults</option></select></label>
+    <button type="submit">Check availability</button>
+  </form>
+</section>
+
+<section class="rooms" id="rooms">
+  <h2>Every room faces west. Pick how close to the edge.</h2>
+  <p class="lead">Rooms are open from April to October. Prices are per night for two, breakfast included.</p>
+  <article class="room" data-io>
+    <div class="pic"><div class="img"><svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice"><rect width="640" height="380" fill="#f1ebdf"/><path d="M230,250 L230,120 A90,90 0 0 1 410,120 L410,250Z" fill="#e3d8c3"/><path d="M246,250 L246,124 A74,74 0 0 1 394,124 L394,250Z" fill="#a9d2df"/><rect x="246" y="176" width="148" height="74" fill="#3f7f97"/><path d="M260,196 q10,-4 20,0 M330,214 q12,-5 24,0" stroke="#d6ecf2" stroke-width="2" fill="none"/><rect x="222" y="250" width="196" height="18" fill="#fbf9f4"/><rect y="300" width="640" height="80" fill="#e6dac4"/><rect x="120" y="278" width="400" height="56" rx="8" fill="#fff"/><rect x="120" y="270" width="400" height="14" rx="6" fill="#e9e1d0"/><rect x="150" y="262" width="90" height="22" rx="10" fill="#f6f2e8"/><rect x="400" y="262" width="90" height="22" rx="10" fill="#f6f2e8"/><rect x="300" y="290" width="220" height="44" fill="#9aa66a" opacity=".8"/><circle cx="560" cy="250" r="26" fill="#6b7740"/><rect x="548" y="262" width="24" height="40" rx="4" fill="#c06f45"/></svg></div></div>
+    <div class="txt"><div class="kind">Sea room · 24 m²</div><h3>The Arch</h3><p>A deep window seat cut into the old wall, a bed that faces the horizon and a shower with a view of nothing but blue.</p><div class="price"><span>from €240</span><a href="#">See dates</a></div></div>
+  </article>
+  <article class="room flip" data-io>
+    <div class="pic"><div class="img"><svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c98f"/><stop offset=".6" stop-color="#e9a07a"/><stop offset="1" stop-color="#d98a6a"/></linearGradient></defs><rect width="640" height="200" fill="url(#dusk)"/><circle cx="470" cy="176" r="34" fill="#fff0c8"/><rect y="196" width="640" height="90" fill="#3e7792"/><path d="M420,210 h100 M440,226 h60" stroke="#f6c99a" stroke-width="3" opacity=".7"/><rect y="226" width="640" height="10" fill="#fbf9f4"/><rect x="0" y="236" width="640" height="6" fill="#e0d2b6"/><rect x="0" y="286" width="640" height="94" fill="#e7d7b8"/><path d="M0,286 L640,286" stroke="#cdb994"/><path d="M90,300 l160,0 l-20,30 l-160,0z" fill="#fbf9f4"/><path d="M110,330 l0,22 M220,330 l0,22" stroke="#8d7a58" stroke-width="5"/><path d="M290,300 l160,0 l-20,30 l-160,0z" fill="#fbf9f4"/><path d="M310,330 l0,22 M420,330 l0,22" stroke="#8d7a58" stroke-width="5"/><ellipse cx="540" cy="320" rx="44" ry="10" fill="#6b7740"/><rect x="536" y="320" width="8" height="40" fill="#6b7740"/><circle cx="530" cy="310" r="6" fill="#d24c3a"/><circle cx="548" cy="312" r="5" fill="#f0e0b0"/></svg></div></div>
+    <div class="txt"><div class="kind">Terrace suite · 40 m²</div><h3>The Ledge</h3><p>Your own terrace on the cliff edge, two loungers and a table for dinner while the sun drops into the water.</p><div class="price"><span>from €380</span><a href="#">See dates</a></div></div>
+  </article>
+  <article class="room" data-io>
+    <div class="pic"><div class="img"><svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice"><rect width="640" height="380" fill="#c9b892"/><path d="M40,380 L40,170 C40,60 600,60 600,170 L600,380Z" fill="#efe6d6"/><circle cx="320" cy="150" r="46" fill="#e0d3b8"/><circle cx="320" cy="150" r="36" fill="#7fb3c6"/><path d="M284,160 h72 v20 a36,36 0 0 1 -72,0z" fill="#3f7f97"/><rect x="40" y="300" width="560" height="80" fill="#e3d6bd"/><path d="M160,330 a160,26 0 0 0 320,0z" fill="#5d9bb0"/><ellipse cx="320" cy="330" rx="160" ry="16" fill="#86c0d1"/><path d="M200,328 q20,-6 40,0 M340,334 q20,-6 40,0" stroke="#d6ecf2" stroke-width="2" fill="none"/><rect x="70" y="250" width="70" height="60" rx="6" fill="#fbf9f4"/><rect x="510" y="236" width="40" height="64" rx="20" fill="#6b7740"/><rect x="520" y="296" width="20" height="10" fill="#8d7a58"/></svg></div></div>
+    <div class="txt"><div class="kind">Cave room · 30 m²</div><h3>The Hollow</h3><p>Carved into the rock, cool all August. A round window, a plunge pool and walls a metre thick.</p><div class="price"><span>from €310</span><a href="#">See dates</a></div></div>
+  </article>
+</section>
+</main>
+<footer><span>Anavra Cliff House · North cliffs, Anavra</span><span>Open April to October</span></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('[data-io]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

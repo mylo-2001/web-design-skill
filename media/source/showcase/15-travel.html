@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αλμύρα — ταξίδια στις Κυκλάδες</title>
+<style>
+:root{--navy:#0d2b45;--navy2:#123c5e;--sea:#1f6f9f;--foam:#f5fbfd;--sun:#ffcf6e;--terra:#c8643b;--mute:#3e5468;--pale:#eaf3f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--foam);color:var(--navy);font-family:Georgia,Cambria,"Sitka Text",serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 60px;z-index:10;font-family:"Segoe UI",sans-serif;font-size:15px}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:"Segoe UI",sans-serif;font-weight:400;font-size:13px;color:var(--mute)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--navy2)}nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.booking{border:1.5px solid var(--navy);padding:9px 16px;border-radius:999px;color:var(--navy)}
+
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.ly{animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
+.l-sun{--fy:170px;animation-duration:2.6s}
+.l-far{--fy:40px;--fx:30px}
+.l-mid{--fy:80px;--fx:-40px}
+.l-near{--fy:220px;--fx:-60px;animation-duration:2.2s}
+.l-sea{--fy:20px}
+@keyframes settle{from{transform:translate(var(--fx,0),var(--fy,0))}to{transform:translate(0,0)}}
+.waves{animation:waves 7s linear infinite}
+@keyframes waves{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+.glint{animation:glint 2.4s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.35}to{opacity:.9}}
+.boat{animation:sail 26s linear infinite;animation-delay:-11.5s}
+@keyframes sail{from{transform:translate(-140px,0)}to{transform:translate(1420px,0)}}
+.bob{animation:bob 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{from{transform:rotate(-2.5deg) translateY(0)}to{transform:rotate(2deg) translateY(2px)}}
+.copy{position:absolute;left:60px;top:132px;width:560px;z-index:3}
+.eyebrow{font-family:"Segoe UI",sans-serif;font-size:15px;color:var(--navy2);letter-spacing:.02em}
+h1{font-family:Georgia,Cambria,serif;font-weight:400;font-size:62px;line-height:1.06;letter-spacing:-.01em;margin-top:14px;color:var(--navy)}
+h1 b{font-weight:700;color:var(--terra)}
+.lede{margin-top:20px;font-size:19px;line-height:1.55;color:var(--mute);max-width:470px}
+.cta{margin-top:30px;display:flex;align-items:center;gap:24px;font-family:"Segoe UI",sans-serif}
+.btn{background:var(--navy);color:#fff;font-size:17px;font-weight:600;padding:16px 26px;border-radius:10px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--terra);transform:translateY(-2px)}
+.call{color:var(--navy);font-size:16px;border-bottom:1.5px solid var(--navy);padding-bottom:2px}
+.copy>*{opacity:0;transform:translateY(14px);animation:in .8s cubic-bezier(.16,1,.3,1) forwards}
+.copy>*:nth-child(2){animation-delay:.12s}.copy>*:nth-child(3){animation-delay:.24s}.copy>*:nth-child(4){animation-delay:.36s}
+.copy>*{animation-delay:.9s}
+.copy>.eyebrow{animation-delay:.9s}.copy>h1{animation-delay:1.05s}.copy>.lede{animation-delay:1.25s}.copy>.cta{animation-delay:1.45s}
+@keyframes in{to{opacity:1;transform:none}}
+.ferry{position:absolute;right:60px;bottom:40px;z-index:3;background:rgba(245,251,253,.94);border-radius:12px;padding:14px 18px;font-family:"Segoe UI",sans-serif;font-size:14px;color:var(--navy);box-shadow:0 14px 30px -14px rgba(13,43,69,.5);opacity:0;animation:in .7s 2s forwards}
+.ferry b{display:block;font-size:15px;margin-bottom:2px}
+
+/* islands */
+.isl{position:relative;background:var(--pale);padding:110px 60px 130px}
+.isl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:46px}
+.isl h2{font-weight:400;font-size:52px;line-height:1.05;color:var(--navy)}
+.isl-head p{max-width:380px;font-family:"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 36px -24px rgba(13,43,69,.45);opacity:0;transform:translate(-30px,20px) rotate(-5deg);transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s;transition-delay:var(--d)}
+.isl.in .card{opacity:1;transform:none}
+.card svg{display:block;width:100%;height:150px}
+.card .body{padding:18px 20px 22px}
+.card h3{font-size:27px;font-weight:700}
+.card .tag{font-family:"Segoe UI",sans-serif;font-size:14.5px;color:var(--mute);margin-top:4px;line-height:1.45;min-height:63px}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-family:"Segoe UI",sans-serif;font-size:14px;color:var(--mute);border-top:1px solid #dbe7ee;padding-top:12px}
+.card .meta strong{font-family:Georgia,serif;font-size:20px;color:var(--navy)}
+.card .go{display:block;margin-top:16px;text-align:center;font-family:"Segoe UI",sans-serif;font-weight:600;font-size:15px;border:1.5px solid var(--navy);border-radius:10px;padding:11px;transition:background .2s,color .2s}
+.card .go:hover{background:var(--navy);color:#fff}
+.fine{margin-top:26px;font-family:"Segoe UI",sans-serif;font-size:13.5px;color:var(--mute)}
+footer{padding:34px 60px;display:flex;justify-content:space-between;font-family:"Segoe UI",sans-serif;font-size:14px;color:var(--mute);background:var(--foam);border-top:1px solid #dbe7ee}
+
+@media (max-width:700px){
+  nav{padding:16px 18px}nav ul,.logo small{display:none}
+  .copy{left:18px;right:18px;width:auto;top:84px}
+  h1{font-size:38px}.lede{font-size:16px}
+  .cta{flex-direction:column;align-items:flex-start;gap:14px}
+  .ferry{display:none}
+  .scene{width:300%;left:-140%}
+  .isl{padding:70px 18px}
+  .isl-head{flex-direction:column;align-items:flex-start}
+  .isl h2{font-size:36px}
+  .cards{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:8px;padding:26px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .boat{transform:translate(780px,0)}
+  .card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Κύριο μενού">
+  <a class="logo" href="#">Αλμύρα <small>ταξίδια στα νησιά</small></a>
+  <ul><li><a href="#nisia">Νησιά</a></li><li><a href="#">Πακέτα</a></li><li><a href="#">Ακτοπλοΐα</a></li><li><a href="#">Επικοινωνία</a></li></ul>
+  <a class="booking" href="#">Η κράτησή μου</a>
+</nav>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3e8"/><stop offset=".55" stop-color="#e3eef0"/><stop offset=".78" stop-color="#fbe3bd"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb85c"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffe2a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe2a3" stop-opacity="0"/></radialGradient>
+      <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fbd"/><stop offset=".5" stop-color="#1f6f9f"/><stop offset="1" stop-color="#0f4a73"/></linearGradient>
+      <clipPath id="horizon"><rect x="0" y="0" width="1280" height="452"/></clipPath>
+    </defs>
+    <rect width="1280" height="720" fill="url(#sky)"/>
+    <g class="ly l-sun" clip-path="url(#horizon)">
+      <circle cx="930" cy="360" r="170" fill="url(#halo)"/>
+      <circle cx="930" cy="360" r="62" fill="url(#sunG)"/>
+    </g>
+    <g class="ly l-far">
+      <path d="M560 452 C 620 430, 660 418, 720 420 C 760 410, 800 425, 860 452Z" fill="#b8ccd8"/>
+      <path d="M1040 452 C 1080 438, 1120 430, 1170 436 C 1210 440, 1250 446, 1300 452Z" fill="#b8ccd8"/>
+    </g>
+    <g class="ly l-mid">
+      <path d="M690 452 C 760 400, 820 386, 880 396 C 940 380, 1000 400, 1060 452Z" fill="#7f9db2"/>
+      <path d="M1130 452 C 1170 424, 1220 416, 1300 426 L1300 452Z" fill="#8aa6b9"/>
+    </g>
+    <g class="ly l-sea">
+      <rect x="-20" y="450" width="1320" height="290" fill="url(#seaG)"/>
+      <g class="glint" stroke="#fff1c9" stroke-width="3" stroke-linecap="round">
+        <path d="M900 470h60M880 488h100M905 508h56M890 530h80M915 556h40"/>
+      </g>
+      <g class="waves" fill="none" stroke="#e9f6fb" stroke-opacity=".35" stroke-width="2">
+        <path d="M-20 500 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+        <path d="M-60 560 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+        <path d="M-20 640 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+      </g>
+    </g>
+    <g class="boat">
+      <g transform="translate(0 84)"><g class="bob">
+        <path d="M0 492 h58 l-10 14 h-40z" fill="#123c5e"/>
+        <path d="M30 420 v72" stroke="#123c5e" stroke-width="2.5"/>
+        <path d="M32 424 l30 62 h-30z" fill="#fff"/>
+        <path d="M28 432 l-22 54 h22z" fill="#f4e7d0"/>
+        <path d="M30 420 l12 4 -12 4z" fill="#c8643b"/>
+      </g></g>
+    </g>
+    <g class="ly l-near">
+      <path d="M-20 720 L-20 560 C 60 540, 140 548, 220 520 C 300 492, 360 500, 430 540 C 500 580, 560 620, 640 720Z" fill="#d6b48a"/>
+      <path d="M-20 720 L-20 600 C 80 590, 180 600, 300 620 C 420 640, 500 680, 560 720Z" fill="#c39a6b"/>
+      <g fill="#fdfdfb">
+        <rect x="150" y="514" width="44" height="34"/><rect x="198" y="500" width="34" height="48"/><rect x="236" y="508" width="40" height="40"/>
+        <rect x="280" y="516" width="30" height="32"/><rect x="314" y="522" width="44" height="30"/><rect x="100" y="534" width="44" height="30"/>
+        <rect x="236" y="560" width="50" height="30"/><rect x="170" y="566" width="56" height="28"/>
+      </g>
+      <path d="M198 500 a17 17 0 0 1 34 0z" fill="#2f6fae"/>
+      <path d="M215 476 v8 M211 480 h8" stroke="#2f6fae" stroke-width="2"/>
+      <g fill="#2f6fae"><rect x="160" y="526" width="8" height="12"/><rect x="246" y="520" width="8" height="12"/><rect x="290" y="528" width="7" height="10"/><rect x="326" y="532" width="8" height="12"/><rect x="112" y="544" width="8" height="12"/><rect x="186" y="576" width="8" height="12"/></g>
+    </g>
+  </svg>
+
+  <div class="copy">
+    <p class="eyebrow">Κυκλάδες · Μάιος έως Οκτώβριος</p>
+    <h1>Το καλοκαίρι σου,<br><b>ένα νησί</b> τη φορά.</h1>
+    <p class="lede">Κλείνουμε το πλοίο, το δωμάτιο και τις μικρές εκδρομές, ώστε εσύ να σκεφτείς μόνο σε ποια παραλία θα πας πρώτα.</p>
+    <div class="cta"><a class="btn" href="#nisia">Βρες το νησί σου</a><a class="call" href="#">Μίλα με έναν σύμβουλο</a></div>
+  </div>
+  <div class="ferry"><b>Επόμενο δρομολόγιο</b>Πειραιάς → Νάξος · 07:25 (ενδεικτικό)</div>
+</header>
+
+<section class="isl" id="nisia">
+  <div class="isl-head">
+    <h2>Πού θα ξυπνήσεις<br>φέτος το καλοκαίρι;</h2>
+    <p>Τέσσερα νησιά που ξέρουμε καλά. Κάθε πακέτο έχει πλοίο από Πειραιά, διαμονή και μία ημέρα με σκάφος.</p>
+  </div>
+  <div class="cards">
+    <article class="card" style="--d:0s">
+      <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#bfe0ee"/><circle cx="230" cy="60" r="22" fill="#ffd27a"/><path d="M0 104 C 60 70, 120 60, 190 84 C 230 96, 270 100, 300 104Z" fill="#8aa6b9"/><path d="M120 84 h22 v-22 h-22z M146 84 v-34 h18 v34z" fill="#fff"/><rect y="104" width="300" height="46" fill="#1f6f9f"/></svg>
+      <div class="body"><h3>Νάξος</h3><p class="tag">Μεγάλες αμμουδιές, ορεινά χωριά και η Πορτάρα στο ηλιοβασίλεμα.</p>
+      <div class="meta"><span>7 νύχτες</span><span>από <strong>540 €</strong></span></div><a class="go" href="#">Δες τα πακέτα</a></div>
+    </article>
+    <article class="card" style="--d:.12s">
+      <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#f6dcb6"/><circle cx="70" cy="70" r="20" fill="#ffb85c"/><path d="M40 106 C 100 50, 170 44, 260 106Z" fill="#c39a6b"/><g fill="#fff"><rect x="132" y="66" width="16" height="14"/><rect x="152" y="62" width="14" height="18"/><rect x="170" y="70" width="16" height="12"/></g><path d="M152 62a7 7 0 0 1 14 0z" fill="#2f6fae"/><rect y="104" width="300" height="46" fill="#2a7aa8"/></svg>
+      <div class="body"><h3>Σίφνος</h3><p class="tag">Αγγειοπλάστες, ρεβιθάδα στο ξυλόφουρνο και μονοπάτια ανάμεσα σε ξωκλήσια.</p>
+      <div class="meta"><span>6 νύχτες</span><span>από <strong>610 €</strong></span></div><a class="go" href="#">Δες τα πακέτα</a></div>
+    </article>
+    <article class="card" style="--d:.24s">
+      <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#d7e9f2"/><path d="M0 106 L60 40 L110 70 L150 30 L220 106Z" fill="#6f8ea3"/><g fill="#fff"><rect x="128" y="34" width="12" height="10"/><rect x="142" y="30" width="12" height="14"/><rect x="156" y="36" width="10" height="9"/></g><rect y="104" width="300" height="46" fill="#155f8e"/></svg>
+      <div class="body"><h3>Φολέγανδρος</h3><p class="tag">Η Χώρα πάνω στον γκρεμό, ήσυχοι κόλποι και λίγα αυτοκίνητα.</p>
+      <div class="meta"><span>5 νύχτες</span><span>από <strong>495 €</strong></span></div><a class="go" href="#">Δες τα πακέτα</a></div>
+    </article>
+    <article class="card" style="--d:.36s">
+      <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#cde3ee"/><path d="M0 106 C 20 30, 120 20, 170 50 L170 106Z" fill="#8a9fae"/><rect x="118" y="48" width="26" height="22" fill="#fff"/><path d="M118 48h26" stroke="#c8643b" stroke-width="3"/><path d="M220 106 l20 -6 l18 6z" fill="#123c5e"/><rect y="104" width="300" height="46" fill="#0f4a73"/></svg>
+      <div class="body"><h3>Αμοργός</h3><p class="tag">Το μοναστήρι στον βράχο, καταδύσεις και βαθύ μπλε νερό.</p>
+      <div class="meta"><span>7 νύχτες</span><span>από <strong>575 €</strong></span></div><a class="go" href="#">Δες τα πακέτα</a></div>
+    </article>
+  </div>
+  <p class="fine">Οι τιμές είναι ενδεικτικές, ανά άτομο σε δίκλινο, και αλλάζουν ανάλογα με την ημερομηνία.</p>
+</section>
+<footer><span>Αλμύρα · ταξίδια στα νησιά</span><span>Δευτέρα έως Σάββατο, 09:00–19:00</span></footer>
+
+<script>
+(function(){
+  var s=document.getElementById('nisia');
+  var io=new IntersectionObserver(function(e){e.forEach(function(k){if(k.isIntersecting){s.classList.add('in');io.disconnect();}})},{threshold:0,rootMargin:'0px 0px -20% 0px'});
+  io.observe(s);
+})();
+</script>
+</body>
+</html>

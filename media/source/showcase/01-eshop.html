@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oriel Candle Works — poured by hand in small batches</title>
+<style>
+:root{
+  --paper:#ece7df; --paper-2:#e0d8cb; --ink:#17140f; --ink-2:#4a4237; --brass:#9a6b1f; --brass-2:#c4974a; --rule:#17140f;
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:50;
+  background-image:radial-gradient(rgba(60,40,10,.10) 1px,transparent 1px),radial-gradient(rgba(60,40,10,.06) 1px,transparent 1px);
+  background-size:3px 3px,7px 7px;background-position:0 0,2px 3px;mix-blend-mode:multiply}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 56px;font-size:15px;letter-spacing:.02em}
+header nav{display:flex;gap:28px}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:var(--ink);transition:right .25s ease}
+header nav a:hover::after{right:0}
+.mark{font-size:22px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.mark span{color:var(--brass)}
+.bag{justify-self:end;display:flex;gap:10px;align-items:center}
+.bag b{display:inline-grid;place-items:center;min-width:24px;height:24px;border:1px solid var(--ink);border-radius:50%;font-size:13px;font-weight:400;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.bag b.bump{transform:scale(1.35);background:var(--brass-2)}
+
+.hero{position:relative;height:calc(720px - 69px);display:grid;grid-template-columns:1.05fr .95fr;padding:0 56px}
+.rule-top{position:absolute;left:56px;right:56px;top:0;height:1px;background:var(--rule);transform-origin:left;animation:draw 1s .1s cubic-bezier(.7,0,.2,1) both}
+.rule-v{position:absolute;top:0;bottom:56px;left:52.5%;width:1px;background:var(--rule);transform-origin:top;animation:drawv 1s .5s cubic-bezier(.7,0,.2,1) both}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes drawv{from{transform:scaleY(0)}}
+
+.copy{display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 56px 0}
+.kicker{font-style:italic;color:var(--ink-2);font-size:17px;margin-bottom:18px;overflow:hidden}
+.kicker span{display:block;animation:rise .8s .6s cubic-bezier(.2,.8,.2,1) both}
+h1{font-weight:400;font-size:84px;line-height:.98;letter-spacing:-.02em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:6px}
+h1 .ln span{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+h1 .ln:nth-child(1) span{animation-delay:.7s}
+h1 .ln:nth-child(2) span{animation-delay:.85s}
+h1 .ln:nth-child(3) span{animation-delay:1s}
+h1 em{font-style:normal;color:var(--brass);position:relative}
+h1 .ln span{position:relative}
+@keyframes rise{from{transform:translateY(105%)}}
+.lede{max-width:430px;margin-top:22px;color:var(--ink-2);animation:ink 1s 1.4s both}
+@keyframes ink{from{opacity:0;filter:blur(3px)}}
+.cta{margin-top:26px;display:flex;align-items:center;gap:22px;animation:ink 1s 1.6s both}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);padding:15px 26px;font-family:var(--serif);font-size:16px;border:0;cursor:pointer;letter-spacing:.03em;transition:background .2s}
+.btn:hover{background:var(--brass)}
+.btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.cta small{font-style:italic;color:var(--ink-2);font-size:15px}
+
+/* product stage */
+.stage{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:56px}
+.plinth{position:absolute;bottom:56px;left:12%;right:12%;height:14px;border-top:1px solid var(--ink);transform-origin:center;animation:draw 1s .9s cubic-bezier(.7,0,.2,1) both}
+.candle-svg{width:300px;height:470px;position:relative;z-index:1}
+.wax{transform-origin:50% 100%;transform-box:fill-box;animation:pour 1.3s .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes pour{from{transform:scaleY(0)}}
+.flame{transform-origin:150px 128px;transform-box:view-box;animation:ignite .6s 2.1s cubic-bezier(.3,1.6,.5,1) both,flicker 2.4s 2.7s ease-in-out infinite}
+.halo{animation:haloIn 1s 2.1s both,breathe 3s 2.9s ease-in-out infinite}
+@keyframes ignite{from{transform:scale(0)}}
+@keyframes flicker{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.96,1.05) skewX(2deg)}45%{transform:scale(1.03,.95) skewX(-2.5deg)}70%{transform:scale(.98,1.04) skewX(1deg)}}
+@keyframes haloIn{from{opacity:0}}
+@keyframes breathe{50%{opacity:.7}}
+.tag{position:absolute;right:0;top:56px;width:210px;font-size:15px;border-top:1px solid var(--ink);padding-top:10px;animation:ink 1s 1.9s both}
+.tag .nm{font-size:20px}
+.tag .pr{font-size:28px;margin-top:4px}
+.tag .pr span{font-size:15px;color:var(--ink-2);font-style:italic}
+.tag ul{list-style:none;margin-top:10px;color:var(--ink-2);font-size:14px}
+.tag li{display:flex;justify-content:space-between;border-bottom:1px dotted #8a7d68;padding:4px 0}
+.callout{position:absolute;left:4%;top:150px;font-style:italic;font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:10px;animation:ink 1s 2.3s both}
+.callout i{display:block;width:70px;height:1px;background:var(--ink-2)}
+
+/* products */
+.shop{padding:110px 56px 140px;border-top:1px solid var(--ink);margin:0 56px;padding-left:0;padding-right:0}
+.shop-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:46px}
+.shop-head h2{font-weight:400;font-size:52px;letter-spacing:-.01em}
+.shop-head p{max-width:360px;color:var(--ink-2);font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid var(--ink)}
+.item{border-right:1px solid var(--ink);padding:0 28px 30px;display:flex;flex-direction:column}
+.vessel{height:300px;display:flex;align-items:flex-end;justify-content:center;background:var(--paper-2);margin:0 -28px 22px;position:relative;overflow:hidden}
+.vessel::after{content:"";position:absolute;inset:0;background:var(--paper);transform-origin:top;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.item h3{font-weight:400;font-size:25px}
+.item .notes{color:var(--ink-2);font-size:15px;font-style:italic;margin:4px 0 18px}
+.item .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.item .price{font-size:24px}
+.add{background:none;border:1px solid var(--ink);padding:11px 18px;font-family:var(--serif);font-size:15px;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.add:hover{background:var(--ink);color:var(--paper)}
+.add.done{background:var(--brass);border-color:var(--brass);color:#fff}
+.add:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.item .txt{opacity:0;transform:translateX(-14px);transition:opacity .7s .35s,transform .7s .35s cubic-bezier(.2,.8,.2,1)}
+.grid.in .vessel::after{transform:scaleY(0)}
+.grid.in .txt{opacity:1;transform:none}
+.grid.in .item:nth-child(2) .vessel::after,.grid.in .item:nth-child(2) .txt{transition-delay:.18s}
+.grid.in .item:nth-child(3) .vessel::after,.grid.in .item:nth-child(3) .txt{transition-delay:.36s}
+.grid.in .item:nth-child(2) .txt{transition-delay:.53s}
+.grid.in .item:nth-child(3) .txt{transition-delay:.71s}
+.small-flame{transform-origin:center bottom;transform-box:fill-box;animation:flicker 2s ease-in-out infinite}
+.item:nth-child(2) .small-flame{animation-delay:-.7s}
+.item:nth-child(3) .small-flame{animation-delay:-1.3s}
+footer{padding:40px 56px 60px;display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);border-top:1px solid var(--ink);margin:0 56px;padding-left:0;padding-right:0}
+
+@media (max-width:700px){
+  header{grid-template-columns:1fr auto;padding:18px 20px}
+  header nav{display:none}
+  .hero{grid-template-columns:1fr;height:auto;padding:0 20px}
+  .rule-top{left:20px;right:20px}.rule-v,.callout{display:none}
+  .copy{padding:40px 0 30px}
+  h1{font-size:50px}
+  .stage{height:460px}
+  .tag{position:static;width:auto}
+  .stage{flex-direction:column;align-items:center}
+  .candle-svg{width:220px;height:340px}
+  .shop,footer{margin:0 20px}
+  .shop-head{flex-direction:column;gap:10px}
+  .grid{grid-template-columns:1fr}
+  .plinth{display:none}
+  footer{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .vessel::after{transform:scaleY(0)}
+  .item .txt{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a href="#shop">Candles</a><a href="#shop">Room sprays</a><a href="#shop">Refills</a></nav>
+  <a class="mark" href="#">Oriel<span>·</span></a>
+  <div class="bag"><a href="#shop">Journal</a><span>Bag</span><b id="count">0</b></div>
+</header>
+
+<main>
+<section class="hero">
+  <i class="rule-top"></i><i class="rule-v"></i>
+  <div class="copy">
+    <p class="kicker"><span>Winter batch, poured in Bristol</span></p>
+    <h1><span class="ln"><span>Slow light</span></span><span class="ln"><span>for long</span></span><span class="ln"><span>evenings.</span></span></h1>
+    <p class="lede">Rapeseed wax, cotton wicks and oils we blend ourselves. Each candle burns for about fifty hours and comes in a jar you will want to keep.</p>
+    <div class="cta"><a class="btn" href="#shop">Shop the batch <span aria-hidden="true">→</span></a><small>Free delivery over €60</small></div>
+  </div>
+  <div class="stage">
+    <p class="callout"><i></i>hand-poured, 240 g</p>
+    <svg class="candle-svg" viewBox="0 0 300 470" aria-label="Amber glass candle, lit">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf73" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#cfc6b6"/><stop offset=".3" stop-color="#f4efe6"/><stop offset=".7" stop-color="#e3dccf"/><stop offset="1" stop-color="#b9ae9b"/></linearGradient><linearGradient id="waxg" x1="0" x2="1"><stop offset="0" stop-color="#d9a55a"/><stop offset=".4" stop-color="#e9bf78"/><stop offset="1" stop-color="#b9813a"/></linearGradient>
+        <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8701a"/><stop offset=".5" stop-color="#ffc24a"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
+        <clipPath id="jar"><rect x="70" y="170" width="160" height="290" rx="14"/></clipPath>
+      </defs>
+      <circle class="halo" cx="150" cy="110" r="110" fill="url(#glow)"/>
+      <rect x="70" y="170" width="160" height="290" rx="14" fill="url(#glass)"/>
+      <g clip-path="url(#jar)"><rect class="wax" x="70" y="204" width="160" height="256" fill="url(#waxg)"/><rect class="wax" x="70" y="204" width="160" height="6" fill="#f3d79f"/></g>
+      <rect x="70" y="170" width="160" height="290" rx="14" fill="none" stroke="#17140f" stroke-width="1.5"/>
+      <rect x="84" y="186" width="10" height="250" rx="5" fill="#fff" opacity=".18"/>
+      <rect x="92" y="300" width="116" height="92" fill="#f1ebe0" stroke="#17140f"/>
+      <text x="150" y="333" text-anchor="middle" font-family="Palatino Linotype,Georgia,serif" font-size="13" letter-spacing="3" fill="#17140f">ORIEL</text>
+      <line x1="112" y1="343" x2="188" y2="343" stroke="#9a6b1f"/>
+      <text x="150" y="364" text-anchor="middle" font-family="Palatino Linotype,Georgia,serif" font-style="italic" font-size="14" fill="#17140f">Cedar &amp; Smoke</text>
+      <text x="150" y="381" text-anchor="middle" font-family="Palatino Linotype,Georgia,serif" font-size="10" fill="#4a4237">No. 4 — 240 g</text>
+      <path d="M150 200 V172 q2 -6 0 -12" stroke="#17140f" stroke-width="2.5" fill="none"/>
+      <g class="flame"><path d="M150 168 C134 150 138 126 150 96 C162 126 166 150 150 168Z" fill="url(#fl)"/><path d="M150 166 C143 156 144 144 150 130 C156 144 157 156 150 166Z" fill="#fffbe9"/></g>
+    </svg>
+    <i class="plinth"></i>
+    <div class="tag"><p class="nm">Cedar &amp; Smoke, No. 4</p><p class="pr">€38 <span>/ amber jar</span></p>
+      <ul><li><span>Top</span><span>bergamot</span></li><li><span>Heart</span><span>cedar, clove</span></li><li><span>Base</span><span>birch tar</span></li></ul></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="shop-head"><h2>This month's pour</h2><p>Three scents, about 120 of each. When a batch is gone we start the next one.</p></div>
+  <div class="grid" id="grid">
+    <article class="item">
+      <div class="vessel"><svg width="150" height="230" viewBox="0 0 150 230" aria-hidden="true"><path d="M75 52 V40" stroke="#17140f" stroke-width="2"/><path class="small-flame" d="M75 40 C67 30 69 18 75 4 C81 18 83 30 75 40Z" fill="#f0a73a"/><path d="M20 60 H130 L120 228 H30Z" fill="#cfd8cc" stroke="#17140f" stroke-width="1.4"/><path d="M26 76 H124" stroke="#17140f" opacity=".3"/><rect x="45" y="130" width="60" height="50" fill="#f1ebe0" stroke="#17140f"/></svg></div>
+      <div class="txt"><h3>Fig Leaf, No. 2</h3><p class="notes">green fig, black pepper, vetiver</p>
+      <div class="row"><span class="price">€32</span><button class="add" type="button">Add to bag</button></div></div>
+    </article>
+    <article class="item">
+      <div class="vessel"><svg width="170" height="230" viewBox="0 0 170 230" aria-hidden="true"><path d="M85 108 V96" stroke="#17140f" stroke-width="2"/><path class="small-flame" d="M85 96 C77 86 79 74 85 60 C91 74 93 86 85 96Z" fill="#f0a73a"/><rect x="15" y="112" width="140" height="116" rx="8" fill="#2d2a26" stroke="#17140f" stroke-width="1.4"/><rect x="15" y="112" width="140" height="14" rx="4" fill="#9a6b1f"/><text x="85" y="180" text-anchor="middle" font-family="Palatino Linotype,Georgia,serif" font-size="12" letter-spacing="3" fill="#e8dfd0">ORIEL</text></svg></div>
+      <div class="txt"><h3>Tin Lantern, No. 7</h3><p class="notes">smoked tea, leather, orange peel</p>
+      <div class="row"><span class="price">€26</span><button class="add" type="button">Add to bag</button></div></div>
+    </article>
+    <article class="item">
+      <div class="vessel"><svg width="140" height="250" viewBox="0 0 140 250" aria-hidden="true"><path d="M70 40 V28" stroke="#17140f" stroke-width="2"/><path class="small-flame" d="M70 28 C62 18 64 6 70 -8 C76 6 78 18 70 28Z" fill="#f0a73a"/><rect x="30" y="44" width="80" height="206" rx="40" fill="#efe2c6" stroke="#17140f" stroke-width="1.4"/><path d="M30 100 H110 M30 150 H110" stroke="#9a6b1f" opacity=".5"/></svg></div>
+      <div class="txt"><h3>Pillar, Unscented</h3><p class="notes">beeswax blend, 80 hours</p>
+      <div class="row"><span class="price">€22</span><button class="add" type="button">Add to bag</button></div></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer><span>Oriel Candle Works · Unit 3, Feeder Road</span><span>Returns within 30 days · Delivery across the EU</span></footer>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){grid.classList.add('in');io.disconnect();}})},{threshold:.05});
+    io.observe(grid);
+  } else grid.classList.add('in');
+  var n=0,c=document.getElementById('count');
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      n++;c.textContent=n;c.classList.add('bump');setTimeout(function(){c.classList.remove('bump')},300);
+      b.textContent='Added';b.classList.add('done');
+      setTimeout(function(){b.textContent='Add to bag';b.classList.remove('done')},1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>

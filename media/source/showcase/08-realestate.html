@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel &amp; Pane — City flats to rent and buy</title>
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--slate:#1f2b37;--slate2:#3d4b5a;--mute:#5d6b79;--line:#dfe4ea;--accent:#2d6a8a;--accent2:#e7f0f5;
+        --ui:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;--disp:"Segoe UI Variable Display","Segoe UI Semibold","Segoe UI",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--slate);font-family:var(--ui)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+
+  .hero{height:720px;padding:0 40px;display:grid;grid-template-columns:450px 1fr;grid-template-rows:76px 1fr;column-gap:40px}
+  header{grid-column:1/3;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:19px}
+  .logo svg{width:28px;height:28px}
+  nav{display:flex;gap:28px;align-items:center;font-size:15px;color:var(--slate2)}
+  nav a:hover{color:var(--accent)}
+  nav .acc{color:var(--slate);font-weight:600;border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:8px}
+
+  .intro{align-self:center;padding-bottom:40px}
+  .eyebrow{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+  h1{font-family:var(--disp);font-weight:600;font-size:52px;line-height:1.06;letter-spacing:-.025em}
+  .intro p{font-size:17px;line-height:1.55;color:var(--mute);margin:18px 0 28px;max-width:400px}
+  .search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:4px;box-shadow:0 10px 30px -18px rgba(31,43,55,.4)}
+  .field{padding:8px 12px;border-radius:8px}
+  .field + .field{border-left:1px solid var(--line);border-radius:0}
+  .field label{display:block;font-size:12px;color:var(--mute);font-weight:600}
+  .field select{border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--slate);width:100%;margin-top:2px;outline-offset:3px}
+  .go{background:var(--slate);color:#fff;border:0;border-radius:10px;padding:0 22px;font-weight:600;font-size:15px}
+  .go:hover{background:var(--accent)}
+  .hint{font-size:13px;color:var(--mute);margin-top:12px}
+
+  .mapwrap{position:relative;align-self:stretch;margin:6px 0 40px;border-radius:22px;overflow:hidden;background:#e6ebf0;border:1px solid var(--line)}
+  .map{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px)}
+  .map .blk{fill:#d4dce4}
+  .map .park{fill:#cfdccf}
+  .map .water{fill:#bccddb}
+  .map .road{stroke:#fff;fill:none;stroke-linecap:round}
+  .map text{font-family:var(--ui);font-size:12px;fill:#6b7988;letter-spacing:.08em;text-transform:uppercase}
+  .pin{position:absolute;transform:translate(-50%,-100%);z-index:2}
+  .pin b{display:block;background:var(--slate);color:#fff;font-size:14px;font-weight:600;padding:6px 10px;border-radius:9px;white-space:nowrap;position:relative;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:background .3s,transform .3s}
+  .pin b::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:inherit;border-top-color:var(--slate);transition:border-color .3s}
+  .pin.on b{background:var(--accent);transform:scale(1.08)}
+  .pin.on b::after{border-top-color:var(--accent)}
+  .pin.on::before{content:"";position:absolute;left:50%;bottom:-10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--accent);opacity:.35;animation:ring 2.4s .9s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.6);opacity:.5}100%{transform:scale(3.4);opacity:0}}
+
+  .listing{position:absolute;left:calc(var(--x) + 46px);top:calc(var(--y) - 240px);width:280px;background:#fff;border-radius:16px;box-shadow:0 24px 50px -20px rgba(31,43,55,.5);overflow:hidden;transform-origin:0% 100%;z-index:3}
+  .listing .ph{height:120px;position:relative;background:linear-gradient(180deg,#a9bfd0,#d8e3ec)}
+  .listing .ph i{position:absolute;bottom:0;background:#5c6f82}
+  .listing .ph .win{position:absolute;background:#f6e7c3;width:10px;height:12px}
+  .listing .bd{padding:14px 16px 16px}
+  .listing h3{font-size:16px;font-weight:600}
+  .listing .pr{font-family:var(--disp);font-size:22px;font-weight:600;margin-top:4px}
+  .listing .pr small{font-size:13px;color:var(--mute);font-weight:400}
+  .listing ul{list-style:none;display:flex;gap:12px;font-size:13px;color:var(--mute);margin-top:8px}
+  .listing .view{display:block;margin-top:12px;text-align:center;background:var(--accent2);color:var(--accent);font-weight:600;font-size:14px;padding:9px;border-radius:8px}
+  .tag{position:absolute;left:10px;top:10px;background:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;color:var(--slate)}
+
+  /* listings */
+  .list{padding:64px 40px 70px;background:#fff;border-top:1px solid var(--line)}
+  .list .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+  .list h2{font-family:var(--disp);font-size:38px;font-weight:600;letter-spacing:-.02em}
+  .list .top p{color:var(--mute);font-size:15px}
+  .filters{display:flex;gap:8px;align-items:center;margin-bottom:26px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--slate2);transition:background .2s,color .2s,border-color .2s}
+  .chip:hover{border-color:var(--slate2)}
+  .chip[aria-pressed="true"]{background:var(--slate);color:#fff;border-color:var(--slate)}
+  .filters .sep{width:1px;height:24px;background:var(--line);margin:0 8px}
+  .filters .sort{margin-left:auto;font-size:14px;color:var(--mute)}
+  .filters .sort select{font:inherit;font-weight:600;color:var(--slate);border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(31,43,55,.45)}
+  .card[hidden]{display:none}
+  .card .ph{height:150px;position:relative;overflow:hidden}
+  .card .bd{padding:14px 16px 16px}
+  .card h3{font-size:15px;font-weight:600}
+  .card .pr{font-family:var(--disp);font-size:20px;font-weight:600;margin-top:4px}
+  .card .pr small{font-size:13px;color:var(--mute);font-weight:400}
+  .card ul{list-style:none;display:flex;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+
+  .foot{padding:50px 40px 60px;display:flex;justify-content:space-between;align-items:center;background:var(--slate);color:#e6ebf0}
+  .foot h3{font-family:var(--disp);font-size:28px;font-weight:600}
+  .foot a{background:#fff;color:var(--slate);font-weight:600;padding:12px 18px;border-radius:10px}
+  .foot p{font-size:14px;color:#b9c4cf;margin-top:6px}
+
+  /* motion, base = final */
+  @keyframes drop{0%{transform:translate(-50%,-260%);opacity:0}60%{transform:translate(-50%,-92%);opacity:1}78%{transform:translate(-50%,-108%)}100%{transform:translate(-50%,-100%)}}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}}
+  @keyframes pan{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,-10px)}}
+  .anim .map{animation:fade .8s both,pan 16s 2.8s ease-in-out infinite}
+  .anim .intro > *{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+  .anim .intro > *:nth-child(2){animation-delay:.08s}.anim .intro > *:nth-child(3){animation-delay:.16s}
+  .anim .intro > *:nth-child(4){animation-delay:.24s}.anim .intro > *:nth-child(5){animation-delay:.32s}
+  .anim .pin{animation:drop .6s cubic-bezier(.3,0,.3,1) both}
+  .anim .pin:nth-of-type(1){animation-delay:.6s}.anim .pin:nth-of-type(2){animation-delay:.8s}.anim .pin:nth-of-type(3){animation-delay:1s}
+  .anim .listing{animation:pop .55s 1.75s cubic-bezier(.2,1.2,.3,1) both}
+  .anim .list:not(.in) .card{opacity:0;transform:translateY(24px)}
+  .anim .list.in .card{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transition-delay:calc(var(--i) * 70ms)}
+  .anim .list.in .card:hover{transition-delay:0s}
+  .anim .list:not(.in) .filters .chip{opacity:0}
+  .anim .list.in .filters .chip{transition:opacity .4s,background .2s,color .2s;transition-delay:calc(var(--i,0) * 50ms)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  @media (max-width:700px){
+    .hero{height:auto;padding:0 18px;grid-template-columns:1fr;grid-template-rows:auto}
+    header{grid-column:1}nav a:not(.acc){display:none}
+    h1{font-size:36px}
+    .search{grid-template-columns:1fr}.field + .field{border-left:0;border-top:1px solid var(--line)}.go{padding:12px}
+    .mapwrap{height:440px;margin-bottom:30px}
+    .listing{left:20px!important;top:20px!important;width:220px}
+    .list{padding:44px 18px}.list .top{flex-direction:column;align-items:flex-start;gap:8px}
+    .cards{grid-template-columns:1fr}
+    .filters .sort{margin-left:0}
+    .foot{flex-direction:column;align-items:flex-start;gap:18px;padding:40px 18px}
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="logo" href="#"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="#1f2b37"/><path d="M8 20V11h5v9M15 20V7h5v13" stroke="#fff" stroke-width="2" fill="none"/></svg>Parcel &amp; Pane</a>
+    <nav><a href="#list">Rent</a><a href="#list">Buy</a><a href="#">Sell with us</a><a href="#">Neighbourhoods</a><a class="acc" href="#">Saved homes</a></nav>
+  </header>
+
+  <div class="intro">
+    <p class="eyebrow">Flats in six city districts</p>
+    <h1>Find a city flat without the weekend of viewings.</h1>
+    <p>Every listing is visited by our team first: floor plan checked, light measured, the landlord met. You only see homes that are really available.</p>
+    <form class="search" onsubmit="event.preventDefault();document.getElementById('list').scrollIntoView()">
+      <div class="field"><label for="d">District</label><select id="d"><option>Canal Row</option><option>Old Mill</option><option>Northgate</option><option>Riverside</option></select></div>
+      <div class="field"><label for="b">Bedrooms</label><select id="b"><option>Any</option><option>Studio</option><option>1</option><option>2</option><option>3+</option></select></div>
+      <button class="go" type="submit">Search flats</button>
+    </form>
+    <p class="hint">Or browse the map: tap a price to open the flat.</p>
+  </div>
+
+  <div class="mapwrap" aria-label="Map of the city centre with three flats marked">
+    <svg class="map" viewBox="0 0 820 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="820" height="660" fill="#e6ebf0"/>
+      <path class="water" d="M-20 470 C120 430 220 520 360 480 S600 380 840 430 V520 C640 470 560 560 380 560 S120 520 -20 560Z"/>
+      <rect class="park" x="520" y="90" width="190" height="130" rx="18"/>
+      <g class="blk">
+        <rect x="40" y="40" width="130" height="90" rx="6"/><rect x="190" y="40" width="110" height="90" rx="6"/><rect x="320" y="40" width="170" height="90" rx="6"/><rect x="730" y="40" width="80" height="170" rx="6"/>
+        <rect x="40" y="150" width="130" height="110" rx="6"/><rect x="190" y="150" width="110" height="110" rx="6"/><rect x="320" y="150" width="80" height="110" rx="6"/><rect x="410" y="150" width="80" height="110" rx="6"/>
+        <rect x="40" y="280" width="90" height="130" rx="6"/><rect x="150" y="280" width="150" height="60" rx="6"/><rect x="150" y="350" width="150" height="60" rx="6"/><rect x="320" y="280" width="170" height="130" rx="6"/>
+        <rect x="520" y="240" width="110" height="120" rx="6"/><rect x="650" y="240" width="160" height="120" rx="6"/><rect x="520" y="380" width="290" height="20" rx="6"/>
+        <rect x="40" y="590" width="200" height="60" rx="6"/><rect x="270" y="590" width="240" height="60" rx="6"/><rect x="540" y="560" width="270" height="90" rx="6"/>
+      </g>
+      <g class="road" stroke-width="14"><path d="M0 140 H820 M0 270 H820 M180 0 V460 M310 0 V460 M505 0 V660 M720 0 V420"/></g>
+      <g class="road" stroke-width="7"><path d="M140 270 V420 M400 140 V270 M640 220 V370 M0 580 H820"/></g>
+      <path d="M260 470 L300 560 M640 410 L660 520" stroke="#fff" stroke-width="10"/>
+      <text x="560" y="160">Mill Park</text>
+      <text x="80" y="510">River Ell</text>
+      <text x="330" y="300">Canal Row</text>
+      <text x="530" y="270">Old Mill</text>
+      <text x="60" y="70">Northgate</text>
+    </svg>
+    <a class="pin" href="#list" style="left:22%;top:31%"><b>€1,240</b></a>
+    <a class="pin on" href="#list" style="left:47%;top:51%" id="activePin"><b>€1,850</b></a>
+    <a class="pin" href="#list" style="left:78%;top:44%"><b>€2,300</b></a>
+    <article class="listing" style="--x:47%;--y:51%">
+      <div class="ph" aria-hidden="true">
+        <i style="left:24px;width:70px;height:96px"></i><i style="left:100px;width:96px;height:78px;background:#7187a0"></i><i style="left:204px;width:56px;height:104px;background:#4a5b6d"></i>
+        <span class="win" style="left:38px;bottom:64px"></span><span class="win" style="left:62px;bottom:64px"></span><span class="win" style="left:38px;bottom:36px"></span><span class="win" style="left:118px;bottom:44px"></span><span class="win" style="left:142px;bottom:44px"></span><span class="win" style="left:166px;bottom:44px"></span><span class="win" style="left:220px;bottom:70px"></span>
+        <span class="tag">Visited 3 Feb</span>
+      </div>
+      <div class="bd">
+        <h3>Two-bed with canal view</h3>
+        <p class="pr">€1,850 <small>/ month</small></p>
+        <ul><li>74 m²</li><li>2 bed</li><li>Balcony</li><li>Free 1 Mar</li></ul>
+        <a class="view" href="#list">See floor plan</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="list" id="list">
+  <div class="top">
+    <h2>Open for viewing this week</h2>
+    <p>8 flats · updated this morning</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter flats">
+    <button class="chip" style="--i:0" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" style="--i:1" aria-pressed="false" data-f="0">Studio</button>
+    <button class="chip" style="--i:2" aria-pressed="false" data-f="1">1 bed</button>
+    <button class="chip" style="--i:3" aria-pressed="false" data-f="2">2 beds</button>
+    <button class="chip" style="--i:4" aria-pressed="false" data-f="3">3+ beds</button>
+    <span class="sep"></span>
+    <button class="chip" style="--i:5" aria-pressed="false" data-t="balcony">Balcony</button>
+    <label class="sort">Sort <select id="sort"><option value="new">Newest</option><option value="lo">Price, low first</option><option value="hi">Price, high first</option></select></label>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="foot">
+  <div><h3>Letting a flat in the city?</h3><p>We photograph, measure and list it within five working days.</p></div>
+  <a href="#">Book a valuation</a>
+</section>
+
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flats = [
+    ['Studio by the lock', 'Canal Row', 0, 31, 980, false, ['#b9c9d6','#8ea3b6','#f3e4bd']],
+    ['Corner one-bed', 'Old Mill', 1, 48, 1240, true, ['#c6d2cb','#7b9184','#f2e7c9']],
+    ['Two-bed with canal view', 'Canal Row', 2, 74, 1850, true, ['#a9bfd0','#5c6f82','#f6e7c3']],
+    ['Top floor, two bed', 'Northgate', 2, 69, 1690, false, ['#d6cfc4','#8b7e6e','#f4ead2']],
+    ['Family flat, three bed', 'Riverside', 3, 102, 2300, true, ['#c3cfdc','#566a80','#f1e3be']],
+    ['Mill loft, one bed', 'Old Mill', 1, 57, 1420, false, ['#cdd5d9','#67737c','#f3e6c4']],
+    ['Garden studio', 'Northgate', 0, 34, 1050, true, ['#cbd8c3','#74866b','#f2e6c3']],
+    ['Riverside two-bed', 'Riverside', 2, 81, 1980, true, ['#b7c8d8','#4f6378','#f6e5be']]
+  ];
+  function art(c, k){
+    var s = '<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="300" height="150" fill="'+c[0]+'"/>';
+    var x = 20 + (k*37)%40;
+    s += '<rect x="'+x+'" y="38" width="96" height="112" fill="'+c[1]+'"/><rect x="'+(x+108)+'" y="62" width="120" height="88" fill="'+c[1]+'" opacity=".75"/>';
+    for (var r=0;r<4;r++) for (var q=0;q<3;q++) s += '<rect x="'+(x+12+q*28)+'" y="'+(50+r*24)+'" width="16" height="13" fill="'+((r+q+k)%3?c[2]:'#e9eef2')+'" opacity=".95"/>';
+    for (var q2=0;q2<4;q2++) s += '<rect x="'+(x+120+q2*26)+'" y="76" width="14" height="12" fill="'+c[2]+'" opacity=".85"/>';
+    return s + '</svg>';
+  }
+  var box = document.getElementById('cards');
+  box.innerHTML = flats.map(function(f, i){
+    return '<article class="card" style="--i:'+i+'" data-beds="'+f[2]+'" data-bal="'+f[5]+'" data-price="'+f[4]+'" data-ord="'+i+'">'+
+      '<div class="ph">'+art(f[6], i)+'<span class="tag">'+f[1]+'</span></div>'+
+      '<div class="bd"><h3>'+f[0]+'</h3><p class="pr">€'+f[4].toLocaleString('en')+' <small>/ month</small></p>'+
+      '<ul><li>'+f[3]+' m²</li><li>'+(f[2]? f[2]+' bed':'Studio')+'</li>'+(f[5]?'<li>Balcony</li>':'')+'</ul></div></article>';
+  }).join('');
+
+  var bedF = 'all', bal = false;
+  function apply(){
+    box.querySelectorAll('.card').forEach(function(c){
+      var b = +c.dataset.beds, ok = bedF === 'all' || (bedF === '3' ? b >= 3 : b === +bedF);
+      if (bal && c.dataset.bal !== 'true') ok = false;
+      c.hidden = !ok;
+    });
+  }
+  document.querySelectorAll('.chip[data-f]').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      document.querySelectorAll('.chip[data-f]').forEach(function(o){ o.setAttribute('aria-pressed', o === ch); });
+      bedF = ch.dataset.f; apply();
+    });
+  });
+  var balBtn = document.querySelector('.chip[data-t]');
+  balBtn.addEventListener('click', function(){ bal = !bal; balBtn.setAttribute('aria-pressed', bal); apply(); });
+  document.getElementById('sort').addEventListener('change', function(e){
+    var v = e.target.value, arr = Array.prototype.slice.call(box.children);
+    arr.sort(function(a, b){ return v === 'lo' ? a.dataset.price - b.dataset.price : v === 'hi' ? b.dataset.price - a.dataset.price : a.dataset.ord - b.dataset.ord; });
+    arr.forEach(function(c){ box.appendChild(c); });
+  });
+
+  if (rm) return;
+  document.documentElement.classList.add('anim');
+  var ap = document.getElementById('activePin');
+  ap.classList.remove('on');
+  setTimeout(function(){ ap.classList.add('on'); }, 1500);
+  var list = document.querySelector('.list');
+  new IntersectionObserver(function(es, o){
+    es.forEach(function(e){ if(e.isIntersecting){ list.classList.add('in'); o.disconnect(); } });
+  }, {threshold: .1}).observe(list);
+})();
+</script>
+</body>
+</html>

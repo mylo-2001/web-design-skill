@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hundred Hills · Native trees for bare hillsides</title>
+<style>
+:root{--forest:#1d4a2f;--forest2:#2c6340;--moss:#5f8f4e;--leaf:#7fae5e;--paper:#f6f3ea;--ink:#1b2a20;--mute:#4f5f53;--bark:#6b4a2e;--sun:#f1c45c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Sitka Text',Sitka,Georgia,serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+h1,h2,h3,.big{font-family:'Sitka Heading','Sitka Banner',Sitka,Georgia,serif;font-weight:normal}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 56px;position:relative;z-index:3}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Sitka Heading',Sitka,Georgia,serif;font-size:24px;color:var(--forest)}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:30px;font-size:16px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--forest)}
+.btn{display:inline-block;background:var(--forest);color:var(--paper);text-decoration:none;padding:14px 24px;border-radius:3px;font-size:17px;border:0;cursor:pointer;font-family:inherit;transition:background .2s}
+.btn:hover{background:#163a25}
+.btn.line{background:transparent;color:var(--forest);border:1.5px solid var(--forest)}
+.btn.line:hover{background:rgba(29,74,47,.08)}
+
+.hero{position:relative;height:720px;margin-top:-82px;padding-top:82px;overflow:hidden;background:linear-gradient(#f6f3ea 0,#eef0e2 60%,#e4ead6 100%)}
+.copy{position:absolute;left:56px;top:124px;width:600px}
+.copy h1{font-size:54px;line-height:1.06;color:var(--forest)}
+.copy h1 .w{display:inline-block;clip-path:inset(0 0 100% 0);animation:sprout .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sprout{from{clip-path:inset(100% 0 0 0);transform:translateY(.3em)}to{clip-path:inset(0 0 0 0);transform:none}}
+.copy p{margin-top:18px;font-size:19px;line-height:1.55;color:var(--mute);max-width:500px;animation:fade .8s ease 1.3s both}
+@keyframes fade{from{opacity:0}}
+.copy .acts{display:flex;gap:14px;margin-top:26px;animation:fade .8s ease 1.5s both}
+.count{position:absolute;right:56px;top:128px;text-align:right;color:var(--forest)}
+.count .big{font-size:78px;line-height:1;font-variant-numeric:tabular-nums}
+.count .lbl{font-size:16px;color:var(--mute);margin-top:6px}
+.count .ex{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--mute);color:var(--mute);padding:4px 9px}
+.land{position:absolute;left:0;right:0;bottom:0;height:400px}
+.land svg{width:100%;height:100%;display:block}
+.sunc{animation:sunup 2.4s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes sunup{from{transform:translateY(80px);opacity:0}}
+/* trees */
+.seed{animation:seed .55s cubic-bezier(.6,0,.9,.6) both}
+@keyframes seed{from{transform:translateY(-360px)}to{transform:none}}
+.trunk{stroke-dasharray:1;stroke-dashoffset:1;animation:grow .7s ease-out both}
+@keyframes grow{to{stroke-dashoffset:0}}
+.crown{transform-box:fill-box;transform-origin:50% 100%;animation:crown .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes crown{from{transform:scale(0)}to{transform:scale(1)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.bird{animation:fly 26s linear 2.6s infinite}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(1500px)}}
+
+/* help */
+.help{background:var(--forest);color:var(--paper);padding:110px 56px 150px;display:grid;grid-template-columns:1.25fr 1fr;gap:70px;position:relative}
+.help::before{content:"";position:absolute;left:0;right:0;top:-1px;height:40px;background:#5f8f4e;clip-path:polygon(0 0,100% 0,100% 20%,80% 70%,55% 30%,30% 80%,0 40%)}
+.help h2{font-size:46px;line-height:1.08;margin-bottom:34px}
+.way{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:24px 0;border-top:1px solid rgba(246,243,234,.25);opacity:0;transform:translateX(-30px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.ways.in .way{opacity:1;transform:none}
+.ways.in .way:nth-of-type(2){transition-delay:.15s}.ways.in .way:nth-of-type(3){transition-delay:.3s}
+.way .big{font-size:40px;color:#cfe5b8;line-height:1}
+.way p{font-size:17px;line-height:1.55;color:#dfe8da}
+.way a{display:inline-block;margin-top:8px;color:var(--paper)}
+.panel{background:var(--paper);color:var(--ink);padding:34px 34px 30px;border-radius:4px;align-self:start;box-shadow:0 30px 50px -20px rgba(0,0,0,.45)}
+.panel h3{font-size:28px;color:var(--forest);margin-bottom:6px}
+.panel .where{color:var(--mute);font-size:15px;margin-bottom:22px}
+.prog{height:14px;background:#e1e4d6;border-radius:7px;overflow:hidden}
+.prog i{display:block;height:100%;width:68%;background:repeating-linear-gradient(135deg,var(--moss) 0 10px,var(--forest2) 10px 20px);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .2s;border-radius:7px}
+.ways.in ~ .panel .prog i,.panel.in .prog i{transform:scaleX(1)}
+.pnums{display:flex;justify-content:space-between;margin-top:10px;font-size:15px;color:var(--mute)}
+.pnums b{color:var(--ink);font-variant-numeric:tabular-nums}
+.exnote{font-size:13px;color:var(--mute);margin-top:6px;font-style:italic}
+.amts{display:flex;gap:10px;margin:24px 0 18px}
+.amts button{flex:1;padding:12px 0;border:1.5px solid #c4cbb6;background:transparent;border-radius:3px;font:inherit;font-size:17px;cursor:pointer;color:var(--ink)}
+.amts button[aria-pressed="true"]{border-color:var(--forest);background:#e3ecd7}
+.panel .btn{width:100%;text-align:center;font-size:18px;padding:16px}
+.panel small{display:block;margin-top:12px;color:var(--mute);font-size:14px;text-align:center}
+footer{padding:40px 56px;display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+
+@media (max-width:700px){
+  header{padding:18px 20px}nav{display:none}
+  .copy{left:20px;right:20px;width:auto;top:100px}.copy h1{font-size:34px}.copy p{font-size:16px}.copy .acts{flex-wrap:wrap}
+  .count{right:20px;top:auto;bottom:250px;display:none}
+  .land{height:280px}
+  .help{grid-template-columns:1fr;padding:80px 20px;gap:40px}.way{grid-template-columns:1fr;gap:8px}
+  footer{flex-direction:column;gap:8px;padding:30px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .copy h1 .w{clip-path:none}.trunk{stroke-dashoffset:0}.way{opacity:1;transform:none}.prog i{transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2,26 C8,16 14,14 28,18 L28,28 L2,28Z" fill="#5f8f4e"/><path d="M15,22 L15,12" stroke="#6b4a2e" stroke-width="2"/><circle cx="15" cy="9" r="6" fill="#1d4a2f"/></svg>Hundred Hills</a>
+  <nav aria-label="Main"><a href="#">Our hillsides</a><a href="#help">Get involved</a><a href="#">Planting days</a><a href="#">Reports</a></nav>
+  <a class="btn" href="#help">Donate</a>
+</header>
+<main>
+<section class="hero">
+  <div class="copy">
+    <h1 id="hl">We plant native trees on bare hillsides, then come back to water them.</h1>
+    <p>Oak, wild pear and holm oak, grown from local seed. Every sapling is checked for three summers until its roots can find water alone.</p>
+    <div class="acts"><a class="btn" href="#help">Fund a tree for €4</a><a class="btn line" href="#">Join a planting day</a></div>
+  </div>
+  <div class="count">
+    <div class="big" id="cnt">0</div>
+    <div class="lbl">trees planted since 2019</div>
+    <span class="ex">Example figure</span>
+  </div>
+  <div class="land" aria-hidden="true">
+    <svg id="land" viewBox="0 0 1280 430" preserveAspectRatio="xMidYMax slice">
+      <circle class="sunc" cx="1010" cy="120" r="52" fill="#f1c45c" opacity=".55"/>
+      <g class="bird" stroke="#4f5f53" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-60,90 q8,-8 16,0 q8,-8 16,0"/><path d="M-110,120 q6,-6 12,0 q6,-6 12,0"/></g>
+      <path d="M0,250 C180,190 330,200 470,228 C640,262 760,170 960,160 C1100,152 1200,190 1280,200 L1280,430 L0,430Z" fill="#cfdcb8"/>
+      <path id="crest" d="M0,330 C200,240 380,214 560,236 C760,262 900,176 1100,170 C1180,168 1240,182 1280,190" fill="none"/>
+      <path d="M0,330 C200,240 380,214 560,236 C760,262 900,176 1100,170 C1180,168 1240,182 1280,190 L1280,430 L0,430Z" fill="#7fae5e"/>
+      <path d="M0,390 C240,330 520,330 760,356 C960,378 1120,330 1280,320 L1280,430 L0,430Z" fill="#5f8f4e"/>
+      <g id="trees"></g>
+    </svg>
+  </div>
+</section>
+
+<section class="help" id="help">
+  <div class="ways" data-io>
+    <h2>Three ways to get a tree in the ground</h2>
+    <div class="way"><span class="big">Fund</span><div><p>€4 buys one sapling, a guard against goats and three summers of watering visits.</p><a href="#">Give once or monthly</a></div></div>
+    <div class="way"><span class="big">Plant</span><div><p>Planting days run every weekend from November to March. We bring tools, lunch and a bus from town.</p><a href="#">See the dates</a></div></div>
+    <div class="way"><span class="big">Partner</span><div><p>Schools, councils and companies can adopt a whole hillside and visit it as it grows.</p><a href="#">Talk to us</a></div></div>
+  </div>
+  <div class="panel" data-io>
+    <h3>Autumn planting, Kerra Ridge</h3>
+    <p class="where">10,000 holm oak and wild pear saplings for a slope that burned in 2024.</p>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="6800" aria-label="Saplings funded"><i></i></div>
+    <div class="pnums"><span><b id="funded">0</b> funded</span><span>goal 10,000</span></div>
+    <p class="exnote">Example progress for this demo page.</p>
+    <div class="amts" role="group" aria-label="Amount">
+      <button type="button" aria-pressed="false">€12</button><button type="button" aria-pressed="true">€40</button><button type="button" aria-pressed="false">€100</button>
+    </div>
+    <a class="btn" href="#">Donate €40 · 10 trees</a>
+    <small>Secure payment · cancel monthly gifts any time</small>
+  </div>
+</section>
+</main>
+<footer><span>Hundred Hills · registered charity</span><span>Planting season: November to March</span></footer>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// split headline into words
+const hl=document.getElementById('hl');
+hl.innerHTML=hl.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${(0.15+i*0.06).toFixed(2)}s">${w}</span>`).join(' ');
+// trees on the crest
+(function(){
+  const NS='http://www.w3.org/2000/svg',crest=document.getElementById('crest'),g=document.getElementById('trees');
+  const L=crest.getTotalLength();
+  function yAt(x){let lo=0,hi=L;for(let i=0;i<24;i++){const m=(lo+hi)/2;crest.getPointAtLength(m).x<x?lo=m:hi=m}return crest.getPointAtLength(lo).y}
+  const xs=[100,178,270,340,410,480,570,650,730,810,890,970,1050,1130,1210];
+  xs.forEach((x,i)=>{
+    const small=x>240&&x<520;
+    const y=yAt(x)+10,h=small?16:46+((i*37)%5)*9,d=0.25+i*0.08;
+    const pine=i%3===1,col=['#1d4a2f','#2c6340','#3f7a45'][i%3];
+    const t=document.createElementNS(NS,'g');t.setAttribute('transform',`translate(${x},${y})`);
+    let crownShape=small
+      ?`<circle cx="-5" cy="${-h}" r="7" fill="#5f8f4e"/><circle cx="6" cy="${-h-3}" r="6" fill="#7fae5e"/>`
+      :pine
+      ?`<path d="M0,${-h-34} L${-20},${-h+14} L${20},${-h+14}Z M0,${-h-14} L-26,${-h+26} L26,${-h+26}Z" fill="${col}"/>`
+      :`<circle cx="0" cy="${-h}" r="${22+(i%2)*6}" fill="${col}"/><circle cx="${-14}" cy="${-h+10}" r="15" fill="${col}"/><circle cx="14" cy="${-h+8}" r="16" fill="${col}"/>`;
+    t.innerHTML=`<ellipse class="seed" cx="0" cy="-3" rx="4" ry="3" fill="#6b4a2e" style="animation-delay:${d.toFixed(2)}s"/>`+
+      `<path class="trunk" pathLength="1" d="M0,0 L0,${-h+6}" stroke="#6b4a2e" stroke-width="${small?3:5}" stroke-linecap="round" style="animation-delay:${(d+0.6).toFixed(2)}s"/>`+
+      `<g class="sway" style="animation-delay:${(-i*0.7).toFixed(1)}s"><g class="crown" style="animation-delay:${(d+1.05).toFixed(2)}s">${crownShape}</g></g>`;
+    g.appendChild(t);
+  });
+})();
+function countTo(el,to,dur,delay){
+  if(reduce){el.textContent=to.toLocaleString('en-US');return}
+  const t0=performance.now()+delay;
+  (function s(t){const k=Math.min(1,Math.max(0,(t-t0)/dur));el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(s)})(t0);
+}
+countTo(document.getElementById('cnt'),48210,2000,500);
+document.querySelectorAll('.amts button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.amts button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+  const v=parseInt(b.textContent.slice(1));document.querySelector('.panel .btn').textContent=`Donate €${v} · ${Math.floor(v/4)} trees`;
+}));
+let counted=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  if(e.target.classList.contains('panel')&&!counted){counted=true;countTo(document.getElementById('funded'),6800,1600,200)}io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('[data-io]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

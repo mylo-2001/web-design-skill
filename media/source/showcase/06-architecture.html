@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okkerlund Raum — Architecture</title>
+<style>
+  :root{
+    --ink:#0d0d0d; --mute:#5a5a5a; --line:#e7e7e7; --red:#e2231a; --bg:#fff;
+    --pad:40px; --gap:20px;
+    --font:"Bahnschrift","Segoe UI",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--pad)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:720px;overflow:hidden}
+  .cols{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .cols div{border-left:1px solid var(--line);border-right:1px solid var(--line);transform-origin:top;height:720px}
+  .hero > *:not(.cols){position:relative;z-index:1}
+  .hero > .redline,.hero > .years{position:absolute}
+
+  header{height:76px;align-items:center;border-bottom:1px solid var(--ink)}
+  .logo{grid-column:1/4;font-weight:700;font-size:17px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+  .logo i{display:block;width:14px;height:14px;background:var(--red)}
+  .where{grid-column:4/7;font-size:13px;color:var(--mute);line-height:1.3}
+  nav{grid-column:7/13;display:flex;justify-content:flex-end;gap:28px;font-size:14px;align-items:center}
+  nav a:hover{color:var(--red)}
+  nav .cta{border:1.5px solid var(--ink);padding:9px 14px;font-weight:600;white-space:nowrap}
+  nav .cta:hover{background:var(--ink);color:#fff}
+
+  .main{padding-top:44px}
+  .lede{grid-column:1/7}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+  h1{font-size:78px;line-height:.92;font-weight:700;font-stretch:condensed;letter-spacing:-.02em}
+  h1 .mask{display:block;overflow:hidden;padding-bottom:4px}
+  h1 .mask span{display:block}
+  .copy{margin-top:26px;width:400px;font-size:16px;line-height:1.5;color:#333}
+  .act{margin-top:28px;display:flex;align-items:center;gap:22px}
+  .btn{background:var(--ink);color:#fff;padding:15px 22px;font-size:15px;font-weight:600;display:inline-flex;gap:14px;align-items:center}
+  .btn:hover{background:var(--red)}
+  .act small{font-size:13px;color:var(--mute)}
+
+  .draw{grid-column:7/13;margin-top:-8px}
+  .draw svg{width:100%;height:auto;display:block;overflow:visible}
+  .draw .s{fill:none;stroke:var(--ink);stroke-width:1.2}
+  .draw .t{stroke-width:.7;stroke:#777}
+  .draw .lvl{stroke:var(--red);stroke-width:1.2;fill:none}
+  .draw text{font-family:var(--font);font-size:10px;fill:var(--mute)}
+  .draw .lvltxt{fill:var(--red)}
+  .cap{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px}
+
+  .redline{position:absolute;left:0;right:0;top:582px;height:2px;background:var(--red);transform-origin:left;z-index:1}
+  .years{position:absolute;left:0;right:0;top:590px}
+  .yr{grid-column:span 3;padding-top:6px}
+  .yr b{display:block;font-size:80px;line-height:.9;font-weight:300;font-stretch:condensed;letter-spacing:-.03em;overflow:hidden}
+  .yr b span{display:block}
+  .yr p{font-size:13px;color:var(--mute);margin-top:6px}
+  .yr:first-child b{font-weight:700;color:var(--red)}
+
+  /* ---------- section 2 ---------- */
+  .work{padding:90px 0 40px;border-top:1px solid var(--ink)}
+  .work .head{align-items:end;margin-bottom:34px}
+  .work h2{grid-column:1/6;font-size:56px;font-weight:700;font-stretch:condensed;line-height:.95;letter-spacing:-.02em}
+  .work .note{grid-column:7/10;font-size:15px;line-height:1.5;color:#333}
+  .work .hint{grid-column:11/13;text-align:right;font-size:13px;color:var(--mute)}
+  .rail{display:flex;gap:var(--gap);overflow-x:auto;padding:0 var(--pad) 22px;scrollbar-width:thin;scrollbar-color:var(--ink) var(--line)}
+  .proj{flex:0 0 384px}
+  .pic{height:300px;background:#f3f3f3;position:relative;overflow:hidden}
+  .pic svg{position:absolute;inset:0;width:100%;height:100%}
+  .proj h3{font-size:20px;font-weight:600;margin-top:14px;display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px}
+  .proj h3 em{font-style:normal;color:var(--red);font-weight:700}
+  .proj p{font-size:14px;color:var(--mute);margin-top:6px}
+
+  .foot{padding:80px var(--pad) 70px}
+  .foot .big{grid-column:1/9;font-size:48px;font-weight:700;font-stretch:condensed;line-height:1}
+  .foot .big a{border-bottom:3px solid var(--red)}
+  .foot .addr{grid-column:10/13;font-size:14px;line-height:1.6;color:#333}
+
+  /* ---------- motion (base = final state) ---------- */
+  @keyframes colIn{from{transform:scaleY(0)}}
+  @keyframes rise{from{transform:translateY(105%)}}
+  @keyframes wipe{from{transform:scaleX(0)}}
+  @keyframes fadeIn{from{opacity:0}}
+  @keyframes lvl{0%,100%{transform:translateY(0)}50%{transform:translateY(-150px)}}
+  .anim .cols div{animation:colIn .9s cubic-bezier(.7,0,.2,1) both}
+  .anim .cols div:nth-child(1){animation-delay:0s}.anim .cols div:nth-child(2){animation-delay:.05s}
+  .anim .cols div:nth-child(3){animation-delay:.1s}.anim .cols div:nth-child(4){animation-delay:.15s}
+  .anim .cols div:nth-child(5){animation-delay:.2s}.anim .cols div:nth-child(6){animation-delay:.25s}
+  .anim .cols div:nth-child(7){animation-delay:.3s}.anim .cols div:nth-child(8){animation-delay:.35s}
+  .anim .cols div:nth-child(9){animation-delay:.4s}.anim .cols div:nth-child(10){animation-delay:.45s}
+  .anim .cols div:nth-child(11){animation-delay:.5s}.anim .cols div:nth-child(12){animation-delay:.55s}
+  .anim header{animation:fadeIn .5s .3s both}
+  .anim h1 .mask span{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .anim h1 .mask:nth-child(1) span{animation-delay:.3s}
+  .anim h1 .mask:nth-child(2) span{animation-delay:.42s}
+  .anim h1 .mask:nth-child(3) span{animation-delay:.54s}
+  .anim .kicker,.anim .copy,.anim .act{animation:fadeIn .6s 1.1s both}
+  .anim .redline{animation:wipe 1.1s .9s cubic-bezier(.7,0,.2,1) both}
+  .anim .yr b span{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+  .anim .yr:nth-child(1) b span{animation-delay:1.4s}.anim .yr:nth-child(2) b span{animation-delay:1.5s}
+  .anim .yr:nth-child(3) b span{animation-delay:1.6s}.anim .yr:nth-child(4) b span{animation-delay:1.7s}
+  .anim .yr p{animation:fadeIn .5s 2s both}
+  .anim .draw text,.anim .cap{animation:fadeIn .5s 2.1s both}
+  .anim .lvlg{animation:fadeIn .5s 2s both,lvl 9s 2.8s ease-in-out infinite}
+  /* project clip reveal */
+  .anim .work:not(.in) .proj{clip-path:inset(0 100% 0 0)}
+  .anim .work.in .proj{clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+  .anim .work.in .proj:nth-child(2){transition-delay:.12s}
+  .anim .work.in .proj:nth-child(3){transition-delay:.24s}
+  .anim .work.in .proj:nth-child(4){transition-delay:.36s}
+  .anim .work.in .proj:nth-child(5){transition-delay:.48s}
+  .anim .work:not(.in) h2,.anim .work:not(.in) .note{opacity:0}
+  .anim .work h2,.anim .work .note{transition:opacity .5s}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .anim .work .proj{clip-path:none!important}
+  }
+  @media (max-width:700px){
+    :root{--pad:18px;--gap:10px}
+    .hero{height:auto;padding-bottom:30px}
+    .cols div{height:100%}
+    .where,nav a:not(.cta){display:none}
+    .logo{grid-column:1/9}nav{grid-column:9/13}
+    .lede,.draw{grid-column:1/13}
+    h1{font-size:46px}.copy{width:auto}
+    .draw{margin-top:30px}
+    .hero > .redline,.hero > .years{position:relative;top:auto}
+    .redline{margin-top:24px}
+    .yr{grid-column:span 6}.yr b{font-size:56px}
+    .work h2,.work .note,.work .hint{grid-column:1/13}
+    .proj{flex-basis:300px}
+    .foot .big,.foot .addr{grid-column:1/13}.foot .big{font-size:32px;margin-bottom:20px}
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="cols grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+  <header class="grid">
+    <a class="logo" href="#"><i></i>Okkerlund Raum</a>
+    <p class="where">Architecture and urban form<br>Studio of nine, on the harbour</p>
+    <nav><a href="#work">Projects</a><a href="#">Practice</a><a href="#">Writing</a><a class="cta" href="#contact">Start a project</a></nav>
+  </header>
+
+  <div class="main grid">
+    <div class="lede">
+      <p class="kicker">Housing · Schools · Civic</p>
+      <h1><span class="mask"><span>Plain buildings,</span></span><span class="mask"><span>built to stay</span></span><span class="mask"><span>a hundred years.</span></span></h1>
+      <p class="copy">We design load-bearing brick, timber and concrete that ages well and costs less to keep. Every project starts with the section drawing, not the render.</p>
+      <div class="act"><a class="btn" href="#contact">Start a project <span aria-hidden="true">→</span></a><small>Replies within two working days</small></div>
+    </div>
+
+    <div class="draw" aria-label="Elevation drawing of a five-storey housing block">
+      <svg viewBox="0 0 560 360" role="img">
+        <title>South elevation, Tårnhuset</title>
+        <!-- ground -->
+        <path class="s" d="M0 330 H560"/>
+        <path class="s t" d="M0 336 H560 M0 342 H560"/>
+        <!-- main block -->
+        <path class="s" d="M60 330 V70 H330 V330"/>
+        <path class="s" d="M60 70 L195 20 L330 70"/>
+        <!-- floor lines -->
+        <path class="s t" d="M60 122 H330 M60 174 H330 M60 226 H330 M60 278 H330"/>
+        <!-- windows block A -->
+        <path class="s" d="M84 88 h34 v24 h-34z M144 88 h34 v24 h-34z M212 88 h34 v24 h-34z M272 88 h34 v24 h-34z
+                           M84 140 h34 v24 h-34z M144 140 h34 v24 h-34z M212 140 h34 v24 h-34z M272 140 h34 v24 h-34z
+                           M84 192 h34 v24 h-34z M144 192 h34 v24 h-34z M212 192 h34 v24 h-34z M272 192 h34 v24 h-34z
+                           M84 244 h34 v24 h-34z M144 244 h34 v24 h-34z M212 244 h34 v24 h-34z M272 244 h34 v24 h-34z"/>
+        <path class="s" d="M178 330 V290 H212 V330"/>
+        <!-- side tower -->
+        <path class="s" d="M330 330 V150 H470 V330"/>
+        <path class="s t" d="M330 190 H470 M330 230 H470 M330 270 H470"/>
+        <path class="s" d="M352 162 h96 v18 h-96z M352 202 h96 v18 h-96z M352 242 h96 v18 h-96z"/>
+        <path class="s t" d="M376 162 v18 M400 162 v18 M424 162 v18 M376 202 v18 M400 202 v18 M424 202 v18 M376 242 v18 M400 242 v18 M424 242 v18"/>
+        <path class="s" d="M370 330 V284 H430 V330"/>
+        <!-- tree -->
+        <path class="s t" d="M515 330 V280 M515 300 L500 284 M515 292 L530 276"/>
+        <circle class="s t" cx="515" cy="262" r="28"/>
+        <!-- dimension -->
+        <path class="s t" d="M30 70 V330 M24 70 H36 M24 330 H36"/>
+        <text x="8" y="205" transform="rotate(-90 14 200)">16.80</text>
+        <!-- moving level line -->
+        <g class="lvlg">
+          <path class="lvl" d="M44 278 H486"/>
+          <text class="lvltxt" x="490" y="281">+3.20</text>
+        </g>
+      </svg>
+      <div class="cap"><span>Tårnhuset, south elevation, 1:200</span><span>Brick, CLT floors, 42 flats</span></div>
+    </div>
+  </div>
+
+  <div class="redline" aria-hidden="true"></div>
+  <div class="years grid">
+    <div class="yr"><b><span>2026</span></b><p>Tårnhuset — housing, on site</p></div>
+    <div class="yr"><b><span>2024</span></b><p>Bakkeskolen — primary school</p></div>
+    <div class="yr"><b><span>2022</span></b><p>Harbour baths — public</p></div>
+    <div class="yr"><b><span>2019</span></b><p>Kiln Yard — workshops</p></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="head grid">
+    <h2>Selected work,<br>newest first</h2>
+    <p class="note">Five buildings in use today. Each page holds the full drawing set and the cost per square metre at handover.</p>
+    <p class="hint">Scroll sideways →</p>
+  </div>
+  <div class="rail">
+    <article class="proj">
+      <div class="pic"><svg viewBox="0 0 384 300" aria-hidden="true"><rect width="384" height="300" fill="#ececec"/><rect x="60" y="70" width="170" height="230" fill="#1b1b1b"/><rect x="230" y="130" width="100" height="170" fill="#8d8d8d"/><g fill="#ececec"><rect x="80" y="95" width="26" height="18"/><rect x="122" y="95" width="26" height="18"/><rect x="164" y="95" width="26" height="18"/><rect x="80" y="135" width="26" height="18"/><rect x="122" y="135" width="26" height="18"/><rect x="164" y="135" width="26" height="18"/><rect x="80" y="175" width="26" height="18"/><rect x="122" y="175" width="26" height="18"/><rect x="164" y="175" width="26" height="18"/></g><rect x="0" y="292" width="384" height="8" fill="#e2231a"/></svg></div>
+      <h3>Tårnhuset <em>2026</em></h3><p>Housing · 42 flats · brick and timber</p>
+    </article>
+    <article class="proj">
+      <div class="pic"><svg viewBox="0 0 384 300" aria-hidden="true"><rect width="384" height="300" fill="#f1f1f1"/><path d="M30 300 V150 L130 90 L230 150 V300z" fill="#2a2a2a"/><path d="M230 300 V150 L330 90 L384 122 V300z" fill="#bdbdbd"/><g fill="#f1f1f1"><rect x="60" y="190" width="20" height="60"/><rect x="100" y="190" width="20" height="60"/><rect x="140" y="190" width="20" height="60"/><rect x="180" y="190" width="20" height="60"/></g></svg></div>
+      <h3>Bakkeskolen <em>2024</em></h3><p>Primary school · 380 pupils · timber frame</p>
+    </article>
+    <article class="proj">
+      <div class="pic"><svg viewBox="0 0 384 300" aria-hidden="true"><rect width="384" height="300" fill="#e9e9e9"/><rect y="210" width="384" height="90" fill="#cfcfcf"/><rect x="40" y="120" width="300" height="90" fill="#111"/><rect x="40" y="110" width="300" height="10" fill="#e2231a"/><g stroke="#e9e9e9" stroke-width="3"><path d="M90 120 V210 M140 120 V210 M190 120 V210 M240 120 V210 M290 120 V210"/></g><path d="M0 240 Q48 232 96 240 T192 240 T288 240 T384 240" stroke="#fff" stroke-width="2" fill="none"/></svg></div>
+      <h3>Harbour baths <em>2022</em></h3><p>Public · sea pool and sauna · concrete</p>
+    </article>
+    <article class="proj">
+      <div class="pic"><svg viewBox="0 0 384 300" aria-hidden="true"><rect width="384" height="300" fill="#efefef"/><g fill="#3a3a3a"><path d="M20 300 V170 L70 140 L120 170 V300z"/><path d="M130 300 V170 L180 140 L230 170 V300z"/><path d="M240 300 V170 L290 140 L340 170 V300z"/></g><rect x="350" y="40" width="14" height="260" fill="#111"/></svg></div>
+      <h3>Kiln Yard <em>2019</em></h3><p>Workshops · 12 units · reused brick</p>
+    </article>
+    <article class="proj">
+      <div class="pic"><svg viewBox="0 0 384 300" aria-hidden="true"><rect width="384" height="300" fill="#ececec"/><circle cx="192" cy="170" r="96" fill="none" stroke="#1b1b1b" stroke-width="18"/><rect x="0" y="250" width="384" height="50" fill="#1b1b1b"/></svg></div>
+      <h3>Rundhallen <em>2017</em></h3><p>Library · reading room · brick vault</p>
+    </article>
+  </div>
+</section>
+
+<section class="foot grid" id="contact">
+  <p class="big">Have a site and a budget? <a href="mailto:studio@okkerlund.example">studio@okkerlund.example</a></p>
+  <p class="addr">Okkerlund Raum<br>Pakhus 4, second floor<br>Open Mon–Fri, 8:30–17:00<br>+45 00 00 00 00</p>
+</section>
+
+<script>
+  (function(){
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+    document.documentElement.classList.add('anim');
+    // stroke drawing for the elevation
+    var paths = document.querySelectorAll('.draw .s');
+    paths.forEach(function(p, i){
+      var len = p.getTotalLength ? p.getTotalLength() : 600;
+      len = Math.ceil(len) + 4;
+      p.style.strokeDasharray = len + ' ' + len;
+      p.style.strokeDashoffset = len;
+      p.animate([{strokeDashoffset: len},{strokeDashoffset: 0}],
+        {duration: 1100, delay: 300 + i * 40, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'both'});
+    });
+    var work = document.querySelector('.work');
+    new IntersectionObserver(function(es, o){
+      es.forEach(function(e){ if (e.isIntersecting){ work.classList.add('in'); o.disconnect(); } });
+    }, {threshold: .15}).observe(work);
+  })();
+</script>
+</body>
+</html>

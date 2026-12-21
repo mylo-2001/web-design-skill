@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strop &amp; Steel — barbers since the old way</title>
+<style>
+:root{--ox:#4e0f14;--ox2:#3a0a0e;--ox3:#6d1a20;--bone:#efe6d4;--bone2:#d8ccb4;--blue:#1d3557;
+  --cond:"Bahnschrift Condensed",Bahnschrift,"Arial Narrow",Impact,sans-serif;--body:Georgia,Cambria,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ox);color:var(--bone)}
+body{font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.cond{font-family:var(--cond);font-stretch:condensed;font-weight:700;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:2px solid var(--bone)}
+.brand{font-size:26px;letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+.brand i{display:inline-block;width:14px;height:26px;background:repeating-linear-gradient(135deg,var(--bone) 0 4px,#b3262f 4px 8px,var(--bone) 8px 12px,var(--blue) 12px 16px);border:2px solid var(--bone)}
+nav{display:flex;gap:30px;font-size:17px;letter-spacing:.08em}
+nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.hours{font-family:var(--body);font-style:italic;font-size:15px;color:var(--bone2)}
+
+.hero{position:relative;height:650px;display:grid;grid-template-columns:1fr 210px;overflow:hidden}
+.words{padding:26px 0 0 48px;position:relative}
+.big{font-size:182px;line-height:.82;letter-spacing:-.01em;display:block;overflow:hidden;transform:scaleX(.72);transform-origin:left;width:139%}
+.big span{display:block}
+.r1 span{animation:fromL .7s .15s cubic-bezier(.2,.9,.2,1) both}
+.r2 span{animation:fromR .7s .35s cubic-bezier(.2,.9,.2,1) both;color:#d9b27a}
+.r3 span{animation:fromL .7s .55s cubic-bezier(.2,.9,.2,1) both}
+@keyframes fromL{from{transform:translateX(-110%)}}
+@keyframes fromR{from{transform:translateX(110%)}}
+.sideblock{position:absolute;right:24px;top:64px;width:262px;animation:stamp .5s 1.2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:scale(1.4) rotate(-4deg);opacity:0}}
+.sideblock p{font-size:18px;color:var(--bone)}
+.sideblock .btn{margin-top:18px}
+.btn{display:inline-block;font-family:var(--cond);font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:22px;background:var(--bone);color:var(--ox);padding:14px 26px;border:0;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.est{display:block;margin-top:14px;font-style:italic;color:var(--bone2);font-size:15px}
+
+/* barber pole */
+.pole{position:relative;border-left:2px solid var(--bone);display:flex;flex-direction:column;align-items:center;padding-top:30px;background:var(--ox2)}
+.cap{width:86px;height:34px;background:linear-gradient(90deg,#8a7a5a,#e8d9a8 40%,#8a7a5a);border-radius:10px 10px 4px 4px;animation:drop .5s .3s cubic-bezier(.3,1.5,.5,1) both}
+.cap.b{border-radius:4px 4px 10px 10px;animation-delay:.45s}
+.cap::after{content:"";display:block;width:30px;height:20px;margin:-18px auto 0;background:#d9c891;border-radius:50% 50% 0 0}
+.cap.b::after{display:none}
+@keyframes drop{from{transform:translateY(-80px);opacity:0}}
+.glass{width:70px;height:420px;position:relative;overflow:hidden;border:2px solid #d8ccb4;border-width:0 2px;
+  background:repeating-linear-gradient(-35deg,#f4efe6 0 22px,#b3262f 22px 44px,#f4efe6 44px 66px,#1d3557 66px 88px);
+  background-size:100% 214px;animation:spin 1.6s linear infinite,grow .7s .5s cubic-bezier(.7,0,.2,1) both;transform-origin:top}
+.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.35) 35%,rgba(255,255,255,0) 55%,rgba(0,0,0,.5))}
+@keyframes spin{to{background-position:0 214px}}
+@keyframes grow{from{transform:scaleY(0)}}
+
+/* marquee */
+.marquee{position:absolute;left:-20px;right:-20px;bottom:30px;background:var(--bone);color:var(--ox);transform:rotate(-2deg);padding:12px 0;overflow:hidden;border-top:3px solid #000;border-bottom:3px solid #000;animation:slideIn .8s 1s cubic-bezier(.2,.9,.2,1) both;z-index:3}
+@keyframes slideIn{from{transform:rotate(-2deg) translateX(-100%)}}
+.track{display:flex;width:max-content;animation:run 18s linear infinite}
+.track span{font-size:52px;line-height:1;padding:0 28px;white-space:nowrap}
+.track span::after{content:"✂";font-family:"Segoe UI Symbol",sans-serif;font-size:30px;vertical-align:10px;margin-left:56px;color:var(--ox3)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* price list */
+.prices{background:var(--bone);color:#1b0a0b;padding:110px 48px 130px;display:grid;grid-template-columns:360px 1fr;gap:70px}
+.prices h2{font-size:96px;line-height:.86;color:var(--ox)}
+.prices .aside p{margin-top:22px;font-size:17px;color:#3b2a24}
+.prices .aside .btn{margin-top:30px;background:var(--ox);color:var(--bone)}
+.list{list-style:none}
+.list li{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(78,15,20,.25)}
+.list .nm{font-size:34px;color:var(--ox);white-space:nowrap}
+.list .nm small{display:block;font-family:var(--body);font-style:italic;font-weight:400;text-transform:none;font-size:15px;color:#4a3530;letter-spacing:0;font-stretch:normal}
+.list .lead{flex:1;height:2px;align-self:center;background-image:radial-gradient(circle,#4e0f14 1.4px,transparent 1.6px);background-size:10px 4px;background-repeat:repeat-x;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.list .pr{font-size:40px;color:#1b0a0b;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.list .nm{clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.list.in .nm{clip-path:inset(0 0 0 0)}
+.list.in .lead{transform:scaleX(1)}
+.list.in .pr{opacity:1;transform:none}
+footer{background:var(--ox2);padding:30px 48px;display:flex;justify-content:space-between;font-size:15px;color:var(--bone2)}
+
+@media (max-width:700px){
+  header{padding:16px 20px}nav,.hours{display:none}
+  .hero{grid-template-columns:1fr;height:auto;padding-bottom:120px}
+  .pole{display:none}
+  .words{padding:24px 0 0 20px}
+  .big{font-size:80px;white-space:nowrap}
+  footer{padding:24px 20px;flex-direction:column;gap:4px}
+  .sideblock{position:static;width:auto;margin-top:24px;padding-right:12px}
+  .pole{padding-top:20px}.cap{width:56px}.glass{width:44px;height:360px}
+  .track span{font-size:34px}
+  .prices{grid-template-columns:1fr;padding:70px 20px;gap:30px}
+  .prices h2{font-size:64px}
+  .list .nm{font-size:24px;white-space:normal}.list .pr{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .list .lead{transform:none}.list .pr{opacity:1;transform:none}.list .nm{clip-path:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand cond" href="#"><i aria-hidden="true"></i>Strop &amp; Steel</a>
+  <nav class="cond" aria-label="Main"><a href="#prices">Prices</a><a href="#prices">Barbers</a><a href="#prices">Find us</a></nav>
+  <span class="hours">Tue–Sat · 9 till 7 · walk-ins till 5</span>
+</header>
+<main>
+<section class="hero">
+  <div class="words">
+    <h1 class="cond"><span class="big r1"><span>Hot towel.</span></span><span class="big r2"><span>Cold steel.</span></span><span class="big r3"><span>Sharp lines.</span></span></h1>
+    <div class="sideblock">
+      <p>Four chairs, straight razors and no music louder than the conversation. Cuts take as long as they take.</p>
+      <a class="btn" href="#prices">Book a chair</a>
+      <span class="est">12 Tanner Row, by the old tram depot</span>
+    </div>
+  </div>
+  <div class="pole" aria-hidden="true"><div class="cap"></div><div class="glass"></div><div class="cap b"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track cond">
+    <span>Scissor cut</span><span>Skin fade</span><span>Hot towel shave</span><span>Beard sculpt</span><span>Father &amp; son</span><span>Head shave</span>
+    <span>Scissor cut</span><span>Skin fade</span><span>Hot towel shave</span><span>Beard sculpt</span><span>Father &amp; son</span><span>Head shave</span>
+  </div></div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="aside">
+    <h2 class="cond">The<br>board.</h2>
+    <p>Cash or card. Every cut ends with a neck shave and a splash of bay rum. Kids under 12 sit on the plank.</p>
+    <a class="btn" href="#">Book a chair</a>
+  </div>
+  <ul class="list" id="list">
+    <li><span class="nm cond">Scissor cut<small>wash, cut, style</small></span><i class="lead"></i><span class="pr cond">€24</span></li>
+    <li><span class="nm cond">Skin fade<small>clippers to zero, scissor top</small></span><i class="lead"></i><span class="pr cond">€26</span></li>
+    <li><span class="nm cond">Hot towel shave<small>two towels, open razor, balm</small></span><i class="lead"></i><span class="pr cond">€30</span></li>
+    <li><span class="nm cond">Beard sculpt<small>line-up and trim</small></span><i class="lead"></i><span class="pr cond">€16</span></li>
+    <li><span class="nm cond">Father &amp; son<small>two chairs, side by side</small></span><i class="lead"></i><span class="pr cond">€40</span></li>
+  </ul>
+</section>
+</main>
+<footer><span>Strop &amp; Steel Barbers</span><span>Tue–Sat 9:00–19:00 · Sun &amp; Mon closed</span></footer>
+<script>
+(function(){
+  var list=document.getElementById('list'),items=list.querySelectorAll('li');
+  items.forEach(function(li,i){
+    li.querySelector('.nm').style.transitionDelay=(i*.12)+'s';
+    li.querySelector('.lead').style.transitionDelay=(i*.12+.2)+'s';
+    li.querySelector('.pr').style.transitionDelay=(i*.12+.85)+'s';
+  });
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){list.classList.add('in');io.disconnect()}},{threshold:.15});
+  io.observe(list);
+})();
+</script>
+</body>
+</html>

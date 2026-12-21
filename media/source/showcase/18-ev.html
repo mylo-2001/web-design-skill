@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varn Tide GT · Electric grand tourer</title>
+<style>
+:root{--g0:#111316;--g1:#181b1f;--g2:#24282e;--line:#2f343b;--blue:#36b6ff;--txt:#e7ebef;--mute:#98a2ad}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--g0);color:var(--txt);font-family:Bahnschrift,'Segoe UI',Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 48px;position:relative;z-index:3}
+.logo{font-weight:700;font-stretch:condensed;font-size:24px;letter-spacing:.34em;text-decoration:none}
+.logo i{display:inline-block;width:18px;height:2px;background:var(--blue);vertical-align:middle;margin-right:10px;box-shadow:0 0 10px var(--blue)}
+nav{display:flex;gap:34px;font-size:15px;letter-spacing:.06em}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;background:var(--blue);color:#06121b;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.04em;border-radius:2px;transition:background .2s,box-shadow .2s}
+.btn:hover{background:#6ccaff;box-shadow:0 0 24px rgba(54,182,255,.45)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);box-shadow:none}
+
+.hero{position:relative;height:720px;margin-top:-80px;padding-top:80px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 50% at 50% 74%,#1f252c 0,var(--g0) 70%)}
+.ghostname{position:absolute;left:50%;top:116px;transform:translateX(-50%);font-weight:700;font-stretch:condensed;font-size:250px;line-height:1;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1px #2c3239;white-space:nowrap;animation:wide 2.2s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes wide{from{letter-spacing:-.06em;opacity:0}to{letter-spacing:.02em;opacity:1}}
+.floor{position:absolute;left:0;right:0;top:560px;height:2px;background:linear-gradient(90deg,transparent,var(--blue) 30%,var(--blue) 70%,transparent);
+  box-shadow:0 0 18px 2px rgba(54,182,255,.55);transform-origin:50% 50%;animation:linein .9s cubic-bezier(.7,0,.2,1) .15s both}
+@keyframes linein{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.floor::after{content:"";position:absolute;left:15%;right:15%;top:2px;height:140px;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(54,182,255,.13),transparent 70%)}
+.car{position:absolute;left:50%;top:297px;width:900px;margin-left:-450px;animation:drive 2.3s cubic-bezier(.15,.75,.25,1) .35s both}
+@keyframes drive{from{transform:translateX(-1100px)}to{transform:none}}
+.car svg{width:100%;display:block;overflow:visible}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 2.3s cubic-bezier(.15,.75,.25,1) .35s both}
+@keyframes spin{from{transform:rotate(-2200deg)}to{transform:rotate(0)}}
+.sweep{stroke-dasharray:12 200;stroke-dashoffset:12;animation:sweep 1.4s cubic-bezier(.5,0,.3,1) 2.0s both, sweep 2.2s cubic-bezier(.5,0,.3,1) 6s infinite}
+@keyframes sweep{from{stroke-dashoffset:12}to{stroke-dashoffset:-104}}
+.head{animation:headon .5s steps(2) 2.2s both}
+@keyframes headon{from{opacity:.15}to{opacity:1}}
+
+.intro{position:absolute;left:48px;top:120px;width:380px}
+.intro h1{font-weight:600;font-size:40px;line-height:1.05;font-stretch:semi-condensed;animation:slidein .8s ease 1.3s both}
+.intro p{color:var(--mute);margin-top:14px;font-size:17px;line-height:1.5;animation:slidein .8s ease 1.45s both}
+@keyframes slidein{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.range{position:absolute;right:48px;top:120px;text-align:right}
+.range .num{font-weight:300;font-stretch:condensed;font-size:96px;line-height:.9;font-variant-numeric:tabular-nums;color:var(--txt)}
+.range .num small{font-size:28px;color:var(--blue);margin-left:6px}
+.range .lbl{color:var(--mute);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.demo{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:.12em;color:#06121b;background:#c9d3dc;padding:3px 8px;border-radius:2px}
+.actions{position:absolute;left:48px;bottom:44px;display:flex;gap:14px;animation:slidein .7s ease 2.1s both}
+.facts{position:absolute;right:48px;bottom:52px;display:flex;gap:40px;color:var(--mute);font-size:14px;letter-spacing:.08em}
+.facts b{display:block;color:var(--txt);font-weight:600;font-size:20px;letter-spacing:0}
+
+/* spec rail */
+.spec{padding:110px 48px 130px;background:var(--g1);border-top:1px solid var(--line);position:relative}
+.spec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:60px}
+.spec h2{font-weight:600;font-stretch:condensed;font-size:56px;line-height:1;letter-spacing:.01em}
+.spec .note{color:var(--mute);font-size:14px;max-width:340px;text-align:right;line-height:1.5}
+.rail{position:relative;border-left:2px solid var(--line)}
+.row{display:grid;grid-template-columns:240px 1fr 170px;align-items:center;gap:28px;padding:22px 0 22px 30px;border-bottom:1px solid var(--line);position:relative}
+.row::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--g1);border:2px solid var(--line);transition:border-color .3s,background .3s}
+.rail.in .row::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.row .k{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bar{height:6px;background:#2a2f36;position:relative;overflow:hidden;border-radius:3px}
+.bar i{position:absolute;inset:0;background:linear-gradient(90deg,#1a6fa0,var(--blue));transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px var(--blue)}
+.rail.in .bar i{transform:scaleX(var(--v))}
+.row:nth-child(2) i,.row:nth-child(2)::before{transition-delay:.15s}.row:nth-child(3) i,.row:nth-child(3)::before{transition-delay:.3s}
+.row:nth-child(4) i,.row:nth-child(4)::before{transition-delay:.45s}.row:nth-child(5) i,.row:nth-child(5)::before{transition-delay:.6s}
+.row .v{font-stretch:condensed;font-size:34px;font-weight:300;text-align:right;font-variant-numeric:tabular-nums}
+.row .v small{font-size:15px;color:var(--mute);margin-left:4px}
+.spec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:56px}
+.spec-foot p{color:var(--mute);font-size:16px}
+footer{padding:36px 48px;display:flex;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:700px){
+  header{padding:18px 20px}nav{display:none}header .btn{padding:10px 14px}
+  .ghostname{display:none}
+  .intro{left:20px;right:20px;width:auto;top:96px}.intro h1{font-size:30px}
+  .range{left:20px;right:auto;top:270px;text-align:left}.range .num{font-size:60px}
+  .car{width:380px;margin-left:-190px;top:420px}.floor{top:532px}
+  .actions{left:20px;bottom:30px}.facts{display:none}
+  .spec{padding:80px 20px}.spec-head{display:block}.spec .note{text-align:left;margin-top:12px}
+  .row{grid-template-columns:1fr auto;gap:10px}.row .bar{grid-column:1/-1;grid-row:2}
+  .spec-foot{flex-direction:column;gap:20px;align-items:flex-start}
+  footer{flex-direction:column;gap:8px;padding:28px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .bar i{transform:scaleX(var(--v))}.sweep{stroke-dashoffset:-104}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><i></i>VARN</a>
+  <nav aria-label="Main"><a href="#">Tide GT</a><a href="#spec">Specs</a><a href="#">Charging</a><a href="#">Owners</a></nav>
+  <a class="btn ghost" href="#">Configure</a>
+</header>
+<main>
+<section class="hero">
+  <div class="ghostname" aria-hidden="true">TIDE GT</div>
+  <div class="intro">
+    <h1>A long-distance car that charges while you drink a coffee.</h1>
+    <p>The Tide GT is a four-door electric tourer built for the drive, not the spec sheet.</p>
+  </div>
+  <div class="range" aria-live="off">
+    <div class="num"><span id="rng">0</span><small>km</small></div>
+    <div class="lbl">Range on one charge</div>
+    <span class="demo">Demo figure</span>
+  </div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="car" aria-label="Side view of the Varn Tide GT" role="img">
+    <svg viewBox="0 0 900 270">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a525c"/><stop offset=".45" stop-color="#2c3238"/><stop offset="1" stop-color="#1a1e22"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c1116"/><stop offset=".6" stop-color="#1b2a36"/><stop offset="1" stop-color="#0c1116"/></linearGradient>
+        <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="452" cy="262" rx="430" ry="9" fill="#000" opacity=".7"/>
+      <path d="M40,196 L56,166 Q86,144 170,136 L300,124 Q362,72 472,64 Q562,60 642,92 L742,130 Q822,140 852,164 L864,196 Q862,206 846,208 L772,208 A64,64 0 0 0 644,208 L284,208 A64,64 0 0 0 156,208 L58,208 Q42,206 40,196 Z" fill="url(#body)"/>
+      <path d="M322,128 Q372,86 470,80 Q548,78 604,102 L642,128 Z" fill="url(#glass)"/>
+      <path d="M470,80 L476,128" stroke="#2a3038" stroke-width="5"/>
+      <path d="M60,170 Q300,150 852,168" stroke="#5b646f" stroke-width="1" fill="none" opacity=".7"/>
+      <path d="M180,140 L300,128 Q362,78 472,70 Q560,66 636,96" stroke="#7b8590" stroke-width="1.5" fill="none" opacity=".55"/>
+      <path d="M476,132 L478,200 M332,134 L330,200" stroke="#14181c" stroke-width="2"/>
+      <rect x="400" y="150" width="26" height="4" rx="2" fill="#5b646f"/><rect x="540" y="150" width="26" height="4" rx="2" fill="#5b646f"/>
+      <path class="head" d="M812,150 L858,164" stroke="#36b6ff" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M44,176 L74,162" stroke="#ff3d55" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      <path class="sweep" pathLength="100" d="M56,166 Q86,144 170,136 L300,124 Q362,72 472,64 Q562,60 642,92 L742,130 Q822,140 852,164" fill="none" stroke="#9fe0ff" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+      <g class="wheel"><circle cx="220" cy="208" r="54" fill="#0b0d0f"/><circle cx="220" cy="208" r="40" fill="#2a2f35" stroke="#5b646f" stroke-width="2"/>
+        <path d="M220,170 L220,246 M182,208 L258,208 M193,181 L247,235 M247,181 L193,235" stroke="#7a838e" stroke-width="5"/><circle cx="220" cy="208" r="10" fill="#36b6ff"/></g>
+      <g class="wheel"><circle cx="708" cy="208" r="54" fill="#0b0d0f"/><circle cx="708" cy="208" r="40" fill="#2a2f35" stroke="#5b646f" stroke-width="2"/>
+        <path d="M708,170 L708,246 M670,208 L746,208 M681,181 L735,235 M735,181 L681,235" stroke="#7a838e" stroke-width="5"/><circle cx="708" cy="208" r="10" fill="#36b6ff"/></g>
+    </svg>
+  </div>
+  <div class="actions"><a class="btn" href="#">Book a test drive →</a><a class="btn ghost" href="#spec">See the specs</a></div>
+  <div class="facts"><span><b>4 doors</b>5 seats</span><span><b>AWD</b>dual motor</span><span><b>2027</b>first deliveries</span></div>
+</section>
+
+<section class="spec" id="spec">
+  <div class="spec-head">
+    <h2>Tide GT, by the numbers</h2>
+    <p class="note">All values on this page are demo figures for a concept car, not measured results.</p>
+  </div>
+  <div class="rail" data-io>
+    <div class="row"><span class="k">Range</span><div class="bar"><i style="--v:.82"></i></div><span class="v" data-to="612">0<small>km</small></span></div>
+    <div class="row"><span class="k">0–100 km/h</span><div class="bar"><i style="--v:.7"></i></div><span class="v" data-to="4.1" data-dec="1">0<small>s</small></span></div>
+    <div class="row"><span class="k">Charge 10–80%</span><div class="bar"><i style="--v:.9"></i></div><span class="v" data-to="18">0<small>min</small></span></div>
+    <div class="row"><span class="k">Power</span><div class="bar"><i style="--v:.66"></i></div><span class="v" data-to="430">0<small>kW</small></span></div>
+    <div class="row"><span class="k">Boot</span><div class="bar"><i style="--v:.55"></i></div><span class="v" data-to="520">0<small>L</small></span></div>
+  </div>
+  <div class="spec-foot"><p>Test drives start in spring 2027, in six cities.</p><a class="btn" href="#">Book a test drive →</a></div>
+</section>
+</main>
+<footer><span>Varn Motors</span><span>Concept vehicle · figures are illustrative</span></footer>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el,to,dec,dur,delay){
+  const unit=el.querySelector('small');const node=el.firstChild;
+  if(reduce){node.nodeValue=to.toFixed(dec);return}
+  const t0=performance.now()+delay;
+  function step(t){const k=Math.min(1,Math.max(0,(t-t0)/dur));const e=1-Math.pow(1-k,3);node.nodeValue=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+const rng=document.getElementById('rng');
+(function(){const to=612;if(reduce){rng.textContent=to;return}const t0=performance.now()+500,d=2100;
+  function s(t){const k=Math.min(1,Math.max(0,(t-t0)/d));rng.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)}requestAnimationFrame(s)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('.v').forEach((v,i)=>count(v,parseFloat(v.dataset.to),+(v.dataset.dec||0),1300,i*150));io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('[data-io]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
