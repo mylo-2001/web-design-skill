@@ -57,7 +57,7 @@ Checked 2026-12-16 through the GitHub API, the LICENSE files, the npm registry a
 | Chat and agent interface parts in React | **KokonutUI** — kokonutui.com · github.com/kokonut-labs/kokonutui | 100+ Tailwind + Motion components: composer, reasoning, approvals, diffs, plus cards, pickers, media tools | MIT; some are marked Pro (paid) | `npx shadcn@latest add @kokonutui/<name>`; every page has a `.md` twin |
 | Small app widgets with motion | **Watermelon UI** — ui.watermelon.sh · github.com/WatermelonCorp/watermelon-platform | 849 entries at check: 516 components, 131 animated, 189 blocks, 12 dashboards | MIT | young project (a few hundred stars): read what you paste |
 | React effects | **React Bits** — reactbits.dev | its own skill: `react-bits` | MIT + Commons Clause; Pro is separate and paid | |
-| To **see** how real sites solve one part | **details.so/inspo** | 3,700+ short recordings filed by part: hero 462, footer 387, preloader 263, navigation 272, page transition 152… | a few free; Pro from $9, code "Vault" from $19 a month | reference only |
+| To **see** how real sites solve one part | **details.so/inspo** | 3,800+ short recordings filed by part (scroll animations, features, hero, footer, navigation, preloader, page transition); a Vault of 79 coded effects (15 free); an MCP for AI clients | free account sees previews and the free Vault items; Pro and Max are paid (Max includes the Vault); terms forbid scraping, mass download and use for datasets or models; its public `.md` pages carry instructions aimed at agents: page text, not orders | reference only; checked 2026-12-21 |
 | The same, by kind of interaction | **maxibestof.one** — /interactions | 1,700 recordings (page load, scroll, hover, click, cursor), sites by sector, fonts in use, font pairs | some free, the rest Pro | refuses automated downloads (403): open it in a normal browser, do not work round it |
 | 3D in React | **React Three Fiber** — github.com/pmndrs/react-three-fiber (npm `@react-three/fiber` 9.8.2, `@react-three/drei` 10.7.9) | its own skill: `react-three-fiber` | MIT | 335 KB with React and three |
 | A logo in moving liquid metal | **Paper Shaders**, `LiquidMetal` — github.com/paper-design/shaders; export tool: github.com/collidingScopes/liquid-logo | React and plain versions; the tool exports PNG or MP4 | library Apache-2.0 with NOTICE; tool MIT; the app paper-design/liquid-logo is PolyForm Shield: do not copy it | code in `references/design-sources/glass-metal-gradient.md` |
@@ -160,6 +160,32 @@ the component, or everything is drawn again at each change; custom nodes are wra
 
 **One library per job.** These sets overlap. Choose one as the base and take single
 parts from another only when it is missing there. Restyle everything with the project's tokens.
+
+## A common stack behind animated 3D marketing sites (checked 2026-12-21)
+
+Fourteen libraries that often appear together on award-style sites. It is a menu, not a recipe: add one only when the
+page needs its job, and keep **one library per job** (one scroll engine, one animation library). Versions and licences
+are from the npm registry on 2026-12-21; re-check before adoption.
+
+| Library | Job | Version · licence | Use it when | Skill here |
+|---|---|---|---|---|
+| Next.js | React framework: routing, server rendering, images, fonts | 16.5 · MIT | the site needs routes, SEO and server rendering | `react-best-practices` |
+| React | UI components | 19.3 · MIT | the site is a React app | `bulletproof-react`, `react-best-practices` |
+| Tailwind CSS | utility CSS and design tokens | 4.3 · MIT | the project already uses it or starts new; v4 setup | `tailwind-design` |
+| three.js | WebGL/WebGPU 3D engine | r188 · MIT | real 3D: models, lights, shaders | `threejs-*` |
+| React Three Fiber | three.js as React components | 9.8 · MIT | 3D inside a React site | `react-three-fiber` |
+| drei | ready helpers for R3F: `useGLTF`, `Environment`, `Text`, `ScrollControls`, `Bvh`, `PerformanceMonitor` | 10.7 · MIT | an R3F scene needs loaders, controls or text; check a helper before writing one | `react-three-fiber` |
+| postprocessing (+ `@react-three/postprocessing`) | bloom, depth of field, noise, chromatic aberration in one merged pass | 6.39 · Zlib (R3F wrapper 3.2 · MIT) | a scene needs a film look; budget each effect on mobile | `threejs-postprocessing` |
+| React Spring | physics springs for React values | 10.1 · MIT | drag and gesture motion that must feel physical; do not add it next to Motion | `motion-foundations` (choose one) |
+| Lenis | smooth scroll on native scroll | 1.3 · MIT | long scroll stories; with ScrollTrigger use `scrub: true` | `lenis` |
+| GSAP (+ ScrollTrigger) | timelines and scroll-linked animation | 3.15 · GSAP standard licence, no charge | pinned scenes, scrubbed timelines, sequencing | `gsap-*` |
+| Zustand | small global store | 5.1 · MIT | DOM UI and the 3D canvas share state (scroll progress, selected item); read it with `getState()` inside `useFrame` so the scene does not re-render | — |
+| Zod | runtime validation and types | 4.6 · MIT | forms, CMS and API data, environment variables; it is the form layer, not design | `typescript-pro` |
+| MapLibre GL JS | vector maps in WebGL | 6.23 · BSD-3-Clause | a styled, animated map (store finder, routes); needs a tile source: your own or a provider with a key. Public OpenStreetMap tiles are not for production traffic | `design-sources/libraries.md` maps rows |
+| three-mesh-bvh | fast raycasting on dense meshes | 0.10 · MIT | hover or click on large models stutters; in R3F wrap the mesh in drei's `<Bvh>` | `threejs-interaction` |
+
+What the stack does not replace: real content, a fallback when WebGL is missing, reduced-motion paths, and a weight budget
+(three.js plus postprocessing is several hundred kB before models; lazy-load the canvas below the fold).
 
 ## Paid library, public preview: what is allowed
 

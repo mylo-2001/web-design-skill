@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 153
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 158
 open-source design skills in one tree.
 
 <p>
@@ -80,6 +80,33 @@ Each tool now has its own guide, written from its current version and official d
 | [Aceternity UI](skills/agent-design/references/aceternity-ui/guide.md) | registry | ready animated React sections; its own licence forbids redistribution | build and browser |
 
 The guides also say what each tool gets wrong by default: Babylon keeps rendering off-screen and gives the canvas a positive tabindex, Rive downloads its engine from a public CDN unless you host it, none of the tested Aceternity components respects reduced motion.
+
+## Scene effects and small details
+
+Seven scene effects in WebGL, canvas and SVG and fifteen small interface details, our own code with no library, plus a checked version of the Fibonacci colour rule. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxiv.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/s-grass-poster.png"><img src="media/s-grass.webp" width="100%" alt="A pointer sweeps across a field of grass; the blades bend away from its path and spring back in about a second"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/s-galaxy-poster.png"><img src="media/s-galaxy.webp" width="100%" alt="A breathing sphere of points becomes a two-armed spiral galaxy as the page scrolls, then tilts edge-on"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/s-smear-poster.png"><img src="media/s-smear.webp" width="100%" alt="A pointer sweeps over a night city picture and the pixels smear along its path, then settle sharp again"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/s-wipe-poster.png"><img src="media/s-wipe.webp" width="100%" alt="Squares fill the scene in a ragged wave from one edge, the scene changes underneath, and the squares clear"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/s-fill-poster.png"><img src="media/s-fill.webp" width="100%" alt="A paragraph turns from grey to ink one letter at a time as the page scrolls, with a soft leading edge"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/d-pile-poster.png"><img src="media/d-pile.webp" width="100%" alt="A search for xyz finds nothing, and small coloured tiles tumble down and pile up under the suggestions"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/d-plane-poster.png"><img src="media/d-plane.webp" width="100%" alt="Pressing Send folds the button into a paper plane that flies off, then it comes back as Resend with a countdown"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/d-fly-poster.png"><img src="media/d-fly.webp" width="100%" alt="Pressing Save sends a copy of the item on a curve into the folder icon, whose count goes up"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/d-mascot-poster.png"><img src="media/d-mascot.webp" width="100%" alt="A mascot follows the typing in the email field, covers its eyes at the password, and peeks when the password is shown"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/d-separators-poster.png"><img src="media/d-separators.webp" width="100%" alt="Typing a growing amount, the thousands separators hop to their new place instead of snapping"></picture></td>
+</tr>
+</table>
 
 ## Menus, button states and image sections
 
@@ -460,7 +487,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-153 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+158 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 

@@ -67,3 +67,5 @@ When a check fails, do not delete the entry silently — a reader who remembers 
 Move it to a short "retired" list with what the check returned, so the next person does not re-add it. A source
 that fails because of *your* client (a bot wall that triggers on a data-centre IP) is a different case from a
 source that is gone: say which, because the first one still works from a browser.
+
+- **A bot check is not a dead site.** Some galleries (designspells.com, checked 2026-12-21) answer a plain `curl` with HTTP 429 from a hosting bot check while a browser loads them normally. When the one-line check fails with 403 or 429, open the page in a browser (Playwright) before marking the source dead.

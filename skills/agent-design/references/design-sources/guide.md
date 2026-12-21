@@ -58,7 +58,7 @@ These are *sources*, not a design system. The rule for all of them:
 
 ## Galleries: for looking, not for copying
 
-Looked through on 2026-12-17. They show what is possible; they do not give anything to paste.
+Looked through on 2026-12-17; designspells.com and refero.design checked 2026-12-21. They show what is possible; they do not give anything to paste.
 
 | Source | What it shows | Limits found on the site |
 |---|---|---|
@@ -66,6 +66,8 @@ Looked through on 2026-12-17. They show what is possible; they do not give anyth
 | **prompt-motion.com** | motion graphics made with prompts | its robots file allows search and reference, not AI training; each prompt belongs to its author |
 | **eyecannndy.com** | film and music video techniques by name | the clips belong to their makers: never use the footage |
 | **reactbits.dev** | animated React components | MIT + Commons Clause, see `react-bits` |
+| **designspells.com** | about 360 short clips of small UI details (micro-interactions, easter eggs, seasonal touches) from real apps, tagged; free, no login; `llms.txt` and a sitemap list every clip | no terms page, only privacy; the clips are the apps' own footage: take the idea, never the clip; credit and link a spell when citing it; plain `curl` gets a bot check (HTTP 429) while a browser loads; checked 2026-12-21 |
+| **refero.design** | 145,000+ real web and iOS product screens and 12,000+ flows, tagged by page type, pattern and element; Styles pages with DESIGN.md downloads; an MCP for agents (skill: `refero-design`) | free tier shows a small share; Pro is paid and includes the MCP; terms forbid scraping, datasets and model training, allow normal design and client work; checked 2026-12-21 |
 
 Our own versions, in our own words and code: `product-stages`, `film-techniques`, `code-motion`,
 `references/design-terms/effects-catalogue-xvi.md`, `references/design-terms/scene-library.md`.
@@ -73,7 +75,7 @@ Our own versions, in our own words and code: `product-stages`, `film-techniques`
 ## References — read when ...
 
 - `references/design-sources/verification.md` — **read when** adding a source, re-checking one before it enters a project, or when a source behaves oddly (empty results, a login wall, a redirect). Holds the check command, what was checked for each entry, and the rule for retiring a dead source.
-- `references/design-sources/libraries.md` — **read when** you need a code library rather than a site — 3D Gaussian-splat scans that dissolve (Spark), shader effects over live HTML (Canvas UI), text that wraps around anything (Pretext), holographic CSS cards (pokemon-cards-css), grainy moving gradients (ShaderGradient), liquid metal logos and liquid glass (tested code and limits of all three: `references/design-sources/glass-metal-gradient.md`), an animation engine (anime.js), big charts (Apache ECharts), chat and agent parts (KokonutUI), app widgets (Watermelon UI), maps (mapcn), node editors (React Flow), data grids, boards and Gantt (ReUI, Kibo UI), dashboard charts (EvilCharts, Tremor), motion parts (Motion-Primitives, SmoothUI), landing sections (Tailark), form parts (coss ui, formerly Origin UI), recordings of real sites (details.so, MaxiBestOf), or when a **paid** library such as Annnimate has the effect the user wants — and before adopting any of them: licences differ (MIT, MIT + Commons Clause, GPL-3.0).
+- `references/design-sources/libraries.md` — **read when** you need a code library rather than a site — 3D Gaussian-splat scans that dissolve (Spark), shader effects over live HTML (Canvas UI), text that wraps around anything (Pretext), holographic CSS cards (pokemon-cards-css), grainy moving gradients (ShaderGradient), liquid metal logos and liquid glass (tested code and limits of all three: `references/design-sources/glass-metal-gradient.md`), an animation engine (anime.js), big charts (Apache ECharts), chat and agent parts (KokonutUI), app widgets (Watermelon UI), maps (mapcn), node editors (React Flow), data grids, boards and Gantt (ReUI, Kibo UI), dashboard charts (EvilCharts, Tremor), motion parts (Motion-Primitives, SmoothUI), landing sections (Tailark), form parts (coss ui, formerly Origin UI), small app details (designspells.com, in the galleries above), recordings of real sites (details.so, MaxiBestOf), or when a **paid** library such as Annnimate has the effect the user wants — and before adopting any of them: licences differ (MIT, MIT + Commons Clause, GPL-3.0).
 - `references/design-sources/harvesting.md` — **read when** collecting effects or patterns from a gallery or studio site whose listing is JS-rendered, partly paid, or whose motion a summarising fetch cannot see: `llms.txt` → sitemaps → embedded JSON → raw HTML/CSS/JS → preview-video frames, and how to mark SEEN vs INFERRED.
 
 ## Related skills

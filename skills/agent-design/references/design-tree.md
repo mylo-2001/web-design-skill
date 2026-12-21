@@ -54,6 +54,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `make-interfaces-feel-better` - small details: radius, shadows, hit areas, wrapping. **Bundled:** `companions/make-interfaces-feel-better/SKILL.md`
 - `web-design-guidelines` - review UI code against interface guidelines. **Bundled:** `companions/web-design-guidelines/SKILL.md`
 - `usability` - can people operate it; heuristic evaluation. **Bundled:** `companions/usability/SKILL.md`
+- `typography-audit` - 78 scoped rules on font loading, type scale, measure, spacing, OpenType, punctuation. **Bundled:** `companions/typography-audit/SKILL.md`
 
 ## 4 Hero, scroll and backgrounds
 
@@ -147,6 +148,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `interface-design` - dashboards, admin, settings, tools. **Bundled:** `companions/interface-design/SKILL.md`
 - `data-viz` - chart choice and honest encoding. **Bundled:** `companions/data-viz/SKILL.md`
 - `frontend-a11y` - semantic HTML, ARIA, focus, forms in React. **Bundled:** `companions/frontend-a11y/SKILL.md`
+- `ui-design` - its Audit rules and Break mode (worst-case data); direction and build stay with the coordinator. **Bundled:** `companions/ui-design/SKILL.md`
+- `ui-verification` - browser probes: keyboard focus walk, hit targets, 320 px overflow, failed requests, layout shift. **Bundled:** `companions/ui-verification/SKILL.md`
 
 ## 10 Brand and graphics
 
@@ -160,6 +163,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `canvas-design` - posters and art as PNG or PDF. Separate install: `anthropics/skills`
 - `theme-factory` - themes for slides, documents, pages. **Bundled:** `companions/theme-factory/SKILL.md`
 - `slides` - HTML presentations. **Bundled:** `companions/slides/SKILL.md`
+- `frontend-slides` - animated HTML decks with style previews, PPTX conversion and PDF export. **Bundled:** `companions/frontend-slides/SKILL.md`
+- `web-asset-generator` - favicons, app icons and Open Graph images from a logo or text. **Bundled:** `companions/web-asset-generator/SKILL.md`
 - `diagram-design` - branded diagrams. Separate install: `cathrynlavery/diagram-design`
 - `stack-diagram` - architecture diagrams with real logos. **Bundled:** `companions/stack-diagram/SKILL.md`
 - `dimensional-drawing` - technical drawing sheet of a component or product. **Bundled:** `companions/dimensional-drawing/SKILL.md`
