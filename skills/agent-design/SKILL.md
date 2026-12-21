@@ -1,10 +1,10 @@
 ---
 name: agent-design
-description: "One coordinator and library for web design work: websites, landing pages, redesigns, dashboards, sections, components, motion and design reviews. Reads the business, audience and brand first, scores several directions, builds the strongest in the project's own stack, then inspects the rendered page for AI-looking design and runs a quality check. Includes 100 page layouts, 320+ colour palettes, 29 fonts with Greek support, heroes, navigation, footers and loading states by sector, scroll scenes, backgrounds, motion effects, e-shop product scenes, 300 scene ideas by trade, film techniques, UI styles and UX laws, each with rules and values, plus 148 bundled companion skills (GSAP, Three.js, shadcn, Google Stitch, brand, motion graphics). Use when building, redesigning, restyling or reviewing any web page or UI, when choosing a style, palette, font, hero, layout or animation, or when a site looks generic or AI-made. Greek: σχεδιασμός ιστοσελίδας, ανασχεδιασμός, παλέτα, animation, έλεγχος design."
+description: "One coordinator and library for web design work: websites, landing pages, redesigns, dashboards, sections, components, motion and design reviews. Reads the business, audience and brand first, scores several directions, builds the strongest in the project's own stack, then inspects the rendered page for AI-looking design and runs a quality check. Includes 100 page layouts, 320+ colour palettes, 29 fonts with Greek support, heroes, navigation, footers and loading states by sector, scroll scenes, backgrounds, motion effects, e-shop product scenes, 300 scene ideas by trade, film techniques, UI styles and UX laws, each with rules and values, plus 152 bundled companion skills (GSAP, Three.js, shadcn, Google Stitch, brand, motion graphics). Use when building, redesigning, restyling or reviewing any web page or UI, when choosing a style, palette, font, hero, layout or animation, or when a site looks generic or AI-made. Greek: σχεδιασμός ιστοσελίδας, ανασχεδιασμός, παλέτα, animation, έλεγχος design."
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.14.0"
+  version: "1.15.0"
 ---
 
 # Agent Design

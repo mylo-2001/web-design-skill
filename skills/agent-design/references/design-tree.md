@@ -117,6 +117,10 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `ui-styling` - shadcn plus Tailwind styling. **Bundled:** `companions/ui-styling/SKILL.md`
 - `react-bits` - ready animated React components. **Module:** `references/react-bits/guide.md`
 - `liquid-glass` - React glass controls drawn in WebGL2 (buttons, tabs, slide to confirm, menus, dialogs, page sweep), installed as the real files. **Bundled:** `companions/liquid-glass/SKILL.md`
+- `pixijs` - 2D WebGL and WebGPU canvas apps, games and effects with PixiJS v8 (official skill). **Bundled:** `companions/pixijs/SKILL.md`
+- `pixijs-3d` - 3D scenes, models and cameras inside a PixiJS app with @pixi/3d (official skill). **Bundled:** `companions/pixijs-3d/SKILL.md`
+- `pixijs-sound` - sound effects and music in PixiJS apps with @pixi/sound (official skill). **Bundled:** `companions/pixijs-sound/SKILL.md`
+- `spline` - 3D scenes and 2D designs built live in the Spline editor; needs the Spline MCP server and a Spline sign-in (official skill). **Bundled:** `companions/spline/SKILL.md`
 - `building-components` - reusable component APIs. **Bundled:** `companions/building-components/SKILL.md`
 - `design-system` - token architecture and component specs. **Bundled:** `companions/design-system/SKILL.md`
 - `astryx` - only in projects that already use it. **Bundled:** `companions/astryx/SKILL.md`

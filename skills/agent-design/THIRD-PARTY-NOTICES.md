@@ -126,6 +126,10 @@ Modified by mylo-2001 for use in this set:
 | `launch-video` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `lenis` | [darkroomengineering/lenis (commit 88a1932)](https://github.com/darkroomengineering/lenis) | MIT | none |
 | `liquid-glass` | [bilalgursen/liquid-glass (commit eb79ea7)](https://github.com/bilalgursen/liquid-glass) | MIT | everything outside skills/liquid-glass/ (the components are installed into a project with its own command) |
+| `pixijs` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
+| `pixijs-3d` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
+| `pixijs-sound` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
+| `spline` | [splinetool/spline-skills (commit 4c52102)](https://github.com/splinetool/spline-skills) | MIT | the MCP server settings and plugin files (connect the Spline MCP server yourself) |
 | `loop-cover` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `make-interfaces-feel-better` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
 | `migrate-radix-to-base` | [shadcn-ui/ui (commit a934a52)](https://github.com/shadcn-ui/ui) | MIT | none |

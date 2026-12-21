@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 148
+direction, build it, then inspect the rendered page before calling it done. It connects 21 original parts and 152
 open-source design skills in one tree.
 
 <p>
@@ -65,7 +65,40 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: animated charts and creative effects
+## New: menus, button states and image sections
+
+Thirteen menus and states and seven image sections that move with the scroll, only ones the skill did not have yet, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxiii.md), or copy the code: [menus and states](skills/agent-design/references/design-terms/demos/menus-and-states-thirteen.html) and [image sections](skills/agent-design/references/design-terms/demos/image-sections-seven.html). The same file says which skill covers each of twenty animation tools and lists component sites by licence. The skill now also bundles the official [PixiJS](skills/agent-design/companions/pixijs/SKILL.md) skills (2D canvas, 3D and sound) and the official [Spline](skills/agent-design/companions/spline/SKILL.md) skill, which needs the Spline MCP server and a Spline sign-in.
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-filter-poster.png"><img src="media/m-filter.webp" width="100%" alt="Filter chips; leaving items shrink, the rest glide to their new places"></picture><br><b>Filter reflow</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/i-zoom-poster.png"><img src="media/i-zoom.webp" width="100%" alt="A small video grows with the scroll until it fills the screen"></picture><br><b>Zoom reveal</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-context-poster.png"><img src="media/m-context.webp" width="100%" alt="A right-click menu grows from the pointer and flips near the edge"></picture><br><b>Context menu</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/i-explode-poster.png"><img src="media/i-explode.webp" width="100%" alt="The centre photo grows while the others fly outwards"></picture><br><b>Exploding grid</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-drill-poster.png"><img src="media/m-drill.webp" width="100%" alt="Each level slides in from the right and Back slides it out"></picture><br><b>Drill-down menu</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/i-diagonal-poster.png"><img src="media/i-diagonal.webp" width="100%" alt="Project cards travel on a slant as the page scrolls"></picture><br><b>Diagonal carousel</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-kebab-poster.png"><img src="media/m-kebab.webp" width="100%" alt="Three dots turn and a menu springs from the corner"></picture><br><b>Kebab pop</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/i-orbit-poster.png"><img src="media/i-orbit.webp" width="100%" alt="Round photos circle a title and leave one by one"></picture><br><b>Photo orbit</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-pattern-poster.png"><img src="media/m-pattern.webp" width="100%" alt="A finger draws an L across nine dots; right turns green, wrong shakes"></picture><br><b>Pattern unlock</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-battery-poster.png"><img src="media/m-battery.webp" width="100%" alt="A battery fills, changing from red to amber to green"></picture><br><b>Battery charge</b></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-states-poster.png"><img src="media/m-states.webp" width="100%" alt="A save button goes from disabled with its reason to loading to saved"></picture><br><b>Seven button states</b></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-wave-poster.png"><img src="media/m-wave.webp" width="100%" alt="Sliding the handle tilts the page and a colour wave takes you inside"></picture><br><b>Slide in, lean in, colour wave</b></td>
+</tr>
+</table>
+
+Also in the files: spotlight border, sticky header shrink, cascade dropdown, label tab expand, chop scroller, floating gallery, edge to edge and image trio.
+
+## Animated charts and creative effects
 
 Fifteen charts for dashboards and reports and fifteen playful effects for portfolios and launches, only ones the skill did not have yet, with no library. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxii.md), or copy the code: [charts](skills/agent-design/references/design-terms/demos/charts-fifteen.html) and [creative effects](skills/agent-design/references/design-terms/demos/creative-fifteen.html). The skill now also bundles [liquid-glass](skills/agent-design/companions/liquid-glass/SKILL.md), React glass controls drawn in WebGL2.
 
@@ -411,7 +444,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-148 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+152 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
