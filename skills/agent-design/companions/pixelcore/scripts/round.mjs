@@ -200,6 +200,8 @@ The LOG (--note, --done, --tick, --complete, --handover):
                                 What record.mjs left UNVERIFIED (no boxes() row names a mover) is no pass: the tick is
                                 taken on your word and says so, and a figure of plan.json with no row of its name is
                                 refused and stays open until a recording has the row.
+  --trace-node                  on a game: also run main.js in Node with one direction held (the walks-through item);
+                                only for a project you made or trust
   --handover                    reads the clock and the latest round, shoots nothing. No round, or a .js file beside the
                                 page or plan.json newer than it: REFUSED (run one round on what you hand over). Before
                                 the capture mark: REFUSED, with the minutes unspent and what is open. From the mark:
@@ -254,7 +256,8 @@ export const PALETTE_NEAR = 224;
 export function clockPointerPath() {
   const e = process.env.PX_CLOCK_POINTER;
   if (e === 'off') return null;
-  return e || path.join(os.tmpdir(), 'pixelcore-clock.json');
+  // Changed by mylo-2001 (2026-12-22): the user's own folder, not the shared temp folder, where another user could plant a link
+  return e || path.join(os.homedir(), '.pixelcore', 'clock.json');
 }
 
 /**
@@ -319,7 +322,7 @@ export function isProjectDir(dir) {
 export function writeClockPointer(file) {
   const ptr = clockPointerPath();
   if (!ptr) return;
-  try { fs.writeFileSync(ptr, JSON.stringify({ file: path.resolve(file) }) + '\n'); } catch { /* best effort */ }
+  try { fs.mkdirSync(path.dirname(ptr), { recursive: true, mode: 0o700 }); fs.writeFileSync(ptr, JSON.stringify({ file: path.resolve(file) }) + '\n'); } catch { /* best effort */ }
 }
 
 /**
@@ -2143,7 +2146,7 @@ export function gameTrace(cwd, o = {}) {
   if (!fs.existsSync(main)) return Promise.resolve(null);
   return new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(SKILL_DIR, 'scripts', 'node-run.mjs'), main, '--hold', 'right', '--ticks', String(o.ticks ?? 1800), '--trace', String(o.every ?? 20), '--fields', 'x,vx,camX', '--timeout', '15'],
-      { cwd, stdio: ['ignore', 'pipe', 'ignore'] });
+      { cwd, stdio: ['ignore', 'pipe', 'ignore'], env: traceEnv() });
     let out = '';
     child.stdout.on('data', (d) => { out += d; });
     const timer = setTimeout(() => child.kill('SIGKILL'), o.timeoutMs ?? 25000);
@@ -2161,6 +2164,13 @@ export function gameTrace(cwd, o = {}) {
       resolve(code === 0 && rows.length >= 3 ? { dir: 1, rows } : null);
     });
   });
+}
+
+// Changed by mylo-2001 (2026-12-22): the traced project gets no keys or tokens from the environment
+function traceEnv() {
+  /** @type {Record<string, string>} */ const env = {};
+  for (const k of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'TMPDIR']) { const v = process.env[k]; if (v) env[k] = v; }
+  return env;
 }
 
 /** Where round.mjs runs and where the clock is found: one line, the same in --start and new-project.mjs. */
@@ -2242,7 +2252,7 @@ async function figuresOnFrame(frame, boxes) {
 
 async function main() {
   const { pos, opt } = parseArgs(process.argv.slice(2), {
-    bools: ['start', 'restart', 'clock', 'anchors', 'calm', 'dark', 'no-log', 'hud', 'note', 'complete', 'append', 'force', 'na', 'handover', 'look', 'undo'],
+    bools: ['start', 'restart', 'clock', 'anchors', 'calm', 'dark', 'no-log', 'hud', 'note', 'complete', 'append', 'force', 'na', 'handover', 'look', 'undo', 'trace-node'],
     known: ['anchor', 'style', 'key', 'budget', 'dir', 'scene', 'frame', 'albedo', 'light', 'depth', 'normal', 'sun', 'shadow', 'still', 'still-frames', 't', 'step', 'cam', 'input', 'extra', 'params', 'env',
       'seed', 'box', 'hook', 'gpu', 'timeout', 'zoom', 'round', 'item', 'done', 'plan', 'view', 'kind', 'early', 'tick'],
   });
@@ -2592,7 +2602,8 @@ async function main() {
   let prelut = null, material = null, pageLights = null, pageEnv = null, entry = null, pageUnlit = null;
   /** what a sheet's page says of its own grid (inspect(): views, cells); null = not said @type {{ views: number, cells: number } | null} */ let sheetInfo = null;
   /** a game with one direction held, run in Node beside the shots (the walks-through look item) @type {ReturnType<typeof gameTrace> | null} */
-  const tracing = kind === 'game' && !opt.frame ? gameTrace(cwd) : null;
+  const tracing = kind === 'game' && !opt.frame && opt['trace-node'] ? gameTrace(cwd) : null; // Changed by mylo-2001 (2026-12-22): only when asked, it runs the project's code in Node
+  if (kind === 'game' && !opt.frame && !opt['trace-node']) console.log('walks-through not measured: it runs main.js in Node with your rights. Add --trace-node for a project you made or trust.');
   /** the warnings that gate (each is in `warn` too) and their texts: every other warning prints as advice @type {{ id: string, text: string, ref: string }[]} */
   const gating = [];
   /** @type {Set<string>} */ const counted = new Set();

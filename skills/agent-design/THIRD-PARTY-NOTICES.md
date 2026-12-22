@@ -50,7 +50,7 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/anatomy/`: `SKILL.md`, `scripts/capture.mjs`, `scripts/drive.mjs`, `scripts/print.mjs`, `scripts/turn-check.mjs`
 - `companions/hairline-create/`: `SKILL.md`, `look.mjs`
 - `companions/impeccable/`: `SKILL.md`
-- `companions/pixelcore/`: `SKILL.md`, `scripts/serve.mjs`, `scripts/build-single.mjs`, `scripts/harness.mjs`, `scripts/lib/cli.mjs`, `scripts/lib/ffmpeg.mjs`
+- `companions/pixelcore/`: `SKILL.md`, `scripts/round.mjs`, `scripts/serve.mjs`, `scripts/build-single.mjs`, `scripts/harness.mjs`, `scripts/lib/cli.mjs`, `scripts/lib/ffmpeg.mjs`
 - `companions/remotion-production/`: `SKILL.md`, `rules/audio-integration.md`, `rules/image-generation.md`, `rules/video-generation.md`, `rules/replicate-models.md`, `workflows/add-captions.md`, `workflows/add-music.md`, `workflows/add-voiceover.md`, `workflows/analyze-footage.md`, `workflows/create-short.md`, `workflows/create-video.md`, `workflows/generate-clip.md`, `workflows/generate-image.md`, `workflows/review-video.md`, `workflows/transcribe.md`
 
 Modified by mylo-2001 for use in this set:

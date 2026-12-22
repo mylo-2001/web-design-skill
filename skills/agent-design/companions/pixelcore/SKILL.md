@@ -24,7 +24,7 @@ of these six families. Think in them: "a pitched plane in overlapping courses,
 glossy, casting, behind a warped drape that reads the scene's wind" can be built; a noun must be looked up, and the
 lookup fails for what nobody listed.
 
-> Security note (added by mylo-2001, 2026-12-22): `node-run.mjs`, and `round.mjs` on a game, run the project's `main.js` in Node with your
+> Security note (added by mylo-2001, 2026-12-22): `node-run.mjs`, and `round.mjs --trace-node` on a game, run the project's `main.js` in Node with your
 > full rights, outside the browser. Use them only on a project you made or trust; for someone else's page use `shot.mjs`.
 > The same goes for the steps file of `harness.mjs run`: it writes files where it says, so run only one you wrote. `round.mjs` also opens
 > the files a project names (`DECISIONS.md`, `shots/`), network paths included.
