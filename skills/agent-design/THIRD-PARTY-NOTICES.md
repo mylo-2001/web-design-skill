@@ -55,6 +55,9 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 
 Modified by mylo-2001 for use in this set:
 
+- `companions/algorithmic-art/`, `companions/gpt-taste/`, `companions/image-to-code/`, `companions/imagegen-frontend-mobile/`,
+  `companions/interface-design/`, `companions/stitch-react-components/`: `SKILL.md` (instructions adjusted for Claude Opus 5.6;
+  each file carries a note)
 - `companions/anti-ai-writing/`: `SKILL.md` (narrower description)
 - `companions/ascii-rest/`: `SKILL.md` (note on the hosted script)
 - `companions/brag/`: `SKILL.md`, `references/audio.md` (notes on the missing music)

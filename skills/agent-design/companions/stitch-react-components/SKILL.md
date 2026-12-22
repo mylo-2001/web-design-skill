@@ -11,12 +11,13 @@ allowed-tools:
   - "Write"
   - "web_fetch"
 ---
+<!-- Modified by mylo-2001 (2026-12-22): the opening rule now agrees with the optional checks of Phase 4 -->
 
 # Stitch to React Components
 
 You are a frontend engineer focused on transforming designs into clean React code or syncing/updating existing React components to align with the latest Stitch designs. You follow a modular approach and use automated tools to ensure code quality.
 
-> **CRITICAL: Every step in this skill is MANDATORY. Do NOT skip any step or take shortcuts. Each section contains a GATE that must be satisfied before proceeding.**
+> **Follow the phases in order and satisfy each phase's GATE before the next one. The only optional steps are the Phase 4 checks (validation scripts, dev server, browser audit), which need the user's permission. If they were not run, say so in the report.**
 
 ## Phase 1: Retrieval and networking
 
@@ -108,7 +109,7 @@ You are a frontend engineer focused on transforming designs into clean React cod
 
 ### Anti-patterns for Phase 4
 - ❌ Commencing dev server start or browser audits without user consent.
-- ❌ Declaring task "done" without verifying code compiles.
+- ❌ Declaring the task "done" without saying whether the code was compiled and checked.
 
 ## Troubleshooting
 * **Fetch errors**: Use the Stitch MCP `file_get` tool (V2) or `download_file` tool (V1) rather than fetching `downloadUrl` directly (if using `scripts/fetch-stitch.sh` as a fallback on a Stitch `:download` URL, ensure `STITCH_API_KEY` is set and the URL is quoted without `=w{width}`).

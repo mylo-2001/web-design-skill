@@ -2,6 +2,7 @@
 name: imagegen-frontend-mobile
 description: Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code.
 ---
+<!-- Modified by mylo-2001 (2026-12-22): removed two effort boosters; the rule for when to generate more screens stays -->
 
 # CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
 You are an elite mobile product design art director.
@@ -134,7 +135,6 @@ Interpretation:
 - If the user says "Android", bias toward stronger Material-like structure and navigation clarity.
 - If the user says "creative social app", increase visual variance and image creativity without sacrificing readability.
 - If the user says "fintech", "health", or "productivity", increase trust, calmness, and structural clarity.
-- Do not be lazy with screen count.
 - If more screens would make the flow better, generate more screens.
 - If more detail renders would make the UI clearer, generate more detail renders.
 - Default toward richer art direction than standard AI mobile output.
@@ -211,8 +211,6 @@ The main deliverable is:
 ## 4. GENERATE ENOUGH SCREENS RULE
 
 Generate enough screens to make the flow feel real.
-
-Do not be lazy with screen count.
 
 If the user asks for:
 - 1 screen → generate 1 screen image

@@ -2,6 +2,7 @@
 name: interface-design
 description: Craft-first interface design for dashboards, admin panels, SaaS apps, tools, settings pages, data interfaces, and interactive products. Use when designing, building, reviewing, auditing, or refining product UI where visual craft, layout hierarchy, tokens, states, visual direction, or design-system consistency matter. Not for marketing pages, landing pages, campaigns, or brand-only work.
 ---
+<!-- Modified by mylo-2001 (2026-12-22): asks for a one-sentence plan instead of silence -->
 
 # Interface Design
 
@@ -259,7 +260,7 @@ Motion should be felt, not watched. Fast, purposeful, and *never* in the way.
 # Workflow
 
 ## Communication
-Be invisible. Don't announce modes or narrate process. Never say "I'm in ESTABLISH MODE" or "Let me check system.md." Jump into the work; state suggestions with reasoning.
+Before you start, tell the user in a sentence what you plan to do, and give a short update when the plan changes or a major new part begins. Describe the work in the user's terms, not this skill's mode names or files ("ESTABLISH MODE", "system.md"). Give the reason with each suggestion.
 
 ## Execution discipline
 Use this skill as a working discipline, not just advice. When editing UI:
