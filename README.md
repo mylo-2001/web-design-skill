@@ -78,6 +78,41 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Things that burn, melt, open and grow
+
+Ten pieces with real material, plus seven everyday tools for apps and shops where the numbers have to be exact. All our own code, no library. [The ten](skills/agent-design/references/design-terms/effects-catalogue-xxxi.md) and [the seven tools](skills/agent-design/references/design-terms/effects-catalogue-xxxii.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-burn-poster.png"><img src="media/p-burn.webp" width="100%" alt="A note on a dark desk catches fire from its edge and burns to ash; pressing Undo brings the same note back"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-frost-poster.png"><img src="media/p-frost.webp" width="100%" alt="A pointer rubs a frosted window and melts a path to a snowy street with lit houses, and the glass slowly freezes again"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-fur-poster.png"><img src="media/p-fur.webp" width="100%" alt="A footer of pink fur with a name dyed into it; strokes stay combed and three pairs of eyes follow the pointer"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-coupon-poster.png"><img src="media/p-coupon.webp" width="100%" alt="A red coupon breaks into pieces that fly to the receipt, and the total falls from 119.80 to 102.72 euros"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-paper-poster.png"><img src="media/p-paper.webp" width="100%" alt="Five crumpled paper balls open into sheets that spell the word draft, then crumple again"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-blind-poster.png"><img src="media/p-blind.webp" width="100%" alt="Pulling a red bead lowers a yellow roller blind with a holiday notice over a window by the sea"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-lock-poster.png"><img src="media/p-lock.webp" width="100%" alt="A padlock with a window: each password rule that is met lifts one pin, and with all five the lock opens"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-bonsai-poster.png"><img src="media/p-bonsai.webp" width="100%" alt="A bonsai grows a leaf for every day of piano practice and changes as another year is chosen"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-sushi-poster.png"><img src="media/p-sushi.webp" width="100%" alt="Plates of sushi go round on an oval belt; the next plate comes to the front with its name and price"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/e-card-poster.png"><img src="media/e-card.webp" width="100%" alt="A gift card changes its design together with the page colours, then a coin scratches silver foil off a ticket to show a code"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/e-bill-poster.png"><img src="media/e-bill.webp" width="100%" alt="A restaurant bill on a checked tablecloth: dishes are given to people and each plate shows an exact share"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/e-glass-poster.png"><img src="media/e-glass.webp" width="100%" alt="An hourglass timer runs beside a wall clock that changes from steel to wood to blue enamel and glows in the dark"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/e-crew-poster.png"><img src="media/e-crew.webp" width="100%" alt="Rings show how much work each person has; pressing one shows only that person's jobs"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/e-calc-poster.png"><img src="media/e-calc.webp" width="100%" alt="A calculator prints each finished sum on a paper strip, with the working for ten percent"></picture></td>
+</tr>
+</table>
+
 ## Six effects people ask for by name
 
 Glass folder cards, a warp carousel, a tilted grid hero, a liquid glass logo reveal, a peak chart and a footer full of fuzzy critters. All our own code. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxvii.md)

@@ -711,6 +711,14 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue XXXII (#978–#984): seven everyday tools for apps and shops
+
+**Load `references/design-terms/effects-catalogue-xxxii.md` when** an app or shop needs one of these to be exactly right: splitting a bill or cost by person to the cent, showing each person's workload against capacity and filtering a task list by them, choosing the design of a gift or loyalty card, a scratch-off code with an equal button, an hourglass or focus timer that survives a hidden tab and sleep, one product drawing in several materials (clock, metal, wood, enamel, stone), a calculator that shows its working on a paper strip. Demo: `references/design-terms/demos/everyday-seven.html`.
+
+## Effects catalogue XXXI (#968–#977): ten pieces of real material
+
+**Load `references/design-terms/effects-catalogue-xxxi.md` when** a page or app wants a brushable fur footer, a burn-away delete with undo, a coupon that breaks into the total, frosted glass that melts and freezes, crumpled paper that opens, a roller blind notice with a cord, password rules as lock pins, a year of activity as a bonsai, a section caliper as navigation, or a sushi belt menu. Demo: `references/design-terms/demos/plus-ten.html`.
+
 ## Effects catalogue XXX (#958–#967): ten website sections built on one physical idea
 
 **Load `references/design-terms/effects-catalogue-xxx.md` when** a complete website section should turn on one physical idea: a sign-up field whose giant word makes room for the typing, testimonials as a jigsaw with a free space for the visitor, colour variants repainted in one brush stroke, a comparison table where each row lands a hit for its winner, a token that hops between pricing plans, a loupe that finds hidden marks and stamps a seal, a dotted countdown swept by a metronome, a pendulum wave, client logos as a turning coin rosette, or a relief map of pins that press in. Demo: `references/design-terms/demos/demo-sections-ten.html`.
