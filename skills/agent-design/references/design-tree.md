@@ -45,6 +45,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `antislop-pixel` - rebuild a screen from a picture, link or recording and measure the difference. **Bundled:** `companions/antislop-pixel/SKILL.md`
 - `unslop` - give an AI-looking UI its own character. **Bundled:** `companions/unslop/SKILL.md`
 - `unslop-anything` - the same for mobile apps and other frameworks. **Bundled:** `companions/unslop-anything/SKILL.md`
+- `anti-ai-writing` - remove AI patterns from text. **Bundled:** `companions/anti-ai-writing/SKILL.md`
+- `dumbify` - make a text simple to understand. **Bundled:** `companions/dumbify/SKILL.md`
 
 ## 3 Craft library and UX rules
 
@@ -117,6 +119,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `pixelfx` - pixel-art effects and sprites. Separate install: `patch-gg/pixelfx`
 - `babylonjs` - Babylon.js 9: a full 3D engine for configurators, games and heavy 3D apps; imports, WebGPU fallback, glTF, picking, pause, dispose; tested. **Module:** `references/babylonjs/guide.md`
 - `ogl` - OGL: a tiny WebGL library for one shader effect, image distortion or a small 3D scene where three.js is too big; tested. **Module:** `references/ogl/guide.md`
+- `ascii-rest` - animated ASCII art for pages, READMEs and terminals. **Bundled:** `companions/ascii-rest/SKILL.md`
+- `pixelcore` - pixel-art scenes, loops and games with real light, in WebGL2. **Bundled:** `companions/pixelcore/SKILL.md`
 
 ## 8 Build and components
 
@@ -170,6 +174,9 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `stack-diagram` - architecture diagrams with real logos. **Bundled:** `companions/stack-diagram/SKILL.md`
 - `dimensional-drawing` - technical drawing sheet of a component or product. **Bundled:** `companions/dimensional-drawing/SKILL.md`
 - `dimensional-drawing-motion` - the same sheet as a short film. **Bundled:** `companions/dimensional-drawing-motion/SKILL.md`
+- `anatomy` - interactive isometric SVG figure of an object, with shading and a live readout. **Bundled:** `companions/anatomy/SKILL.md`
+- `hairline-create` - one isometric line figure that answers the pointer, as a single HTML file. **Bundled:** `companions/hairline-create/SKILL.md`
+- `hairline-adopt` - turn an SVG icon or logo into a hairline figure; needs `hairline-create`. **Bundled:** `companions/hairline-adopt/SKILL.md`
 
 ## 11 Motion graphics and video
 
@@ -207,6 +214,11 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `blender-film` - realistic short shot in Blender. **Bundled:** `companions/blender-film/SKILL.md`
 - `blender-car-film` - multi-shot car story in Blender. **Bundled:** `companions/blender-car-film/SKILL.md`
 - `blender-forest` - realistic environment in Blender. **Bundled:** `companions/blender-forest/SKILL.md`
+- `brag` - short launch video of a project or site; needs HyperFrames. **Bundled:** `companions/brag/SKILL.md`
+- `brag-slim` - the same launch video from one file, no bundled assets. **Bundled:** `companions/brag-slim/SKILL.md`
+- `remotion-production` - voice, music, footage and captions for a Remotion video; media services need the user's own accounts. **Bundled:** `companions/remotion-production/SKILL.md`
+- `storytelling` - story structure for a script or post. **Bundled:** `companions/storytelling/SKILL.md`
+- `viral-hooks` - opening lines for short videos and posts. **Bundled:** `companions/viral-hooks/SKILL.md`
 
 ## 12 Images and mockups
 

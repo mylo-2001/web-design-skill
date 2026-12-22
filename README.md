@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 158
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 170
 open-source design skills in one tree.
 
 <p>
@@ -78,7 +78,68 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
-## New: seven animation tools, tested
+## Six effects people ask for by name
+
+Glass folder cards, a warp carousel, a tilted grid hero, a liquid glass logo reveal, a peak chart and a footer full of fuzzy critters. All our own code. [How to choose and build them](skills/agent-design/references/design-terms/effects-catalogue-xxvii.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-critters-poster.png"><img src="media/n-critters.webp" width="100%" alt="Six fuzzy coloured critters drop into a dark footer, land in front of the giant word Halmi and lean away as the pointer combs their fur"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-warp-poster.png"><img src="media/n-warp.webp" width="100%" alt="Cards with the names of winds turn on a ring; a fast drag bends them and splits their colours at the edges"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-glass-poster.png"><img src="media/n-glass.webp" width="100%" alt="A drop lands, spreads into a glass tile and bends the red logo behind it, then the name appears"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-folders-poster.png"><img src="media/n-folders.webp" width="100%" alt="Glass folders open and fan out their files; one more file drops into the first folder"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-panorama-poster.png"><img src="media/n-panorama.webp" width="100%" alt="A curved panorama of coast pictures turns slowly, then changes into three tilted rows"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-peak-poster.png"><img src="media/n-peak.webp" width="100%" alt="A chart line drawn as a mountain ridge; a small sun climbs to the highest value and the number counts with it as the period changes"></picture></td>
+</tr>
+</table>
+
+## Sections with an object in them
+
+Twenty sections, each built on one physical idea that does a job on the page. [Ten with an object](skills/agent-design/references/design-terms/effects-catalogue-xxix.md) and [ten built on one gesture](skills/agent-design/references/design-terms/effects-catalogue-xxx.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/o-lamp-poster.png"><img src="media/o-lamp.webp" width="100%" alt="A floor lamp switches on and lights the armchair, the wall and the headline, then its cord switches it off"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/o-lemons-poster.png"><img src="media/o-lemons.webp" width="100%" alt="Scrolling tears the plastic bag off three lemons, one short text per step"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/o-lift-poster.png"><img src="media/o-lift.webp" width="100%" alt="Brass lift doors close, the floor number changes and the doors open on a bath hall, then on a roof at night"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/o-letter-poster.png"><img src="media/o-letter.webp" width="100%" alt="A sealed envelope opens, the letter slides out with a cabin in the woods and a newsletter form"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/l-boat-poster.png"><img src="media/l-boat.webp" width="100%" alt="A wooden boat is repainted from blue to red to yellow in one brush stroke, and the sky changes with it"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/l-typing-poster.png"><img src="media/l-typing.webp" width="100%" alt="The letters of the giant word Sunrise move out of the way one by one as an email address is typed through them"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/l-coins-poster.png"><img src="media/l-coins.webp" width="100%" alt="Client logos as metal coins turn in a rosette; choosing a name brings its coin to the front"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/l-crates-poster.png"><img src="media/l-crates.webp" width="100%" alt="A tomato hops between three vegetable crates as the plan changes"></picture></td>
+</tr>
+</table>
+
+## Twenty features a finished app has, and ten controls with a hand feel
+
+Haptics, Sign in with Apple, swipe to delete, offline and retry, deep links, widgets, delete account, data export and more, with what the web can and cannot do for each. [The twenty features](skills/agent-design/references/design-terms/effects-catalogue-xxvi.md) and [the ten controls](skills/agent-design/references/design-terms/effects-catalogue-xxviii.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/q-app-poster.png"><img src="media/q-app.webp" width="100%" alt="A swimming log app: a row is swiped to show Delete, the connection is cut and comes back, and a failed request offers a retry"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/q-calendar-poster.png"><img src="media/q-calendar.webp" width="100%" alt="A wall calendar: the December sheet tears off and falls, then the January sheet"></picture></td>
+</tr>
+</table>
+
+## Twelve new companion skills
+
+- **Drawings and pixels:** [anatomy](skills/agent-design/companions/anatomy/SKILL.md), [hairline-create](skills/agent-design/companions/hairline-create/SKILL.md), [hairline-adopt](skills/agent-design/companions/hairline-adopt/SKILL.md), [ascii-rest](skills/agent-design/companions/ascii-rest/SKILL.md), [pixelcore](skills/agent-design/companions/pixelcore/SKILL.md)
+- **Video:** [brag](skills/agent-design/companions/brag/SKILL.md) and [brag-slim](skills/agent-design/companions/brag-slim/SKILL.md) (`brag` needs HyperFrames), [remotion-production](skills/agent-design/companions/remotion-production/SKILL.md) (voice, footage and AI media need your own accounts; some are paid)
+- **Text:** [anti-ai-writing](skills/agent-design/companions/anti-ai-writing/SKILL.md), [dumbify](skills/agent-design/companions/dumbify/SKILL.md), [storytelling](skills/agent-design/companions/storytelling/SKILL.md), [viral-hooks](skills/agent-design/companions/viral-hooks/SKILL.md)
+
+There is also a guide to [eleven creative libraries](skills/agent-design/references/design-sources/creative-libraries.md), such as css-doodle, Tegaki and Looseleaf: what each does, its licence, and code examples run in a browser (maptoposter is marked untested).
+
+## Seven animation tools, tested
 
 Each tool now has its own guide, written from its current version and official docs. Every code example in it was run in a browser:
 
@@ -524,7 +585,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-158 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+170 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
@@ -537,7 +598,7 @@ The agent reads `SKILL.md` first and opens a module or companion only when a ste
 - **Python 3** is needed only for the optional lookup script, which reads single entries by code.
 - **Google Stitch:** the Stitch skills need the Stitch MCP server and your own API key. See the
   [setup guide](https://github.com/google-labs-code/stitch-skills).
-- **Size:** about 23 MB on disk. Only the files a step needs are read.
+- **Size:** about 55 MB on disk. Only the files a step needs are read.
 - **Review before use:** some companions contain scripts. The skill tells the agent to ask before running one that installs
   software, uses an API key or sends files out.
 

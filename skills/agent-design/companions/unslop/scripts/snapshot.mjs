@@ -76,7 +76,8 @@ if (onDisk) {
     const file = opened ? resolve(url) : /[\\/]\./.test(path) ? null : resolveStoryFile(root, path);
     const headers = file === null ? null : opened ? { "content-type": "text/html" } : pageFileHeaders(file, request.headers["sec-fetch-dest"]);
     if (headers === null) {
-      if (basename(path) !== "favicon.ico") missing.add(path);
+      // Changed by mylo-2001 (2026-12-22): the page chooses this text and it is printed below, so no line breaks and no long text.
+      if (basename(path) !== "favicon.ico") missing.add(path.replace(/[^\x21-\x7e\u00a1-\u024f\u0370-\u03ff]+/g, "?").slice(0, 120));
       return response.writeHead(404).end();
     }
     response.writeHead(200, headers);

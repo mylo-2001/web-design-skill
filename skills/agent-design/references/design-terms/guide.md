@@ -711,6 +711,26 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue XXX (#958–#967): ten website sections built on one physical idea
+
+**Load `references/design-terms/effects-catalogue-xxx.md` when** a complete website section should turn on one physical idea: a sign-up field whose giant word makes room for the typing, testimonials as a jigsaw with a free space for the visitor, colour variants repainted in one brush stroke, a comparison table where each row lands a hit for its winner, a token that hops between pricing plans, a loupe that finds hidden marks and stamps a seal, a dotted countdown swept by a metronome, a pendulum wave, client logos as a turning coin rosette, or a relief map of pins that press in. Demo: `references/design-terms/demos/demo-sections-ten.html`.
+
+## Effects catalogue XXIX (#948–#957): ten sections with an object in them
+
+**Load `references/design-terms/effects-catalogue-xxix.md` when** a section should be carried by one object: a map pin that opens into a photo, a product unwrapped by scroll, a lamp that lights the room, a card window in register over a photo, a sealed letter as newsletter sign-up, chores that burst into saved minutes, a lift-door gallery for floors, prints tucked behind a footer, a candle as quota meter, or a sun dragged along its arc to choose an hour. Demo: `references/design-terms/demos/object-sections-ten.html`.
+
+## Effects catalogue XXVIII (#938–#947): ten app controls you can feel
+
+**Load `references/design-terms/effects-catalogue-xxviii.md` when** an app, staff tool or shop needs an input with a hand feel that stays correct and accessible: a meeting time across time zones, shares or budgets that must total 100, ticking many rows by dragging, a date typed in words (English and Greek), number-matching sign-in against push fatigue, a tear-off wall calendar, a gift code under a peel strip, showing which text was typed, pasted or written by an assistant, a rejected password that falls out of the field, a length pulled from a tape measure. Demo: `references/design-terms/demos/app-controls-ten.html`.
+
+## Effects catalogue XXVII (#932–#937): glass folders, warp carousel, tilted grid, liquid glass logo, peak chart, fuzzy critters
+
+**Load `references/design-terms/effects-catalogue-xxvii.md` when** a request names glassmorphism folder cards, a warp carousel, a tilted grid hero (curved panorama of pictures), a liquid glass logo reveal, a peak chart or a fuzzy critter footer, or a page needs files shown as glass folders, a carousel whose lens bends with speed, a drop that becomes a glass tile over the logo, one record number with its curve, or real fur that reacts to the pointer. Demo: `references/design-terms/demos/named-six.html`.
+
+## Effects catalogue XXVI (#912–#931): twenty features a finished app has
+
+**Load `references/design-terms/effects-catalogue-xxvi.md` when** building or finishing an app or installed web app: settings, account, haptics, Sign in with Apple, swipe to delete, share, offline and retry, recent searches, deep links, widget, icon shortcuts, text size, delete account, export, help chat, version, languages, alerts by type, Next key, Spotlight, Stories. Demo: `references/design-terms/demos/app-features-twenty.html`.
+
 ## Effects catalogue XXV (#902–#911): carousels with speed, a light-leak switch, scroll product films
 
 **Load `references/design-terms/effects-catalogue-xxv.md` when** a carousel should feel fast and physical (speed smear with colour fringe shared by a carousel family, axle rolodex, diagonal conveyor with a glass exit, wave ribbon, fold carousel), a theme switch should be a small scene (glyph-light rocker, day to night), or a product page tells its story with scroll (exploded product, fly-in from outside into rooms, hero shrinking into a card with scattered objects, badge unlock with a light burst). It also corrects #559–#561. Demo: `references/design-terms/demos/carousels-ten.html`.

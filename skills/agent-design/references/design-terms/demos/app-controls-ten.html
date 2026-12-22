@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rokanidi: ten app controls you can feel (#938–#947)</title>
+<meta name="description" content="Ten working controls from an invented joinery workshop. One file, no library, no network.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e5a4c'/%3E%3Cpath d='M5 21h22v-6H15l-3-5H8v5H5z' fill='%23ffcb05'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --floor:#d5dcdb;--ink:#14201f;--mute:#46554f;--paper:#fbfcfc;--line:#aebab7;
+  --enamel:#1e5a4c;--navy:#0f1f3d;--tape:#ffcb05;--red:#ad2516;--chalk:#1f4db5;--steel:#2c3437;
+  --out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);
+  --head:"Franklin Gothic Medium","Franklin Gothic","ITC Franklin Gothic","Libre Franklin","Arial Narrow",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --pad:32px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
+body{font:1rem/1.5 var(--body);color:var(--ink);background:var(--floor);font-variant-numeric:tabular-nums lining-nums}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;border:0;background:none;min-height:44px;min-width:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s var(--out),background-color .15s,color .15s}
+button:active{transform:scale(.97)}
+button:disabled{cursor:not-allowed;opacity:.5;transform:none}
+:focus-visible{outline:3px solid var(--fo,var(--chalk));outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.b{padding:0 18px;border-radius:6px;font-weight:600;background:var(--bb,var(--ink));color:var(--bc,#fff)}
+.b.g{background:none;box-shadow:inset 0 0 0 1.5px var(--gl,currentColor);color:inherit}
+[hidden]{display:none!important}
+
+.page{max-width:1280px;margin:auto;padding:28px var(--pad) 64px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end;margin-bottom:32px}
+.mark{display:flex;gap:10px;align-items:center;font:1.05rem/1 var(--head);margin-bottom:28px}
+.mark svg{width:34px;height:34px}
+h1{font:400 clamp(2.3rem,5vw,3.9rem)/.98 var(--head);letter-spacing:-.02em;text-wrap:balance}
+.top p{margin-top:14px;max-width:48ch}
+.idx{list-style:none;padding:0;columns:2;column-gap:28px}
+.idx a{display:flex;gap:12px;align-items:center;min-height:44px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);break-inside:avoid}
+.idx a:hover{color:var(--chalk)}
+.idx b{font:400 .95rem var(--head);color:var(--mute);width:2.4em}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px}
+section{position:relative;min-width:0}
+.hd{margin-bottom:20px}
+.hd h2{font:400 1.55rem/1.1 var(--head);letter-spacing:-.01em}
+.hd h2 span{opacity:.72;margin-right:.45em}
+.hd p{margin-top:6px;max-width:62ch;opacity:.88}
+
+/* 938 */
+#s938{grid-column:1/-1;background:var(--navy);color:#e8eefb;padding:28px;border-radius:14px;--fo:var(--tape);--lc:236px}
+.pbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end;margin-bottom:22px}
+.pbar label,.pbar legend{font-size:.875rem;padding:0;margin-bottom:4px;display:block}
+.pbar input[type=date]{height:44px;padding:0 10px;background:#1b2f57;border:1px solid #6f86b5;border-radius:6px;color-scheme:dark}
+#pday:focus,#pday:focus-within{outline:3px solid var(--fo);outline-offset:2px}
+fieldset{border:0;padding:0;min-width:0}
+.seg{display:flex;border:1px solid #6f86b5;border-radius:6px;overflow:hidden}
+.seg label{position:relative;margin:0;font-size:1rem;display:grid;place-items:center;min-height:44px;min-width:58px;padding:0 10px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.seg label:has(:checked){background:#e8eefb;color:var(--navy);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--fo);outline-offset:-3px}
+.rows{position:relative}
+.pr{display:grid;grid-template-columns:var(--lc) minmax(0,1fr);align-items:center;margin-bottom:10px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-right:18px;line-height:1.25}
+.pl small{font-size:.875rem;color:#b5c3e0}
+.pl output{text-align:right;font-weight:600}.pl output small{display:block;font-weight:400}
+.strip{position:relative;height:52px;overflow:hidden;border-radius:4px;background:#1a2c52}
+.strip i{position:absolute;inset-block:0;font-style:normal}
+.strip .w{background:#ffd98a}.strip .a{background:#5470ad}.strip .o{background:repeating-linear-gradient(135deg,#5470ad 0 6px,#40598f 6px 12px)}
+.strip b{position:absolute;top:0;bottom:0;border-left:1px solid #00000040;padding:4px 0 0 4px;font:600 .8rem/1 var(--body);color:#fff}
+.strip b.d{color:#3b2a00}
+.band{position:absolute;top:-8px;bottom:-2px;left:var(--lc);width:calc(100% - var(--lc));pointer-events:none}
+.band i{position:absolute;inset-block:0;border:3px solid #fff;border-radius:5px;box-shadow:0 0 0 2px var(--navy),0 10px 24px #0008;background:#ffffff30}
+.band i::before{content:"";position:absolute;left:50%;top:-15px;width:32px;height:15px;translate:-50%;border-radius:6px 6px 0 0;background:#fff}
+.band.go i{transition:left .28s var(--io)}
+.rows input{position:absolute;left:var(--lc);width:calc(100% - var(--lc));top:-18px;bottom:0;height:calc(100% + 18px);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.rows input:focus-visible~.band i{outline:3px solid var(--tape);outline-offset:3px}
+.sum{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:20px;min-height:58px}
+.sum p{font-size:1.15rem;max-width:58ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.875rem;list-style:none;padding:0;margin-top:14px}
+.key li{display:flex;gap:7px;align-items:center}.key i{width:22px;height:14px;border-radius:2px}
+
+/* 939 */
+#s939{grid-column:span 7}
+.plank{position:relative;height:104px;display:flex;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 6px 0 #0002)}
+.pt{position:relative;overflow:hidden;color:#fff;padding:12px 0 0 17px;white-space:nowrap;line-height:1.15;flex:none}
+.pt::after{content:"";position:absolute;inset:0;opacity:.17;background:var(--gr)}
+.pt b{font:400 1.7rem/1 var(--head);display:block}
+.pt span{font-size:.875rem}
+.dv{position:absolute;top:-8px;bottom:-8px;width:44px;margin-left:-22px;display:grid;place-items:center;pointer-events:none;border-radius:6px}
+.dv::before{content:"";width:3px;height:100%;background:var(--floor);box-shadow:0 0 0 1px #14201f55}
+.dv::after{content:"";position:absolute;width:16px;height:34px;border-radius:5px;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 3px 6px #0004}
+.dv[aria-disabled=true]::after{background:var(--line);height:14px}
+.sl{list-style:none;padding:0;margin-top:22px}
+.sl li{display:grid;grid-template-columns:18px minmax(0,1fr) 88px auto auto;gap:0 14px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.sw{width:18px;height:28px;border-radius:2px}
+.am{text-align:right}
+.stp{display:flex;align-items:center;background:var(--paper);border-radius:6px}
+.stp button{font-size:1.3rem}
+.stp input{width:52px;height:44px;border:0;background:none;text-align:right;font-weight:600;padding:0 20px 0 0}
+.stp span{margin:0 4px 0 -18px;pointer-events:none}
+.lk{display:grid;place-items:center;border-radius:6px;width:44px}
+.lk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.lk .sh{transition:transform .16s var(--out);transform:translateX(8px)}
+.lk[aria-pressed=true]{background:var(--ink);color:#fff}.lk[aria-pressed=true] .sh{transform:none}
+.tot{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;margin-top:14px}
+.tot output{font:400 1.3rem var(--head)}
+.msg{min-height:1.5em}
+
+/* 940 */
+#s940{grid-column:span 5}
+.pad{background:var(--paper);box-shadow:0 1px 0 #fff inset,0 14px 24px -14px #14201f70;border-radius:3px;overflow:hidden;position:relative}
+.pad::before{content:"";display:block;height:20px;background:radial-gradient(circle at 50% 50%,var(--floor) 0 5px,#0000 5.5px) 0 0/28px 20px,var(--paper);border-bottom:1px dashed var(--line)}
+.cut{list-style:none;padding:0;position:relative}
+.cut li{display:grid;grid-template-columns:56px minmax(0,1fr);border-bottom:1px solid #c9d7ee;min-height:46px;position:relative}
+.cut .c{display:grid;place-items:center;border-right:2px solid #e2897f;touch-action:none;cursor:crosshair;position:relative}
+.cut li>label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px;cursor:pointer;line-height:1.2}
+.cut label span:last-child{color:var(--mute);white-space:nowrap}
+.tk{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:3px;margin:0;background:center/34px no-repeat;cursor:inherit}
+.tk:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23ad2516' stroke-width='4.500' stroke-linecap='round'%3E%3Cpath d='M8 18l6 7C17 17 21 11 29 5'/%3E%3C/svg%3E")}
+.tk:indeterminate{background-image:linear-gradient(var(--red),var(--red));background-size:14px 4px}
+.cut li:has(.tk:checked) label span:first-child{font-weight:600}
+.cut .pencil{position:absolute;left:25px;width:6px;border-radius:6px;background:var(--red);opacity:0;pointer-events:none;transition:opacity .2s}
+.cut .pencil.on{opacity:.5;transition:none}
+.allr{font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+/* 941 */
+#s941{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 56px;padding:28px 0 16px;border-top:3px solid var(--ink)}
+#s941 .hd{grid-column:1/-1;margin:0}
+.wq{display:block;margin-bottom:4px}
+#when{width:100%;border:0;border-bottom:4px solid var(--chalk);background:none;font:400 clamp(1.7rem,4.4vw,3.2rem)/1.2 var(--head);padding:6px 0 10px;outline-offset:2px}
+#when::placeholder{color:#4c5a57;opacity:1}
+.und{min-height:128px;padding-top:14px}
+.und .big{font:400 1.45rem/1.2 var(--head);color:var(--chalk)}
+.und .bad{color:var(--red)}
+.und ul{padding-left:1.1em;margin-top:6px;color:var(--mute)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt button{background:var(--chalk);color:#fff;border-radius:6px;padding:6px 14px;font-weight:600;text-align:left}
+.try{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+.try button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:0 2px}
+.saved{margin-top:12px;padding:0;list-style:none}.saved li{padding:6px 0;border-top:1px solid var(--line)}
+.mh{display:flex;align-items:center;justify-content:space-between;font:400 1.15rem var(--head)}
+.mh button{font-size:2rem;line-height:1}
+table.m{width:100%;border-collapse:collapse;table-layout:fixed}
+table.m th{font-weight:400;font-size:.875rem;height:30px}
+table.m td{padding:0;text-align:center}
+table.m button{width:100%;height:44px;min-width:0;position:relative;border-radius:6px}
+table.m button:hover{background:#0000000f}
+#mini button[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#mini button.hit{background:var(--chalk);color:#fff;font-weight:700}
+#mini button.may{box-shadow:inset 0 0 0 2px var(--chalk)}
+
+/* 942 */
+#s942{grid-column:span 7;background:#b9cdc6;border-radius:14px;padding:28px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:22px;align-items:end}
+.desk{background:var(--paper);border-radius:8px 8px 3px 3px;min-height:392px;box-shadow:0 0 0 9px var(--steel),0 34px 0 -9px #1c2224;margin:9px 9px 34px;display:grid;grid-template-rows:auto 1fr;text-align:center}
+.desk .bar{font-size:.875rem;text-align:left;border-bottom:1px solid var(--line);padding:7px 12px;color:var(--mute)}
+.dk{padding:20px 16px;display:grid;gap:10px;justify-items:center;align-content:center}
+.dk h3,.ph h3{font:400 1.3rem/1.15 var(--head)}
+.ring{position:relative;width:148px;height:148px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke:#d3dbd9}.ring circle+circle{stroke:var(--enamel);stroke-dasharray:100}
+.ring b{font:400 4rem/1 var(--head)}
+.ph{background:var(--enamel);color:#fff;border-radius:30px;border:8px solid #111b19;min-height:452px;padding:22px 14px 16px;display:grid;align-content:space-between;gap:14px;--fo:var(--tape)}
+.ph p{font-size:.95rem;line-height:1.4}
+.ph .clk{text-align:center;font:400 2.4rem/1 var(--head)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums button{height:58px;background:#fff;color:var(--ink);font:400 1.6rem var(--head);border-radius:10px}
+.ph input{width:100%;height:58px;text-align:center;font:400 1.8rem var(--head);border:0;border-radius:10px;background:#fff;color:var(--ink)}
+.ph form{display:grid;gap:8px}
+.no{width:100%;background:#7c1c12;color:#fff;border-radius:10px;font-weight:600}
+.mode{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:16px}
+.mode label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.mode input{width:20px;height:20px;accent-color:var(--enamel)}
+.warn{margin-top:18px;font-size:.95rem}
+
+/* 943 */
+#s943{grid-column:span 5}
+.wall{position:relative;padding-top:26px}
+.bind{position:absolute;z-index:4;top:0;left:-6px;right:-6px;height:34px;background:linear-gradient(#5a6669,#2c3437 60%,#1b2123);border-radius:5px}
+.bind::before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;border-radius:50%;border:4px solid #2c3437;translate:-50%}
+.stk{position:relative;background:#e9eeed;box-shadow:0 3px 0 #c3cdca,0 6px 0 #e9eeed,0 9px 0 #b6c1be,0 26px 30px -18px #14201f80}
+.sheet{background:var(--paper);padding:26px 14px 12px;position:relative;z-index:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.sheet.un{position:absolute;inset:0;z-index:1}
+.flw{position:absolute;inset:0;z-index:3;pointer-events:none;filter:drop-shadow(0 10px 14px #14201f66)}
+.sheet.lift{box-shadow:0 14px 26px #14201f59,0 0 0 1px #14201f1f}
+.sheet.fl{position:absolute;inset:0;clip-path:polygon(0 1%,4% 3%,9% .5%,15% 2.6%,21% 1%,28% 3%,34% .8%,41% 2.4%,48% .4%,55% 2.8%,62% 1%,69% 3%,76% .7%,83% 2.5%,90% .6%,96% 2.8%,100% 1%,100% 100%,0 100%)}
+.sheet .mn{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:4px solid var(--red);padding:0 4px 8px;margin-bottom:4px}
+.sheet .mn b{font:400 5.2rem/.8 var(--head);color:var(--red);letter-spacing:-.04em}
+.sheet .mn span{font:400 1.5rem/1.05 var(--head);text-align:right}
+.sheet tbody tr{height:44px}
+.sheet td button{font:400 1.2rem var(--head)}
+.sheet td:nth-child(7) button,.sheet th:nth-child(7){color:var(--red)}
+.sheet button.pin::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--chalk);top:5px;right:20%}
+.sheet button[aria-pressed=true]{background:var(--ink);color:#fff!important}
+.nav{display:flex;gap:10px;margin-top:28px}
+.nt{margin-top:12px;min-height:118px}
+.nt form{display:flex;gap:8px;margin-top:4px}
+.nt input{flex:1;min-width:0;height:44px;border:1.5px solid var(--mute);background:var(--paper);border-radius:6px;padding:0 10px}
+
+/* 944 */
+#s944{grid-column:span 5;display:flex;flex-direction:column}
+.vch{flex:1;background:#7d1a22;color:#fdeee9;padding:24px;display:flex;flex-direction:column;gap:20px;justify-content:space-between;--fo:var(--tape);
+ -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0 0/51% 34px repeat-y,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) 100% 0/51% 34px repeat-y;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0 0/51% 34px repeat-y,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) 100% 0/51% 34px repeat-y}
+.vch .v1{padding:14px 8px 0}
+.vch .eu{font:400 9rem/.8 var(--head);letter-spacing:-.05em}
+.vch .v1 p{margin-top:22px;max-width:34ch;font-size:1.1rem}
+.slot{position:relative;height:76px;background:#fdeee9;color:#3d0b10;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;margin:0 8px}
+.slot input{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;text-align:center;font:600 clamp(1.05rem,2.1vw,1.5rem) Consolas,"SF Mono",Menlo,monospace;letter-spacing:.06em;outline-offset:-4px;--fo:var(--chalk)}
+.slot .ld{position:absolute;inset:0;display:grid;place-items:center}
+.foil{position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff24 0 2px,#0000 2px 9px),linear-gradient(100deg,#8d9a9c,#d6dedf 30%,#a3b0b2 52%,#e4eaea 74%,#8f9c9e);display:flex;align-items:center;padding-left:18px;gap:12px;color:#1c2628;font:400 1.15rem var(--head)}
+.flap{position:absolute;top:0;bottom:0;left:0;width:64px;transform-origin:0 50%;background:linear-gradient(90deg,#7d8a8c,#f4f8f8 26%,#c3cdce 60%,#9aa7a9);box-shadow:10px 0 14px -4px #0007}
+.slot.ez .foil{transition:clip-path .3s var(--out)}.slot.ez .flap{transition:transform .3s var(--out)}
+.vb{display:flex;flex-wrap:wrap;gap:10px;padding:0 8px}
+.vch .msg{padding:0 8px}
+
+/* 945 */
+#s945{grid-column:span 7;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 24px;align-content:start}
+#s945 .hd{grid-column:1/-1}
+.let{background:var(--paper);padding:26px 26px 18px;box-shadow:0 18px 30px -22px #14201f90}
+.let .lh{display:flex;justify-content:space-between;font:400 1rem var(--head);border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
+.ed{position:relative;font:1.09rem/1.75 Georgia,"Times New Roman",serif}
+.ed textarea,.ed div{font:inherit;letter-spacing:0;padding:6px;border:0;margin:0;width:100%;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;min-height:300px}
+.ed textarea{position:relative;display:block;resize:none;overflow:hidden;background:none;color:var(--ink)}
+.ed div{position:absolute;inset:0;color:#0000;pointer-events:none}
+mark{color:inherit;background:none;padding:0}
+mark.a,.lg .a i{background:#cfe0ff;box-shadow:inset 0 -3px 0 #1f4db5}
+mark.p,.lg .p i{background:repeating-linear-gradient(135deg,#ffe08a 0 5px,#ffedb8 5px 10px)}
+mark.u,.lg .u i{background:linear-gradient(#0000 88%,#77827f 88%),#e3e8e7}
+.lg{list-style:none;padding:0;display:grid;gap:6px}
+.lg li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;min-height:30px}
+.lg i{height:20px;border:1px solid var(--mute)}
+.stack{display:flex;height:16px;margin-bottom:14px;border:1px solid var(--ink)}
+.stack i{display:block}.stack .t{background:var(--paper)}.stack .a{background:#1f4db5}.stack .p{background:repeating-linear-gradient(135deg,#e6ac00 0 5px,#ffdf80 5px 10px)}.stack .u{background:#8b9693}
+.stamp{margin:22px 0 0;border:3px solid var(--enamel);color:var(--enamel);border-radius:8px;padding:10px;text-align:center;font:400 1.3rem/1.05 var(--head);transform:rotate(-4deg)}
+.edb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#s945 details{grid-column:1/-1;margin-top:8px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::before{content:"+";width:1.2em;font:400 1.4rem var(--head)}details[open] summary::before{content:"–"}
+#runs{padding-left:1.4em;max-height:220px;overflow:auto}
+.know{grid-column:1/-1;font-size:.95rem;max-width:74ch}
+
+/* 946 */
+#s946{grid-column:span 4;background:linear-gradient(180deg,#39444a,#262e31);color:#eef3f3;border-radius:6px;padding:28px 24px 0;overflow:hidden;--fo:var(--tape);display:flex;flex-direction:column}
+#s946 label{display:block;font-size:.95rem;margin:10px 0 4px}
+.fld{position:relative;display:flex;background:#11181a;border-radius:4px;box-shadow:inset 0 2px 6px #000}
+.fld input{flex:1;min-width:0;height:52px;border:0;background:none;padding:0 14px;font-size:1.1rem;color:#fff}
+.fld button{padding:0 14px}
+#perr{min-height:3em;margin:8px 0;color:#ffc2b8}
+#perr.ok{color:#a7ecc7}
+#s946 .b{width:100%;--bb:var(--tape);--bc:var(--ink);height:50px}
+.pit{flex:1;min-height:92px;margin:18px -24px 0;border-bottom:12px solid #151b1d}
+.balls{position:absolute;inset:0 0 12px;pointer-events:none;overflow:hidden}
+.balls i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff}
+.balls.bye{opacity:0;transition:opacity .2s}
+
+/* 947 */
+#s947{grid-column:span 8;display:flex;flex-direction:column;min-width:0}
+.tm{position:relative;height:132px;margin-right:calc(-1*var(--pad));display:flex;align-items:center;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;border-radius:20px 0 0 20px}
+.case{position:relative;z-index:2;flex:none;width:122px;height:132px;border-radius:26px 26px 6px 26px;background:var(--red);color:#fff;display:grid;place-items:center;align-content:center;box-shadow:inset -10px 0 0 #8f1d11}
+.case b{font:400 2.1rem/1 var(--head)}
+.lever{position:absolute;right:16px;top:-9px;width:38px;height:16px;border-radius:5px 5px 0 0;background:var(--ink);transition:transform .12s var(--out)}
+.tm.free .lever{transform:translateX(-22px)}
+.mouth{position:relative;flex:1;height:72px;margin-top:48px;overflow:hidden}
+.blade{position:absolute;left:0;top:4px;height:60px;width:1920px;background:linear-gradient(#ffdc4a,var(--tape) 40%,#e6b300);border-right:8px solid var(--steel);
+ }
+.blade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(270deg,var(--ink) 0 1.5px,#0000 1.5px 8px) right bottom/100% 14px no-repeat,repeating-linear-gradient(270deg,var(--ink) 0 2px,#0000 2px 40px) right bottom/100% 24px no-repeat}
+.blade b{position:absolute;top:4px;font:400 1.35rem/1 var(--head);translate:50%}
+.blade b.r{color:var(--red)}
+.tm:has(+input:focus-visible){outline:3px solid var(--chalk);outline-offset:4px}
+.tc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px}
+.tc label{display:block;font-size:.95rem;margin-bottom:4px}
+.tc .fi{display:flex;align-items:center;background:var(--paper);border-radius:6px}
+.tc .fi input{width:7ch;height:52px;border:0;background:none;text-align:center;font:400 1.6rem var(--head)}
+.tc .fi button{font-size:1.4rem;height:52px}
+.shelf{flex:1;min-height:150px;margin-top:22px;border-bottom:1px solid var(--line);position:relative}
+.shelf .bd{position:absolute;left:0;bottom:62px;height:16px;background:#8a5a34;box-shadow:inset 0 5px 0 #a97345;width:100%;transform-origin:0 0}
+.shelf .br{position:absolute;bottom:34px;width:6px;height:28px;background:var(--steel)}
+.shelf p{position:absolute;top:calc(100% - 30px);left:0;font-size:.95rem}
+footer{margin-top:44px;max-width:80ch;color:var(--mute)}
+
+@media (max-width:1020px){
+  .top{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}.grid>section{grid-column:1/-1!important}
+}
+@media (max-width:700px){
+  :root{--pad:16px}
+  .page{padding-top:18px}.grid{gap:44px}.idx{column-gap:16px}.idx a{line-height:1.15;min-height:48px}
+  #s938{--lc:0px;padding:22px 14px;margin:0 calc(-1*var(--pad));border-radius:0}
+  .pr{grid-template-columns:1fr;margin-bottom:14px}.pl{padding:0 0 4px}.pl br{display:none}.pl>span small{margin-left:6px}.pl output small{display:inline;margin-left:5px}
+  .strip{height:40px}
+  .band i{background:#ffffff14}
+  .sl li{grid-template-columns:14px minmax(0,1fr) auto auto;gap:0 8px}.am{grid-column:2;grid-row:2;text-align:left;font-size:.9rem;line-height:1.2;padding-bottom:3px}
+  .sw{grid-row:1/3}.sl .stp,.sl .lk{grid-row:1/3}.sl li>.nm{padding-top:3px;line-height:1.2}
+  #s941{grid-template-columns:1fr}
+  #s942{margin:0 calc(-1*var(--pad));border-radius:0;padding:24px var(--pad)}
+  .duo{grid-template-columns:1fr;gap:4px}.desk{min-height:330px}.ph{width:min(100%,280px);margin:auto;min-height:430px}
+  #s945{grid-template-columns:1fr}.let{padding:20px 14px 12px}.led{margin-top:18px}.stamp{max-width:220px}
+  .vch{padding:22px 14px}
+  .case{width:96px}
+}
+@media (max-width:350px){:root{--pad:6px}.sheet{padding-inline:0}.stp button{min-width:44px}.sl li{gap:0 6px}.pt b{font-size:1.3rem}.vch .eu{font-size:7rem}#s946{padding-inline:16px}.pit{margin-inline:-16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.500" fill="currentColor"/></symbol></svg>
+<div class="page">
+<header class="top">
+  <div>
+    <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1e5a4c"/><path d="M5 21h22v-6H15l-3-5H8v5H5z" fill="#ffcb05"/></svg>Rokanidi joinery, Volos</div>
+    <h1>Ten controls a joinery uses all day</h1>
+    <p>Drag them, then try the same job with the keyboard or the buttons. The workshop, the people and the codes are invented. Nothing leaves this page.</p>
+  </div>
+  <nav aria-label="Controls"><ol class="idx" id="idx"></ol></nav>
+</header>
+<main class="grid">
+
+<section id="s938" aria-labelledby="h938">
+  <div class="hd"><h2 id="h938"><span>938</span>Shared-hour planner</h2><p>Slide the frame over everyone's day. The strips are drawn in Volos time; each hour printed on them is the person's own.</p></div>
+  <div class="pbar">
+    <div><label for="pday">Day in Volos</label><input type="date" id="pday" required></div>
+    <fieldset><legend>Length</legend><div class="seg" id="plen"><label><input type="radio" name="len" value="30">30 min</label><label><input type="radio" name="len" value="60" checked>60 min</label><label><input type="radio" name="len" value="90">90 min</label></div></fieldset>
+    <button class="b" id="pbest" style="--bb:var(--tape);--bc:var(--ink)">Find the best time</button>
+    <button class="b g" id="pdst">Go to a clock-change day</button>
+  </div>
+  <div class="rows"><div id="prows"></div><input type="range" id="prange" min="0" step="15" aria-label="Start of the call"><div class="band" id="pband"><i></i></div></div>
+  <div class="sum"><p id="psum" role="status"></p><button class="b g" id="pcopy">Copy the times</button></div>
+  <ul class="key"><li><i style="background:#ffd98a"></i>Working hours, 9 to 18</li><li><i style="background:#5470ad"></i>Awake, off work</li><li><i style="background:repeating-linear-gradient(135deg,#5470ad 0 6px,#40598f 6px 12px)"></i>Weekend</li><li><i style="background:#1a2c52;box-shadow:0 0 0 1px #6f86b5"></i>Night, 22 to 7</li></ul>
+</section>
+
+<section id="s939" aria-labelledby="h939">
+  <div class="hd"><h2 id="h939"><span>939</span>Shares that always make 100</h2><p>Drag a saw line, or type a share. Lock a part and the others move around it.</p></div>
+  <div class="plank" id="plank"></div>
+  <ul class="sl" id="slist"></ul>
+  <div class="tot"><output id="stot"></output><button class="b g" id="seven">Split evenly</button></div>
+  <p class="msg" id="smsg" role="status"></p>
+</section>
+
+<section id="s940" aria-labelledby="h940">
+  <div class="hd"><h2 id="h940"><span>940</span>Paint-to-tick list</h2><p>Press a box and draw down the column. Shift with a click, Space or an arrow key does the same.</p></div>
+  <div class="pad"><ul class="cut" id="cut"></ul></div>
+  <div class="act"><button class="b" id="csend" style="--bb:var(--enamel)">Send to the saw</button><button class="b g" id="cundo" disabled>Undo</button><span id="cmsg" role="status"></span></div>
+</section>
+
+<section id="s941" aria-labelledby="h941">
+  <div class="hd"><h2 id="h941"><span>941</span>Date you can type</h2><p>English or Greek. It says what it understood, asks when there are two readings, and saves nothing it is unsure of.</p></div>
+  <div>
+    <label class="wq" for="when">Remind me to call the timber yard</label>
+    <input id="when" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="next fri 3pm" aria-describedby="und">
+    <div class="und" id="und"></div><p class="sr" id="wsay" role="status"></p>
+    <button class="b" id="wsave" disabled>Save reminder</button>
+    <div class="try" id="wtry" role="group" aria-label="Examples to try"></div>
+    <ul class="saved" id="wlist"></ul>
+  </div>
+  <div id="mini"></div>
+</section>
+
+<section id="s942" aria-labelledby="h942">
+  <div class="hd"><h2 id="h942"><span>942</span>Match-the-number sign-in</h2><p>The office screen shows a number. The phone approves only that one.</p></div>
+  <fieldset class="mode"><legend class="sr">How the phone answers</legend><label><input type="radio" name="nm" value="pick" checked>Pick from three</label><label><input type="radio" name="nm" value="type">Type the number (stronger)</label></fieldset>
+  <div class="duo"><div class="desk"><div class="bar">Office computer: workshop ledger</div><div class="dk" id="dk"></div></div><div class="ph" id="ph"></div></div>
+  <p class="msg" id="nmsg" role="status"></p>
+  <p class="warn">A pretend server inside this page makes and checks the number. In a real product that must happen on your server. A blind tap on three numbers is right one time in three, so typing is safer. Neither stops a fake login page that relays the number: passkeys do.</p>
+</section>
+
+<section id="s943" aria-labelledby="h943">
+  <div class="hd"><h2 id="h943"><span>943</span>Tear-off month</h2><p>Pull the sheet sideways until it rips, or use the buttons. Choose a day to pin a note.</p></div>
+  <div class="wall"><div class="bind"></div><div class="stk" id="stk"></div></div>
+  <div class="nav"><button class="b g" id="mprev">Previous month</button><button class="b" id="mnext" style="--bb:var(--red)">Tear off</button></div>
+  <div class="nt" id="mnote"></div><p class="sr" id="msay" role="status"></p>
+</section>
+
+<section id="s944" aria-labelledby="h944">
+  <div class="hd"><h2 id="h944"><span>944</span>Peel strip over a code</h2><p>Pull the strip to the right, or press the button. Pull it back to cover the code again.</p></div>
+  <div class="vch"><div class="v1"><div class="eu">€60</div><p>Gift voucher for one evening at the lathe, with timber and tea. Valid to 30 June 2027.</p></div>
+    <div class="slot" id="slot"><span class="ld" id="gld" aria-hidden="true"></span><input id="gcode" readonly hidden aria-label="Gift code"><div class="foil" id="foil" aria-hidden="true">Pull <svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M0 7h31M25 1l6 6-6 6"/></svg></div><div class="flap" id="flap" aria-hidden="true"></div></div>
+    <div class="vb"><button class="b" id="gbtn" aria-expanded="false" aria-controls="gcode" style="--bb:#fdeee9;--bc:#3d0b10">Uncover the code</button><button class="b g" id="gcopy" disabled>Copy</button></div>
+    <p class="msg" id="gmsg" role="status"></p></div>
+</section>
+
+<section id="s945" aria-labelledby="h945">
+  <div class="hd"><h2 id="h945"><span>945</span>Who wrote this</h2><p>Type, paste or let the assistant add a line. Every character keeps a note of how it arrived.</p></div>
+  <div class="let"><div class="lh"><span>Quote 1127, hallway shelves</span><span>Draft</span></div><div class="ed"><div id="eback" aria-hidden="true"></div><textarea id="etext" aria-label="Letter to the customer" spellcheck="false"></textarea></div></div>
+  <aside class="led" aria-label="How the text arrived"><div class="stack" id="estack" aria-hidden="true"></div><ul class="lg" id="elg"></ul><p class="stamp" id="estamp"></p></aside>
+  <div class="edb"><button class="b" id="eai" style="--bb:var(--chalk)">Add an assistant line</button><button class="b g" id="epaste">Paste a sample</button></div>
+  <details><summary>List the passages</summary><ol id="runs"></ol></details>
+  <p class="know">What it cannot know: a sentence read off an AI tool and typed by hand counts as typed. A paste may be the writer's own words. It records the route into this box, not the author, so it is a note for the writer and not proof against them.</p>
+</section>
+
+<section id="s946" aria-labelledby="h946">
+  <div class="hd"><h2 id="h946"><span>946</span>Wrong password falls out</h2><p>Type anything and sign in. The demo password is <b>beech</b>.</p></div>
+  <form id="pform" novalidate><label for="puser">Name</label><div class="fld"><input id="puser" autocomplete="username" value="Eleni"></div>
+  <label for="ppass">Tool cupboard password</label><div class="fld" id="pfld"><input id="ppass" type="password" autocomplete="current-password" aria-describedby="perr"><button type="button" id="peye" aria-pressed="false">Show</button></div>
+  <p id="perr" role="alert"></p><button class="b" id="pgo">Sign in</button></form>
+  <div class="pit"></div><div class="balls" id="balls" aria-hidden="true"></div>
+</section>
+
+<section id="s947" aria-labelledby="h947">
+  <div class="hd"><h2 id="h947"><span>947</span>Tape-measure field</h2><p>Pull the tape out of the case. It locks where you let go, on the nearest half centimetre.</p></div>
+  <div class="tm" id="tm"><div class="case"><span class="lever"></span><b id="tcase"></b><span>cm</span></div><div class="mouth"><div class="blade" id="blade"></div></div></div>
+  <input class="sr" type="range" id="trange" min="30" max="240" step="0.5" aria-label="Shelf width, tape">
+  <div class="tc"><div><label for="tnum">Shelf width in cm</label><div class="fi"><button id="tless" aria-label="Half a centimetre less">−</button><input id="tnum" inputmode="decimal" autocomplete="off" aria-describedby="tmsg"><button id="tmore" aria-label="Half a centimetre more">+</button></div></div><button class="b g" id="treel" style="height:52px">Reel in</button><p class="msg" id="tmsg" role="status" style="flex:1 1 220px;padding-bottom:12px"></p></div>
+  <div class="shelf" id="shelf" aria-hidden="true"></div>
+</section>
+</main>
+<footer>Demo for effects #938 to #947. Every value above is made up, kept in memory and gone when you reload.</footer>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)');
+const Q=new URLSearchParams(location.search);
+/* ?now=2026-12-22T10:00 freezes the clock for tests */
+const NOW=()=>Q.get('now')?new Date(Q.get('now')):new Date();
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const pad=n=>String(n).padStart(2,'0');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const OUT='cubic-bezier(.23,1,.32,1)';
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const k in props){if(k in e&&k!=='list')e[k]=props[k];else e.setAttribute(k,props[k])}e.append(...kids);return e};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
+$('#idx').innerHTML=$$('main section').map(s=>{const n=s.id.slice(1);return `<li><a href="#s${n}"><b>${n}</b>${s.querySelector('h2').lastChild.textContent}</a></li>`}).join('');
+
+/* whole numbers that keep the proportions of w and add up to exactly total (largest remainder) */
+function largest(w,total){
+  const sum=w.reduce((a,b)=>a+b,0), n=w.length; if(!n)return[];
+  const q=w.map(x=>sum>0?x*total/sum:total/n), out=q.map(x=>Math.floor(x+1e-9));
+  let left=total-out.reduce((a,b)=>a+b,0);
+  q.map((x,i)=>[x-out[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,left).forEach(([,i])=>out[i]++);
+  return out;
+}
+/* civil dates as {y,m,d}; day arithmetic in UTC so no clock change can touch it */
+const D={
+  add:(a,n)=>{const t=new Date(Date.UTC(a.y,a.m-1,a.d+n));return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}},
+  dow:a=>(new Date(Date.UTC(a.y,a.m-1,a.d)).getUTCDay()+6)%7, /* Monday = 0 */
+  dim:(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate(),
+  cmp:(a,b)=>a.y-b.y||a.m-b.m||a.d-b.d,
+  iso:a=>`${a.y}-${pad(a.m)}-${pad(a.d)}`,
+  from:s=>{const[y,m,d]=s.split('-').map(Number);return{y,m,d}},
+  today:()=>{const n=NOW();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()}},
+  fmt:(a,o,l='en-GB')=>new Intl.DateTimeFormat(l,{...o,timeZone:'UTC'}).format(Date.UTC(a.y,a.m-1,a.d))
+};
+const LONG={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+/* arrow keys inside a month table: one tab stop, ends stay in the month */
+function gridKeys(el){
+  el.addEventListener('keydown',e=>{const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!step||!e.target.dataset.d)return;
+    const b=el.querySelector(`button[data-d="${+e.target.dataset.d+step}"]`);e.preventDefault();if(b){el.querySelectorAll('button[data-d]').forEach(x=>x.tabIndex=-1);b.tabIndex=0;b.focus()}});
+}
+function monthTable(y,m,cell){
+  const first=D.dow({y,m,d:1}), n=D.dim(y,m); let r='<table class="m"><thead><tr>';
+  for(let i=0;i<7;i++){const a={y:2024,m:1,d:1+i};r+=`<th scope="col" abbr="${D.fmt(a,{weekday:'long'})}">${D.fmt(a,{weekday:'short'}).slice(0,2)}</th>`}
+  r+='</tr></thead><tbody>';
+  for(let w=0;w<6;w++){r+='<tr>';for(let i=0;i<7;i++){const d=w*7+i-first+1;r+='<td>'+(d>0&&d<=n?cell(d):'')+'</td>'}r+='</tr>';if((w+1)*7-first>=n&&w>=4)break}
+  return r+'</tbody></table>';
+}
+
+/* ---------- 938 shared-hour planner ---------- */
+const TZ=(()=>{
+  const cache={};
+  const f=z=>cache[z]||(cache[z]=new Intl.DateTimeFormat('en-GB',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}));
+  const parts=(ts,z)=>{const o={};for(const p of f(z).formatToParts(ts))o[p.type]=+p.value;return{y:o.year,m:o.month,d:o.day,h:o.hour,mi:o.minute,s:o.second}};
+  const offset=(ts,z)=>{const p=parts(ts,z);return(Date.UTC(p.y,p.m-1,p.d,p.h,p.mi,p.s)-Math.floor(ts/1000)*1000)/6e4}; /* minutes east of UTC at that instant */
+  const M=6e4;
+  /* first instant of a civil day; also right where midnight itself is skipped */
+  const dayStart=(a,z)=>{const g=Date.UTC(a.y,a.m-1,a.d);let t=g-offset(g,z)*M;t=g-offset(t,z)*M;
+    while(D.cmp(parts(t,z),a)<0)t+=15*M;while(D.cmp(parts(t-15*M,z),a)>=0)t-=15*M;return t};
+  return{parts,offset,dayStart};
+})();
+{
+  const people=[['Eleni','Volos','Europe/Athens'],['Arjun','Kolkata','Asia/Kolkata'],['Moana','Adelaide','Australia/Adelaide'],['Fergus',"St John's",'America/St_Johns']];
+  const HOME=people[0][2], Q15=9e5;
+  let start,len=60,day,slots; /* slots[p][i] = civil parts + state of each quarter hour */
+  const state=p=>p.h<7||p.h>=22?'n':D.dow(p)>4?'o':p.h>=9&&p.h<18?'w':'a';
+  const COST={w:0,a:1,o:2,n:5};
+  const range=$('#prange'), hm=p=>pad(p.h)+':'+pad(p.mi), wd=p=>D.fmt(p,{weekday:'short',day:'numeric'});
+  const dayLen=()=>(TZ.dayStart(D.add(day,1),HOME)-start)/6e4;
+  function build(){
+    start=TZ.dayStart(day,HOME); const total=dayLen(), n=total/15;
+    slots=people.map(([, ,z])=>Array.from({length:n+6},(_,i)=>{const p=TZ.parts(start+i*Q15,z);p.st=state(p);return p}));
+    $('#prows').innerHTML=people.map(([name,city],k)=>{
+      let s='',i=0; const S=slots[k];
+      while(i<n){let j=i;while(j<n&&S[j].st===S[i].st)j++;s+=`<i class="${S[i].st}" style="left:${i/n*100}%;width:${(j-i)/n*100+.05}%"></i>`;i=j}
+      let last=-9;
+      for(i=0;i<n;i++)if(S[i].mi===0&&S[i].h%3===0&&i-last>8&&n-i>4&&(innerWidth>700||S[i].h%6===0)){last=i;s+=`<b class="${S[i].st==='w'?'d':''}" style="left:${i/n*100}%">${S[i].h}</b>`}
+      return `<div class="pr"><div class="pl"><span>${name}<br><small>${city}</small></span><output for="prange" id="po${k}"></output></div><div class="strip" aria-hidden="true">${s}</div></div>`}).join('');
+    range.max=total-len; draw();
+  }
+  function fit(v){ /* cost of a call that starts v minutes into the day */
+    let all=0,worst=0,ok=0;const st=slots.map(S=>{let c=0,b='w';for(let i=v/15;i<(v+len)/15;i++){const x=S[i].st;c+=COST[x];if(COST[x]>COST[b])b=x}all+=c;worst=Math.max(worst,c);if(b==='w')ok++;return b});
+    return{all,worst,ok,st};
+  }
+  const home=v=>TZ.parts(start+v*6e4,HOME);
+  function draw(say=true){
+    const v=+range.value, t=dayLen(), F=fit(v);
+    $('#pband i').style.left=v/t*100+'%';$('#pband i').style.width=len/t*100+'%';
+    people.forEach(([, ,z],k)=>{const a=slots[k][v/15],b=TZ.parts(start+(v+len)*6e4,z),c=D.cmp(a,day);
+      $('#po'+k).innerHTML=`${hm(a)}–${hm(b)} <small>${c?wd(a):'same day'}</small>`});
+    const word={a:'is off work but awake',o:'has a day off',n:'would be asleep'};
+    const rest=people.map((p,k)=>F.st[k]==='w'?'':`${p[0]} ${word[F.st[k]]}`).filter(Boolean);
+    const text=(F.ok===people.length?'Working hours for everyone.':`Working hours for ${F.ok} of ${people.length}. ${rest.join(', ')}.`);
+    range.setAttribute('aria-valuetext',`${hm(home(v))} to ${hm(home(v+len))} in Volos. ${text}`);
+    if(say)$('#psum').textContent=text+(t!==1440?` Clocks change in Volos: this day has ${t/60} hours.`:'');
+  }
+  function best(){let b=0,B=null;for(let v=0;v<=+range.max;v+=15){const F=fit(v);if(!B||F.all<B.all||(F.all===B.all&&F.worst<B.worst)){B=F;b=v}}return b}
+  const setDay=a=>{day=a;$('#pday').value=D.iso(a);const v=range.value;build();range.value=v;draw()};
+  range.oninput=()=>draw(false);range.onchange=()=>draw();
+  $('#pday').onchange=e=>{if(e.target.value)setDay(D.from(e.target.value))};
+  $('#plen').onchange=e=>{len=+e.target.value;range.max=dayLen()-len;draw()};
+  $('#pbest').onclick=()=>{$('#pband').classList.add('go');range.value=best();draw();setTimeout(()=>$('#pband').classList.remove('go'),320)};
+  $('#pdst').onclick=()=>{let a=D.add(day,1);for(let i=0;i<400;i++,a=D.add(a,1))if(TZ.dayStart(D.add(a,1),HOME)-TZ.dayStart(a,HOME)!==864e5)return setDay(a)};
+  $('#pcopy').onclick=async()=>{const v=+range.value;const t=people.map(([n,c,z],k)=>`${n}, ${c}: ${wd(slots[k][v/15])} ${hm(slots[k][v/15])}`).join('\n')+`\n${new Date(start+v*6e4).toISOString()}`;$('#psum').textContent=await copy(t)?'Copied, with the UTC time on the last line.':'The browser blocked copying. The times are in the list above.'};
+  let bp=innerWidth>700;addEventListener('resize',()=>{if(bp!==innerWidth>700){bp=!bp;const v=range.value;build();range.value=v;draw(false)}});
+  setDay(D.today());range.value=600;draw();
+  window.rk={TZ,largest,D,planner:{setDay,fit,best,get start(){return start},len:dayLen}};
+}
+
+/* ---------- 939 shares ---------- */
+{
+  const TOTAL=418000; /* cents */
+  const parts=[['Oak boards',42,'#8a5a34','repeating-linear-gradient(4deg,#000 0 2px,#0000 2px 13px)'],['Bench hours',31,'#1e5a4c','repeating-linear-gradient(90deg,#fff 0 1px,#0000 1px 9px)'],['Fittings',12,'#46565c','radial-gradient(circle,#fff 0 1.5px,#0000 2px) 0 0/12px 12px'],['Oil and wax',5,'#a5600a','none'],['Delivery',10,'#1f4db5','repeating-linear-gradient(135deg,#fff 0 3px,#0000 3px 12px)']];
+  let s=parts.map(p=>p[1]), lock=parts.map(()=>false);
+  const N=s.length, bar=$('#plank'), eur=c=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(c/100);
+  bar.innerHTML=parts.map((p,i)=>`<div class="pt" style="background:${p[2]};--gr:${p[3]}"><b></b><span>${p[0]}</span></div>`).join('')+parts.slice(1).map((p,i)=>`<div class="dv" role="slider" tabindex="0" data-i="${i}" aria-label="Between ${parts[i][0]} and ${p[0]}"></div>`).join('');
+  $('#slist').innerHTML=parts.map((p,i)=>`<li><i class="sw" style="background:${p[2]}"></i><span class="nm">${p[0]}</span><span class="am"></span><span class="stp"><button data-s="-1" aria-label="${p[0]}, one less">−</button><input inputmode="numeric" maxlength="3" aria-label="${p[0]}, share in percent"><span>%</span><button data-s="1" aria-label="${p[0]}, one more">+</button></span><button class="lk" aria-pressed="false" aria-label="Lock ${p[0]}"><svg viewBox="0 0 26 24" aria-hidden="true"><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="9" rx="1.5" fill="currentColor"/></svg></button></li>`).join('');
+  const seg=$$('#plank .pt'), dv=$$('#plank .dv'), li=$$('#slist li');
+  const pair=i=>{let a=i,b=i+1;while(a>=0&&lock[a])a--;while(b<N&&lock[b])b++;return a<0||b>=N?null:[a,b]};
+  const cum=i=>s.slice(0,i+1).reduce((a,b)=>a+b,0);
+  const say=t=>$('#smsg').textContent=t;
+  function draw(){
+    const cents=largest(s,TOTAL);
+    seg.forEach((e,i)=>{e.style.width=s[i]+'%';const w=e.offsetWidth;e.firstChild.textContent=w>58?s[i]:'';e.lastChild.style.visibility=w>108?'':'hidden'});
+    dv.forEach((e,i)=>{const p=pair(i);e.style.left=cum(i)+'%';e.setAttribute('aria-disabled',!p);const a=p?p[0]:i,b=p?p[1]:i+1;
+      e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',s[a]+s[b]);e.setAttribute('aria-valuenow',s[a]);e.setAttribute('aria-valuetext',`${parts[a][0]} ${s[a]} percent, ${parts[b][0]} ${s[b]} percent`)});
+    li.forEach((e,i)=>{const inp=e.querySelector('input');if(document.activeElement!==inp||inp.dataset.set)inp.value=s[i];inp.disabled=lock[i];e.querySelectorAll('[data-s]').forEach(b=>b.disabled=lock[i]);e.querySelector('.am').textContent=eur(cents[i])});
+    $('#stot').textContent=`${s.reduce((a,b)=>a+b,0)} % of ${eur(cents.reduce((a,b)=>a+b,0))}`;
+  }
+  const move=(p,from,delta)=>{const[a,b]=p,t=from[a]+from[b];s=[...from];s[a]=clamp(from[a]+delta,0,t);s[b]=t-s[a];draw()};
+  function setShare(i,v){ /* typed value: the other open parts share what is left, in proportion */
+    const o=s.map((_,k)=>k).filter(k=>k!==i&&!lock[k]); if(!o.length){say('Every other part is locked, so this one cannot change.');return draw()}
+    const free=o.reduce((a,k)=>a+s[k],s[i]), w=clamp(Math.round(v),0,free); const r=largest(o.map(k=>s[k]),free-w);
+    s[i]=w;o.forEach((k,j)=>s[k]=r[j]);say(w!==v?`The locked parts leave ${free} % at most.`:'');draw();
+  }
+  function step(i,d){ /* one point, taken from or given to the largest open part */
+    const o=s.map((_,k)=>k).filter(k=>k!==i&&!lock[k]&&(d<0||s[k]>0)).sort((a,b)=>s[b]-s[a]);
+    if(!o.length||s[i]+d<0){say(o.length?'':'Nothing open to trade with. Unlock a part.');return} s[i]+=d;s[o[0]]-=d;say('');draw();
+  }
+  $('#slist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=li.indexOf(b.closest('li'));
+    if(b.dataset.s)step(i,+b.dataset.s);else{lock[i]=!lock[i];b.setAttribute('aria-pressed',lock[i]);say(lock[i]?`${parts[i][0]} stays at ${s[i]} %.`:'');draw()}});
+  $('#slist').addEventListener('change',e=>{const i=li.indexOf(e.target.closest('li')),v=parseInt(e.target.value,10);e.target.dataset.set=1;if(Number.isFinite(v))setShare(i,v);else{say('Type a whole number from 0 to 100.');draw()}delete e.target.dataset.set});
+  $('#seven').onclick=()=>{const o=s.map((_,k)=>k).filter(k=>!lock[k]),r=largest(o.map(()=>1),o.reduce((a,k)=>a+s[k],0));o.forEach((k,j)=>s[k]=r[j]);say('');draw()};
+  bar.addEventListener('keydown',e=>{const i=+e.target.dataset.i;if(!(i>=0))return;const p=pair(i),k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10,Home:-100,End:100}[e.key];if(!k)return;e.preventDefault();if(p)move(p,s,k);else say('Locked on one side: nothing can move here.')});
+  let g=null;
+  bar.addEventListener('pointerdown',e=>{if(e.button)return;const r=bar.getBoundingClientRect(),x=e.clientX-r.left,ds=dv.map((_,i)=>Math.abs(cum(i)/100*r.width-x)),m=Math.min(...ds);if(m>24)return;
+    g={x:e.clientX,w:r.width,from:[...s],near:dv.map((_,i)=>i).filter(i=>ds[i]<m+1),i:null};bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x;
+    if(g.i===null){if(Math.abs(dx)<3)return; /* two lines on one spot: the direction decides which one you hold */
+      g.i=dx<0?g.near[0]:g.near.at(-1);g.p=pair(g.i);dv[g.i].focus({preventScroll:true});if(!g.p)say('Locked on one side: nothing can move here.');else say('')}
+    if(g.p)move(g.p,g.from,Math.round(dx/g.w*100))});
+  const end=()=>g=null;bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  addEventListener('resize',draw);draw();
+  rk.shares={get:()=>[...s],setShare,step};
+}
+
+/* ---------- 940 paint-to-tick ---------- */
+{
+  const cuts=[['Shelf, oak','4 × 1180'],['Upright, oak','2 × 1940'],['Back rail','3 × 1180'],['Drawer front','2 × 540'],['Drawer side','4 × 420'],['Plinth','1 × 1180'],['Edge strip','6 × 1200'],['Cleat, beech','2 × 900']];
+  const ul=$('#cut');
+  ul.innerHTML='<li class="allr"><div class="hc" style="display:grid;place-items:center;border-right:2px solid #e2897f"><input type="checkbox" class="tk" id="k-all"></div><label for="k-all"><span>All cuts</span><span>pieces × mm</span></label></li>'+cuts.map((c,i)=>`<li data-r="${i}"><div class="c"><input type="checkbox" class="tk" id="k${i}"></div><label for="k${i}"><span>${c[0]}</span><span>${c[1]}</span></label></li>`).join('')+'<li class="pencil" style="display:block;min-height:0;border:0" aria-hidden="true"></li>';
+  const rows=$$('#cut li[data-r]'), box=rows.map(r=>r.querySelector('input')), all=$('#k-all'), pen=$('.pencil');
+  let anchor=0,undo=null,g=null,mute=0,raf=0;
+  const snap=()=>box.map(b=>b.checked);
+  function draw(){const n=box.filter(b=>b.checked).length;all.checked=n===box.length;all.indeterminate=n>0&&n<box.length;$('#csend').textContent=n?`Send ${n} ${n===1?'cut':'cuts'} to the saw`:'Send to the saw';$('#csend').disabled=!n;$('#cundo').disabled=!undo}
+  const keep=before=>{if(before.some((v,i)=>v!==box[i].checked))undo=before;draw()};
+  const fill=(a,b,v,base)=>box.forEach((x,i)=>x.checked=i>=Math.min(a,b)&&i<=Math.max(a,b)?v:base[i]);
+  const rowAt=y=>{let i=rows.findIndex(r=>y<r.getBoundingClientRect().bottom);return i<0?rows.length-1:i};
+  function paint(y){g.y=y;const i=rowAt(y);if(i===g.to)return;g.to=i;fill(g.a,i,g.v,g.base);const a=rows[Math.min(g.a,i)],b=rows[Math.max(g.a,i)];pen.style.top=a.offsetTop+a.offsetHeight/2+'px';pen.style.height=Math.max(0,b.offsetTop-a.offsetTop)+'px';draw()}
+  function edge(){raf=0;if(!g)return;const v=g.y<56?-7:g.y>innerHeight-56?7:0;if(v&&g.moved){scrollBy(0,v);paint(g.y)}raf=requestAnimationFrame(edge)}
+  ul.addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(!c||e.button||g)return;const i=rows.indexOf(c.parentNode);
+    if(e.shiftKey){const base=snap();fill(anchor,i,!box[i].checked,base);mute=1;keep(base);return}
+    g={id:e.pointerId,a:i,to:-1,v:!box[i].checked,base:snap(),y:e.clientY,y0:e.clientY};anchor=i;mute=1;ul.setPointerCapture(e.pointerId);pen.classList.add('on');paint(e.clientY);raf=requestAnimationFrame(edge)});
+  ul.addEventListener('pointermove',e=>{if(g&&e.pointerId===g.id){if(Math.abs(e.clientY-g.y0)>6)g.moved=1;paint(e.clientY)}});
+  const end=e=>{setTimeout(()=>mute=0,350);if(!g)return;pen.classList.remove('on');cancelAnimationFrame(raf);if(e.type==='pointercancel')fill(0,-1,0,g.base);const b=g.base;g=null;keep(b)};
+  ul.addEventListener('pointerup',end);ul.addEventListener('pointercancel',end);
+  /* the browser's own click after a painted press must not toggle the box back; key clicks have detail 0 */
+  ul.addEventListener('click',e=>{if(!e.target.matches('.tk'))return;if(mute&&e.detail&&e.target.closest('.c')){mute=0;e.preventDefault()}});
+  let before=snap();
+  ul.addEventListener('change',e=>{const t=e.target;if(t===all){const b=before;box.forEach(x=>x.checked=all.checked);keep(b)}else{const i=box.indexOf(t),b=snap();b[i]=!t.checked;anchor=i;keep(b)}before=snap()});
+  all.addEventListener('pointerdown',()=>before=snap());all.addEventListener('keydown',()=>before=snap());
+  ul.addEventListener('keydown',e=>{const i=box.indexOf(e.target);if(i<0)return;const d={ArrowDown:1,ArrowUp:-1}[e.key];
+    if(d){e.preventDefault();const j=clamp(i+d,0,box.length-1);if(e.shiftKey){const b=snap();box[j].checked=box[i].checked;keep(b)}else anchor=j;box[j].focus()}
+    if(e.key===' '&&e.shiftKey){e.preventDefault();const b=snap();fill(anchor,i,!box[i].checked,b);keep(b)}});
+  ul.addEventListener('keyup',e=>{if(e.key===' '&&e.shiftKey)e.preventDefault()});
+  $('#cundo').onclick=()=>{if(!undo)return;undo.forEach((v,i)=>box[i].checked=v);undo=null;draw();$('#cmsg').textContent='Ticks put back.';box[anchor].focus()};
+  $('#csend').onclick=()=>{$('#cmsg').textContent=`${box.filter(b=>b.checked).length} sent.`};
+  ul.addEventListener('change',()=>$('#cmsg').textContent='');
+  draw();
+}
+
+/* ---------- 941 date parser, English and Greek ---------- */
+const parseWhen=(()=>{
+  const MON={jan:'jan(?:uary)?',feb:'feb(?:ruary)?',mar:'mar(?:ch)?',apr:'apr(?:il)?',may:'may',jun:'june?',jul:'july?',aug:'aug(?:ust)?',sep:'sept?(?:ember)?',oct:'oct(?:ober)?',nov:'nov(?:ember)?',dec:'dec(?:ember)?'};
+  const MEL=['ιαν(?:ουαρι(?:οσ|ου)|αρησ|αρη)?','φεβ(?:ρουαρι(?:οσ|ου)|αρησ|αρη)?','μαρ(?:τι(?:οσ|ου)|τησ|τη)?','απρ(?:ιλι(?:οσ|ου)|ιλησ|ιλη)?','μα(?:ι(?:οσ|ου)?|η|ησ)','ιουν(?:ι(?:οσ|ου)|ησ|η)?','ιουλ(?:ι(?:οσ|ου)|ησ|η)?','αυγ(?:ουστ(?:οσ|ου))?','σεπ(?:τ(?:εμβρι(?:οσ|ου)|εμβρησ|εμβρη)?)?','οκτ(?:ωβρι(?:οσ|ου)|ωβρησ|ωβρη)?','νοε(?:μβρι(?:οσ|ου)|μβρησ|μβρη)?','δεκ(?:εμβρι(?:οσ|ου)|εμβρησ|εμβρη)?'];
+  const mon=Object.values(MON).map((r,i)=>r+'|'+MEL[i]), MONTH=mon.join('|');
+  const day=['mon(?:day)?|δευτερα|δευ','tue(?:s(?:day)?)?|τριτη|τρι','wed(?:nesday)?|τεταρτη|τετ','thu(?:rs?(?:day)?)?|πεμπτη|πεμ','fri(?:day)?|παρασκευη|παρ','sat(?:urday)?|σαββατο|σαβ','sun(?:day)?|κυριακη|κυρ'], DAY=day.join('|');
+  const NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,'ενα':1,'μια':1,'δυο':2,'τρια':3,'τρεισ':3,'τεσσερα':4,'τεσσερισ':4,'πεντε':5,'εξι':6,'εφτα':7,'επτα':7,'οχτω':8,'οκτω':8,'εννια':9,'εννεα':9,'δεκα':10,'εικοσι':20};
+  const NW=Object.keys(NUM).sort((a,b)=>b.length-a.length).join('|'), num=x=>/^\d+$/.test(x)?+x:NUM[x];
+  const PART='(?:\\s*(am|pm|πμ|μμ)|\\s+(?:in\\s+the\\s+|το\\s+)?(morning|afternoon|evening|πρωι|μεσημερι|απογευμα|βραδυ))';
+  const LEAD='(?:(at|στισ|στη|στην)\\s+)?';
+  const flat=s=>{let o='';for(const c of s.normalize('NFC')){const b=c.toLowerCase().normalize('NFD')[0]||c;o+=(b==='ς'?'σ':b).padEnd(c.length)}return o}; /* same length as the input */
+  const which=(list,w)=>list.findIndex(r=>new RegExp(`^(?:${r})$`,'u').test(w));
+  return function(raw,now=NOW()){
+    const orig=raw.normalize('NFC'), greek=/[\u0370-\u03ff]/.test(orig);
+    let s=flat(orig).replace(/([ap])\.\s?m\.?/g,m=>(m[0]+'m').padEnd(m.length)).replace(/([πμ])\.\s?μ\.?/g,m=>(m[0]+'μ').padEnd(m.length));
+    const take=re=>{const m=new RegExp(`(?<![\\p{L}\\p{N}])(?:${re})(?![\\p{L}\\p{N}])`,'u').exec(s);if(m)s=s.slice(0,m.index)+'~'.repeat(m[0].length)+s.slice(m.index+m[0].length);return m};
+    const T={y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()}, notes=[], bad=t=>({error:t,options:[],notes:[],unknown:[],greek});
+    if(!orig.trim())return{empty:true,options:[],notes:[],unknown:[],greek};
+    let dates=null,exact=null,times=null,m,weekday=null,midnight=false,byHour=null;
+    const real=(y,mo,d)=>mo>=1&&mo<=12&&d>=1&&d<=D.dim(y,mo);
+    const mName=i=>D.fmt({y:2024,m:i,d:1},{month:'long'});
+    const roll=(mo,d)=>{let y=T.y;for(let i=0;i<9;i++,y++)if(real(y,mo,d)&&D.cmp({y,m:mo,d},T)>=0){if(y!==T.y)notes.push(`No year given: taken as ${y}`);return{y,m:mo,d}}return null};
+    /* 1. clock times that carry their own marker, so 5.30pm is not read as a date */
+    const clock=(hh,mi,ap,part,lead,zero)=>{
+      if(mi>59||hh>24||(hh===24&&mi))return 'bad';
+      if(hh===24){midnight=true;return[]}
+      const pm=/^(pm|μμ)$/.test(ap||''), am=/^(am|πμ)$/.test(ap||'');
+      if(am)return hh>12?'bad':[[hh%12,mi]];
+      if(pm)return[[hh<12?hh+12:hh,mi]];
+      if(/^(morning|πρωι)$/.test(part||''))return[[hh,mi]];
+      if(/^(afternoon|μεσημερι|απογευμα)$/.test(part||''))return[[hh<8?hh+12:hh,mi]];
+      if(/^(evening|βραδυ)$/.test(part||'')){if(hh===12){midnight=true;return[]}return[[hh>4&&hh<12?hh+12:hh,mi]]}
+      if(hh===12&&!zero){notes.push('12 is taken as midday');return[[12,mi]]}
+      return hh>12||hh===0||zero?[[hh,mi]]:[[hh,mi],[hh+12,mi]];
+    };
+    const setT=r=>{if(r==='bad')return false;times=r;return true};
+    const NOTIME='That is not a time on the clock.';
+    if(m=take(`(\\d{4})-(\\d{1,2})-(\\d{1,2})`)){if(!real(+m[1],+m[2],+m[3]))return bad(`${m[0]} is not a real date.`);dates=[{y:+m[1],m:+m[2],d:+m[3]}]}
+    if(m=take(LEAD+`(\\d{1,2})[:.](\\d{2})`+PART)){if(!setT(clock(+m[2],+m[3],m[4],m[5])))return bad(NOTIME)}
+    else if(m=take(LEAD+`(\\d{1,2}):(\\d{2})`)||take(`(at|στισ|στη|στην)\\s+(\\d{1,2})\\.(\\d{2})(?!\\.?\\d)`)||take(`()(\\d{1,2})\\.([1-5][3-9]|[2-5]\\d)(?!\\.?\\d)`)){if(!setT(clock(+m[2],+m[3],'','',m[1],m[2][0]==='0')))return bad(NOTIME)}
+    else if(m=take(LEAD+`(\\d{1,2})\\s+(και|παρα)\\s+(μιση|τεταρτο|\\d{1,2}|${NW})`+PART+'?')){
+      const q=m[4]==='μιση'?30:m[4]==='τεταρτο'?15:num(m[4]); let H=+m[2],M=q;if(m[3]==='παρα'){H=(H+23)%24||12;M=60-q}
+      if(!setT(clock(H,M,m[5],m[6])))return bad(NOTIME)}
+    else if(m=take(`(?:at\\s+)?(half|quarter|\\d{1,2}|${NW})\\s+(past|to)\\s+(\\d{1,2}|${NW})`+PART+'?')){
+      const q=m[1]==='half'?30:m[1]==='quarter'?15:num(m[1]);let H=num(m[3]),M=q;if(m[2]==='to'){H=(H+23)%24||12;M=60-q}
+      if(!setT(clock(H,M,m[4],m[5])))return bad(NOTIME)}
+    else if(m=take(LEAD+`(\\d{1,2})`+PART)){if(!setT(clock(+m[2],0,m[3],m[4])))return bad(NOTIME)}
+    /* 2. explicit dates */
+    if(!dates&&(m=take(`(\\d{1,2})([/.\\-])(\\d{1,2})(?:\\2(\\d{4}|\\d{2}))?`))){
+      const a=+m[1],b=+m[3],y=m[4]?(m[4].length===2?2000+ +m[4]:+m[4]):null, mk=(d,mo)=>y?(real(y,mo,d)?{y,m:mo,d}:null):roll(mo,d);
+      if(a>12&&b>12||!a||!b)return bad(`${m[0]} is not a real date.`);
+      if(a<13&&b<13&&a!==b)dates=[mk(a,b),mk(b,a)]; else if(b>12){dates=[mk(b,a)];notes.push(`Read as month/day, because there is no month ${b}`)} else dates=[mk(a,b)];
+      dates=dates.filter(Boolean);if(!dates.length)return bad(`There is no ${a>12?a:b} ${mName(a>12?b:a)}${y?' in '+y:''}.`)}
+    if(!dates){let d,mo,y;
+      if(m=take(`(\\d{1,2})(?:st|nd|rd|th|η|ησ)?\\s+(?:of\\s+)?(${MONTH})(?:[\\s,]+(\\d{4}))?`)){d=+m[1];mo=m[2];y=m[3]}
+      else if(m=take(`(${MONTH})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:[\\s,]+(\\d{4}))?`)){d=+m[2];mo=m[1];y=m[3]}
+      if(m){mo=which(mon,mo)+1;const r=y?(real(+y,mo,d)?{y:+y,m:mo,d}:null):roll(mo,d);if(!r)return bad(`There is no ${d} ${mName(mo)}${y?' in '+y:''}.`);dates=[r]}}
+    /* 3. relative words */
+    if(!dates){
+      if(take('day\\s+after\\s+tomorrow|μεθαυριο'))dates=[D.add(T,2)];
+      else if(take('tomorrow|tmrw|αυριο'))dates=[D.add(T,1)];
+      else if(m=take('today|tonight|σημερα|αποψε')){dates=[T];if(/tonight|αποψε/.test(m[0]))byHour='evening'}
+      else if(take('yesterday|χθεσ|χτεσ'))return bad('Yesterday has passed. A reminder needs a time ahead.');
+    }
+    if(!dates&&(m=take(`(?:in|σε)\\s+(half\\s+an?|μιση|\\d{1,3}|${NW})\\s+(minutes?|mins?|hours?|days?|weeks?|months?|λεπτ(?:ο|α)|ωρ(?:α|εσ)|(?:η)?μερ(?:α|εσ)|(?:ε)?βδομαδ(?:α|εσ)|μην(?:α|εσ))`))){
+      const half=/^(half|μιση)/.test(m[1]),n=half?.5:num(m[1]),u=m[2];
+      if(/^(min|λεπ|hour|ωρ)/.test(u)){const t=new Date(now.getTime()+n*(/^(min|λεπ)/.test(u)?6e4:36e5));t.setSeconds(0,0);exact={y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate(),h:t.getHours(),mi:t.getMinutes()}}
+      else if(half)return bad('Half a day or week is not exact. Give a number of hours or days.');
+      else if(/^(day|η?μερ)/.test(u))dates=[D.add(T,n)];
+      else if(/^(week|ε?βδ)/.test(u))dates=[D.add(T,7*n)];
+      else{const k=T.m-1+n,y=T.y+Math.floor(k/12),mo=k%12+1,d=Math.min(T.d,D.dim(y,mo));if(d!==T.d)notes.push(`${mName(mo)} has no ${T.d}th, so the last day is used`);dates=[{y,m:mo,d}]}
+    }
+    const wk=!dates&&!exact&&take('next\\s+week|(?:την\\s+)?(?:επομενη|αλλη|ερχομενη)\\s+(?:ε)?βδομαδα');
+    if(m=take(`(?:(next|this|coming|επομεν(?:η|ο)|αλλ(?:η|ο)|αυτ(?:η|ο)|ερχομεν(?:η|ο))\\s+)?(${DAY})`)){
+      weekday=which(day,m[2]);const cur=D.dow(T),ahead=(weekday-cur+7)%7,far=/^(next|επομεν|αλλ)/.test(m[1]||'');
+      if(dates||exact){const l=(dates||[exact]).filter(a=>D.dow(a)===weekday);if(!l.length){const a=(dates||[exact])[0];return bad(`${D.fmt(a,{day:'numeric',month:'long',year:'numeric'})} is a ${D.fmt(a,{weekday:'long'})}, not a ${D.fmt({y:2024,m:1,d:1+weekday},{weekday:'long'})}.`)}if(dates)dates=l}
+      else if(wk)dates=[D.add(T,7-cur+weekday)];
+      else if(far){const soon=ahead||7;dates=cur+soon>6?[D.add(T,soon)]:[D.add(T,soon),D.add(T,soon+7)]}
+      else dates=ahead?[D.add(T,ahead)]:[T,D.add(T,7)];
+    }else if(wk)dates=[D.add(T,7-D.dow(T)),D.add(T,7)];
+    if(!dates&&!exact&&(m=take(`(\\d{1,2})(?:st|nd|rd|th)`))){const d=+m[1];if(d<1||d>31)return bad(`No month has a ${m[0]}.`);let y=T.y,mo=T.m;if(d<T.d)mo++;for(;;mo++){if(mo>12){mo=1;y++}if(real(y,mo,d))break}dates=[{y,m:mo,d}];notes.push(`No month given: taken as ${mName(mo)}`)}
+    /* 4. the remaining times */
+    let dayOfMonth=null;
+    if(!times){
+      if(m=take(`(at|στισ|στη|στην)\\s+(\\d{1,2})|(\\d{1,2})\\s*o'?clock`)){const n=+(m[2]||m[3]);const r=clock(n,0,'','',m[1],(m[2]||'')[0]==='0');
+        if(/^στ/.test(m[1]||'')&&!dates&&!exact&&n>=1&&n<=31)dayOfMonth=n; if(!setT(r)){if(!dayOfMonth)return bad(NOTIME);times=[]}}
+      else if(take('noon|midday'))times=[[12,0]];
+      else if(take('midnight|μεσανυχτα'))midnight=true;
+    }
+    if(m=take('(?:in\\s+the\\s+|το\\s+)?(morning|afternoon|evening|night|πρωι|μεσημερι|απογευμα|βραδυ)')){const w=m[1];byHour=/^(morning|πρωι)$/.test(w)?'morning':/^(afternoon|απογευμα)$/.test(w)?'afternoon':w==='μεσημερι'?'midday':'evening'}
+    if(byHour&&times&&times.length===2)times=[byHour==='morning'?times[0]:times[1]];
+    else if(byHour&&!times&&!midnight&&!exact){const H={morning:9,midday:13,afternoon:16,evening:20}[byHour];times=[[H,0]];notes.push(`No hour given: ${byHour} is taken as ${pad(H)}:00`)}
+    /* 5. nothing may be left over */
+    const FILL=/^(at|on|the|στισ|στη|στην|στο|στον|τη|την|το|τον|τησ|του|τισ|στα|ωρα)$/;
+    const unknown=[];for(const w of s.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'.:/]*/gu))if(!FILL.test(w[0]))unknown.push(orig.slice(w.index,w.index+w[0].length));
+    if(unknown.length)return{options:[],notes,unknown,greek};
+    if(exact&&(times||midnight))return bad('That gives two different times.');
+    if(!dates&&!exact&&!times&&!midnight)return{options:[],notes,unknown:[orig.trim()],greek};
+    /* 6. put days and hours together, drop readings that have passed */
+    const cur={h:now.getHours(),mi:now.getMinutes()}, past=o=>{const c=D.cmp(o,T);return c<0||(c===0&&o.h!=null&&(o.h-cur.h||o.mi-cur.mi)<=0)};
+    let opt=[];
+    if(exact)opt=[exact];
+    else if(midnight){const ds=dates||[T];for(const d of ds){if(dates&&!byHour)opt.push({...d,h:0,mi:0});opt.push({...D.add(d,1),h:0,mi:0})}}
+    else if(!dates){for(const[H,M]of times){let o={...T,h:H,mi:M};if(past(o))o={...D.add(T,1),h:H,mi:M};opt.push(o)}
+      if(dayOfMonth){let y=T.y,mo=T.m;if(dayOfMonth<T.d)mo++;for(;;mo++){if(mo>12){mo=1;y++}if(real(y,mo,dayOfMonth))break}opt.push({y,m:mo,d:dayOfMonth,h:null})}
+      if(opt.length===1)notes.push(D.cmp(opt[0],T)?'No day given: today at that time has passed, so tomorrow':'No day given: taken as today')}
+    else for(const d of dates)for(const[H,M]of times||[[null,0]])opt.push({...d,h:H,mi:M});
+    const live=opt.filter(o=>!past(o));
+    if(!live.length)return bad(`${D.fmt(opt[0],LONG)}${opt[0].h!=null?', '+pad(opt[0].h)+':'+pad(opt[0].mi):''} has passed. A reminder needs a time ahead.`);
+    if(live.length<opt.length&&live.length===1)notes.push('The other reading has already passed');
+    live.sort((a,b)=>D.cmp(a,b)||(a.h??-1)-(b.h??-1));
+    if(live.length===1){const o=live[0];
+      if(o.h==null)notes.push('No time given: saved for the whole day');
+      else{const t=new Date(o.y,o.m-1,o.d,o.h,o.mi);
+        if(t.getHours()!==o.h||t.getMinutes()!==o.mi)return bad(`${pad(o.h)}:${pad(o.mi)} does not exist on ${D.fmt(o,{day:'numeric',month:'long',year:'numeric'})}. The clocks jump over it.`);
+        const u=new Date(t.getTime()+36e5);if(u.getHours()===o.h&&u.getMinutes()===o.mi)notes.push('The clocks go back that day, so this time comes twice. The first one is used')}}
+    return{options:live,notes,unknown:[],greek};
+  };
+})();
+rk.parse=parseWhen;
+{
+  const inp=$('#when'), und=$('#und'), save=$('#wsave'); let res, view=null, list=[];
+  const L=()=>res?.greek?'el-GR':'en-GB';
+  const text=o=>D.fmt(o,LONG,L())+(o.h!=null?`, ${pad(o.h)}:${pad(o.mi)}`:'');
+  /* the text a choice writes back has one reading only: full month name, year, two-digit hour, and am for 10 and 11 */
+  const plain=o=>D.fmt(o,{day:'numeric',month:'long',year:'numeric'},L())+(o.h!=null?` ${pad(o.h)}:${pad(o.mi)}${o.h===10||o.h===11?(res?.greek?' πμ':' am'):''}`:'');
+  function mini(){
+    const T=D.today(), v=view||T, hit=new Set(res.options.map(D.iso)), one=res.options.length===1, m0=$('#mini'), foc=m0.contains(document.activeElement)&&document.activeElement.dataset.d;
+    const tab=res.options.find(o=>o.y===v.y&&o.m===v.m)?.d||(v.y===T.y&&v.m===T.m?T.d:1);
+    m0.innerHTML=`<div class="mh"><button data-n="-1" aria-label="Previous month">‹</button><span>${D.fmt({...v,d:1},{month:'long',year:'numeric'})}</span><button data-n="1" aria-label="Next month">›</button></div>`+monthTable(v.y,v.m,d=>{const a={y:v.y,m:v.m,d},k=D.iso(a);return `<button data-d="${d}" tabindex="${d===tab?0:-1}" aria-label="${D.fmt(a,LONG)}"${D.cmp(a,T)?'':' aria-current="date"'}${D.cmp(a,T)<0?' disabled':''} class="${hit.has(k)?(one?'hit':'may'):''}"${hit.has(k)&&one?' aria-pressed="true"':''}>${d}</button>`});
+    if(foc)m0.querySelector(`[data-d="${foc}"]`)?.focus();
+  }
+  function draw(){
+    res=parseWhen(inp.value);const o=res.options, z=Intl.DateTimeFormat().resolvedOptions().timeZone.replace('_',' ');
+    und.innerHTML='';save.disabled=o.length!==1;
+    if(res.empty)und.append(h('p',{textContent:'Nothing understood yet. Type a day, a time or both.'}));
+    else if(res.error)und.append(h('p',{className:'big bad',textContent:res.error}));
+    else if(res.unknown.length)und.append(h('p',{className:'big bad',textContent:`I do not understand “${res.unknown.join(' ')}”.`}),h('p',{textContent:'Nothing is saved until every word makes sense. Try 14 January, or tomorrow at 17:00.'}));
+    else if(o.length>1){und.append(h('p',{className:'big',textContent:'Which one do you mean?'}));const g=h('div',{className:'opt'});for(const x of o)g.append(h('button',{type:'button',textContent:text(x),onclick:()=>{inp.value=plain(x);draw();save.focus()}}));und.append(g)}
+    else{und.append(h('p',{className:'big',textContent:text(o[0])}));const n=[...res.notes];if(o[0].h!=null)n.push(`Your time zone: ${z}`);und.append(h('ul',{},...n.map(t=>h('li',{textContent:t}))))}
+    if(o.length)view={y:o[0].y,m:o[0].m,d:1};mini();
+  }
+  let sayT;const later=()=>{clearTimeout(sayT);sayT=setTimeout(()=>$('#wsay').textContent=res.empty?'':und.textContent,700)}; /* one announcement after a pause, not one per key */
+  inp.oninput=()=>{draw();later()};inp.onkeydown=e=>{if(e.key==='Enter'&&!save.disabled)save.click()};
+  $('#mini').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=view||D.today();
+    if(b.dataset.n){const k=v.m-1+ +b.dataset.n;view={y:v.y+Math.floor(k/12),m:(k+12)%12+1,d:1};mini();$(`#mini [data-n="${b.dataset.n}"]`).focus()}
+    else{const o=res.options[0],a={y:v.y,m:v.m,d:+b.dataset.d,h:o&&res.options.length===1?o.h:null,mi:o?.mi||0};b.focus();inp.value=plain(a);draw()}};
+  gridKeys($('#mini'));
+  save.onclick=()=>{if(res.options.length!==1)return;list.unshift(text(res.options[0]));$('#wlist').innerHTML='';for(const t of list.slice(0,3))$('#wlist').append(h('li',{textContent:`Saved: call the timber yard, ${t}`}));inp.value='';view=null;draw();inp.focus()};
+  for(const t of ['next fri 3pm','αύριο στις 5 το απόγευμα','3/4 at 5','in 2 weeks','31 February'])$('#wtry').append(h('button',{type:'button',textContent:t,onclick:()=>{inp.value=t;draw();later()}}));
+  draw();
+}
+
+/* ---------- 942 match the number ---------- */
+{
+  /* PRETEND SERVER. In a product all of this lives on the server; the phone gets only what `challenge` returns. */
+  const server=(()=>{const open=new Map();let id=0;
+    const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
+    return{
+      create(){const n=10+rnd(90);id++;open.set(id,{n,end:performance.now()+45000,done:false});return{id,show:n,ttl:45000}},
+      challenge(id,mode){const c=open.get(id);if(mode==='type')return{};const s=new Set([c.n]);while(s.size<3)s.add(10+rnd(90));const a=[...s];for(let i=2;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return{choices:a}},
+      answer(id,v){const c=open.get(id);if(!c||c.done)return'used';c.done=true;if(performance.now()>c.end)return'expired';return v===c.n?'ok':'wrong'}, /* one answer, right or wrong */
+      cancel(id){const c=open.get(id);if(c)c.done=true}
+    }})();
+  const dk=$('#dk'), ph=$('#ph'), msg=t=>$('#nmsg').textContent=t; let cur=null, tick=0, mode='pick';
+  const clk=()=>{const n=NOW();return pad(n.getHours())+':'+pad(n.getMinutes())};
+  function idle(title='Good morning, Eleni',note='Your phone will ask for the number shown here.',btn='Sign in with my phone'){
+    clearInterval(tick);cur=null;
+    dk.innerHTML=`<h3 tabindex="-1">${title}</h3><p>${note}</p><button class="b" id="ngo" style="--bb:var(--enamel)">${btn}</button>`;
+    ph.innerHTML=`<p class="clk" aria-hidden="true">${clk()}</p><p style="text-align:center">No sign-in is waiting.</p><span></span>`;$('#ngo').onclick=begin}
+  function begin(){
+    const c=server.create();cur=c;c.end=performance.now()+c.ttl;
+    dk.innerHTML=`<p>Match this number on your phone</p><div class="ring"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="68"/><circle cx="74" cy="74" r="68" pathLength="100"/></svg><b id="nshow" tabindex="-1" aria-label="Number ${c.show}">${c.show}</b></div><p><span id="nleft">${c.ttl/1000}</span> seconds left</p><button class="b g" id="nnew">Make a new number</button>`;
+    dk.querySelectorAll('circle')[1].animate([{strokeDashoffset:0},{strokeDashoffset:100}],{duration:c.ttl,fill:'forwards',easing:rm.matches?`steps(${c.ttl/5000})`:'linear'});
+    const ch=server.challenge(c.id,mode);
+    ph.innerHTML=`<div><h3>Is this you signing in?</h3><p style="margin-top:8px">Workshop ledger<br>Firefox on Windows, Volos<br>Today at ${clk()}</p></div>`+(ch.choices?`<div><p style="margin-bottom:8px">Tap the number on your screen</p><div class="nums">${ch.choices.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></div>`:`<form><label for="ntype">Type the number on your screen</label><input id="ntype" inputmode="numeric" maxlength="2" autocomplete="off"><button class="b" style="--bb:var(--tape);--bc:var(--ink)">Approve</button></form>`)+`<button class="no" id="nno">No, it is not me</button>`;
+    msg(`Number ${c.show} is on the computer. It lasts ${c.ttl/1000} seconds.`);$('#nshow').focus({preventScroll:true});
+    $('#nnew').onclick=()=>{server.cancel(c.id);clearInterval(tick);begin()};
+    $('#nno').onclick=()=>{server.cancel(c.id);idle('Sign-in stopped','You said it was not you. If you did not start this, someone has your password: change it now.','Start again');msg('Sign-in stopped and reported.');dk.querySelector('h3').focus({preventScroll:true})};
+    ph.querySelectorAll('.nums button').forEach(b=>b.onclick=()=>answer(+b.dataset.n));
+    const f=ph.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#ntype').value.trim();if(!/^\d{2}$/.test(v))return msg('Type both digits.');answer(+v)};
+    clearInterval(tick);tick=setInterval(()=>{const l=Math.max(0,Math.ceil((c.end-performance.now())/1000));$('#nleft').textContent=l;if(l===10)msg('10 seconds left.');if(!l){server.cancel(c.id);idle('That number has expired','Nobody was signed in.','Make a new number');msg('The number expired.')}},500);
+  }
+  function answer(v){const r=server.answer(cur.id,v);
+    if(r==='ok'){idle('Signed in','The numbers matched.','Sign out');msg('Signed in.')}
+    else{idle(r==='wrong'?'Not the same number':'That number has expired','This request is closed. Start a new one to try again.','Start again');msg(r==='wrong'?'Wrong number. The request is closed.':'The number expired.')}
+    dk.querySelector('h3').focus({preventScroll:true})}
+  $$('[name=nm]').forEach(r=>r.onchange=()=>{mode=r.value;if(cur){server.cancel(cur.id);clearInterval(tick);begin();}});
+  idle();
+}
+
+/* ---------- 943 tear-off month ---------- */
+{
+  const T=D.today(), stk=$('#stk'), note=$('#mnote'), k0=(m,d)=>{const x=T.m-1+m;return D.iso({y:T.y+Math.floor(x/12),m:x%12+1,d})};
+  const notes={[k0(0,28)]:'Order oak from the yard',[k0(1,14)]:'Stairs, final fitting',[k0(2,9)]:'Sharpen the planer blades'};
+  let y=T.y,m=T.m,sel=null,busy=false,g=null,skip=false;
+  const nxt=(y,m,n)=>{const k=m-1+n;return{y:y+Math.floor(k/12),m:((k%12)+12)%12+1}};
+  const name=(y,m)=>D.fmt({y,m,d:1},{month:'long',year:'numeric'});
+  const sheet=(y,m)=>`<div class="mn"><b>${m}</b><span>${D.fmt({y,m,d:1},{month:'long'})}<br>${y}</span></div>`+monthTable(y,m,d=>{const a={y,m,d},k=D.iso(a),t=!D.cmp(a,T);return `<button data-d="${d}" tabindex="${d===(sel===null?(y===T.y&&m===T.m?T.d:1):sel)?0:-1}" aria-pressed="${d===sel}" class="${notes[k]?'pin':''}" aria-label="${D.fmt(a,LONG)}${t?', today':''}${notes[k]?', note: '+notes[k].replace(/[&"<]/g,c=>`&#${c.charCodeAt()};`):''}">${t?`<u>${d}</u>`:d}</button>`});
+  // every sheet is six weeks tall, or a short month shows the last row of the sheet below
+  const html=(y,m)=>{const t=sheet(y,m);return t.replace('</tbody>','<tr aria-hidden="true"><td colspan="7"></td></tr>'.repeat(7-t.split('<tr').length+1)+'</tbody>')};
+  function draw(){
+    const n=nxt(y,m,1), f=stk.contains(document.activeElement)&&document.activeElement.dataset.d;
+    stk.innerHTML='';stk.append(h('div',{className:'sheet un',innerHTML:html(n.y,n.m),inert:true,'aria-hidden':'true'}),h('div',{className:'sheet top1',innerHTML:html(y,m),role:'group','aria-label':name(y,m)}));
+    if(f)stk.querySelector(`.top1 [data-d="${f}"]`)?.focus({preventScroll:true});
+  }
+  function side(){
+    const a=sel&&{y,m,d:sel},k=a&&D.iso(a);note.innerHTML='';
+    if(!a){const l=Object.keys(notes).filter(x=>x.startsWith(`${y}-${pad(m)}`)).sort();note.append(h('p',{textContent:l.length?l.map(x=>`${D.fmt(D.from(x),{weekday:'short',day:'numeric'})}: ${notes[x]}`).join('. ')+'.':'No notes this month. Choose a day to add one.'}));return}
+    const i=h('input',{id:'mn-in',value:notes[k]||'',maxLength:60,autocomplete:'off'});
+    const f=h('form',{},i,h('button',{className:'b',textContent:'Pin note'}));
+    f.onsubmit=e=>{e.preventDefault();const v=i.value.trim(),d=sel;if(v)notes[k]=v;else delete notes[k];$('#msay').textContent=v?'Note pinned.':'Note removed.';sel=null;draw();side();stk.querySelector(`.top1 [data-d="${d}"]`).focus({preventScroll:true})};
+    note.append(h('label',{htmlFor:'mn-in',textContent:`Note for ${D.fmt(a,{weekday:'long',day:'numeric',month:'long'})}`}),f);
+  }
+  function go(n,pose){
+    if(busy)return;const old={y,m};({y,m}=nxt(y,m,n));sel=null;
+    const flying=n>0&&!rm.matches&&stk.querySelector('.top1');
+    let fl;if(flying){fl=h('div',{className:'sheet fl',innerHTML:html(old.y,old.m),inert:true,'aria-hidden':'true'})}
+    const f=stk.contains(document.activeElement);
+    draw();side();$('#msay').textContent=name(y,m);
+    if(f)stk.querySelector('.top1 [tabindex="0"]').focus({preventScroll:true});
+    if(fl){const fw=h('div',{className:'flw'},fl);stk.append(fw);const p=pose||{dx:60,a:7,o:'0 0'},s=Math.sign(p.dx)||1;fl.style.transformOrigin=p.o;busy=true;
+      /* a falling sheet speeds up, so this one curve may start slow */
+      fl.animate([{transform:`rotate(${p.a}deg)`,opacity:1},{transform:`translate(${s*50}px,40px) rotate(${p.a+s*7}deg)`,opacity:1,offset:.35},{transform:`translate(${s*150}px,460px) rotate(${p.a+s*26}deg)`,opacity:0}],{duration:560,easing:'cubic-bezier(.45,.05,.8,.6)'}).finished.finally(()=>{fw.remove();busy=false})}
+    else if(n<0&&!rm.matches)stk.querySelector('.top1').animate([{transform:'translateY(-26px)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:OUT});
+  }
+  stk.addEventListener('pointerdown',e=>{if(e.button||busy)return;const s=e.target.closest('.top1');if(!s)return;skip=false;g={x:e.clientX,y:e.clientY,s,on:false,id:e.pointerId,t:e.timeStamp}});
+  stk.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.on){if(Math.abs(dx)<8)return;g.on=true;stk.setPointerCapture(g.id);g.s.style.cursor='grabbing';g.s.classList.add('lift')}
+    const pull=Math.sign(dx)*Math.min(Math.abs(dx),230);g.dx=dx;g.a=pull*.075;g.o=dx>0?'0 0':'100% 0';
+    g.s.style.transformOrigin=g.o;g.s.style.transform=`rotate(${g.a}deg)`;g.v=dx/Math.max(1,e.timeStamp-g.t)});
+  const end=e=>{if(!g)return;const q=g;g=null;if(!q.on)return;skip=true;setTimeout(()=>skip=false,60);
+    if(e.type==='pointerup'&&(Math.abs(q.dx)>110||(Math.abs(q.v)>.6&&Math.abs(q.dx)>50)))go(1,q);
+    else{const from=q.s.style.transform;q.s.style.transform='';q.s.style.cursor='';q.s.classList.remove('lift');if(!rm.matches)q.s.animate([{transform:from},{transform:'none'}],{duration:260,easing:OUT})}};
+  stk.addEventListener('pointerup',end);stk.addEventListener('pointercancel',end);
+  stk.addEventListener('click',e=>{const b=e.target.closest('.top1 button');if(!b||skip)return;const d=+b.dataset.d;sel=sel===d?null:d;draw();stk.querySelector(`.top1 [data-d="${d}"]`).focus({preventScroll:true});side()});
+  gridKeys(stk);stk.addEventListener('keydown',e=>{if(e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();go(e.key==='PageDown'?1:-1)}});
+  $('#mnext').onclick=()=>go(1);$('#mprev').onclick=()=>go(-1);
+  draw();side();
+}
+
+/* ---------- 944 peel strip ---------- */
+{
+  /* pretend request: the code is asked for only when the strip comes off, and leaves the page when it is covered */
+  const ask=async()=>{await wait(260);if(Q.get('codefail'))throw 0;return 'RKND-47TX-Q92M'};
+  const slot=$('#slot'), foil=$('#foil'), flap=$('#flap'), inp=$('#gcode'), btn=$('#gbtn'), cp=$('#gcopy'), ld=$('#gld'), msg=t=>$('#gmsg').textContent=t;
+  let p=0,g=null,req=0,got='';
+  function pose(v){p=v;const w=slot.clientWidth,x=v*(w-30),f=v<.004?0:clamp(x,12,64)-(v>.8?(v-.8)/.2*34:0);foil.style.clipPath=`inset(0 0 0 ${v>.999?w:x}px)`;flap.style.transform=`translateX(${x}px) scaleX(${f/64})`}
+  async function load(){if(got||req<0)return;const id=++req;ld.textContent='Getting the code…';
+    try{const c=await ask();if(id!==req)return;got=c;ld.textContent='';inp.hidden=false;inp.value=c}
+    catch{if(id!==req)return;ld.textContent='';set(false);msg('The code could not be fetched. The voucher is still valid: try again.')}}
+  function drop(){req++;if($('#gmsg').textContent.includes('uncovered:'))msg('');got='';inp.value='';inp.hidden=true;ld.textContent='';cp.disabled=true}
+  async function set(open,focus){
+    slot.classList.add('ez');pose(open?1:0);setTimeout(()=>slot.classList.remove('ez'),320);
+    btn.setAttribute('aria-expanded',open);btn.textContent=open?'Cover it again':'Uncover the code';
+    if(!open){drop();return}
+    await load();if(!got||p<1)return;cp.disabled=false;msg(`Code uncovered: ${got}`);if(focus)inp.focus({preventScroll:true});
+  }
+  btn.onclick=()=>{msg('');set(btn.getAttribute('aria-expanded')!=='true',true)};
+  slot.addEventListener('pointerdown',e=>{if(e.button)return;g={x:e.clientX,p,on:false};});
+  slot.addEventListener('pointermove',e=>{if(!g||!e.buttons)return;const dx=e.clientX-g.x;if(!g.on){if(Math.abs(dx)<5||(g.p===0&&dx<0)||(g.p===1&&dx>0))return;g.on=true;slot.setPointerCapture(e.pointerId);slot.classList.remove('ez');msg('')}
+    pose(clamp(g.p+dx/(slot.clientWidth-30),0,1));if(p>.15)load()});
+  const end=e=>{if(!g)return;const q=g;g=null;if(q.on)set(e.type==='pointercancel'?q.p===1:q.p<.5?p>.45:p>.7)};
+  slot.addEventListener('pointerup',end);slot.addEventListener('pointercancel',end);
+  cp.onclick=async()=>{msg(await copy(got)?'Copied.':'The browser blocked copying. Select the code and copy it.')};
+  addEventListener('resize',()=>pose(p));pose(0);
+}
+
+/* ---------- 945 who wrote this ---------- */
+{
+  const ta=$('#etext'), back=$('#eback'), NAME={t:'Typed',a:'Assistant',p:'Pasted',u:'Not recorded'};
+  /* one letter per UTF-16 unit of the text: t typed, a assistant, p pasted, u route unknown */
+  let val='',tag='',before=[0,0],source=null;const hist=new Map();
+  const remember=()=>{hist.set(val,tag);if(hist.size>300)hist.delete(hist.keys().next().value)};
+  function track(type){
+    const v=ta.value;if(v===val)return;
+    if(/^history/.test(type)&&hist.has(v)){val=v;tag=hist.get(v);return}
+    const src=source||(/^insertFrom(Paste|Drop|Yank)/.test(type)?'p':/^insert(Text|LineBreak|Paragraph|CompositionText)$/.test(type)?'t':'u');
+    /* the caret says where the edit was; comparing the two strings alone would guess wrong inside "aaa" */
+    let a=before[0],b=before[1],n=v.length-(val.length-(b-a));
+    if(/^delete/.test(type)||n<0||val.slice(0,a)!==v.slice(0,a)||val.slice(b)!==v.slice(a+n)){
+      a=0;const lim=Math.min(val.length,v.length,ta.selectionStart);while(a<lim&&val[a]===v[a])a++;
+      let e=0;while(e<Math.min(val.length,v.length)-a&&val[val.length-1-e]===v[v.length-1-e])e++;b=val.length-e;n=v.length-e-a}
+    tag=tag.slice(0,a)+src.repeat(n)+tag.slice(b);val=v;remember();
+  }
+  const runs=()=>{const r=[];for(let i=0;i<val.length;i++){const l=r.at(-1);if(l&&l.s===tag[i])l.t+=val[i];else r.push({s:tag[i],t:val[i]})}return r};
+  function draw(){
+    const R=runs(),cnt={t:0,a:0,p:0,u:0};for(const r of R)cnt[r.s]+=[...r.t].filter(c=>c.trim()).length;
+    back.innerHTML='';for(const r of R)back.append(r.s==='t'?r.t:h('mark',{className:r.s,textContent:r.t}));back.append('\n');
+    const ks=['t','a','p','u'],tot=ks.reduce((a,k)=>a+cnt[k],0),pc=tot?largest(ks.map(k=>cnt[k]),100):[0,0,0,0];
+    $('#elg').innerHTML=ks.map((k,i)=>`<li class="${k}"><i></i>${NAME[k]}<b>${pc[i]} %</b></li>`).join('');
+    $('#estack').innerHTML=ks.map((k,i)=>`<i class="${k}" style="width:${pc[i]}%"></i>`).join('');
+    const top=pc.indexOf(Math.max(...pc));$('#estamp').textContent=!tot?'Empty page':pc[top]>50?`${pc[top]} % ${NAME[ks[top]].toLowerCase()}`:'Mixed routes';
+    $('#runs').innerHTML='';for(const r of R)if(r.t.trim())$('#runs').append(h('li',{textContent:`${NAME[r.s]}: “${r.t.trim()}”`}));
+    ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';
+  }
+  ta.addEventListener('beforeinput',()=>before=[ta.selectionStart,ta.selectionEnd]);
+  ta.addEventListener('input',e=>{track(e.inputType||'');draw()});
+  function insert(text,s){ /* execCommand keeps the browser's own undo; setRangeText is the fallback */
+    ta.focus({preventScroll:true});source=s;before=[ta.selectionStart,ta.selectionEnd];
+    if(!document.execCommand('insertText',false,text)){ta.setRangeText(text,...before,'end');track('')}source=null;draw()}
+  const lines=['The oak comes from one trunk, so the grain will run the same way on every shelf. ','We can fit everything in a single morning, and we take the packaging with us. '];let k=0;
+  $('#eai').onclick=()=>insert(lines[k++%2],'a');$('#epaste').onclick=()=>insert('Payment: 40 % with the order, the rest after fitting. ','p');
+  for(const[t,s]of[['Dear Mr Lazarou,\n\nthank you for showing us the hallway. Four shelves of 118 cm will fit between the door and the stairs. ','t'],['The wood is dried to 9 % moisture before cutting, which keeps the boards flat in a heated room. ','a'],['Delivery to Agria is included. ','p'],['\n\nCall me if the date does not suit you.\nEleni','t']]){val+=t;tag+=s.repeat(t.length)}
+  ta.value=val;remember();draw();addEventListener('resize',draw);
+  rk.author={get:()=>({val,tag})};
+}
+
+/* ---------- 946 wrong password falls out ---------- */
+{
+  const inp=$('#ppass'), err=$('#perr'), box=$('#balls'), sec=$('#s946'); let raf=0,n=0;
+  const COUNT=9; /* always nine: the drop must not tell how long the password was */
+  function sweep(){cancelAnimationFrame(raf);if(box.childElementCount){box.classList.add('bye');setTimeout(()=>{if(box.classList.contains('bye'))box.innerHTML=''},220)}}
+  function spill(){ /* takes nothing: it never sees the password */
+    cancelAnimationFrame(raf);box.classList.remove('bye');box.innerHTML='<i></i>'.repeat(COUNT);
+    const R=7,o=box.getBoundingClientRect(),f=$('#pfld').getBoundingClientRect(),W=o.width,H=o.height;
+    const b=[...box.children].map((e,i)=>({e,x:f.left-o.left+22+i*17,y:f.top-o.top+f.height/2,vx:(Math.random()-.4)*150,vy:-60-Math.random()*120,d:i*.022}));
+    let last=performance.now(),acc=0,t=0,still=0;
+    const step=dt=>{t+=dt;let e=0;for(const p of b){if(t<p.d)continue;p.vy+=2300*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+        if(p.y>H-R){p.y=H-R;p.vy=p.vy>90?-p.vy*.38:0;p.vx*=.86}if(p.x<R){p.x=R;p.vx=Math.abs(p.vx)*.5}if(p.x>W-R){p.x=W-R;p.vx=-Math.abs(p.vx)*.5}}
+      for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++){const p=b[i],q=b[j];if(t<q.d||t<p.d)continue;const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||.01;if(l<2*R){const k=(2*R-l)/2/l;p.x-=dx*k;q.x+=dx*k;p.y-=dy*k;q.y+=dy*k;const v=((q.vx-p.vx)*dx+(q.vy-p.vy)*dy)/l;if(v<0){const u=v*.6/l;p.vx+=dx*u;p.vy+=dy*u;q.vx-=dx*u;q.vy-=dy*u}}}
+      for(const p of b)e=Math.max(e,Math.abs(p.vx)+Math.abs(p.vy));still=e<26?still+dt:0};
+    const paint=()=>{for(const p of b)p.e.style.transform=`translate(${p.x-R}px,${p.y-R}px)`};paint();
+    raf=requestAnimationFrame(function loop(now){acc+=Math.min(.05,(now-last)/1000);last=now;while(acc>1/120){step(1/120);acc-=1/120}paint();if(still<.15&&t<3)raf=requestAnimationFrame(loop);else{raf=0;box.dataset.rest=1}});
+  }
+  const check=async(u,p)=>{await wait(380);return p==='beech'}; /* pretend server */
+  $('#pform').onsubmit=async e=>{e.preventDefault();const go=$('#pgo');if(go.disabled)return;err.className='';
+    if(!inp.value){err.textContent='Type your password first.';inp.focus();return}
+    err.textContent='';go.disabled=true;go.textContent='Checking…';sweep();
+    const ok=await check($('#puser').value,inp.value);go.disabled=false;go.textContent='Sign in';
+    inp.value='';inp.type='password';$('#peye').setAttribute('aria-pressed',false);$('#peye').textContent='Show';
+    if(ok){err.className='ok';err.textContent='Signed in. The cupboard is open.';return}
+    err.textContent='That name and password do not match. The field is empty, try again.';inp.focus({preventScroll:true});delete box.dataset.rest;if(!rm.matches)spill()};
+  inp.oninput=()=>sweep();
+  $('#peye').onclick=e=>{const s=inp.type==='password';inp.type=s?'text':'password';e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Hide':'Show'};
+}
+
+/* ---------- 947 tape measure ---------- */
+{
+  const MIN=30,MAX=240,PX=8, tm=$('#tm'), blade=$('#blade'), r=$('#trange'), num=$('#tnum'), msg=t=>$('#tmsg').textContent=t, reel=$('#treel');
+  let v=118,back=null,g=null,an=null;
+  let b='';for(let c=10;c<MAX;c+=10)b+=`<b class="${c%100?'':'r'}" style="right:${c*PX}px">${c}</b>`;blade.innerHTML=b;
+  const snap=x=>clamp(Math.round(x*2)/2,MIN,MAX), f=x=>String(x);
+  const pose=x=>blade.style.transform=`translateX(${x*PX-MAX*PX}px)`;
+  function show(x){ /* everything that names the value */
+    v=x;r.value=x;r.setAttribute('aria-valuetext',`${f(x)} centimetres`);if(document.activeElement!==num||num.dataset.set)num.value=f(x);$('#tcase').textContent=f(x);
+    const n=Math.max(2,Math.ceil(x/60)+1),w=x/MAX*100;$('#shelf').innerHTML=`<div class="bd" style="transform:scaleX(${w/100})"></div>`+Array.from({length:n},(_,i)=>`<span class="br" style="left:calc(${w*(.05+.9*i/(n-1))}% - 3px)"></span>`).join('')+`<p>Oak shelf, ${f(x)} cm, ${n} brackets </p>`}
+  const setV=x=>{an?.cancel();an=null;x=snap(x);show(x);pose(x)};
+  function glide(to,ms){const from=new DOMMatrix(getComputedStyle(blade).transform).m41;an?.cancel();show(to);pose(to);if(rm.matches)return;an=blade.animate([{transform:`translateX(${from}px)`},{transform:blade.style.transform}],{duration:ms,easing:OUT});an.onfinish=()=>an=null}
+  const fresh=()=>{back=null;reel.textContent='Reel in'};
+  tm.addEventListener('pointerdown',e=>{if(e.button)return;const cur=(new DOMMatrix(getComputedStyle(blade).transform).m41+MAX*PX)/PX;g={x:e.clientX,v:cur,on:false,p:[]}});
+  tm.addEventListener('pointermove',e=>{if(!g||!e.buttons)return;const dx=e.clientX-g.x;if(!g.on){if(Math.abs(dx)<4)return;g.on=true;an?.cancel();an=null;tm.setPointerCapture(e.pointerId);tm.classList.add('free');fresh();msg('')}
+    g.p.push([e.timeStamp,e.clientX]);if(g.p.length>5)g.p.shift();const x=clamp(g.v+dx/PX,MIN,MAX);pose(x);show(snap(x))});
+  const end=e=>{if(!g)return;const q=g;g=null;if(!q.on)return;tm.classList.remove('free');const a=q.p[0],z=q.p.at(-1),vel=e.timeStamp-z[0]<60&&z[0]>a[0]?(z[1]-a[1])/(z[0]-a[0]):0; /* px per ms */
+    const fl=Math.abs(vel)>.5?vel*110/PX:0;glide(snap(v+fl),fl?320:120);msg(`Locked at ${f(v)} cm.`)};
+  tm.addEventListener('pointerup',end);tm.addEventListener('pointercancel',end);
+  r.oninput=()=>{fresh();msg('');setV(+r.value)};
+  const read=s=>{const m=/^\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m|in|")?\s*$/i.exec(s);return m?+m[1].replace(',','.')*({mm:.1,cm:1,m:100,in:2.54,'"':2.54}[(m[2]||'cm').toLowerCase()]):NaN};
+  num.onchange=()=>{const x=read(num.value);num.dataset.set=1;num.removeAttribute('aria-invalid');
+    if(!(x>=MIN&&x<=MAX)){msg(Number.isFinite(x)?`We cut from ${MIN} to ${MAX} cm. The width is still ${f(v)}.`:`Type a number such as 118.5. The width is still ${f(v)}.`);num.setAttribute('aria-invalid',true);delete num.dataset.set;return}
+    fresh();const s=snap(x);msg(Math.abs(s-x)>.001?`Rounded to ${f(s)} cm, the nearest half.`:'');if(num.value.match(/[a-z"]/i)&&Math.abs(s-x)<=.001)msg(`That is ${f(s)} cm.`);glide(s,240);delete num.dataset.set};
+  $('#tless').onclick=()=>{fresh();msg('');setV(v-.5)};$('#tmore').onclick=()=>{fresh();msg('');setV(v+.5)};
+  reel.onclick=()=>{if(back!==null){const t=back;fresh();glide(t,300);msg(`Back at ${f(t)} cm.`)}else if(v>MIN){back=v;reel.textContent=`Pull back to ${f(v)}`;glide(MIN,300);msg(`Reeled in to ${MIN} cm.`)}else msg('The tape is already in.')};
+  setV(v);rk.tape={get:()=>v,read};
+}
+</script>
+</body>
+</html>

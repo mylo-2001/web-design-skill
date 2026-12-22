@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voutia: twenty features a finished app has (#912–#931)</title>
+<meta name="description" content="A working phone-app mock with the twenty small features that make an app feel finished. Invented brand, no network.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5563'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23ff6a33'/%3E%3Cpath d='M3 21q6.500-5 13 0t13 0v11H3z' fill='%23cfe6e1'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#062a35; --sea9:#062a35; --sea8:#0a3e4b; --sea7:#0b5563; --sea5:#1b7f88; --shallow:#cfe6e1; --mist:#e6f2ef; --foam:#f8fcfb;
+  --buoy:#ff6a33; --buoy2:#ffb493; --red:#b0271c; --mute:#40626b; --line:#b9d3ce;
+  --out:cubic-bezier(.23,1,.32,1); --drawer:cubic-bezier(.32,.72,0,1);
+  --head:Bahnschrift,"DIN Alternate","Roboto Condensed","Avenir Next Condensed",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+/* #922: every text size is in rem, so one number on the root scales all of it */
+html{font-size:calc(100% * var(--ts,1));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:1rem/1.45 var(--body);color:var(--foam);background:var(--sea9);min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+svg.i{width:1.4em;height:1.4em;max-width:36px;max-height:36px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+.phone :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 6px var(--buoy)}
+.phone h1:focus-visible,.phone h2:focus-visible{outline:0;box-shadow:none}
+
+/* page */
+.page{max-width:1320px;margin:auto;padding:32px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr) 392px minmax(0,300px);grid-template-areas:"intro phone bench" "index phone bench";grid-template-rows:auto 1fr;align-items:start;position:relative}
+.chart{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
+.intro{grid-area:intro}.index{grid-area:index}.bench{grid-area:bench}.stage{grid-area:phone;position:sticky;top:24px}
+.intro h1{font:600 min(clamp(2rem,3.4vw,3.1rem),11vw)/1 var(--head);letter-spacing:-.02em;text-wrap:balance;max-width:15ch;overflow-wrap:anywhere}
+.intro p{margin-top:16px;max-width:46ch;color:var(--shallow)}
+.index ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));column-gap:20px}
+.index button{width:100%;min-height:52px;padding:8px 4px;display:grid;grid-template-columns:2.6em 1fr auto;gap:8px;align-items:center;text-align:left;border-bottom:1px solid #ffffff24;transition:background-color .15s,transform .16s var(--out)}
+.index .n{font:500 .85rem/1 var(--head);color:var(--buoy2);font-variant-numeric:tabular-nums}
+.index .nm{font-weight:600;overflow-wrap:anywhere}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--buoy);border:2px solid var(--buoy)}
+.dot.nat{background:none;border-style:dashed}.dot.half{background:linear-gradient(90deg,var(--buoy) 50%,transparent 50%)}
+.index button[aria-current=true]{background:var(--sea7);padding-left:12px;border-radius:10px;border-color:transparent}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--shallow)}
+.key li{display:flex;gap:8px;align-items:center}
+@media(hover:hover){.index button:hover{background:#ffffff12}.index button[aria-current=true]:hover{background:var(--sea7)}}
+.bench h2{font:600 1.5rem/1.1 var(--head);text-wrap:balance}
+.bench .no{color:var(--buoy2);font:500 1rem var(--head);display:block;margin-bottom:4px}
+.bench p{margin-top:10px;color:var(--shallow)}
+.bench .links{display:grid;gap:4px;margin-top:10px}
+.bench .links a{min-height:44px;display:flex;align-items:center;color:var(--buoy2);overflow-wrap:anywhere}
+.rig{margin-top:24px;padding-top:18px;border-top:2px dashed #ffffff40;display:grid;gap:10px}
+.rig h3{font:600 1.1rem var(--head)}
+.rig button{min-height:48px;padding:8px 14px;border-radius:12px;background:var(--sea8);border:1px solid #ffffff38;text-align:left;font-weight:600;transition:transform .16s var(--out),background-color .15s}
+.rig button[aria-pressed=true]{background:var(--buoy);color:var(--ink);border-color:var(--buoy)}
+
+/* phone */
+.phone{color:var(--ink);background:var(--mist);height:min(800px,calc(100vh - 48px));min-height:560px;border-radius:46px;border:9px solid #01151c;box-shadow:0 0 0 2px #2b6673,0 40px 80px -30px #000;overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.scr{container-type:inline-size;flex:1;overflow:hidden auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#7ea9a8 transparent;position:relative}
+.pad{padding:18px 18px 28px}
+.press:active,.index button:active,.rig button:active{transform:scale(.97)}
+.press{transition:transform .16s var(--out),background-color .15s}
+.scr h1{font:600 min(1.9rem,12.5cqw)/1.05 var(--head);letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}
+.scr h2{font:600 1.2rem/1.15 var(--head);margin:24px 0 8px}
+.scr p{max-width:60ch;overflow-wrap:anywhere}.mute{color:var(--mute)}.sm{font-size:.9rem}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-right:12px;font-weight:600;text-decoration:none;margin:-8px 0 4px -6px}
+.btn{min-height:48px;padding:10px 18px;border-radius:14px;font-weight:650;display:inline-flex;gap:10px;align-items:center;justify-content:center;text-align:center;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
+.btn.a{background:var(--buoy);color:var(--ink)}.btn.b{background:var(--foam);border:1.5px solid var(--sea7)}
+.btn.d{background:var(--red);color:#fff}.btn[aria-disabled=true]{background:#d5dedc;color:#4d6266;border-color:transparent}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btns.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}
+/* lane rope: the brand's divider */
+.rope{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--buoy) 0 18px,#fff 18px 36px);box-shadow:inset 0 -2px #0002}
+
+.ban{padding:10px 18px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-weight:600;font-size:.95rem;background:var(--sea9);color:#fff}
+.ban.ok{background:#17683f}
+.ban:empty{display:none}
+#ban:empty{display:none}
+
+.sea{position:relative;color:#fff;background:var(--sea7);padding:18px 18px 104px;overflow:hidden}
+.sea svg.w{position:absolute;inset:auto 0 0;width:100%;height:150px}
+.sea .top{display:flex;justify-content:space-between;gap:12px;align-items:center;position:relative}
+.sea h1{font-size:min(1.25rem,10cqw)}
+.sea .deg{position:relative;font:500 min(5.4rem,29cqw)/.9 var(--head);letter-spacing:-.05em;margin-top:12px;font-variant-numeric:tabular-nums}
+.sea .deg sup{font-size:.4em;vertical-align:.95em;letter-spacing:0}
+.sea .where{position:relative;z-index:1;font-weight:600}
+.rnd{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;color:#fff;flex:none}
+.rnd.spin svg{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.fail{margin:14px 18px 0;padding:14px;border-radius:16px;background:#fff;border:2px solid var(--red)}
+.fail b{display:block}.fail .btn{margin-top:10px;width:100%}
+
+.rows{list-style:none;padding:0;margin:0}
+.row{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.under{position:absolute;inset:0;background:var(--red);display:flex;justify-content:flex-end}
+.under button{width:104px;color:#fff;font-weight:650;display:grid;place-content:center;justify-items:center;gap:2px;visibility:hidden;font-size:min(.95rem,18px)}
+.row.vis .under button{visibility:visible}
+.face{position:relative;background:var(--mist);display:flex;align-items:stretch;touch-action:pan-y;transition:transform .24s var(--drawer);user-select:none;-webkit-user-select:none}
+.row.drag .face{transition:none}
+.open{flex:1;min-width:0;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:12px 4px 12px 18px;text-decoration:none;min-height:80px}
+.tile{width:56px;height:56px;border-radius:14px;background:var(--sea7)}
+.tile path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.open b{display:block;font-size:1.05rem;line-height:1.2;overflow-wrap:anywhere}
+.more{width:52px;flex:none;display:grid;place-items:center}
+.empty{padding:36px 18px;text-align:center}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--foam);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{min-height:60px;display:grid;place-content:center;justify-items:center;gap:2px;text-decoration:none;font-size:min(.74rem,13px);font-weight:600;color:var(--mute)}
+.tabs svg.i{width:24px;height:24px}
+.tabs a[aria-current=page]{color:var(--ink)}
+.tabs svg.i{box-sizing:content-box;padding:3px 14px;border-radius:15px}.tabs a[aria-current=page] svg{background:var(--buoy)}
+
+.toast{position:absolute;left:12px;right:12px;bottom:74px;z-index:5;background:var(--ink);color:#fff;border-radius:16px;padding:6px 6px 6px 16px;min-height:56px;display:flex;align-items:center;gap:10px;font-weight:600;box-shadow:0 12px 28px -8px #0008;transition:transform .24s var(--out),opacity .24s var(--out);overflow-wrap:anywhere}
+.toast span{flex:1;padding:6px 0;min-width:0}
+.toast[hidden]{display:none}
+.toast.in{opacity:0;transform:translateY(16px)}
+.toast button{min-height:44px;min-width:44px;padding:0 14px;color:var(--buoy2);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.push{position:absolute;inset:10px 10px auto;z-index:6;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 18px 36px -12px #0009;display:grid;grid-template-columns:auto 1fr;gap:12px;transition:transform .28s var(--out),opacity .2s}
+.push.in{transform:translateY(-110%);opacity:0}
+.push[hidden]{display:none}
+.appi{width:44px;height:44px;border-radius:11px;flex:none}
+
+.field{margin-top:14px}.field label{font-weight:650;display:block;margin-bottom:4px}
+.field input,.chatf input{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--sea5);background:#fff;font-size:max(1rem,16px)}
+.field input[aria-invalid=true]{border-color:var(--red);border-width:2.5px}
+.err{color:var(--red);font-weight:600;font-size:.92rem;margin-top:4px}
+.kbd{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--shallow)}
+.kbd kbd{font:650 1rem var(--body);background:var(--sea7);color:#fff;border-radius:8px;padding:6px 14px;box-shadow:0 2px 0 var(--sea9)}
+
+.set{list-style:none;padding:0;border-top:1px solid var(--line)}
+.set>li{border-bottom:1px solid var(--line)}
+.set a,.set .r,.set button.r{width:100%;min-height:56px;padding:10px 0;display:flex;gap:12px;align-items:center;text-decoration:none;text-align:left}
+.set .t{flex:1;min-width:0;overflow-wrap:anywhere}.set .t b{display:block;font-weight:600}
+.set .v{color:var(--mute);text-align:right;max-width:45%;overflow-wrap:anywhere}
+.sw{appearance:none;-webkit-appearance:none;width:56px;height:34px;border-radius:17px;background:#6b8a8f;position:relative;flex:none;cursor:pointer;transition:background-color .18s;margin:0}
+.sw::after{content:"";position:absolute;inset:4px auto auto 4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s var(--out)}
+.sw:checked{background:var(--sea7)}.sw:checked::after{transform:translateX(22px);background:var(--buoy)}
+.sw:disabled{opacity:.45;cursor:default}
+label.r{cursor:pointer}
+/* large text on a narrow phone: the value moves under its label (em = the chosen size) */
+@container (max-width:15em){.set a,.set button.r{flex-wrap:wrap}.set .t{flex-basis:60%}.set .v{order:3;flex-basis:100%;max-width:none;text-align:left}}
+.opt{display:flex;gap:12px;align-items:center;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--foam);cursor:pointer;margin-top:8px}
+.opt input{width:22px;height:22px;accent-color:var(--sea7);flex:none}
+.opt:has(:checked){border-color:var(--sea7);box-shadow:inset 0 0 0 1.5px var(--sea7)}
+.pv{border:2px dashed var(--buoy);border-radius:12px;padding:8px 12px;font-size:.9rem;font-weight:600;background:#fff;color:var(--ink)}
+.size{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:14px}
+.size input{width:100%;height:44px;accent-color:var(--sea7)}
+.siwa{background:#000;color:#fff;width:100%;min-height:50px;border-radius:14px;font-weight:600;font-size:1.1rem;display:flex;gap:10px;align-items:center;justify-content:center;padding:6px 14px}
+.siwa i{font:600 11px/1.1 var(--body);border:1px dashed #fff;border-radius:4px;padding:3px 5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;background:var(--foam);border:1.5px solid var(--sea5);font-weight:600;text-align:left}
+.log{display:grid;gap:10px;margin-top:16px;list-style:none;padding:0}
+.log li{max-width:86%;padding:10px 14px;border-radius:18px;background:#fff;justify-self:start;border-bottom-left-radius:5px;overflow-wrap:anywhere}
+.log li.me{justify-self:end;background:var(--sea7);color:#fff;border-radius:18px 18px 5px}
+.chatf{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.recent{list-style:none;padding:0}.recent li{display:flex;border-bottom:1px solid var(--line)}
+.recent li>:first-child{flex:1;min-height:52px;display:flex;gap:12px;align-items:center;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.recent .x{width:48px;display:grid;place-items:center}
+.headr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}.headr h2{margin:0}
+.link{min-height:44px;padding:0 6px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:2px 16px;margin:14px 0 0}
+.facts div{border-top:1px solid var(--line);padding:8px 0}.facts dt{font-size:.9rem;color:var(--mute)}.facts dd{margin:0;font:600 1.5rem/1.1 var(--head)}
+.big{width:100%;border-radius:22px;background:var(--sea7);display:block;margin-top:12px}
+.story{display:block;width:min(62%,190px);margin:14px auto 0;border-radius:18px;box-shadow:0 18px 30px -14px #0008}
+.keep{background:var(--shallow);border-radius:16px;padding:14px;margin-top:14px}.keep ul{padding-left:20px;margin-top:4px}
+
+/* home screen preview */
+.home{min-height:100%;background:radial-gradient(120% 60% at 70% 8%,#1b7f88,transparent 70%),linear-gradient(#0b5563,#04202a);color:#fff;padding:16px}
+.home h1{font-size:1.2rem}.home .pv{margin:8px 0 14px}
+.spot{width:100%;min-height:48px;border-radius:24px;border:1.5px solid #ffffff80;background:#ffffff1f;color:#fff;padding:0 18px;font-size:max(1rem,16px)}
+.spot{color-scheme:dark}.spot::placeholder{color:#e6f2ef}
+.hits{list-style:none;padding:0;background:#fff;color:var(--ink);border-radius:18px;margin-top:8px;overflow:hidden}
+.hits a{display:flex;gap:12px;align-items:center;padding:10px 14px;min-height:56px;text-decoration:none}.hits li+li{border-top:1px solid var(--line)}
+.hits .none{padding:14px}
+.wid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:14px;margin-top:16px}
+.w1,.w2{border-radius:24px;padding:16px;text-decoration:none;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.w1{background:var(--buoy);color:var(--ink)}.w1 strong{font:500 3rem/.9 var(--head);letter-spacing:-.04em}
+.w2{background:var(--foam);color:var(--ink)}
+.bars{display:flex;gap:5px;align-items:flex-end;height:56px}.bars i{flex:1;background:var(--sea5);border-radius:3px 3px 0 0;min-height:3px}.bars i:last-child{background:var(--buoy)}
+.dock{margin-top:22px;position:relative;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dock .ic{width:72px;height:72px;border-radius:18px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;padding:0}
+.dock .ic svg{width:72px;height:72px;border-radius:18px;display:block}
+.menu{list-style:none;margin:10px 0 0;padding:0;background:var(--foam);color:var(--ink);border-radius:18px;overflow:hidden;transform-origin:36px 0;transition:transform .2s var(--out),opacity .2s var(--out)}
+.menu.in{transform:scale(.9);opacity:0}
+.menu a{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 16px;text-decoration:none;font-weight:600}.menu li+li{border-top:1px solid var(--line)}
+.home .b{color:var(--ink)}
+
+@media(min-width:1181px){.bench{position:sticky;top:24px}}
+@media(max-width:1180px){.page{grid-template-columns:minmax(0,1fr) 392px;grid-template-areas:"intro phone" "bench phone" "index phone";grid-template-rows:auto auto 1fr}}
+@media(max-width:860px){
+  .page{padding:20px 0 40px;gap:24px;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "phone" "bench" "index";grid-template-rows:none}
+  .intro,.bench,.index{padding:0 18px}.stage{position:static;width:100%;max-width:460px;margin:auto}
+  .phone{border-width:0;border-radius:28px 28px 0 0;box-shadow:none;height:min(760px,calc(100svh - 40px))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg class="chart" aria-hidden="true" id="chart" preserveAspectRatio="none" viewBox="0 0 1200 800"></svg>
+<div class="page">
+  <header class="intro" id="intro"></header>
+  <main class="stage">
+    <section class="phone" id="phone" aria-label="Voutia">
+      <div id="ban" role="status" aria-live="polite"></div>
+      <div class="scr" id="scr"></div>
+      <div class="push in" id="push" hidden></div>
+      <div class="toast in" id="toast" hidden></div>
+      <nav class="tabs" id="tabs"></nav>
+    </section>
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+  </main>
+  <aside class="bench" id="bench"></aside>
+  <nav class="index" id="index"></nav>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/ς/g, 'σ').trim();
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const VERSION = '3.2.0', BUILD = '418', KEY = 'voutia.v1', DAY = 864e5;
+
+/* ---------- state ---------- */
+const seed = () => ({
+  lang: (navigator.languages || [navigator.language || 'en']).some((l, i) => i === 0 && /^el/i.test(l)) ? 'el' : 'en',
+  size: 1, haptics: true, account: 'mail', email: 'nefeli@example.com',
+  swims: [
+    {id:'s1', en:'Limani Rock', el:'Βράχος Λιμανιού', d:1, km:1.2, min:34, t:16.4},
+    {id:'s2', en:'Pine Cove', el:'Όρμος των Πεύκων', d:3, km:0.8, min:22, t:16.9},
+    {id:'s3', en:'Old Pier', el:'Παλιά Προβλήτα', d:6, km:2.1, min:58, t:17.2},
+    {id:'s4', en:'Windmill Bay', el:'Κόλπος του Μύλου', d:9, km:1.5, min:41, t:17.8},
+    {id:'s5', en:'Pebble Beach', el:'Παραλία με Βότσαλα', d:12, km:0.6, min:17, t:18.1}],
+  recent: [], alerts: {wind:true, jelly:true, friends:false, week:true, news:false}, pause: false,
+  sea: {t:16.4, at: Date.now() - 38 * 6e4}, queue: 0, closing: null, skew: 0, gone: false });
+let S; try { S = Object.assign(seed(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = seed(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode: the app still works */ } };
+const ui = { feat: 3, cut: false, failNext: false, load: '', tries: 0, open: null, wasOff: false, chat: [], typing: false, shortcuts: false, spot: '', q: '', form: {}, errs: {}, when: 'later', word: '', siwa: false, hide: true };
+const now = () => Date.now() + S.skew * DAY;
+const L = (en, el) => S.lang === 'el' ? el : en;
+const loc = () => S.lang === 'el' ? 'el-GR' : 'en-GB';
+const num = (n, f = 1) => new Intl.NumberFormat(loc(), {minimumFractionDigits:f, maximumFractionDigits:f}).format(n);
+const day = ts => new Intl.DateTimeFormat(loc(), {weekday:'short', day:'numeric', month:'short'}).format(ts);
+const full = ts => new Intl.DateTimeFormat(loc(), {day:'numeric', month:'long', year:'numeric'}).format(ts);
+const time = ts => new Intl.DateTimeFormat(loc(), {hour:'2-digit', minute:'2-digit', hour12:false}).format(ts);
+const place = s => s[S.lang] || s.en, when = s => s.ts || Date.now() - s.d * DAY;
+const online = () => !ui.cut && navigator.onLine !== false;
+const say = m => { const n = $('#live'); n.textContent = ''; setTimeout(() => n.textContent = m, 40); };
+
+/* ---------- icons ---------- */
+const P = {
+  wave:'<path d="M2 9q5-4 10 0t10 0M2 15q5-4 10 0t10 0"/>', find:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  you:'<circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/>', back:'<path d="m14 5-7 7 7 7"/>', go:'<path d="m9 5 7 7-7 7"/>', dots:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>',
+  bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', share:'<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>', sync:'<path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/>',
+  off:'<path d="M3 3l18 18M5 12q2-2 4-2.600M2 8.500Q4 7 6 6M12 6q6 0 10 3M16 11q2 .5 3 1.500M12 19h.01"/>', ok:'<path d="m4 12 5 6L20 6"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', past:'<path d="M4 12a8 8 0 1 0 3-6L4 8M4 3v5h5M12 8v5l3 2"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>', down:'<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>', story:'<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 9v6M9 12h6"/>' };
+const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const APPI = c => `<svg class="${c}" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#0b5563"/><circle cx="36" cy="30" r="15" fill="#ff6a33"/><path d="M21 27h30" stroke="#fff" stroke-width="5"/><path d="M0 45q18-13 36 0t36 0v27H0z" fill="#cfe6e1"/><path d="M0 56q18-10 36 0t36 0v16H0z" fill="#1b7f88"/></svg>`;
+/* each swim gets its own route line, drawn from its id */
+function route(id, w = 56, h = 56, m = 10) {
+  let s = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const n = 6, p = Array.from({length:n}, (_, i) => [m + (w - 2 * m) * i / (n - 1), m + (h - 2 * m) * (.15 + r() * .7)]);
+  let d = `M${p[0].map(v => v.toFixed(1))}`; for (let i = 1; i < n; i++) { const a = p[i-1], b = p[i], x = (a[0] + b[0]) / 2; d += `C${x.toFixed(1)} ${a[1].toFixed(1)} ${x.toFixed(1)} ${b[1].toFixed(1)} ${b.map(v => v.toFixed(1)).join(' ')}`; }
+  return {d, a:p[0], b:p[n-1]};
+}
+const tile = s => { const r = route(s.id); return `<svg class="tile" viewBox="0 0 56 56" aria-hidden="true"><path d="${r.d}"/><circle cx="${r.b[0]}" cy="${r.b[1]}" r="5" fill="#ff6a33"/></svg>`; };
+
+/* ---------- #912 haptics ---------- */
+const PAT = {tick:10, ok:[12,60,24], bad:[36,50,36]};
+function haptic(kind) { // always an addition to something visible, never the only signal
+  if (!S.haptics || !('vibrate' in navigator)) return false;
+  try { return navigator.vibrate(PAT[kind]); } catch { return false; }
+}
+
+/* ---------- features ---------- */
+const F = [
+ [1,'you/haptics','Haptics','Απτική ανάδραση','web',['Press the three buttons. On an Android phone with Chrome you feel them. On an iPhone the web cannot vibrate, so only the visual signal remains.','Πάτησε τα τρία κουμπιά. Σε κινητό Android με Chrome τα νιώθεις. Στο iPhone ο ιστός δεν έχει δόνηση, οπότε μένει μόνο το οπτικό σήμα.']],
+ [2,'you/account','Sign in with Apple','Σύνδεση με Apple','nat',['A labelled preview. It shows the button rules and the choice to hide the email. Nothing is sent to Apple.','Προεπισκόπηση με σήμανση. Δείχνει τους κανόνες του κουμπιού και την επιλογή απόκρυψης του email. Τίποτα δεν στέλνεται στην Apple.']],
+ [3,'swims','Swipe to delete','Σύρσιμο για διαγραφή','web',['Swipe a row left. A short swipe shows Delete, a long one deletes. Without swiping: the three dots, or the Delete key on a row. Undo with the button or Ctrl+Z.','Σύρε μια γραμμή αριστερά. Η μικρή κίνηση δείχνει τη Διαγραφή, η μεγάλη διαγράφει. Χωρίς σύρσιμο: οι τρεις τελείες ή το πλήκτρο Delete πάνω στη γραμμή. Αναίρεση με το κουμπί ή με Ctrl+Z.']],
+ [4,'swim/s1','Share button','Κουμπί κοινοποίησης','web',['Press Share. The system sheet opens where the browser has one. Everywhere else the link is copied.','Πάτησε Κοινοποίηση. Ανοίγει το φύλλο του συστήματος όπου υπάρχει. Αλλού αντιγράφεται ο σύνδεσμος.']],
+ [5,'swims','Offline banner','Ειδοποίηση εκτός σύνδεσης','web',['Press “Cut the connection”, then delete or add a swim. The banner counts what waits. Connect again to send it.','Πάτησε «Κόψε τη σύνδεση» και μετά διάγραψε ή πρόσθεσε ένα μπάνιο. Η ειδοποίηση μετρά όσα περιμένουν. Σύνδεσέ το ξανά για να σταλούν.']],
+ [6,'swims','Retry button','Κουμπί νέας προσπάθειας','web',['Press “Fail the next request”, then the round refresh button. The old temperature stays, and Try again repeats only that request.','Πάτησε «Να αποτύχει το επόμενο αίτημα» και μετά το στρογγυλό κουμπί ανανέωσης. Η παλιά θερμοκρασία μένει και το «Δοκίμασε ξανά» επαναλαμβάνει μόνο αυτό το αίτημα.']],
+ [7,'search','Recent searches','Πρόσφατες αναζητήσεις','web',['Search for “cove”, clear the field and see it listed. Remove one, or clear them all. They stay on this device.','Ψάξε «ορμος», καθάρισε το πεδίο και θα τη δεις στη λίστα. Αφαίρεσε μία ή καθάρισέ τες όλες. Μένουν σε αυτή τη συσκευή.']],
+ [8,'swim/s3','Deep links','Σύνδεσμοι σε βάθος','web',['Every screen has an address. Try these, also in a new tab:','Κάθε οθόνη έχει διεύθυνση. Δοκίμασε αυτές, και σε νέα καρτέλα:']],
+ [9,'home','Home-screen widget','Widget αρχικής οθόνης','nat',['A labelled preview of a small and a medium widget. Each opens its own screen.','Προεπισκόπηση με σήμανση ενός μικρού και ενός μεσαίου widget. Το καθένα ανοίγει τη δική του οθόνη.']],
+ [10,'home','App icon shortcuts','Συντομεύσεις εικονιδίου','nat',['Touch and hold the icon, right-click it, or press “Show shortcuts”. A single tap opens the app.','Κράτησε πατημένο το εικονίδιο, κάνε δεξί κλικ ή πάτησε «Εμφάνιση συντομεύσεων». Ένα απλό πάτημα ανοίγει την εφαρμογή.']],
+ [11,'you/text','Text size','Μέγεθος κειμένου','web',['Move the slider up to 200%. Every text on this page follows, because all sizes are in rem.','Πήγαινε τη ρύθμιση έως το 200%. Ακολουθεί όλο το κείμενο της σελίδας, γιατί όλα τα μεγέθη είναι σε rem.']],
+ [12,'you/delete','Delete account','Διαγραφή λογαριασμού','web',['Type the word, choose a date or right now, and confirm. Then move 14 days ahead to see it happen.','Γράψε τη λέξη, διάλεξε σε 14 ημέρες ή τώρα και επιβεβαίωσε. Μετά προχώρα 14 ημέρες για να το δεις να γίνεται.']],
+ [13,'you','Export data','Εξαγωγή δεδομένων','web',['Press “Download my data”. You get one JSON file with everything the app keeps.','Πάτησε «Λήψη των δεδομένων μου». Παίρνεις ένα αρχείο JSON με όλα όσα κρατά η εφαρμογή.']],
+ [14,'you/help','Help chat','Συνομιλία βοήθειας','web',['Choose a topic or type. The answers are written in advance, and the chat says so.','Διάλεξε θέμα ή γράψε. Οι απαντήσεις είναι γραμμένες από πριν και η συνομιλία το δηλώνει.']],
+ [15,'you','Version number','Αριθμός έκδοσης','web',['The last row. One press copies version, build, language and text size for a support message.','Η τελευταία γραμμή. Ένα πάτημα αντιγράφει έκδοση, build, γλώσσα και μέγεθος κειμένου για μήνυμα υποστήριξης.']],
+ [16,'you/language','Languages','Γλώσσες','web',['Change to Greek. Dates, numbers and the page language follow, and you stay on the same screen.','Άλλαξε σε αγγλικά. Ακολουθούν ημερομηνίες, αριθμοί και η γλώσσα της σελίδας, και μένεις στην ίδια οθόνη.']],
+ [17,'you/alerts','Alerts by type','Ειδοποιήσεις ανά είδος','web',['Turn one type off and press its Test button. Only types that are on arrive.','Κλείσε ένα είδος και πάτησε τη Δοκιμή του. Φτάνουν μόνο όσα είναι ανοιχτά.']],
+ [18,'add','“Next” key','Πλήκτρο «Επόμενο»','web',['Type and press Enter. It moves to the next field, and saves from the last one.','Γράψε και πάτησε Enter. Πηγαίνει στο επόμενο πεδίο και από το τελευταίο αποθηκεύει.']],
+ [19,'home','iPhone search','Αναζήτηση iPhone','nat',['A labelled preview of Spotlight. Type “pier”: the result opens the swim itself, not the start screen.','Προεπισκόπηση του Spotlight με σήμανση. Γράψε «προβλητα»: το αποτέλεσμα ανοίγει το ίδιο το μπάνιο, όχι την αρχική οθόνη.']],
+ [20,'swim/s1/story','Share to Stories','Κοινοποίηση σε Stories','half',['The 1080 × 1920 card is really made here. You can share or save it. Opening Instagram straight on Stories needs a native app.','Η κάρτα 1080 × 1920 φτιάχνεται πραγματικά εδώ. Μπορείς να την κοινοποιήσεις ή να την αποθηκεύσεις. Το άνοιγμα του Instagram κατευθείαν στα Stories θέλει την εφαρμογή του store.']]
+];
+
+/* ---------- page around the phone ---------- */
+function drawPage() {
+  document.documentElement.lang = S.lang;
+  document.documentElement.style.setProperty('--ts', S.size);
+  $('#intro').innerHTML = `<h1>${L('Twenty features a finished app has','Είκοσι λειτουργίες που έχει μια ολοκληρωμένη εφαρμογή')}</h1>
+    <p>${L('Voutia is an invented log for sea swimmers. Choose a feature and the phone goes to it.','Η Voutia είναι ένα φανταστικό ημερολόγιο για κολυμβητές της θάλασσας. Διάλεξε λειτουργία και το κινητό πηγαίνει εκεί.')}</p>
+    <ul class="key"><li><span class="dot"></span>${L('Works here','Λειτουργεί εδώ')}</li><li><span class="dot half"></span>${L('Works in part','Λειτουργεί εν μέρει')}</li><li><span class="dot nat"></span>${L('Native preview','Προεπισκόπηση')}</li></ul>`;
+  const st = {web:L('works here','λειτουργεί εδώ'), nat:L('native preview','προεπισκόπηση'), half:L('works in part','λειτουργεί εν μέρει')};
+  $('#index').setAttribute('aria-label', L('Features','Λειτουργίες'));
+  $('#index').innerHTML = `<ol>${F.map(f => `<li><button data-f="feat${f[0]}" data-feat="${f[0]}" ${ui.feat === f[0] ? 'aria-current="true"' : ''}><span class="n">${911 + f[0]}</span><span class="nm">${L(f[2], f[3])}</span><span class="dot ${f[4]}"></span><span class="sr">(${st[f[4]]})</span></button></li>`).join('')}</ol>`;
+  const f = F[ui.feat - 1];
+  $('#bench').setAttribute('aria-label', L('How to try it','Πώς να το δοκιμάσεις'));
+  $('#bench').innerHTML = `<h2><span class="no">#${911 + f[0]}</span>${L(f[2], f[3])}</h2><p>${L(...f[5])}</p>
+    ${f[0] === 8 ? `<div class="links">${['#/swim/s3','#/search?q=pine','#/you/alerts','#/swim/lost'].map(h => `<a href="${h}">${h}</a>`).join('')}</div>` : ''}
+    <div class="rig"><h3>${L('Test controls','Χειριστήρια δοκιμής')}</h3>
+      <button data-f="cut" data-act="cut" aria-pressed="${ui.cut}">${L('Cut the connection','Κόψε τη σύνδεση')}</button>
+      <button data-f="fail" data-act="fail" aria-pressed="${ui.failNext}">${L('Fail the next request','Να αποτύχει το επόμενο αίτημα')}</button>
+      <button data-f="skip" data-act="skip">${L('Move 14 days ahead','Προχώρα 14 ημέρες')}</button>
+      <button data-f="reset" data-act="reset">${L('Reset the demo','Επαναφορά του demo')}</button></div>`;
+  const R = route0();
+  const tabs = [['swims','wave',L('Swims','Μπάνια')],['search','find',L('Search','Αναζήτηση')],['add','plus',L('Log','Καταγραφή')],['you','you',L('You','Εσύ')]];
+  $('#tabs').setAttribute('aria-label', L('App sections','Ενότητες εφαρμογής'));
+  $('#tabs').innerHTML = tabs.map(t => `<a data-f="tab-${t[0]}" href="#/${t[0]}" ${R[0] === t[0] || (t[0] === 'swims' && R[0] === 'swim') ? 'aria-current="page"' : ''}>${I(t[1])}<span>${t[2]}</span></a>`).join('');
+  $('#tabs').hidden = S.gone || R[0] === 'home'; $('#tabs').style.display = $('#tabs').hidden ? 'none' : '';
+  banner();
+}
+/* ---------- #916 offline banner ---------- */
+let okTimer;
+function banner() {
+  const b = $('#ban'); let h = '';
+  const q = S.queue, wait = q === 1 ? L('1 change waits on this phone.','1 αλλαγή περιμένει στο κινητό.') : L(`${q} changes wait on this phone.`, `${q} αλλαγές περιμένουν στο κινητό.`);
+  if (S.gone) h = '';
+  else if (!online()) h = `<div class="ban">${I('off')}<span>${L('You are offline.','Είσαι εκτός σύνδεσης.')} ${q ? wait : L('You can keep logging swims.','Μπορείς να συνεχίσεις να καταγράφεις.')}</span></div>`;
+  else if (ui.back != null) h = `<div class="ban ok">${I('ok')}<span>${L('Back online.','Συνδέθηκες ξανά.')} ${ui.back ? (ui.back === 1 ? L('1 change sent.','Στάλθηκε 1 αλλαγή.') : L(`${ui.back} changes sent.`, `Στάλθηκαν ${ui.back} αλλαγές.`)) : ''}</span></div>`;
+  if (b.innerHTML !== h) b.innerHTML = h;
+}
+function connection() {
+  if (!online()) { ui.wasOff = true; ui.back = null; clearTimeout(okTimer); }
+  else if (ui.wasOff) { ui.wasOff = false; ui.back = S.queue; S.queue = 0; save(); clearTimeout(okTimer); okTimer = setTimeout(() => { ui.back = null; banner(); }, 3000); if (ui.load === 'error') refresh(); }
+  banner();
+}
+addEventListener('offline', connection); addEventListener('online', connection);
+const changed = () => { if (!online()) S.queue++; save(); banner(); };
+
+/* ---------- screens ---------- */
+const route0 = () => { const [p, q] = (location.hash.replace(/^#\/?/, '') || 'swims').split('?'); const r = p.split('/').map(x => { try { return decodeURIComponent(x); } catch { return x; } }); r.q = new URLSearchParams(q || ''); return r; };
+const back = (to, label) => `<a class="back press" data-f="back" href="#/${to}">${I('back')}${label}</a>`;
+const YOU = () => back('you', L('You','Εσύ'));
+const h1 = t => `<h1 tabindex="-1">${t}</h1>`;
+const pv = t => `<p class="pv">${L('Native preview.','Προεπισκόπηση.')} ${t}</p>`;
+const closing = () => S.closing ? `<div class="keep" role="note"><b>${L('Your account closes on','Ο λογαριασμός σου κλείνει στις')} ${full(S.closing)}.</b><p>${L('Until then everything works.','Μέχρι τότε όλα λειτουργούν.')}</p><div class="btns"><button class="btn b press" data-f="keep" data-act="keep">${L('Keep my account','Κράτησε τον λογαριασμό μου')}</button></div></div>` : '';
+
+const V = {
+swims() {
+  return `<div class="sea"><div class="top">${h1(L('My swims','Τα μπάνια μου'))}<button class="rnd press ${ui.load === 'busy' ? 'spin' : ''}" data-f="sea" data-act="sea" aria-label="${L('Refresh the sea temperature','Ανανέωση θερμοκρασίας θάλασσας')}">${I('sync')}</button></div>
+    <div class="deg"><span class="sr">${L('Sea temperature','Θερμοκρασία θάλασσας')} </span>${num(S.sea.t)}<sup>°C</sup></div>
+    <div class="where">${L('Limani Rock','Βράχος Λιμανιού')}, ${ui.load === 'busy' ? L('checking…','έλεγχος…') : L('as of','ενημέρωση') + ' ' + time(S.sea.at)}</div>
+    <svg class="w" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62q49-26 98 0t98 0 98 0 98 0V150H0z" fill="#1b7f88" opacity=".55"/><circle cx="306" cy="66" r="22" fill="#ff6a33"/><path d="M284 62h44" stroke="#fff" stroke-width="7"/><path d="M0 92q49-24 98 0t98 0 98 0 98 0V150H0z" fill="#1b7f88"/><path d="M0 122q49-18 98 0t98 0 98 0 98 0V150H0z" fill="#e6f2ef"/></svg></div>
+  <div id="fail">${failCard()}</div>${S.closing ? `<div style="padding:0 18px">${closing()}</div>` : ''}
+  <ul class="rows" id="rows" aria-label="${L('My swims','Τα μπάνια μου')}">${rows()}</ul>`;
+},
+swim(R) {
+  const s = S.swims.find(x => x.id === R[1]);
+  if (!s) return `<div class="pad">${back('swims', L('Swims','Μπάνια'))}${h1(L('This swim is not here any more','Αυτό το μπάνιο δεν υπάρχει πια'))}<p style="margin-top:8px">${L('It may have been deleted, or the link belongs to another account.','Ίσως διαγράφηκε ή ο σύνδεσμος ανήκει σε άλλον λογαριασμό.')}</p><div class="btns"><a class="btn a press" href="#/swims">${L('See my swims','Δες τα μπάνια μου')}</a></div></div>`;
+  if (R[2] === 'story') return `<div class="pad">${back('swim/' + s.id, place(s))}${h1(L('Share to Stories','Κοινοποίηση σε Stories'))}
+    <canvas class="story" id="story" width="1080" height="1920" role="img" aria-label="${esc(L('Story card','Κάρτα Story') + ': ' + place(s) + ', ' + num(s.km) + ' ' + L('km','χλμ.'))}"></canvas>
+    <div class="btns"><button class="btn a press" data-f="sf" data-act="storyshare">${I('share')}${L('Share the picture','Κοινοποίηση εικόνας')}</button><button class="btn b press" data-f="sd" data-act="storysave">${I('down')}${L('Save the picture','Αποθήκευση εικόνας')}</button></div>
+    <div style="margin-top:16px">${pv(L('In the store app this button opens Instagram directly on Stories, with the card as the background.','Στην εφαρμογή του store αυτό το κουμπί ανοίγει το Instagram κατευθείαν στα Stories, με την κάρτα ως φόντο.'))}</div></div>`;
+  const r = route(s.id, 340, 190, 34), pace = s.min / s.km / 10, pm = Math.floor(pace), ps = String(Math.round((pace - pm) * 60) % 60).padStart(2, '0');
+  return `<div class="pad">${back('swims', L('Swims','Μπάνια'))}${h1(esc(place(s)))}<p class="mute">${full(when(s))}</p>
+    <svg class="big" viewBox="0 0 340 190" aria-hidden="true"><g fill="none" stroke="#fff" opacity=".16">${[30,62,94,126,158].map(y => `<path d="M0 ${y}q42-18 85 0t85 0 85 0 85 0"/>`).join('')}</g><path d="${r.d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${r.a[0]}" cy="${r.a[1]}" r="6" fill="#fff"/><circle cx="${r.b[0]}" cy="${r.b[1]}" r="11" fill="#ff6a33"/></svg>
+    <dl class="facts"><div><dt>${L('Distance','Απόσταση')}</dt><dd>${num(s.km)} ${L('km','χλμ.')}</dd></div><div><dt>${L('Time','Χρόνος')}</dt><dd>${s.min} ${L('min','λεπτά')}</dd></div><div><dt>${L('Water','Νερό')}</dt><dd>${num(s.t)}°</dd></div><div><dt>${L('Per 100 m','Ανά 100 μ.')}</dt><dd>${pm}:${ps}</dd></div></dl>
+    <div class="btns"><button class="btn a press" data-f="share" data-act="share" data-id="${s.id}">${I('share')}${L('Share','Κοινοποίηση')}</button><a class="btn b press" href="#/swim/${s.id}/story">${I('story')}${L('Make a Story card','Φτιάξε κάρτα Story')}</a></div></div>`;
+},
+search() {
+  return `<div class="pad">${h1(L('Search','Αναζήτηση'))}<form id="sform" role="search" class="field"><label for="q">${L('Beach or cove','Παραλία ή όρμος')}</label><input id="q" data-f="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(ui.q)}"></form><div id="sres">${results()}</div></div>`;
+},
+add() {
+  const f = (k, l, type, hint, extra = '') => `<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" data-f="f-${k}" name="${k}" ${type} enterkeyhint="${hint}" autocomplete="off" value="${esc(ui.form[k] || '')}" ${ui.errs[k] ? `aria-invalid="true" aria-describedby="e-${k}"` : ''} ${extra}><div class="err" id="e-${k}">${ui.errs[k] ? ui.errs[k]() : ''}</div></div>`;
+  return `<div class="pad">${h1(L('Log a swim','Καταγραφή μπάνιου'))}<form id="aform" novalidate>
+    ${f('place', L('Where','Πού'), 'type="text" autocapitalize="words"', 'next')}
+    ${f('km', L('Distance in km','Απόσταση σε χλμ.'), 'type="text" inputmode="decimal"', 'next')}
+    ${f('min', L('Minutes in the water','Λεπτά στο νερό'), 'type="text" inputmode="numeric"', 'next')}
+    ${f('t', L('Water temperature in °C','Θερμοκρασία νερού σε °C'), 'type="text" inputmode="decimal"', 'done')}
+    <p class="kbd" id="kbd" aria-hidden="true"><kbd>${L('Next','Επόμενο')}</kbd><span class="sm">${L('Enter key right now','Το πλήκτρο Enter τώρα')}</span></p>
+    <div class="btns"><button class="btn a press" data-f="asave">${L('Save swim','Αποθήκευση μπάνιου')}</button></div></form></div>`;
+},
+you(R) {
+  if (R[1] && V['you_' + R[1]]) return `<div class="pad">${YOU()}${V['you_' + R[1]]()}</div>`;
+  const lk = (h, t, v = '', s = '') => `<li><a class="press" data-f="y-${h}" href="#/you/${h}"><span class="t"><b>${t}</b>${s ? `<span class="sm mute">${s}</span>` : ''}</span><span class="v">${v}</span>${I('go')}</a></li>`;
+  const on = Object.values(S.alerts).filter(Boolean).length;
+  return `<div class="pad">${h1(L('You','Εσύ'))}<p class="mute">${esc(S.email)}</p>${closing()}
+    <h2>${L('App','Εφαρμογή')}</h2><ul class="set">
+    ${lk('alerts', L('Alerts','Ειδοποιήσεις'), S.pause ? L('Paused','Σε παύση') : L(`${on} of 5 on`, `${on} από 5`))}
+    ${lk('text', L('Text size','Μέγεθος κειμένου'), Math.round(S.size * 100) + '%')}
+    ${lk('language', L('Language','Γλώσσα'), L('English','Ελληνικά'))}
+    ${lk('haptics', L('Haptics','Απτική ανάδραση'), S.haptics ? L('On','Ναι') : L('Off','Όχι'))}
+    <li><a class="press" href="#/home"><span class="t"><b>${L('On the home screen','Στην αρχική οθόνη')}</b><span class="sm mute">${L('Widget, shortcuts, search','Widget, συντομεύσεις, αναζήτηση')}</span></span>${I('go')}</a></li></ul>
+    <h2>${L('Account and data','Λογαριασμός και δεδομένα')}</h2><ul class="set">
+    ${lk('account', L('Sign-in method','Τρόπος σύνδεσης'), S.account === 'apple' ? 'Apple' : 'Email')}
+    <li><button class="r press" data-f="export" data-act="export"><span class="t"><b>${L('Download my data','Λήψη των δεδομένων μου')}</b><span class="sm mute">${L('One JSON file','Ένα αρχείο JSON')}</span></span>${I('down')}</button></li>
+    ${lk('delete', L('Delete account','Διαγραφή λογαριασμού'))}</ul>
+    <h2>${L('Help','Βοήθεια')}</h2><ul class="set">
+    ${lk('help', L('Help chat','Συνομιλία βοήθειας'))}
+    <li><button class="r press" data-f="ver" data-act="version" aria-label="${L('Copy version details','Αντιγραφή στοιχείων έκδοσης')}: ${VERSION} (${BUILD})"><span class="t"><b>${L('Version','Έκδοση')} ${VERSION} (${BUILD})</b><span class="sm mute" id="vnote">${L('Press to copy for support','Πάτησε για αντιγραφή προς την υποστήριξη')}</span></span>${I('copy')}</button></li></ul></div>`;
+},
+you_haptics() {
+  const has = 'vibrate' in navigator;
+  return `${h1(L('Haptics','Απτική ανάδραση'))}<ul class="set" style="margin-top:14px"><li><label class="r"><span class="t"><b>${L('Vibrate on actions','Δόνηση στις ενέργειες')}</b></span><input class="sw" role="switch" type="checkbox" data-f="hsw" data-act="hsw" ${S.haptics ? 'checked' : ''}></label></li></ul>
+   <div class="btns"><button class="btn b press" data-f="h1" data-hap="tick">${L('Tick: something moved one step','Τικ: κάτι μετακινήθηκε ένα βήμα')}</button><button class="btn b press" data-f="h2" data-hap="ok">${L('Success: the swim was saved','Επιτυχία: το μπάνιο αποθηκεύτηκε')}</button><button class="btn b press" data-f="h3" data-hap="bad">${L('Error: a field needs fixing','Σφάλμα: ένα πεδίο θέλει διόρθωση')}</button></div>
+   <p id="hout" class="keep" role="status">${has ? L('This browser accepts vibration calls. Whether you feel them depends on the device.','Ο browser δέχεται εντολές δόνησης. Το αν θα τις νιώσεις εξαρτάται από τη συσκευή.') : L('This browser has no vibration. The app still shows every signal on screen.','Ο browser δεν έχει δόνηση. Η εφαρμογή δείχνει κάθε σήμα και στην οθόνη.')}</p>`;
+},
+you_account() {
+  if (S.account === 'apple') return `${h1(L('Sign-in method','Τρόπος σύνδεσης'))}<div style="margin-top:12px">${pv(L('No Apple account was used.','Δεν χρησιμοποιήθηκε λογαριασμός Apple.'))}</div><div class="keep"><b>${L('Using Sign in with Apple','Σύνδεση μέσω Apple')}</b><p>${esc(S.email)}</p></div><div class="btns"><button class="btn b press" data-f="unlink" data-act="unlink">${L('Go back to email','Επιστροφή στο email')}</button></div>`;
+  return `${h1(L('Sign-in method','Τρόπος σύνδεσης'))}<p style="margin:6px 0 14px">${L('You sign in with email now. Link Apple and you will not need a password.','Τώρα συνδέεσαι με email. Σύνδεσε τον λογαριασμό Apple και δεν θα χρειάζεσαι κωδικό.')}</p>
+   ${pv(L('Apple’s own button and logo file go here. Its SDK also translates the title.','Εδώ μπαίνει το κουμπί και το αρχείο λογότυπου της Apple. Το SDK της μεταφράζει και τον τίτλο.'))}
+   <div class="btns"><button class="siwa press" data-f="siwa" data-act="siwa" aria-expanded="${ui.siwa}"><i aria-hidden="true">LOGO</i><span lang="en">Continue with Apple</span></button></div>
+   ${ui.siwa ? `<form id="wform" class="keep"><h2 style="margin-top:0" tabindex="-1" id="wh">${L('Which email may Voutia see?','Ποιο email μπορεί να δει η Voutia;')}</h2>
+     <label class="opt"><input type="radio" name="hide" value="1" data-f="w1" ${ui.hide ? 'checked' : ''}><span>${L('Hide my email. Apple forwards messages.','Απόκρυψη του email μου. Η Apple προωθεί τα μηνύματα.')}</span></label>
+     <label class="opt"><input type="radio" name="hide" value="0" data-f="w2" ${ui.hide ? '' : 'checked'}><span>${L('Share my email','Κοινοποίηση του email μου')}</span></label>
+     <div class="btns"><button class="btn a press" data-f="wgo">${L('Continue the preview','Συνέχεια της προεπισκόπησης')}</button></div></form>` : ''}`;
+},
+you_text() {
+  return `${h1(L('Text size','Μέγεθος κειμένου'))}<div class="size"><span aria-hidden="true" style="font-size:14px">A</span><input type="range" data-f="size" data-act="size" min="0" max="5" step="1" value="${SIZES.indexOf(S.size)}" aria-label="${L('Text size','Μέγεθος κειμένου')}" aria-valuetext="${Math.round(S.size * 100)}%"><span aria-hidden="true" style="font-size:28px">A</span></div>
+   <p><b id="sizev">${Math.round(S.size * 100)}%</b></p><div class="keep"><b>${L('Pine Cove','Όρμος των Πεύκων')}</b><p>${L('Flat water, light wind from the north. The last hundred metres felt cold.','Ήρεμο νερό, ελαφρύς βοριάς. Τα τελευταία εκατό μέτρα ήταν κρύα.')}</p></div>
+   <p class="mute" style="margin-top:12px">${L('This comes on top of the size you chose in the phone’s settings.','Προστίθεται στο μέγεθος που έχεις διαλέξει στις ρυθμίσεις του κινητού.')}</p><div class="btns"><button class="btn b press" data-f="sz1" data-act="size1">${L('Back to 100%','Επιστροφή στο 100%')}</button></div>`;
+},
+you_language() {
+  return `${h1(L('Language','Γλώσσα'))}<fieldset style="border:0;padding:0;margin-top:14px"><legend class="sr">${L('Language','Γλώσσα')}</legend>
+   <label class="opt" lang="el"><input type="radio" name="lang" value="el" data-f="lel" ${S.lang === 'el' ? 'checked' : ''}><span>Ελληνικά</span></label>
+   <label class="opt" lang="en"><input type="radio" name="lang" value="en" data-f="len" ${S.lang === 'en' ? 'checked' : ''}><span>English</span></label></fieldset>
+   <div class="keep"><b>${full(Date.now())}</b><p>${num(1234.5)} ${L('metres','μέτρα')}</p></div>`;
+},
+you_alerts() {
+  const row = (k, t, s) => `<li><label class="r"><span class="t"><b>${t}</b><span class="sm mute">${s}</span></span><input class="sw" role="switch" type="checkbox" data-f="a-${k}" data-al="${k}" ${S.alerts[k] ? 'checked' : ''} ${S.pause ? 'disabled' : ''}></label><button class="link" data-f="t-${k}" data-test="${k}">${L('Test','Δοκιμή')}<span class="sr"> ${t}</span></button></li>`;
+  return `${h1(L('Alerts','Ειδοποιήσεις'))}<ul class="set" style="margin-top:14px"><li><label class="r"><span class="t"><b>${L('Pause all','Παύση όλων')}</b><span class="sm mute">${L('Your choices below are kept','Οι επιλογές σου παρακάτω μένουν')}</span></span><input class="sw" role="switch" type="checkbox" data-f="pause" data-act="pause" ${S.pause ? 'checked' : ''}></label></li></ul>
+   <h2>${L('What we may tell you','Τι μπορούμε να σου πούμε')}</h2><ul class="set">
+   ${row('wind', L('Wind warnings','Προειδοποιήσεις ανέμου'), L('When it passes 6 Beaufort at your beach','Όταν ξεπερνά τα 6 μποφόρ στην παραλία σου'))}
+   ${row('jelly', L('Jellyfish','Μέδουσες'), L('When someone reports them nearby','Όταν κάποιος τις αναφέρει κοντά σου'))}
+   ${row('friends', L('Friends’ swims','Μπάνια φίλων'), L('Up to once a day','Έως μία φορά την ημέρα'))}
+   ${row('week', L('Weekly summary','Εβδομαδιαία σύνοψη'), L('Sunday at 19:00','Κυριακή στις 19:00'))}
+   ${row('news', L('News and offers','Νέα και προσφορές'), L('Off until you say yes','Κλειστό μέχρι να πεις ναι'))}</ul>`;
+},
+you_help() {
+  const T = [['export', L('Get my data','Να πάρω τα δεδομένα μου')],['delete', L('Delete my account','Διαγραφή λογαριασμού')],['temp', L('The temperature looks wrong','Η θερμοκρασία φαίνεται λάθος')],['human', L('Talk to a person','Να μιλήσω με άνθρωπο')]];
+  return `${h1(L('Help chat','Συνομιλία βοήθειας'))}<p class="keep">${L('These are ready answers. No person and no AI writes here.','Αυτές είναι έτοιμες απαντήσεις. Εδώ δεν γράφει ούτε άνθρωπος ούτε AI.')}</p>
+   <ul class="log" id="log" role="log" aria-live="polite">${chatRows()}</ul>
+   <div class="chips">${T.map(t => `<button class="chip press" data-f="c-${t[0]}" data-topic="${t[0]}">${t[1]}</button>`).join('')}</div>
+   <form id="cform" class="chatf"><label class="sr" for="ci">${L('Your question','Η ερώτησή σου')}</label><input id="ci" data-f="ci" enterkeyhint="send" autocomplete="off" placeholder="${L('Your question','Η ερώτησή σου')}"><button class="btn a press" data-f="cs">${L('Send','Αποστολή')}</button></form>`;
+},
+you_delete() {
+  if (S.closing) return `${h1(L('Delete account','Διαγραφή λογαριασμού'))}${closing()}`;
+  const w = L('DELETE','ΔΙΑΓΡΑΦΗ'), ok = fold(ui.word) === fold(w);
+  return `${h1(L('Delete account','Διαγραφή λογαριασμού'))}<div class="keep"><b>${L('Will be deleted','Θα διαγραφούν')}</b><ul><li>${S.swims.length === 1 ? L('1 swim and its route','1 μπάνιο και η διαδρομή του') : L(`${S.swims.length} swims and their routes`, `${S.swims.length} μπάνια και οι διαδρομές τους`)}</li><li>${L('Your searches and settings','Οι αναζητήσεις και οι ρυθμίσεις σου')}</li><li>${L('What you shared with friends','Όσα έχεις κοινοποιήσει σε φίλους')}</li></ul></div>
+   <div class="keep"><b>${L('Will be kept','Θα κρατηθούν')}</b><p>${L('Receipts, for as long as tax law asks. A store subscription must be cancelled in the store.','Αποδείξεις, για όσο το ζητά η φορολογική νομοθεσία. Η συνδρομή μέσω store ακυρώνεται στο store.')}</p></div>
+   <div class="btns"><button class="btn b press" data-f="dexp" data-act="export">${I('down')}${L('Download my data first','Πρώτα λήψη των δεδομένων μου')}</button></div>
+   <form id="dform"><fieldset style="border:0;padding:0;margin-top:18px"><legend style="font-weight:650">${L('When','Πότε')}</legend>
+   <label class="opt"><input type="radio" name="when" value="later" data-f="dl" ${ui.when === 'later' ? 'checked' : ''}><span>${L('In 14 days, on','Σε 14 ημέρες, στις')} ${full(now() + 14 * DAY)}. ${L('You can change your mind.','Μπορείς να αλλάξεις γνώμη.')}</span></label>
+   <label class="opt"><input type="radio" name="when" value="now" data-f="dn" ${ui.when === 'now' ? 'checked' : ''}><span>${L('Right now. This cannot be undone.','Τώρα. Δεν αναιρείται.')}</span></label></fieldset>
+   <div class="field"><label for="dw">${L('Type','Γράψε')} ${w}</label><input id="dw" data-f="dw" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" value="${esc(ui.word)}" aria-describedby="de"><div class="err" id="de"></div></div>
+   <div class="btns"><button class="btn d press" id="dgo" data-f="dgo" aria-disabled="${!ok}">${L('Delete my account','Διαγραφή του λογαριασμού μου')}</button></div></form>`;
+},
+home() {
+  const wk = [0,0,0,0,0,0,0]; S.swims.forEach(s => { const d = Math.floor((Date.now() - when(s)) / DAY); if (d < 7) wk[6 - Math.max(0, d)] += s.km; });
+  const last = S.swims[0], mx = Math.max(.1, ...wk);
+  return `<div class="home">${h1(L('Phone home screen','Αρχική οθόνη κινητού'))}${pv(L('Widget, icon shortcuts and system search need the store app.','Το widget, οι συντομεύσεις και η αναζήτηση συστήματος θέλουν την εφαρμογή του store.'))}
+   <label class="sr" for="sp">${L('Search the phone','Αναζήτηση στο κινητό')}</label><input class="spot" id="sp" data-f="sp" type="search" enterkeyhint="search" autocomplete="off" placeholder="${L('Search the phone','Αναζήτηση στο κινητό')}" value="${esc(ui.spot)}"><div id="hits">${hits()}</div>
+   <div class="wid"><a class="w1 press" data-f="w-s" href="#/swims"><span><b>${L('Limani Rock','Βράχος Λιμανιού')}</b></span><strong>${num(S.sea.t)}°</strong><span class="sm">${L('as of','ενημέρωση')} ${time(S.sea.at)}</span></a>
+   ${last ? `<a class="w2 press" data-f="w-m" href="#/swim/${last.id}"><b>${L('Last 7 days','Τελευταίες 7 ημέρες')}</b><span class="bars" aria-hidden="true">${wk.map(v => `<i style="height:${v / mx * 100}%"></i>`).join('')}</span><span class="sm">${num(wk.reduce((a, b) => a + b, 0))} ${L('km','χλμ.')}<br>${L('Last','Τελευταίο')}: ${esc(place(last))}</span></a>` : `<a class="w2" href="#/add"><b>${L('No swims yet','Κανένα μπάνιο ακόμα')}</b><span>${L('Log the first one','Κατάγραψε το πρώτο')}</span></a>`}</div>
+   <div class="dock"><button class="ic press" id="ic" data-f="ic" aria-label="Voutia. ${L('Open the app','Άνοιγμα εφαρμογής')}">${APPI('')}</button><button class="btn b press" data-f="scb" data-act="shortcuts" aria-expanded="${ui.shortcuts}" aria-controls="menu">${ui.shortcuts ? L('Hide shortcuts','Απόκρυψη συντομεύσεων') : L('Show shortcuts','Εμφάνιση συντομεύσεων')}</button></div>
+   <div id="menu">${menu()}</div></div>`;
+},
+gone() { return `<div class="pad" style="padding-top:60px"><div class="rope" aria-hidden="true"></div><div style="height:24px"></div>${h1(L('Your account is deleted','Ο λογαριασμός σου διαγράφηκε'))}<p style="margin-top:10px">${L('Your swims, searches and settings are gone from this phone.','Τα μπάνια, οι αναζητήσεις και οι ρυθμίσεις σου έφυγαν από αυτό το κινητό.')}</p><div class="btns"><button class="btn a press" data-f="fresh" data-act="reset">${L('Start again with sample swims','Νέα αρχή με μπάνια-δείγματα')}</button></div></div>`; }
+};
+const failCard = () => ui.load !== 'error' ? '' : `<div class="fail" role="alert"><b>${online() ? L('The sea station did not answer.','Ο σταθμός δεν απάντησε.') : L('No connection to the sea station.','Δεν υπάρχει σύνδεση με τον σταθμό.')}</b><span>${L('You see the temperature from','Βλέπεις τη θερμοκρασία από τις')} ${time(S.sea.at)}.${ui.tries > 1 ? ' ' + L('We tried','Δοκιμάσαμε') + ' ' + ui.tries + ' ' + L('times. Try again in a few minutes.','φορές. Δοκίμασε σε λίγα λεπτά.') : ''}</span><button class="btn a press" data-f="retry" data-act="retry">${I('sync')}${L('Try again','Δοκίμασε ξανά')}</button></div>`;
+const rows = () => S.swims.length ? S.swims.map(s => `<li class="row" data-id="${s.id}"><div class="under"><button data-del="${s.id}" data-f="d-${s.id}">${I('bin')}<span>${L('Delete','Διαγραφή')}</span><span class="sr"> ${esc(place(s))}</span></button></div><div class="face"><a class="open" data-f="o-${s.id}" href="#/swim/${s.id}" draggable="false">${tile(s)}<span><b>${esc(place(s))}</b><span class="sm mute">${day(when(s))}, ${num(s.km)} ${L('km','χλμ.')}, ${num(s.t)}°</span></span></a><button class="more" data-f="m-${s.id}" data-more="${s.id}" aria-expanded="false" aria-label="${L('Options for','Επιλογές για')} ${esc(place(s))}">${I('dots')}</button></div></li>`).join('') : `<li class="empty"><p><b>${L('No swims yet','Κανένα μπάνιο ακόμα')}</b></p><p>${L('Log one and it appears here.','Κατάγραψε ένα και θα εμφανιστεί εδώ.')}</p><div class="btns"><a class="btn a press" href="#/add">${L('Log a swim','Καταγραφή μπάνιου')}</a></div></li>`;
+const match = q => { const f = fold(q); return S.swims.filter(s => fold(s.en + ' ' + s.el).includes(f)); };
+function results() {
+  if (ui.q.trim()) { const r = match(ui.q); return r.length ? `<p class="mute sm" role="status" style="margin-top:12px">${r.length} ${r.length === 1 ? L('swim','μπάνιο') : L('swims','μπάνια')}</p><ul class="recent">${r.map(s => `<li><a data-hit style="text-decoration:none" href="#/swim/${s.id}">${tile(s)}<span>${esc(place(s))}<br><span class="sm mute">${day(when(s))}</span></span></a></li>`).join('')}</ul>` : `<div class="keep" role="status"><b>${L('Nothing for','Κανένα αποτέλεσμα για')} “${esc(ui.q)}”</b><p>${L('Check the spelling or search for part of the name.','Έλεγξε την ορθογραφία ή ψάξε με μέρος του ονόματος.')}</p></div>`; }
+  if (!S.recent.length) return `<p class="mute" style="margin-top:16px">${L('Your last five searches will show here, only on this device.','Εδώ θα φαίνονται οι πέντε τελευταίες αναζητήσεις σου, μόνο σε αυτή τη συσκευή.')}</p>`;
+  return `<div class="headr"><h2>${L('Recent','Πρόσφατες')}</h2><button class="link" data-f="rc" data-act="rclear">${L('Clear all','Καθαρισμός όλων')}</button></div><ul class="recent">${S.recent.map((r, i) => `<li><button data-f="r${i}" data-re="${i}">${I('past')}<span>${esc(r)}</span></button><button class="x" data-f="x${i}" data-rx="${i}" aria-label="${L('Remove','Αφαίρεση')} ${esc(r)}">${I('x')}</button></li>`).join('')}</ul>`;
+}
+function hits() { if (!ui.spot.trim()) return ''; const r = match(ui.spot).slice(0, 4); return `<ul class="hits">${r.length ? r.map(s => `<li><a href="#/swim/${s.id}">${APPI('appi')}<span><b>${esc(place(s))}</b><br><span class="sm">Voutia, ${num(s.km)} ${L('km','χλμ.')}</span></span></a></li>`).join('') : `<li class="none">${L('Nothing in Voutia','Τίποτα στη Voutia')}</li>`}</ul>`; }
+function menu() { if (!ui.shortcuts) return ''; const l = S.swims[0]; return `<ul class="menu">${[['add','plus',L('Log a swim','Καταγραφή μπάνιου')],['swims','wave',L('Sea right now','Η θάλασσα τώρα')],...(l ? [['swim/' + l.id,'past',L('Last swim','Τελευταίο μπάνιο')]] : []),['search','find',L('Search','Αναζήτηση')]].map((m, i) => `<li><a data-f="sc${i}" href="#/${m[0]}">${I(m[1])}${m[2]}</a></li>`).join('')}</ul>`; }
+const chatRows = () => ui.chat.map(m => `<li class="${m.me ? 'me' : ''}">${m.html ? m.html() : esc(m.t)}</li>`).join('') + (ui.typing ? `<li>${L('Looking…','Αναζητώ…')}</li>` : '');
+
+/* ---------- render ---------- */
+let lastRoute = '';
+function render(move) {
+  if (S.closing && now() >= S.closing) wipe();
+  const act = document.activeElement?.dataset?.f, scr = $('#scr'), top = scr.scrollTop, R = route0();
+  let view = S.gone ? 'gone' : V[R[0]] && !R[0].startsWith('you_') ? R[0] : 'swims';
+  if (view === 'search' && R.q.has('q') && lastRoute !== location.hash) ui.q = R.q.get('q');
+  scr.innerHTML = V[view](R); drawPage();
+  const h = $('h1', scr); document.title = (h ? h.textContent + ' · ' : '') + 'Voutia';
+  if ($('#story')) story();
+  if (move) { scr.scrollTop = 0; h?.focus({preventScroll:true}); }
+  else { scr.scrollTop = top; if (act) $(`[data-f="${CSS.escape(act)}"]`)?.focus({preventScroll:true}); }
+  lastRoute = location.hash; ui.open = null;
+}
+addEventListener('hashchange', () => { ui.shortcuts = false; ui.siwa = false; ui.errs = {}; ui.word = ''; render(true); });
+
+/* ---------- toast ---------- */
+let tt, left, t0, onUndo;
+function toast(msg, act, fn) {
+  const t = $('#toast'); clearTimeout(tt); onUndo = fn || null;
+  t.innerHTML = `<span>${esc(msg)}</span>${act ? `<button data-act="undo" data-f="undo">${act}</button>` : ''}`; t.hidden = false; void t.offsetWidth; t.classList.remove('in'); say(msg + (act ? '. ' + act + ': Ctrl+Z' : ''));
+  left = fn ? 8000 : 3000; run();
+}
+const run = () => { t0 = performance.now(); clearTimeout(tt); tt = setTimeout(hide, left); };
+const hold = () => { clearTimeout(tt); left -= performance.now() - t0; };
+const hide = () => { const t = $('#toast'); t.classList.add('in'); onUndo = null; setTimeout(() => { if (t.classList.contains('in')) t.hidden = true; }, 250); };
+for (const [a, b] of [['pointerenter','pointerleave'],['focusin','focusout']]) { $('#toast').addEventListener(a, hold); $('#toast').addEventListener(b, () => { left = Math.max(left, 1500); run(); }); }
+
+/* ---------- #914 swipe to delete ---------- */
+const W = 104; let g = null, killClick = false;
+const setX = (row, x, open) => { const f = $('.face', row); f.style.transform = x ? `translateX(${x}px)` : ''; row.classList.toggle('vis', !!x); $('.more', row).setAttribute('aria-expanded', !!open); };
+function openRow(row, focus) { if (ui.open && ui.open !== row && ui.open.isConnected) setX(ui.open, 0); ui.open = row; setX(row, -W, true); if (focus) $('.under button', row).focus({preventScroll:true}); }
+function closeRow(row) { setX(row, 0); if (ui.open === row) ui.open = null; }
+$('#scr').addEventListener('pointerdown', e => { killClick = false; const f = e.target.closest('.face'); if (!f || e.button) return; const row = f.closest('.row'); g = {row, id:e.pointerId, x:e.clientX, y:e.clientY, base: ui.open === row ? -W : 0, on:false, lx:e.clientX, lt:e.timeStamp, v:0}; });
+$('#scr').addEventListener('pointermove', e => {
+  if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (!g.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } if (Math.abs(dx) < 8) return; g.on = true; g.row.classList.add('drag'); $('.face', g.row).setPointerCapture(e.pointerId); }
+  const dt = e.timeStamp - g.lt; if (dt > 0) { g.v = .7 * (e.clientX - g.lx) / dt + .3 * g.v; g.lx = e.clientX; g.lt = e.timeStamp; }
+  let x = g.base + dx; if (x > 0) x = x * .15; g.cur = x; setX(g.row, x, g.base < 0);
+  const far = -x > g.row.offsetWidth * .6; if (far !== !!g.far) { g.far = far; haptic('tick'); }
+});
+const end = e => { if (!g || e.pointerId !== g.id) return; const s = g; g = null; if (!s.on) return; s.row.classList.remove('drag'); killClick = true; setTimeout(() => killClick = false, 60);
+  if (e.type === 'pointercancel') return closeRow(s.row);
+  if (s.far || (s.v < -.9 && -s.cur > W)) removeSwim(s.row.dataset.id, s.row); else if (-s.cur > W * .45) openRow(s.row); else closeRow(s.row); };
+$('#scr').addEventListener('pointerup', end); $('#scr').addEventListener('pointercancel', end);
+$('#scr').addEventListener('dragstart', e => { if (e.target.closest('.row')) e.preventDefault(); });
+$('#scr').addEventListener('click', e => { if (killClick && e.target.closest('.row')) { e.preventDefault(); e.stopPropagation(); killClick = false; } }, true);
+async function removeSwim(id, row) {
+  const i = S.swims.findIndex(s => s.id === id); if (i < 0) return; const [s] = S.swims.splice(i, 1); haptic('ok'); changed();
+  if (row && !calm()) { row.style.pointerEvents = 'none'; $('.face', row).style.transform = 'translateX(-100%)'; const h = row.offsetHeight; await row.animate([{height:h + 'px', opacity:1},{height:'0px', opacity:0}], {duration:180, delay:120, easing:'cubic-bezier(.23,1,.32,1)', fill:'both'}).finished.catch(() => {}); }
+  if ($('#rows')) { $('#rows').innerHTML = rows(); ui.open = null; const n = S.swims[Math.min(i, S.swims.length - 1)]; (n ? $(`[data-f="o-${CSS.escape(n.id)}"]`) : $('h1', $('#scr')))?.focus({preventScroll:true}); }
+  toast(L('Deleted','Διαγράφηκε') + ': ' + place(s), L('Undo','Αναίρεση'), () => { S.swims.splice(i, 0, s); if (S.queue) S.queue--; save(); banner(); if ($('#rows')) { $('#rows').innerHTML = rows(); $(`[data-f="o-${CSS.escape(id)}"]`)?.focus({preventScroll:true}); } say(L('Restored','Επανήλθε') + ': ' + place(s)); });
+}
+const undo = () => { if (!onUndo) return; const f = onUndo; hide(); f(); };
+
+/* ---------- #917 retry: one request, one owner, the old data stays ---------- */
+async function refresh() {
+  if (ui.load === 'busy') return; const again = ui.load === 'error', had = document.activeElement?.dataset?.f; ui.load = 'busy'; paintSea();
+  if (again) { const b = $('[data-act=retry]'); if (b) { b.setAttribute('aria-busy', 'true'); b.innerHTML = I('sync') + L('Trying…','Προσπάθεια…'); } }
+  const ok = await new Promise(r => setTimeout(() => r(online() && !ui.failNext), 700));
+  if (ui.failNext) { ui.failNext = false; }
+  if (ok) { ui.load = ''; ui.tries = 0; S.sea = {t: Math.round((16.2 + Math.random() * .8) * 10) / 10, at: now()}; save(); say(L('Updated','Ενημερώθηκε') + ': ' + num(S.sea.t) + '°'); }
+  else { ui.load = 'error'; ui.tries++; haptic('bad'); }
+  drawPage(); if (route0()[0] === 'swims' && !S.gone) { const y = $('#scr').scrollTop; const t = $('.sea'); const d = document.createElement('div'); d.innerHTML = V.swims(); t.replaceWith($('.sea', d)); $('#fail').innerHTML = failCard(); $('#scr').scrollTop = y; if (had === 'retry' || had === 'sea') ($(ok ? '[data-f=sea]' : '[data-f=retry]'))?.focus({preventScroll:true}); }
+}
+const paintSea = () => { $('[data-f=sea]')?.classList.add('spin'); const w = $('.sea .where'); if (w) w.textContent = L('Limani Rock','Βράχος Λιμανιού') + ', ' + L('checking…','έλεγχος…'); };
+
+/* ---------- #915 share, #926 version ---------- */
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* no permission or not https */ }
+  const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* none */ } t.remove(); return ok;
+}
+async function share(data, fallback) {
+  if (navigator.share && (!navigator.canShare || navigator.canShare(data))) { try { await navigator.share(data); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'closed'; } }
+  return fallback();
+}
+const link = id => location.href.split('#')[0] + '#/swim/' + id;
+
+/* ---------- #931 story card ---------- */
+function story() {
+  const s = S.swims.find(x => x.id === route0()[1]), c = $('#story'), x = c.getContext('2d'), w = 1080, h = 1920, f = getComputedStyle($('.scr h1')).fontFamily;
+  x.fillStyle = '#0b5563'; x.fillRect(0, 0, w, h);
+  const wave = (y, a, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, y); for (let i = 0; i <= w; i += 10) x.lineTo(i, y + Math.sin(i / 172) * a); x.lineTo(w, h); x.lineTo(0, h); x.fill(); };
+  x.fillStyle = '#ff6a33'; x.beginPath(); x.arc(790, 1110, 150, 0, 7); x.fill(); x.fillStyle = '#fff'; x.fillRect(641, 1070, 298, 46);
+  wave(1180, 34, '#1b7f88'); wave(1380, 28, '#cfe6e1');
+  const r = route(s.id, 900, 420, 60); x.save(); x.translate(90, 640); x.lineWidth = 12; x.lineCap = 'round'; x.strokeStyle = '#fff'; x.stroke(new Path2D(r.d)); x.fillStyle = '#ff6a33'; x.beginPath(); x.arc(r.b[0], r.b[1], 26, 0, 7); x.fill(); x.restore();
+  x.fillStyle = '#fff'; let z = 108; do { x.font = `600 ${z}px ${f}`; z -= 4; } while (x.measureText(place(s)).width > 900 && z > 40); x.fillText(place(s), 90, 380);
+  x.font = `500 52px ${f}`; x.fillText(full(when(s)), 90, 460);
+  x.fillStyle = '#062a35'; x.font = `500 210px ${f}`; x.fillText(num(s.km), 84, 1570); const kw = x.measureText(num(s.km)).width; x.font = `600 70px ${f}`; x.fillText(L('km','χλμ.'), 110 + kw, 1570); x.fillText(num(s.t) + '°', 780, 1570);
+}
+const blob = () => new Promise(r => $('#story').toBlob(r, 'image/png'));
+function save2(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+
+/* ---------- #923 delete, #924 export ---------- */
+function wipe() { const keep = {lang:S.lang, size:S.size, skew:S.skew}; S = Object.assign(seed(), {swims:[], recent:[], email:'', alerts:{}, gone:true}, keep); try { localStorage.removeItem(KEY); } catch { /* none */ } ui.chat = []; ui.q = ''; ui.form = {}; }
+function exportData() {
+  const data = {format:'voutia-export', version:1, exported_at:new Date(now()).toISOString(), account:{email:S.email, sign_in:S.account}, swims:S.swims.map(s => ({id:s.id, place:s.en, place_el:s.el, date:new Date(when(s)).toISOString().slice(0, 10), distance_km:s.km, minutes:s.min, water_c:s.t})), recent_searches:S.recent, alerts:{...S.alerts, paused:S.pause}, settings:{language:S.lang, text_size:S.size, haptics:S.haptics}};
+  save2(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}), `voutia-export-${new Date(now()).toISOString().slice(0, 10)}.json`);
+  toast(L('Your data was saved as a JSON file','Τα δεδομένα σου αποθηκεύτηκαν σε αρχείο JSON'));
+}
+
+/* ---------- #918 recent searches ---------- */
+function remember(q) { q = q.trim(); if (q.length < 2) return; S.recent = [q, ...S.recent.filter(r => fold(r) !== fold(q))].slice(0, 5); save(); }
+
+/* ---------- #925 help chat ---------- */
+const ANS = {
+  export: () => `${L('Open You and press “Download my data”. You get one JSON file.','Άνοιξε το «Εσύ» και πάτησε «Λήψη των δεδομένων μου». Παίρνεις ένα αρχείο JSON.')} <a href="#/you">${L('Go there','Πήγαινε εκεί')}</a>`,
+  delete: () => `${L('You can do it yourself in the app, without asking us.','Μπορείς να το κάνεις εσύ μέσα στην εφαρμογή, χωρίς να μας ρωτήσεις.')} <a href="#/you/delete">${L('Delete account','Διαγραφή λογαριασμού')}</a>`,
+  temp: () => L('The station sends a new value every hour. Press the round refresh button on the swims screen.','Ο σταθμός στέλνει νέα τιμή κάθε ώρα. Πάτησε το στρογγυλό κουμπί ανανέωσης στην οθόνη με τα μπάνια.'),
+  human: () => L('In the real app your message goes to a person here, with the version number if you agree. In this demo nothing is sent.','Στην πραγματική εφαρμογή το μήνυμά σου πάει εδώ σε άνθρωπο, μαζί με τον αριθμό έκδοσης αν συμφωνείς. Σε αυτό το demo δεν στέλνεται τίποτα.'),
+  none: () => L('I have no ready answer for that. Choose “Talk to a person”.','Δεν έχω έτοιμη απάντηση για αυτό. Διάλεξε «Να μιλήσω με άνθρωπο».') };
+const WORDS = {export:['data','export','download','json','δεδομεν','εξαγωγ','ληψη'], delete:['delete','close','διαγραφ','κλεισ'], temp:['temperature','wrong','cold','θερμοκρασ','λαθος','κρυο'], human:['person','human','agent','ανθρωπ','υπαλληλ']};
+function ask(topic, text) {
+  if (ui.typing) return; ui.chat.push({me:true, t:text}); ui.typing = true; paintChat();
+  setTimeout(() => { ui.typing = false; ui.chat.push({html:ANS[topic]}); paintChat(); }, calm() ? 0 : 450);
+}
+const paintChat = () => { const l = $('#log'); if (l) { l.innerHTML = chatRows(); l.lastElementChild?.scrollIntoView({block:'nearest'}); } };
+
+/* ---------- #928 alerts ---------- */
+let pt;
+const MSG = {wind:['Wind 7 Beaufort at Limani Rock from 14:00','Άνεμος 7 μποφόρ στον Βράχο Λιμανιού από τις 14:00'], jelly:['Jellyfish reported at Pine Cove','Αναφέρθηκαν μέδουσες στον Όρμο των Πεύκων'], friends:['Ira swam 1.8 km this morning','Η Ήρα κολύμπησε 1,8 χλμ. σήμερα το πρωί'], week:['Your week: three swims','Η εβδομάδα σου: τρία μπάνια'], news:['New: tide times for every beach','Νέο: ώρες παλίρροιας για κάθε παραλία']};
+function test(k) {
+  if (S.pause || !S.alerts[k]) return toast(S.pause ? L('Not sent: all alerts are paused','Δεν στάλθηκε: όλες οι ειδοποιήσεις είναι σε παύση') : L('Not sent: this type is off','Δεν στάλθηκε: αυτό το είδος είναι κλειστό'));
+  const p = $('#push'); p.innerHTML = `${APPI('appi')}<span><b>Voutia</b><br>${L(...MSG[k])}</span>`; p.hidden = false; void p.offsetWidth; p.classList.remove('in'); haptic('tick'); say(L(...MSG[k]));
+  clearTimeout(pt); pt = setTimeout(() => { p.classList.add('in'); setTimeout(() => { if (p.classList.contains('in')) p.hidden = true; }, 300); }, 4000);
+}
+
+/* ---------- #929 next key ---------- */
+const FIELDS = ['place','km','min','t'], num0 = v => parseFloat(String(v).replace(',', '.'));
+const RULE = {place: v => v.trim() ? 0 : () => L('Write a beach, for example Pine Cove.','Γράψε μια παραλία, π.χ. Όρμος των Πεύκων.'), km: v => num0(v) > 0 && num0(v) < 100 ? 0 : () => L('Write a distance, for example 1.2.','Γράψε μια απόσταση, π.χ. 1,2.'), min: v => num0(v) > 0 && num0(v) < 1440 ? 0 : () => L('Write the minutes, for example 30.','Γράψε τα λεπτά, π.χ. 30.'), t: v => num0(v) > -3 && num0(v) < 45 ? 0 : () => L('Write a temperature, for example 17.','Γράψε μια θερμοκρασία, π.χ. 17.')};
+function check(k) { const i = $('#f-' + k), e = RULE[k](i.value); ui.form[k] = i.value; ui.errs[k] = e || null; const n = $('#e-' + k); n.textContent = e ? e() : ''; if (e) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'e-' + k); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } return !e; }
+function submitSwim() {
+  const bad = FIELDS.filter(k => !check(k)); if (bad.length) { haptic('bad'); $('#f-' + bad[0]).focus(); return; }
+  const v = ui.form, s = {id:'n' + Date.now().toString(36), en:v.place.trim(), el:v.place.trim(), ts:Date.now(), d:0, km:num0(v.km), min:Math.round(num0(v.min)), t:num0(v.t)};
+  S.swims.unshift(s); ui.form = {}; ui.errs = {}; changed(); haptic('ok'); location.hash = '#/swims'; toast(online() ? L('Swim saved','Το μπάνιο αποθηκεύτηκε') : L('Saved on this phone','Αποθηκεύτηκε στο κινητό'));
+}
+
+/* ---------- events ---------- */
+const SIZES = [.875,1,1.15,1.3,1.6,2];
+const ACT = {
+  undo, sea: refresh, retry: refresh,
+  cut() { ui.cut = !ui.cut; connection(); render(); }, fail() { ui.failNext = !ui.failNext; drawPageKeep(); },
+  skip() { S.skew += 14; save(); render(); say(full(now())); },
+  reset() { const l = S.lang; try { localStorage.removeItem(KEY); } catch { /* none */ } S = seed(); S.lang = l; Object.assign(ui, {cut:false, failNext:false, load:'', tries:0, back:null, wasOff:false, chat:[], q:'', form:{}, errs:{}, word:'', when:'later', siwa:false}); hide(); save(); if (location.hash === '#/swims') render(true); else location.hash = '#/swims'; },
+  keep() { S.closing = null; save(); render(); $('h1', $('#scr'))?.focus(); toast(L('Your account stays','Ο λογαριασμός σου μένει')); },
+  async share(b) { const s = S.swims.find(x => x.id === b.dataset.id), r = await share({title:'Voutia', text:`${place(s)}, ${num(s.km)} ${L('km','χλμ.')}`, url:link(s.id)}, async () => await copy(link(s.id)) ? 'copied' : 'none'); if (r === 'copied') { toast(L('Link copied','Ο σύνδεσμος αντιγράφηκε')); haptic('ok'); } if (r === 'none') toast(link(s.id)); },
+  async storyshare() { const file = new File([await blob()], 'voutia-story.png', {type:'image/png'}); if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file]}); return; } catch (e) { if (e.name === 'AbortError') return; } } ACT.storysave(); },
+  async storysave() { save2(await blob(), 'voutia-story.png'); toast(L('Picture saved','Η εικόνα αποθηκεύτηκε')); },
+  export: exportData,
+  async version() { const t = `Voutia ${VERSION} (${BUILD}), ${S.lang}, ${Math.round(S.size * 100)}%, ${innerWidth}×${innerHeight}, ${navigator.userAgent}`; const ok = await copy(t); $('#vnote').textContent = ok ? L('Copied','Αντιγράφηκε') : t; say(ok ? L('Copied','Αντιγράφηκε') : t); haptic('tick'); },
+  hsw(b) { S.haptics = b.checked; save(); haptic('tick'); }, pause(b) { S.pause = b.checked; save(); render(); },
+  siwa() { ui.siwa = !ui.siwa; render(); if (ui.siwa) $('#wh').focus(); }, unlink() { S.account = 'mail'; S.email = 'nefeli@example.com'; save(); render(); $('h1', $('#scr')).focus(); },
+  size1() { S.size = 1; save(); render(); }, rclear() { S.recent = []; save(); $('#sres').innerHTML = results(); $('#q').focus(); say(L('Recent searches cleared','Οι πρόσφατες αναζητήσεις καθαρίστηκαν')); },
+  shortcuts() { ui.shortcuts = !ui.shortcuts; paintMenu(); }
+};
+const drawPageKeep = () => { const a = document.activeElement?.dataset?.f; drawPage(); if (a) $(`[data-f="${CSS.escape(a)}"]`)?.focus({preventScroll:true}); };
+function paintMenu() { $('#menu').innerHTML = menu(); const b = $('[data-f=scb]'); b.setAttribute('aria-expanded', ui.shortcuts); b.textContent = ui.shortcuts ? L('Hide shortcuts','Απόκρυψη συντομεύσεων') : L('Show shortcuts','Εμφάνιση συντομεύσεων'); const m = $('.menu'); if (m) { m.classList.add('in'); void m.offsetWidth; m.classList.remove('in'); m.scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'}); } }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a,input'); if (!b) { if (ui.open && !e.target.closest('.row')) closeRow(ui.open); return; } const d = b.dataset;
+  if (d.feat) { ui.feat = +d.feat; const f = F[ui.feat - 1], h = '#/' + f[1]; if (location.hash === h) render(true); else location.hash = h; drawPage(); if (innerWidth <= 860) $('#phone').scrollIntoView({behavior:calm() ? 'auto' : 'smooth', block:'start'}); else $(`[data-feat="${ui.feat}"]`).focus({preventScroll:true}); const y = {13:'export', 15:'ver'}[ui.feat]; if (y) setTimeout(() => $(`[data-f=${y}]`)?.scrollIntoView({block:'center'}), 60); return; }
+  if (d.act && b.type !== 'range') { ACT[d.act](b); return; }
+  if (d.del) return void removeSwim(d.del, b.closest('.row'));
+  if (d.more) { const r = b.closest('.row'); if (ui.open === r) closeRow(r); else openRow(r, true); return; }
+  if (d.hap) { const r = haptic(d.hap), n = {tick:10, ok:'12, 60, 24', bad:'36, 50, 36'}[d.hap]; $('#hout').textContent = !S.haptics ? L('Haptics are off. Only the screen answers.','Η απτική ανάδραση είναι κλειστή. Απαντά μόνο η οθόνη.') : r ? L(`Sent: ${n} ms`, `Στάλθηκε: ${n} ms`) : L('This browser has no vibration. The press itself is the signal.','Ο browser δεν έχει δόνηση. Το σήμα είναι το ίδιο το πάτημα.'); return; }
+  if (d.test) return test(d.test);
+  if (d.topic) return ask(d.topic, b.textContent);
+  if (d.re) { ui.q = S.recent[+d.re]; remember(ui.q); $('#q').value = ui.q; $('#sres').innerHTML = results(); $('#q').focus(); return; }
+  if (d.rx) { S.recent.splice(+d.rx, 1); save(); $('#sres').innerHTML = results(); ($(`[data-f="x${Math.min(+d.rx, S.recent.length - 1)}"]`) || $('#q')).focus(); return; }
+  if ('hit' in d) remember(ui.q);
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset.al) { S.alerts[t.dataset.al] = t.checked; save(); haptic('tick'); } if (t.name === 'lang') { S.lang = t.value; save(); render(); } if (t.name === 'when') ui.when = t.value; if (t.name === 'hide') ui.hide = t.value === '1'; });
+document.addEventListener('input', e => { const t = e.target;
+  if (t.id === 'q') { ui.q = t.value; $('#sres').innerHTML = results(); }
+  if (t.id === 'sp') { ui.spot = t.value; $('#hits').innerHTML = hits(); }
+  if (t.dataset.act === 'size') { S.size = SIZES[+t.value]; save(); document.documentElement.style.setProperty('--ts', S.size); const p = Math.round(S.size * 100) + '%'; $('#sizev').textContent = p; t.setAttribute('aria-valuetext', p); haptic('tick'); }
+  if (t.id === 'dw') { ui.word = t.value; $('#dgo').setAttribute('aria-disabled', fold(t.value) !== fold(L('DELETE','ΔΙΑΓΡΑΦΗ'))); $('#de').textContent = ''; }
+  if (t.closest('#aform')) { ui.form[t.name] = t.value; if (ui.errs[t.name]) check(t.name); } });
+document.addEventListener('focusin', e => { if (e.target.closest('#aform') && e.target.enterKeyHint && $('#kbd kbd')) $('#kbd kbd').textContent = {next:L('Next','Επόμενο'), done:L('Done','Τέλος')}[e.target.enterKeyHint]; });
+document.addEventListener('submit', e => { e.preventDefault(); const id = e.target.id;
+  if (id === 'aform') submitSwim();
+  if (id === 'sform') { remember(ui.q); $('#q').blur(); say(match(ui.q).length + ' ' + L('results','αποτελέσματα')); }
+  if (id === 'cform') { const i = $('#ci'), v = i.value.trim(); if (!v) return; i.value = ''; const f = fold(v); ask(Object.keys(WORDS).find(k => WORDS[k].some(w => f.includes(w))) || 'none', v); }
+  if (id === 'wform') { S.account = 'apple'; S.email = ui.hide ? 'k7wave2x@privaterelay.appleid.com' : 'nefeli@example.com'; ui.siwa = false; save(); render(); $('h1', $('#scr')).focus(); }
+  if (id === 'dform') { const w = L('DELETE','ΔΙΑΓΡΑΦΗ'); if (fold(ui.word) !== fold(w)) { $('#de').textContent = L('Type the word','Γράψε τη λέξη') + ' ' + w + '.'; $('#dw').focus(); haptic('bad'); return; } if (ui.when === 'now') wipe(); else { S.closing = now() + 14 * DAY; save(); } ui.word = ''; render(true); } });
+document.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'Enter' && e.target.closest('#aform') && e.target.name) { const i = FIELDS.indexOf(e.target.name); if (i < FIELDS.length - 1) { e.preventDefault(); if (check(FIELDS[i])) $('#f-' + FIELDS[i + 1]).focus(); else haptic('bad'); } }
+  if (e.key === 'Delete' && e.target.closest('.face')) { e.preventDefault(); removeSwim(e.target.closest('.row').dataset.id, null); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && onUndo && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); undo(); }
+  if (e.key === 'Escape') { if (ui.open) { const r = ui.open; closeRow(r); $('.more', r).focus(); } else if (ui.shortcuts) { ui.shortcuts = false; paintMenu(); $('[data-f=scb]').focus(); } }
+});
+/* #921: hold the icon for 500 ms, or right-click it; a tap opens the app */
+let lp, held = false;
+document.addEventListener('pointerdown', e => { if (e.target.closest('#ic') && !e.button) { held = false; const x = e.clientX, y = e.clientY; lp = {x, y, t:setTimeout(() => { held = true; haptic('tick'); ui.shortcuts = true; paintMenu(); }, 500)}; } });
+document.addEventListener('pointermove', e => { if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10) clearTimeout(lp.t); });
+for (const t of ['pointerup','pointercancel']) document.addEventListener(t, () => lp && clearTimeout(lp.t));
+document.addEventListener('contextmenu', e => { if (e.target.closest('#ic')) { e.preventDefault(); clearTimeout(lp?.t); if (e.pointerType === 'touch') held = true; if (!ui.shortcuts) { ui.shortcuts = true; paintMenu(); } } });
+document.addEventListener('click', e => { if (e.target.closest('#ic')) { if (held) { held = false; return; } location.hash = '#/swims'; } });
+
+/* sea chart behind the page */
+$('#chart').innerHTML = Array.from({length:13}, (_, k) => { let d = ''; for (let x = -20; x <= 1220; x += 40) d += (d ? 'L' : 'M') + x + ' ' + (60 + k * 62 + Math.sin(x / (150 + k * 9) + k * .7) * (26 + k * 2) + Math.sin(x / 61 + k) * 7).toFixed(1); return `<path d="${d}" fill="none" stroke="#1b7f88" stroke-opacity=".42" vector-effect="non-scaling-stroke"/>`; }).join('');
+render(false);
+})();
+</script>
+</body>
+</html>
