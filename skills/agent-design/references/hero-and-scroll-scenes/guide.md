@@ -9,6 +9,7 @@ dithering passes → `web-backgrounds`; GSAP API detail → `gsap-scrolltrigger`
 `emil-design-eng`.
 
 **Twenty complete animated heroes with code** (orb, logo marquee, dashboard rise, globe, prompt box, countdown, bento and more): `references/design-terms/effects-catalogue-xx.md`.
+**Seven heroes that react or make an entrance, with code** (headline that picks the picture, burst that becomes the product, movable lamp with real shadows, real water, blinds, picture that grows into the next section, picture that rolls open): `references/design-terms/effects-catalogue-xxxiii.md`.
 
 ## Selection table
 

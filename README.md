@@ -78,6 +78,28 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Seven first screens that do something
+
+A headline that picks its picture, a burst that becomes the product, a lamp in your hand, water you can touch, and three more. Our own code and our own drawn pictures, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxiii.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-985-poster.png"><img src="media/h-985.webp" width="100%" alt="Pointing at the words sailors, growers and climbers changes the whole background from a sea to flower fields to snowy mountains"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-986-poster.png"><img src="media/h-986.webp" width="100%" alt="A burst of golden grains flies apart and lands as the bars and rows of a bakery order screen"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-987-poster.png"><img src="media/h-987.webp" width="100%" alt="A lamp follows the pointer over a blue relief wall; the shadows of the tiles and of the headline turn with it"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-988-poster.png"><img src="media/h-988.webp" width="100%" alt="The pointer pushes the water of a tiled pool; rings spread and the tiles bend under them"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-989-poster.png"><img src="media/h-989.webp" width="100%" alt="Photos of fjords, dunes, islands and mountains replace each other through nine vertical strips"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-990-poster.png"><img src="media/h-990.webp" width="100%" alt="A small picture of a lit house grows with the scroll until it fills the screen"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/h-991-poster.png"><img src="media/h-991.webp" width="100%" alt="A photo of a beach from above rolls up from the bottom with a curved edge"></picture></td>
+</tr>
+</table>
+
 ## Things that burn, melt, open and grow
 
 Ten pieces with real material, plus seven everyday tools for apps and shops where the numbers have to be exact. All our own code, no library. [The ten](skills/agent-design/references/design-terms/effects-catalogue-xxxi.md) and [the seven tools](skills/agent-design/references/design-terms/effects-catalogue-xxxii.md)
