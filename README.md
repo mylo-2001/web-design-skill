@@ -78,6 +78,37 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Text, scroll and team sections
+
+Seven text animations, seven scroll transitions and seven ways to show a team. Our own code, pictures and characters, no library. Twelve of the twenty-one are below. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxiv.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1006-poster.png"><img src="media/m-1006.webp" width="100%" alt="Seven drawn characters stand as a group, shrink one after the other and take their place in a list of names"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1012-poster.png"><img src="media/m-1012.webp" width="100%" alt="Seven drawn characters rise from below at different speeds and sizes and end in one row"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1008-poster.png"><img src="media/m-1008.webp" width="100%" alt="One group picture of a workshop; the light moves to the chosen person and the rest goes dark"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1007-poster.png"><img src="media/m-1007.webp" width="100%" alt="A row of narrow coloured panels with faces; the chosen one opens wide with name and words"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-992-poster.png"><img src="media/m-992.webp" width="100%" alt="A huge line of text crosses an orange screen while its letters drop in from above and below"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-994-poster.png"><img src="media/m-994.webp" width="100%" alt="A picture of green islands is masked by the word Archipelago, which shrinks to a headline"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-997-poster.png"><img src="media/m-997.webp" width="100%" alt="Five words lose all letters but the first, and those fly together to form HERON"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-998-poster.png"><img src="media/m-998.webp" width="100%" alt="Rows of coloured words stretch and give way to each other and always fill the blue screen"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-999-poster.png"><img src="media/m-999.webp" width="100%" alt="Pictures of a house pass from right to left while the text beside them changes with each"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1000-poster.png"><img src="media/m-1000.webp" width="100%" alt="A fjord zooms out behind clouds and a plane wipes in the next section behind its wings"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1002-poster.png"><img src="media/m-1002.webp" width="100%" alt="Three lines over dunes are lit in turn, then the next section rises as a staircase"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1004-poster.png"><img src="media/m-1004.webp" width="100%" alt="One photo leaves a gallery and becomes the main picture of the section below"></picture></td>
+</tr>
+</table>
+
 ## Seven first screens that do something
 
 A headline that picks its picture, a burst that becomes the product, a lamp in your hand, water you can touch, and three more. Our own code and our own drawn pictures, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxiii.md)
