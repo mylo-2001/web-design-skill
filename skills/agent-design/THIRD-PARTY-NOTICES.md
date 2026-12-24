@@ -36,6 +36,8 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/remotion/`: `scripts/download-stitch-asset.sh`
 - `companions/reverse-any-video/`: `SKILL.md`, `references/start.md`
 - `companions/scrolltide-ai-studio/`: `checks.md`, `scripts/scrollshot.mjs`
+- `companions/scrolltide-components/`: `scripts/componentcheck.mjs`
+- `companions/scrolltide-shaders/`: `scripts/shadercheck.mjs`
 - `companions/shadcn-ui/`: `scripts/verify-setup.sh`
 - `companions/slideshow/`: `SKILL.md`
 - `companions/sprite-stacking/`: `scripts/articulate.py`, `scripts/views_to_slices.py`

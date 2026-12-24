@@ -298,6 +298,9 @@ try {
   /* ---------- desktop: every state, every component */
   const desk = await open({ viewport: { width: 1440, height: 900 } });
   const names = (await desk.page.$$eval('[data-component]', (els) => els.map((e) => e.getAttribute('data-component')))).filter((n) => !only || n === only);
+  // The names come from the page and become file names, so a name that could leave the folder is refused (mylo-2001).
+  const odd = names.filter((n) => !/^[\w-]{1,60}$/.test(n));
+  if (odd.length) throw new Error(`data-component takes letters, digits, "-" and "_", 60 at most. Rename: ${odd.slice(0, 5).map((n) => JSON.stringify(n.slice(0, 60))).join(', ')}`);
   if (!names.length) {
     blocking.push('no element with data-component="…" on the page: mark each component root so it can be checked');
   }

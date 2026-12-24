@@ -363,6 +363,9 @@ try {
     return out;
   });
   const shaders = found.filter((s) => !only || s.name === only);
+  // The names come from the page and become file names, so a name that could leave the folder is refused (mylo-2001).
+  const odd = shaders.map((s) => s.name).filter((n) => !/^[\w-]{1,60}$/.test(n));
+  if (odd.length) throw new Error(`data-shader takes letters, digits, "-" and "_", 60 at most. Rename: ${odd.slice(0, 5).map((n) => JSON.stringify(n.slice(0, 60))).join(', ')}`);
   if (!shaders.length) blocking.push('no WebGL canvas found on the page');
 
   for (const s of shaders) {
