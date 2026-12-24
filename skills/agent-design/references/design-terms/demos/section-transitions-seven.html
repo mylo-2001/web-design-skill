@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seven section transitions (#1020–#1026)</title>
+<meta name="description" content="Animated edges, full-screen takeover, seamless blend, typography zoom, expanding panel, push-back and shared elements. One file, no library, no network.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf3f'/%3E%3Cpath d='M0 22L32 10v22H0z' fill='%233b1d6e'/%3E%3C/svg%3E">
+<style>
+:root{--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4.4vw,72px);--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--serif:Constantia,"Palatino Linotype",Georgia,serif;--disp:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{font:1.0625rem/1.5 var(--sans);color:#14191d;background:#fff;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}ul{list-style:none;padding:0}svg,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cap{min-height:64px;padding:18px var(--pad);background:#fff;position:relative;z-index:6}
+.cap h2{font:600 1.0625rem/1.3 var(--sans)}
+.sec{position:relative}.pin{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
+.abs{position:absolute;inset:0;width:100%;height:100%}
+.pg{display:grid;align-content:center;gap:20px;padding:var(--pad)}
+.pg b{font:700 clamp(2.4rem,6.4vw,6.4rem)/.98 var(--disp);letter-spacing:-.045em;max-width:14ch;text-wrap:balance}
+.pg p{font-size:1.25rem;max-width:40ch}
+
+/* 1020: three borders, each a canvas strip that belongs to the section below it */
+#s1020 .pg{position:relative;min-height:112svh}
+#s1020 .pg canvas{position:absolute;left:0;width:100%;bottom:calc(100% - 1px);height:52svh;pointer-events:none}
+#s1020 .a{background:#ffcf3f;color:#2f1a05}#s1020 .b{background:#e0452b;color:#fff;z-index:1}#s1020 .c{background:#143d59;color:#fff;z-index:2}#s1020 .d{background:#d8ecdf;color:#103323;z-index:3}
+
+/* 1021 */
+#s1021{height:330svh;background:#f0ece6;color:#231a12}
+#s1021 .hd{position:absolute;left:var(--pad);right:var(--pad);top:clamp(28px,7vh,72px);font:400 clamp(2.4rem,6.2vw,6rem)/.98 var(--serif);letter-spacing:-.04em;max-width:13ch}
+#s1021 .film{position:absolute;inset:0;overflow:hidden;will-change:clip-path;background:#1b3350}
+#s1021 .film canvas{width:100%;height:100%;will-change:transform}
+#s1021 .nx{color:#fff;align-content:end}#s1021 .nx::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#07152600,#071526cc);z-index:-1}#s1021 .nx{isolation:isolate}
+#s1021 button{position:absolute;right:var(--pad);top:clamp(20px,4vh,40px);min-height:44px;padding:0 16px;border-radius:4px;background:#071526;color:#fff;font-weight:600;z-index:3}
+
+/* 1022 */
+#s1022{height:340svh;background:#fff}
+#s1022 .one{background:linear-gradient(#1d5fa8,#6fb0e0 70%,#a9d3ee);color:#fff}
+#s1022 .two{background:#fff;color:#17324a}
+
+/* 1023 */
+#s1023{height:330svh;background:#f6d9df;color:#8a1238}
+#s1023 h3{position:absolute;left:50%;top:50%;translate:-50% -50%;font:900 clamp(4rem,19vw,19rem)/.9 "Arial Black","Segoe UI Black",Impact,sans-serif;letter-spacing:-.05em;color:transparent;white-space:nowrap}
+#s1023 .nx{color:#fff}
+
+/* 1024 */
+#s1024{height:300svh;background:#20313a;color:#eef4f2}
+#s1024 .nx{background:#ff8a4c;color:#33140a;will-change:clip-path}
+#s1024 .nx>*{will-change:opacity,transform}
+
+/* 1025 */
+#s1025 .old{position:sticky;top:0;height:100svh;min-height:520px;background:#111;overflow:hidden}
+#s1025 .old>div{height:100%;background:#7fc4b2;color:#0b2f28;will-change:transform;transform-origin:50% 38%;position:relative;overflow:hidden}
+#s1025 .old>div::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--d,0)}
+#s1025 .new{position:relative;z-index:1;min-height:115svh;background:#f4f1ff;color:#2a1a63}
+
+/* 1026 */
+#s1026{height:360svh;background:#e3e6ea;color:#1c242c}
+#s1026 .hd{position:absolute;left:var(--pad);right:var(--pad);top:clamp(24px,6vh,64px);text-align:center;font:700 clamp(1.8rem,4vw,3.9rem)/1.02 var(--disp);letter-spacing:-.04em}
+#s1026 .dev{position:absolute;left:0;top:0;will-change:transform;transform-origin:0 0}
+#s1026 .body{position:absolute;background:#15191d;box-shadow:inset 0 0 0 2px #59636c}
+#s1026 .foot{position:absolute;background:linear-gradient(#c6ccd2,#8d969e)}
+#s1026 .sc{position:absolute;left:0;top:0;background:#fff;color:#10242e;overflow:hidden;will-change:transform;transform-origin:0 0;padding:clamp(20px,4vh,44px) var(--pad);display:grid;grid-template-rows:auto 1fr;gap:clamp(16px,3vh,34px)}
+#s1026 .bar{display:flex;justify-content:space-between;gap:20px;font-weight:600}
+#s1026 .gr{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,64px);align-items:center;min-height:0}
+#s1026 .gr b{font:700 clamp(2.2rem,5.4vw,5.6rem)/.98 var(--disp);letter-spacing:-.045em}
+#s1026 .gr p{font-size:1.1875rem;margin-top:18px;max-width:34ch}
+#s1026 .gr svg{width:100%;max-height:60vh}
+@media (max-width:700px){#s1026 .gr{grid-template-columns:1fr;align-content:center}#s1026 .gr svg{max-height:34vh}#s1020 .pg canvas{height:34svh}}
+@media (prefers-reduced-motion:reduce){
+ #s1021,#s1022,#s1023,#s1024,#s1026{height:auto}.pin{position:relative;height:auto;min-height:0}
+ #s1021 .hd,#s1026 .hd{position:relative;inset:auto;padding:60px var(--pad)}#s1021 .film{position:relative;height:90svh}
+ #s1022 .abs,#s1023 .nx,#s1024 .abs{position:relative;height:auto;min-height:80svh}#s1022 canvas,#s1023 canvas,#s1026 .dev{display:none}
+ #s1023 h3{position:relative;left:auto;top:auto;translate:none;color:#8a1238;text-align:center;padding:90px 0}#s1023 .nx{background:#8a1238}
+ #s1025 .old{position:relative}#s1026 .sc{position:relative;min-height:90svh}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">Seven section transitions</h1>
+
+<div class="cap"><h2>1020. Animated edges: bubbles, pixels, diagonal</h2></div>
+<section class="sec" id="s1020" aria-label="Animated edges"><div class="pg a"><b>Lemons, squeezed at six</b><p>Every bottle leaves the kitchen on the day it was made.</p></div><div class="pg b" data-edge="bubble"><b>Then the fizz goes in</b><p>Slowly, at four degrees, so it stays.</p></div><div class="pg c" data-edge="pixel"><b>Order it from the terminal</b><p>One line, and a crate is on its way.</p></div><div class="pg d" data-edge="slant"><b>Send the bottles back</b><p>We wash them and fill them again, up to forty times.</p></div></section>
+
+<div class="cap"><h2>1021. Full-screen takeover</h2></div>
+<section class="sec" id="s1021" aria-label="Full-screen takeover"><div class="pin"><p class="hd">A cabin with one window, and it is this one</p><div class="film"><canvas aria-hidden="true"></canvas></div><div class="nx pg abs"><b>Wake up above the water</b><p>Six cabins on the north shore, open from April to October.</p></div><button type="button" aria-pressed="false">Pause the film</button></div></section>
+
+<div class="cap"><h2>1022. Seamless blend</h2></div>
+<section class="sec" id="s1022" aria-label="Seamless blend"><div class="pin"><div class="one pg abs"><b>Eleven thousand metres up</b><p>The part of the trip nobody plans for.</p></div><canvas class="abs" aria-hidden="true"></canvas><div class="two pg abs"><b>And then it is quiet</b><p>Noise drops by half in the new cabin. Here is how it was measured.</p></div></div></section>
+
+<div class="cap"><h2>1023. Typography zoom</h2></div>
+<section class="sec" id="s1023" aria-label="Typography zoom"><div class="pin"><canvas class="abs" aria-hidden="true"></canvas><h3>Beet</h3><div class="nx pg abs"><b>Everything here is this red</b><p>Forty dishes, one root, from soup to ice cream.</p></div></div></section>
+
+<div class="cap"><h2>1024. Expanding panel</h2></div>
+<section class="sec" id="s1024" aria-label="Expanding panel"><div class="pin"><div class="pg abs"><b>We looked at the map for a year</b><p>There was one small orange square on it that nobody had claimed.</p></div><div class="nx pg abs"><b>So we moved in</b><p>Fourteen workshops, one courtyard, rent paid by the hour.</p></div></div></section>
+
+<div class="cap"><h2>1025. Push-back</h2></div>
+<section class="sec" id="s1025" aria-label="Push-back"><div class="old"><div class="pg"><b>First you learn to fall</b><p>Two evenings on the mat before anybody stands up.</p></div></div><div class="new pg"><b>Then you learn to stand</b><p>Beginners meet on Mondays and Thursdays at seven.</p></div></section>
+
+<div class="cap"><h2>1026. Shared element: the screen becomes the page</h2></div>
+<section class="sec" id="s1026" aria-label="Shared element"><div class="pin"><p class="hd">Your whole harbour on one screen</p><div class="dev" aria-hidden="true"><div class="body"></div><div class="foot"></div></div><div class="sc"><div class="bar"><span>Tidebook</span><span>Berths</span></div><div class="gr"><div><b>Berth 14 is free from Friday</b><p>Made-up data, for this demo. The screen you saw a moment ago is this page, not a picture of it.</p></div><svg viewBox="0 0 400 300" role="img" aria-label="A plan of a harbour with eighteen berths, one of them free"></svg></div></div></div></section>
+
+<script>
+(()=>{'use strict';
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>(x=clamp((x-a)/(b-a)),x*x*(3-2*x)),eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,api=window.t23={err:[]};
+/* one scroll reader for the page. scene(el, draw): p goes 0..1 over the pinned way, with {rise} while the element comes up from the bottom edge, with {raw} it is the plain distance from the top */
+const scenes=[];let raf=0;const tick=()=>{raf=0;for(const s of scenes)if(s.on||s.dirty){const r=s.el.getBoundingClientRect(),v=innerHeight,p=s.raw?r.top:clamp(s.rise?(v-r.top)/Math.min(r.height,v):-r.top/Math.max(1,r.height-v));if(p!==s.p||s.dirty){s.p=p;s.dirty=false;s.draw(p,r)}}},ask=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+function scene(el,draw,o={}){const s={el,draw,rise:o.rise,raw:o.raw,p:-1,on:false,dirty:true};scenes.push(s);new IntersectionObserver(([e])=>{s.on=e.isIntersecting;s.dirty=true;ask()},{rootMargin:'20%'}).observe(el);return s}
+addEventListener('scroll',ask,{passive:true});let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{scenes.forEach(s=>{s.size&&s.size();s.dirty=true});ask()},80)});
+/* a loop that runs only while it is needed and seen: f(dt) returns false to rest */
+function loop(el,f){let id=0,last=0,seen=false;const run=t=>{id=0;const d=Math.min(.033,(t-last)/1000||.016);last=t;if(seen&&f(d)!==false)id=requestAnimationFrame(run)},wake=()=>{if(!id&&seen){last=performance.now();id=requestAnimationFrame(run)}};new IntersectionObserver(([e])=>{seen=e.isIntersecting;wake()}).observe(el);return wake}
+const safe=(n,f)=>{try{f()}catch(e){api.err.push(n+': '+e);console.error(n,e)}},spring=t=>t<=0?0:1-Math.exp(-5.2*t)*Math.cos(8.5*t);
+const hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+
+/* 1020: the strip above a section is painted in that section's colour. k = how far the border has come up the screen */
+safe(1020,()=>{$$('#s1020 [data-edge]').forEach(S=>{const K=document.createElement('canvas'),x=K.getContext('2d'),kind=S.dataset.edge,col=getComputedStyle(S).backgroundColor;K.setAttribute('aria-hidden','true');S.prepend(K);let W,H,q;
+ const size=()=>{q=Math.min(devicePixelRatio,1.5);W=K.clientWidth;H=K.clientHeight;K.width=W*q;K.height=H*q};size();
+ const draw=k=>{x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,H);x.fillStyle=col;
+  if(kind==='bubble'){const n=Math.round(W/26),r0=Math.max(26,W*.034);x.beginPath();for(let i=0;i<=n;i++){const r=r0*(.55+.9*hash(i,1)),y=H+r*.35-k*H*(.10+.22*hash(i,2));x.moveTo(i/n*W+r,y);x.arc(i/n*W,y,r,0,7);x.rect(i/n*W-W/n,y,W/n*2,H)}for(let i=0;i<n*1.6;i++){const a=hash(i,3),l=clamp(k*1.5-hash(i,4)*.5),r=r0*(.10+.42*hash(i,5))*(1-l*.55);if(l<=0||l>=1)continue;const y=H*(.86-l*.84),X=a*W+Math.sin(l*7+i)*10;x.moveTo(X+r,y);x.arc(X,y,r,0,7)}x.fill()}
+  else if(kind==='pixel'){const c=W<700?22:36,m=Math.ceil(H/c),w=Math.ceil(W/c);for(let j=0;j<m;j++)for(let i=0;i<w;i++){const up=(j+1)/m;if(hash(i,j+9)<clamp(k*2.1-up*1.15))x.fillRect(i*c,H-(j+1)*c,c+.6,c+.6)}}
+  else{const h=H*.92*Math.sin(Math.PI*clamp(k*.5+.0))*(k<1?1:1);x.beginPath();x.moveTo(0,H);x.lineTo(W,H-h);x.lineTo(W,H);x.fill()}};
+ const s=scene(S,(t,r)=>draw(clamp((innerHeight-r.top)/(innerHeight*.95))),{raw:true});s.size=size;if(still){draw(.25);s.draw=()=>draw(.25)}});api.edges=1});
+
+/* 1021: the film is full size from the start and only cut, so nothing is laid out again. The picture inside is counter-scaled a little */
+safe(1021,()=>{const S=$('#s1021'),F=$('.film',S),K=$('canvas',F),x=K.getContext('2d'),N=$('.nx',S),B=$('button',S),H=$('.hd',S);let W,h,t=2,run=!still,hills;
+ const size=()=>{const q=Math.min(devicePixelRatio,1.25);W=K.width=Math.round(K.clientWidth*q);h=K.height=Math.round(K.clientHeight*q);const wide=Math.ceil(W*1.0);hills=[['#7d8fb0',.50,.10,1.1],['#54709a',.56,.08,2.3],['#2c4a74',.62,.055,3.9]].map(([c,y,a,s])=>{const o=document.createElement('canvas');o.width=wide;o.height=h;const g=o.getContext('2d');g.fillStyle=c;g.beginPath();g.moveTo(0,h*.66);for(let i=0;i<=wide;i+=4){const u=i/wide*6.283,p=Math.abs(Math.sin(u*1+s))*.55+Math.abs(Math.sin(u*2.5+s*2))*.3+Math.sin(u*9+s)*.05+Math.sin(u*23+s*3)*.025;g.lineTo(i,h*(y+.06-p*a*1.7))}g.lineTo(wide,h*.66);g.fill();return o})};
+ const paint=()=>{const g=x.createLinearGradient(0,0,0,h*.66);g.addColorStop(0,'#24365f');g.addColorStop(.55,'#c9738a');g.addColorStop(1,'#ffc68a');x.fillStyle=g;x.fillRect(0,0,W,h);const sx=W*.62,sy=h*(.50+.02*Math.sin(t*.05));const r=x.createRadialGradient(sx,sy,0,sx,sy,h*.5);r.addColorStop(0,'#fff3cf');r.addColorStop(.09,'#ffe2a0');r.addColorStop(.12,'#ffd08a66');r.addColorStop(1,'#ffd08a00');x.fillStyle=r;x.fillRect(0,0,W,h);hills.forEach(o=>x.drawImage(o,0,0));
+  const y0=h*.655,w=x.createLinearGradient(0,y0,0,h);w.addColorStop(0,'#e59a86');w.addColorStop(.35,'#6b5f86');w.addColorStop(1,'#12233f');x.fillStyle=w;x.fillRect(0,y0,W,h-y0);for(let i=0;i<120;i++){const d=(i/120)**1.7,y=y0+d*(h-y0),a=hash(i,1),drift=(a*W*1.4+t*(8+50*d))%(W*1.4)-W*.2,l=W*(.02+.14*d)*(.5+hash(i,2)),near=Math.exp(-(((drift+l/2-sx)/(W*(.05+.10*d)))**2));x.fillStyle=near>.12?`rgba(255,222,165,${.18+.6*near})`:`rgba(18,32,62,${.10+.22*d})`;x.beginPath();x.ellipse(drift+l/2,y,l/2,Math.max(1,h*.0035*(1+3*d)*(.7+.3*Math.sin(t*1.6+i))),0,0,7);x.fill()}};
+ size();paint();const wake=loop(F,d=>{t+=d;paint();return run});if(still){B.hidden=true;return}wake();
+ const s=scene(S,p=>{const v=innerWidth,H0=F.clientHeight,e=eio(clamp((p-.04)/.56)),w=Math.min(v-40,Math.max(300,v*.34)),g=w*.62,l=lerp(v-w-Math.max(20,v*.044),0,e),r=lerp(Math.max(20,v*.044),0,e),b=lerp(H0*.09,0,e),T=lerp(H0-g-H0*.09,0,e);F.style.clipPath=e>=1?'none':`inset(${T}px ${r}px ${b}px ${l}px round ${6*(1-e)}px)`;K.style.transform=`scale(${1.16-.16*e})`;H.style.transform=`translateY(${-e*90}px)`;const q=sm(.62,.80,p);N.style.opacity=q;N.style.visibility=q>0?'visible':'hidden';N.style.transform=`translateY(${(1-q)*40}px)`;B.style.opacity=e>.9?1:0;B.style.visibility=e>.9?'visible':'hidden';api.take=e});s.size=()=>{size();paint()};
+ B.onclick=()=>{run=!run;B.textContent=run?'Pause the film':'Play the film';B.setAttribute('aria-pressed',!run);wake()}});
+
+/* 1022: clouds are noise with a threshold. The threshold falls with the scroll, so they grow together until all is white, and only then the text changes */
+safe(1022,()=>{const S=$('#s1022'),K=$('canvas',S),A=$('.one',S),N=$('.two',S);if(still)return;const g=K.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});let U,size=()=>{};
+ if(g){const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,35713))throw g.getShaderInfoLog(o);return o},P=g.createProgram();g.attachShader(P,sh(35633,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(P,sh(35632,`precision highp float;uniform vec2 r;uniform float k,s;
+ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float b(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+ void main(){vec2 u=gl_FragCoord.xy/r.y;vec2 p=u*2.1+vec2(s*.35,-s*1.1);float w=b(p+1.7*vec2(b(p),b(p+4.7)));float edge=.95-k*1.25-(.42-u.y)*.42*(1.-k);float d=smoothstep(edge,edge+.30,w);float up=b(p+vec2(.05,.09)+1.7*vec2(b(p),b(p+4.7)));float li=clamp(.86+(w-up)*1.5,.0,1.);vec3 c=mix(vec3(.64,.75,.88),vec3(1),mix(li,1.,smoothstep(.55,.95,k)));gl_FragColor=vec4(c*d,d);}`));g.linkProgram(P);g.useProgram(P);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);const a=g.getAttribLocation(P,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,5126,false,0,0);U=['r','k','s'].map(n=>g.getUniformLocation(P,n));size=()=>{K.width=Math.round(K.clientWidth*.6);K.height=Math.round(K.clientHeight*.6);g.viewport(0,0,K.width,K.height)};size()}
+ const s=scene(S,p=>{const k=clamp((p-.04)/.62);if(g){g.uniform2f(U[0],K.width,K.height);g.uniform1f(U[1],k);g.uniform1f(U[2],p*2.2);g.drawArrays(4,0,3)}else{K.style.background='#fff';K.style.opacity=k}A.style.opacity=1-sm(.22,.44,p);A.style.transform=`scale(${1+.10*k})`;const q=sm(.66,.74,p),z=sm(.74,.90,p);N.style.opacity=q;N.style.visibility=q>0?'visible':'hidden';$$('*',N).forEach((c,i)=>{c.style.opacity=clamp(z*1.5-i*.35);c.style.transform=`translateY(${(1-z)*(20+i*12)}px)`});api.cloud=k});s.size=size});
+
+/* 1023: canvas draws the word sharp at every size, zooming on the roomiest point of ink */
+function zoomWord(S,opt){const cv=$('canvas',S),h=$('h3',S),x=cv.getContext('2d');let F,A={},Q=1,vw,vh;
+ const size=()=>{const r=cv.getBoundingClientRect();vw=r.width;vh=r.height;Q=Math.min(devicePixelRatio||1,2);cv.width=vw*Q;cv.height=vh*Q;const cs=getComputedStyle(h),fs=parseFloat(cs.fontSize);F={f:`${cs.fontWeight} ${fs}px ${cs.fontFamily}`,ls:parseFloat(cs.letterSpacing)+'px'};
+  /* find the roomiest point of ink: distance transform on a small copy */
+  const k=140/fs,o=document.createElement('canvas'),y=o.getContext('2d',{willReadFrequently:true}),set=(c,m)=>{c.font=`${cs.fontWeight} ${fs*m}px ${cs.fontFamily}`;try{c.letterSpacing=parseFloat(cs.letterSpacing)*m+'px'}catch(e){}};set(y,k);const w=Math.ceil(y.measureText(h.textContent).width);o.width=w;o.height=220;set(y,k);y.textBaseline='middle';y.fillText(h.textContent,0,110);const d=y.getImageData(0,0,w,220).data,D=new Float32Array(w*220);let best=0,bx=0,by=0;for(let j=1;j<220;j++)for(let i=1;i<w;i++){const n=j*w+i;if(d[n*4+3]>200){D[n]=1+Math.min(D[n-1],D[n-w],D[n-w-1]);const pref=D[n]*(1-Math.abs(i/w-.5)*.5);if(pref>best){best=pref;bx=i-D[n]/2;by=j-D[n]/2;A.r=D[n]/2/k}}}A.x=bx/k-w/k/2;A.y=(by-110)/k;A.max=Math.hypot(vw,vh)/2/(A.r*.82)};
+ const draw=(z,fg)=>{x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,cv.width,cv.height);const u=Math.log(z)/Math.log(A.max);if(!opt.hole&&z>=A.max*.995){x.fillStyle=fg;x.fillRect(0,0,cv.width,cv.height);return}if(opt.hole&&z>=A.max*.995)return;
+  if(opt.hole){x.fillStyle=opt.bg;x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='destination-out'}else x.fillStyle=fg;const m=clamp(u*2.2),px=lerp(vw/2+A.x,vw/2,m),py=lerp(vh/2+A.y,vh/2,m);x.setTransform(Q*z,0,0,Q*z,Q*px,Q*py);x.font=F.f;try{x.letterSpacing=F.ls}catch(e){}x.textAlign='left';x.textBaseline='middle';x.fillText(h.textContent,-A.x-x.measureText(h.textContent).width/2,-A.y);x.globalCompositeOperation='source-over'};
+ return{size,draw,get max(){return A.max},A}}
+safe(1023,()=>{const S=$('#s1023'),N=$('.nx',S);if(still)return;const Z=zoomWord(S,{}),s=scene(S,p=>{if(!Z.max)Z.size();const k=clamp((p-.08)/.64),e=k*k*k*.35+k*k*.65;Z.draw(Math.pow(Z.max,e),'#8a1238');const q=sm(.76,.90,p);N.style.opacity=q;N.style.visibility=q>0?'visible':'hidden';N.style.transform=`translateY(${(1-q)*30}px)`});s.size=Z.size});
+
+/* 1024 */
+safe(1024,()=>{const S=$('#s1024'),N=$('.nx',S);if(still)return;scene(S,p=>{const v=innerWidth,h=N.parentNode.clientHeight,m=Math.min(v,h),a=Math.max(26,m*.055),k=clamp((p-.10)/.60),e=k*k*(3-2*k),cx=v*lerp(v<700?.80:.72,.5,e),cy=h*lerp(v<700?.80:.62,.5,e),W=lerp(a,v,e*e),H=lerp(a,h,e*e);const l=clamp(cx-W/2,0,v),t=clamp(cy-H/2,0,h),r=clamp(v-cx-W/2,0,v),b=clamp(h-cy-H/2,0,h);N.style.clipPath=k>=1?'none':`inset(${t}px ${r}px ${b}px ${l}px)`;$$('*',N).forEach((c,i)=>{const q=sm(.70+i*.05,.84+i*.05,p);c.style.opacity=q;c.style.transform=`translateY(${(1-q)*26}px)`});api.panel=k})});
+
+/* 1025 */
+safe(1025,()=>{if(still)return;const N=$('#s1025 .new'),O=$('#s1025 .old>div');scene(N,p=>{O.style.transform=`scale(${1-.10*p}) translateY(${-p*2}%)`;O.style.borderRadius=`${p*18}px`;O.style.setProperty('--d',.62*p)},{rise:true})});
+
+/* 1026: the page is laid out once at full size and only scaled down into the device. Its shape is the shape of the window: a laptop on a wide one, a phone on a tall one */
+safe(1026,()=>{const S=$('#s1026'),P=$('.pin',S),D=$('.dev',S),C=$('.sc',S),B=$('.body',D),F=$('.foot',D),H=$('.hd',S);let b='<rect width="400" height="300" fill="#bfe0ea"/><path d="M0 250h400v50H0z" fill="#d9cfb8"/>';for(let r=0;r<3;r++){b+=`<path d="M${70+r*110} 40v214" stroke="#8a6d46" stroke-width="9"/>`;for(let i=0;i<6;i++){const n=r*6+i+1,x=70+r*110+(i%2?9:-49),y=52+Math.floor(i/2)*62,free=n===14;b+=`<path d="M${x} ${y}h40v36h-40z" fill="${free?'#ffd84a':'#8fc3d3'}"/>`+(free?`<text x="${x+20}" y="${y+24}" font-size="17" font-weight="700" text-anchor="middle" fill="#10242e">14</text>`:`<path d="M${x+20} ${y+4}q9 13 5 28h-10q-4-15 5-28z" fill="#fff"/>`)}}$('.gr svg',S).innerHTML=b;if(still)return;let v,h,m;
+ const size=()=>{v=P.clientWidth;h=P.clientHeight;C.style.width=v+'px';C.style.height=h+'px';const tall=h>v,z=tall?Math.min(.60*h/h,.62):.50,sw=v*z,sh=h*z,bz=tall?12:14;m={z,x:(v-sw)/2,y:h*(tall?.27:.29),sw,sh};const q=(e,l,t,w,g,r)=>Object.assign(e.style,{left:l+'px',top:t+'px',width:w+'px',height:g+'px',borderRadius:r});q(B,-bz,-bz,sw+2*bz,sh+2*bz,tall?'34px':'16px 16px 4px 4px');F.style.display=tall?'none':'block';q(F,-sw*.09,sh+bz,sw*1.18,18,'2px 2px 14px 14px')};size();C.inert=true;
+ const s=scene(S,p=>{const k=clamp((p-.10)/.66),e=eio(k),g=Math.pow(1/m.z,e),z=m.z*g,f=(z-m.z)/(1-m.z),x=lerp(m.x,0,f),y=lerp(m.y,0,f);C.style.transform=`translate(${x}px,${y}px) scale(${z})`;C.style.borderRadius=`${(h>v?22:3)*(1-f)/z}px`;D.style.transform=`translate(${x}px,${y}px) scale(${g})`;H.style.opacity=1-sm(.10,.34,p);H.style.transform=`translateY(${-e*160}px)`;C.inert=k<.98;api.dev={z,x,y}});s.size=size});
+ask()})();
+</script></body></html>

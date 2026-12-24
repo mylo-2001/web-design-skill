@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 170
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 180
 open-source design skills in one tree.
 
 <p>
@@ -77,6 +77,41 @@ Ask for what you need and name the skill:
 > Use agent-design to review this landing page and fix what looks AI-made.
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
+
+## Footers and section transitions
+
+Seven ways to end a page and seven ways to go from one section into the next. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxv.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1018-poster.png"><img src="media/m-1018.webp" width="100%" alt="A blue sheet slides over the page and a chrome heart drops in above the name Mercer"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1017-poster.png"><img src="media/m-1017.webp" width="100%" alt="A red curtain opens and a pencil writes the name lumelle in one line"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1014-poster.png"><img src="media/m-1014.webp" width="100%" alt="A red furry character climbs up behind the edge of the footer, looks around and ducks"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1016-poster.png"><img src="media/m-1016.webp" width="100%" alt="A record rolls in between the two halves of the name Nightshift and keeps turning"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1013-poster.png"><img src="media/m-1013.webp" width="100%" alt="The page slides off and the letters of Harbour rise one after the other"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1015-poster.png"><img src="media/m-1015.webp" width="100%" alt="The page opens upwards like a lid and shows the footer inside"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1019-poster.png"><img src="media/m-1019.webp" width="100%" alt="Round link tags fall into a green footer and pile up"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1026-poster.png"><img src="media/m-1026.webp" width="100%" alt="A laptop comes closer until the page on its screen fills the window"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1021-poster.png"><img src="media/m-1021.webp" width="100%" alt="A small film of a lake at dusk grows until it fills the screen"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1022-poster.png"><img src="media/m-1022.webp" width="100%" alt="Clouds gather over a blue sky until all is white, and the next section appears"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1020-poster.png"><img src="media/m-1020.webp" width="100%" alt="Three borders between coloured sections: rising bubbles, pixels and a slope"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1023-poster.png"><img src="media/m-1023.webp" width="100%" alt="The word Beet grows until its red fills the screen"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1024-poster.png"><img src="media/m-1024.webp" width="100%" alt="A small orange square grows into the next section"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1025-poster.png"><img src="media/m-1025.webp" width="100%" alt="A green section gets darker and smaller while the next one slides over it"></picture></td>
+</tr>
+</table>
 
 ## Text, scroll and team sections
 
@@ -218,6 +253,14 @@ Haptics, Sign in with Apple, swipe to delete, offline and retry, deep links, wid
 <td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/q-calendar-poster.png"><img src="media/q-calendar.webp" width="100%" alt="A wall calendar: the December sheet tears off and falls, then the January sheet"></picture></td>
 </tr>
 </table>
+
+## Ten more companion skills
+
+- **Three.js:** [threejs-asset-pipeline](skills/agent-design/companions/threejs-asset-pipeline/SKILL.md), [threejs-performance](skills/agent-design/companions/threejs-performance/SKILL.md), [threejs-physics](skills/agent-design/companions/threejs-physics/SKILL.md), [threejs-labels](skills/agent-design/companions/threejs-labels/SKILL.md), [threejs-audio](skills/agent-design/companions/threejs-audio/SKILL.md), [threejs-exporters](skills/agent-design/companions/threejs-exporters/SKILL.md), [threejs-webxr](skills/agent-design/companions/threejs-webxr/SKILL.md)
+- **Components and backgrounds, each with a script that checks every state:** [scrolltide-components](skills/agent-design/companions/scrolltide-components/SKILL.md), [scrolltide-shaders](skills/agent-design/companions/scrolltide-shaders/SKILL.md)
+- **Video:** [lower-thirds](skills/agent-design/companions/lower-thirds/SKILL.md) (name titles with a transparent background)
+
+And an overview of [thirty tools for video and 3D](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
 
 ## Twelve new companion skills
 
@@ -673,7 +716,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-170 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+180 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 

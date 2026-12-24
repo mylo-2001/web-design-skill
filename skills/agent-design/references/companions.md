@@ -47,6 +47,7 @@ Complete skills by other authors live in `companions/<name>/`. Each folder keeps
 | `nano-banana` | `kingbootoshi/nano-banana-2-skill` | installs software with a piped script and needs a paid API key |
 | `naiade`, `selene` and seven more builds | `scrolltide/ai-studio-skill` | free to use in your sites, not to pass on |
 | `pixelfx` | `patch-gg/pixelfx` | installs software with a piped script and needs an account |
+| `shader-art-coding` | `gokayfem/shader-skills` | 7 MB of shaders |
 | `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | 3.7 MB of data |
 
 Install one only after the user agrees: `npx skills add <source> --skill <name>`.

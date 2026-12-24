@@ -70,6 +70,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `vanta` - 14 ready animated WebGL backgrounds, public sites only. **Module:** `references/vanta/guide.md`
 - `motion-effects-catalog` - 29 named effects with brand fit and values. **Module:** `references/motion-effects-catalog/guide.md`
 - `animation-styles` - clay, anime, pixel, comic, low-poly and similar looks. **Module:** `references/animation-styles/guide.md`
+- `scrolltide-shaders` - looping WebGL backgrounds as one React file, with a check for the seam, banding and reduced motion. **Bundled:** `companions/scrolltide-shaders/SKILL.md`
 
 ## 5 Interface motion
 
@@ -121,6 +122,14 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `ogl` - OGL: a tiny WebGL library for one shader effect, image distortion or a small 3D scene where three.js is too big; tested. **Module:** `references/ogl/guide.md`
 - `ascii-rest` - animated ASCII art for pages, READMEs and terminals. **Bundled:** `companions/ascii-rest/SKILL.md`
 - `pixelcore` - pixel-art scenes, loops and games with real light, in WebGL2. **Bundled:** `companions/pixelcore/SKILL.md`
+- `threejs-asset-pipeline` - smaller GLB files: Draco, meshopt, KTX2, WebP. **Bundled:** `companions/threejs-asset-pipeline/SKILL.md`
+- `threejs-performance` - find out why a scene is slow; fewer draw calls, instancing, LOD. **Bundled:** `companions/threejs-performance/SKILL.md`
+- `threejs-physics` - things that fall, collide and are pushed, with Rapier. **Bundled:** `companions/threejs-physics/SKILL.md`
+- `threejs-labels` - name tags, tooltips and HTML inside a scene. **Bundled:** `companions/threejs-labels/SKILL.md`
+- `threejs-audio` - music and sound with a place in the scene. **Bundled:** `companions/threejs-audio/SKILL.md`
+- `threejs-exporters` - save as GLB, STL, USDZ or picture. **Bundled:** `companions/threejs-exporters/SKILL.md`
+- `threejs-webxr` - VR and AR, controllers and hands. **Bundled:** `companions/threejs-webxr/SKILL.md`
+- `shader-art-coding` - GLSL fragment shaders with a tested library, checker and preview. **Not bundled:** 7 MB, see `references/companions.md`.
 
 ## 8 Build and components
 
@@ -147,6 +156,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `stitch-react-native` - Stitch screens to React Native. **Bundled:** `companions/stitch-react-native/SKILL.md`
 - `react-vite-dashboard` - Stitch designs to a React and Vite dashboard. **Bundled:** `companions/react-vite-dashboard/SKILL.md`
 - `shadcn-ui` - building with shadcn/ui from Stitch designs; `shadcn` is the official skill. **Bundled:** `companions/shadcn-ui/SKILL.md`
+- `scrolltide-components` - physical React components (tilt, liquid button, carousel) checked in every state by a script. **Bundled:** `companions/scrolltide-components/SKILL.md`
 
 ## 9 Product UI, data and accessibility
 
@@ -177,6 +187,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `anatomy` - interactive isometric SVG figure of an object, with shading and a live readout. **Bundled:** `companions/anatomy/SKILL.md`
 - `hairline-create` - one isometric line figure that answers the pointer, as a single HTML file. **Bundled:** `companions/hairline-create/SKILL.md`
 - `hairline-adopt` - turn an SVG icon or logo into a hairline figure; needs `hairline-create`. **Bundled:** `companions/hairline-adopt/SKILL.md`
+- `lower-thirds` - name titles and overlays as transparent video for OBS, Premiere or DaVinci. **Bundled:** `companions/lower-thirds/SKILL.md`
 
 ## 11 Motion graphics and video
 

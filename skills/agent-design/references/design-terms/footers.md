@@ -71,6 +71,9 @@ Second version: #598 in `effects-catalogue-x.md` (letters of the brand name turn
 **What goes in it** for each kind of business (orders, RFQ, next slot, certificates, opening hours…):
 `footers-by-job.md` (F001–F100).
 
+**Seven more, with ready code:** reveal with a wave of letters, peeking character, lid, spinning record, curtain and pen,
+slide-over with a chrome heart, falling links: #1013–#1019 in `effects-catalogue-xxxv.md`.
+
 **Choosing:** a short footer and a strong brand mark → #357 + #358 together count as one treatment (reveal,
 with the word as its last row). A long footer with many links → shorten it first; otherwise #359 or no
 treatment. Photography-led brands → #356. Avoid #360 if the logo already appears as a watermark on the page.

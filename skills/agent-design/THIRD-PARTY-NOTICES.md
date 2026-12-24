@@ -2,8 +2,11 @@
 
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
 each folder. Copies were taken on 2026-12-15; `frontend-design` and the rows below that name one of
-the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17. Apart from the files listed as left out and
+the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17, and 9dd1234, 2f869be, 280da4d and eaa7341 on 2026-12-24. Apart from the files listed as left out and
 the ones below, they are unmodified.
+
+Also changed: a section asking for a promotional line in replies was removed from `companions/scrolltide-components/SKILL.md`
+and `companions/scrolltide-shaders/SKILL.md`.
 
 Modified by mylo-2001 to close security problems; each file carries a note:
 
@@ -150,6 +153,7 @@ Modified by mylo-2001 for use in this set:
 | `lenis` | [darkroomengineering/lenis (commit 88a1932)](https://github.com/darkroomengineering/lenis) | MIT | none |
 | `liquid-glass` | [bilalgursen/liquid-glass (commit eb79ea7)](https://github.com/bilalgursen/liquid-glass) | MIT | everything outside skills/liquid-glass/ (the components are installed into a project with its own command) |
 | `loop-cover` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `lower-thirds` | [iart-ai/motion-skills (commit eaa7341)](https://github.com/iart-ai/motion-skills) | MIT | the other nine skills |
 | `make-interfaces-feel-better` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
 | `migrate-radix-to-base` | [shadcn-ui/ui (commit b37b8de)](https://github.com/shadcn-ui/ui) | MIT | none |
 | `milestone-reveal` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
@@ -191,6 +195,8 @@ Modified by mylo-2001 for use in this set:
 | `review-animations` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
 | `rive` | [rive-app/skills (commit 5f2a8e2)](https://github.com/rive-app/skills) | MIT | the plugin and marketplace files |
 | `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8f31ea)](https://github.com/scrolltide/ai-studio-skill) | MIT | the nine builds in library/ (all rights reserved by Scrolltide) |
+| `scrolltide-components` | [scrolltide/components-skill (commit 2f869be)](https://github.com/scrolltide/components-skill) | MIT | demo/, docs/, tools/ |
+| `scrolltide-shaders` | [scrolltide/shaders-skill (commit 280da4d)](https://github.com/scrolltide/shaders-skill) | MIT | demo/, docs/, tools/ |
 | `shadcn` | [shadcn-ui/ui (commit b37b8de)](https://github.com/shadcn-ui/ui) | MIT | none |
 | `shadcn-ui` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `site-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
@@ -216,15 +222,22 @@ Modified by mylo-2001 for use in this set:
 | `taste-design` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `theme-factory` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `threejs-animation` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-asset-pipeline` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-audio` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-exporters` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-fundamentals` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-geometry` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-interaction` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-labels` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-lighting` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-loaders` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-materials` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-performance` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-physics` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-postprocessing` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-shaders` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `threejs-textures` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
+| `threejs-webxr` | [CloudAI-X/threejs-skills (commit 9dd1234)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
 | `title-sequence-3d` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `typography-audit` | [mblode/agent-skills (commit 48a75f8)](https://github.com/mblode/agent-skills) | MIT | the other 27 skills of the repo, evals |
 | `ui-design` | [mblode/agent-skills (commit 48a75f8)](https://github.com/mblode/agent-skills) | MIT | the other 27 skills of the repo, evals |
