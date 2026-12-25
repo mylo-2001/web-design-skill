@@ -20,17 +20,18 @@ day. "Not run" means read about, not tested. Check again before using one in cli
 | `ManimCommunity/manim` | films that explain maths, scales, diagrams and code; every movement is Python | MIT. Version 0.22.1 run here, example below. Not for product films |
 | `remotion-dev/skills` | Remotion's own rules for writing Remotion code | **no licence file: install it from there, do not copy it.** `npx skills add remotion-dev/skills` |
 | `Remocn/remocn` | ready Remotion scenes, titles and transitions through the shadcn registry | MIT; skill `remocn` |
-| `kajisho5/ffmpeg-skill` | 41 cutting tools that check their own result, and an MCP server | MIT. 138 scripts, not read in full. For plain cuts `ffmpeg` is enough |
+| `kajisho5/ffmpeg-skill` | cuts, captions, vertical versions and sound level in one command that checks its own result | MIT. Version 5.1.0 is a program written in Rust, not signed: Windows Smart App Control blocked it when tried here. For plain cuts `ffmpeg` is enough |
 | `ychoi-kr/claude-ffmpeg-skill` | common ffmpeg commands | MIT. Its installer deletes and rewrites its own folder |
 | `AgriciDaniel/claude-shorts` | long recording to captioned vertical clips | MIT. Installs Remotion and a speech model |
-| `Vincentwei1021/video-shotcraft` | 124 shot recipes for product films in Remotion | Apache-2.0, 206 MB |
+| `Vincentwei1021/video-shotcraft` | 124 shot recipes for product films in Remotion | Apache-2.0 for code and text, not for all its music and sounds: some have no known origin. 54 MB without history. Close its editor page when you are done, do not leave it running. Asks the agent to promote its author after each film |
 | `nexu-io/html-video` | 21 single-file page templates that render to MP4 | Apache-2.0 |
 | `openfilm/openfilm` | a whole film workspace with editors | MIT, 155 MB. A program of its own |
 | `Tejashmakwana/motionmaxxing` | rules and gates against flat motion graphics | Apache-2.0. Its scripts open a browser, use the network and keys |
 | `artemnovitckii/claude-animation-skills` | 16 looks for reels, such as map route, low-poly, stick figure | MIT. First use downloads three.js, a browser and HyperFrames |
 | `iart-ai/motion-skills` | ten skills; `lower-thirds` is taken from here | MIT. Its b-roll skill needs whisper.cpp or an ElevenLabs key |
 | `Barty-Bart/motion-graphics` | explainers, b-roll, cutting out objects, sound effects | MIT, fonts OFL |
-| `lemomo-ai/lemo-opuscar` | 99 film styles made in code | code MIT, **the guides are CC BY-NC: not for paid work** |
+| `lemomo-ai/lemo-opuscar` | 99 film styles made in code | code MIT, guides CC BY-NC with an extra permission: **films you make with it are yours, paid and client work included, no credit needed**. Selling or sharing the guides themselves is not allowed, so they are not copied here. Its setup fetches the newest version at every use |
+| `JuneYaooo/rea-video` | takes a finished video apart shot by shot: how each was made, text, sound, rhythm, and a plan to remake it | Apache-2.0, Python and ffmpeg, no key needed. Instructions in Chinese. `--vlm` sends clips to an outside company. Open the report of an unknown video offline |
 | `zhuyansen/awesome-claude-video-skills` | a list of 180 video projects with grades | the list is CC0; every project has its own licence |
 | `mattypark/Motion-graphics-skill` | motion video director | **no licence: read it, take nothing** |
 | `LPengYang/MotionClone` (also `Bujiazi/MotionClone`) | copies the motion of one clip into another | **no licence**; research code from 2025 |

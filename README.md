@@ -310,7 +310,7 @@ The font list now has [44 fonts](skills/agent-design/references/design-terms/typ
 - **Components and backgrounds, each with a script that checks every state:** [scrolltide-components](skills/agent-design/companions/scrolltide-components/SKILL.md), [scrolltide-shaders](skills/agent-design/companions/scrolltide-shaders/SKILL.md)
 - **Video:** [lower-thirds](skills/agent-design/companions/lower-thirds/SKILL.md) (name titles with a transparent background)
 
-And an overview of [thirty-five tools for video and 3D](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
+And an overview of [thirty-six tools for video and 3D](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
 
 ## Twelve new companion skills
 
