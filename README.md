@@ -296,10 +296,10 @@ Haptics, Sign in with Apple, swipe to delete, offline and retry, deep links, wid
 </tr>
 </table>
 
-## Six more companion skills
+## Seven more companion skills
 
 - **Whole pages:** [walk-in](skills/agent-design/companions/walk-in/SKILL.md) (the first screen walks the visitor into a real place), [cinematic-scroll-websites](skills/agent-design/companions/cinematic-scroll-websites/SKILL.md) (film scenes that move with the scroll)
-- **Product pictures and video:** [stageshow](skills/agent-design/companions/stageshow/SKILL.md) (drawn product screens, still or with a moving cursor), [remocn](skills/agent-design/companions/remocn/SKILL.md) (ready Remotion scenes and titles)
+- **Product pictures and video:** [stageshow](skills/agent-design/companions/stageshow/SKILL.md) (drawn product screens, still or with a moving cursor), [remocn](skills/agent-design/companions/remocn/SKILL.md) (ready Remotion scenes and titles), [cinetic-studio](skills/agent-design/companions/cinetic-studio/SKILL.md) (directs a launch film: words, pace, music and a check of the finished file)
 - **Writing:** [humanizer](skills/agent-design/companions/humanizer/SKILL.md) (texts that do not read as made by AI), [skill-creator](skills/agent-design/companions/skill-creator/SKILL.md) (write and test your own skill)
 
 The font list now has [44 fonts](skills/agent-design/references/design-terms/typography-library.md), each with its Greek support noted.

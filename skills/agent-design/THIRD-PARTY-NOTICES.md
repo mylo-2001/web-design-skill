@@ -116,6 +116,7 @@ Modified by mylo-2001 for use in this set:
 | `captions` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
 | `cartoon-3d-short` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
 | `cinematic-scroll-websites` | [Motionsites-AI/claude-skill (commit ecf23a2)](https://github.com/Motionsites-AI/claude-skill) | MIT | media/ |
+| `cinetic-studio` | [Leonxlnx/cinetic (commit 3f7836b)](https://github.com/Leonxlnx/cinetic) | MIT | the older Remotion kit, the examples |
 | `clarify` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `data-viz` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `design` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |

@@ -205,6 +205,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `bang-motion` - cinematic openers and explainers with GSAP. **Bundled:** `companions/bang-motion/SKILL.md`
 - `remotion-motion-graphics` - video in React. **Bundled:** `companions/remotion-motion-graphics/SKILL.md`
 - `remocn` - ready Remotion components through the shadcn registry: scenes, text, transitions; storyboard and render. **Bundled:** `companions/remocn/SKILL.md`
+- `cinetic-studio` - direct a launch film from the words to the finished file: pace, music, effects, review of the export; Python and FFmpeg. **Bundled:** `companions/cinetic-studio/SKILL.md`
 - `remotion` - walkthrough video of a Stitch project. **Bundled:** `companions/remotion/SKILL.md`
 - `hyperframes` - video from HTML: launch films, explainers, charts, maps, captions, overlays. **Bundled:** `companions/hyperframes/SKILL.md`
 - `hyperframes-cli` - scaffold, check, preview and render a HyperFrames project. **Bundled:** `companions/hyperframes-cli/SKILL.md`
