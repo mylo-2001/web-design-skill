@@ -14,7 +14,7 @@ widows) are in the Typography section of SKILL.md; this file is about *which* fo
 - Load the `greek` subset only where needed (`&subset=` or `unicode-range`), and `font-display: swap` with a
   metric-matched fallback (`size-adjust`) so the swap does not shift layout (#10).
 
-## The 29 fonts
+## The 44 fonts
 
 ### A. Modern sans serif (sites, SaaS, e-shops, dashboards, corporate)
 | Font | Character | Use | Greek |
@@ -63,7 +63,42 @@ widows) are in the Typography section of SKILL.md; this file is about *which* fo
 
 Also used in the pairings: Alegreya Sans, Didact Gothic, Source Serif 4 (all with Greek).
 
-## 20 pairings (headings · body/UI)
+### E. Sixteen for websites (list of 2026-12-25)
+Fifteen new ones; the sixteenth, Space Grotesk, is in table B. **Only Inter Tight has Greek.** Checked on 2026-12-25: Google Fonts metadata for
+the Google ones, the font files themselves for the two from Fontshare (2 and 4 stray Greek signs, no alphabet).
+
+**For text and interface**
+| Font | Character | Use | Greek | Weights | From |
+|---|---|---|---|---|---|
+| Onest | calm, slightly round | apps, shops | no (Cyrillic yes) | 100–900, variable | Google |
+| Instrument Sans | crisp, a little narrow | product pages, UI | no | 400–700 + italic, width 75–100 | Google |
+| Mulish | light, rounded geometry | services, wellness | no (Cyrillic yes) | 200–1000 + italic | Google |
+| General Sans | even, neutral | studios, products | no | 200–700 + italic | Fontshare |
+| Satoshi | geometric, friendly | startups, portfolios | no | 300–900 + italic | Fontshare |
+| Host Grotesk | plain with small quirks | tools, SaaS | no | 300–800 + italic | Google |
+| Schibsted Grotesk | newspaper voice | news, magazines | no | 400–900 + italic | Google |
+| Inter Tight | Inter with tighter spacing | headings beside Inter | **yes** | 100–900 + italic | Google |
+| Geist | technical, exact | developer tools, dashboards | no (Cyrillic yes) | 100–900 + italic | Google |
+
+**For headlines**
+| Font | Character | Use | Greek | Weights | From |
+|---|---|---|---|---|---|
+| Funnel Display | round, flowing joints | headlines of young brands | no | 300–800 | Google |
+| Bricolage Grotesque | odd, narrow when large | posters, culture | no | 200–800, optical size, width 75–100 | Google |
+| Chakra Petch | square, cut corners | games, motorsport | no | 300–700 + italic, static | Google |
+| Unbounded | very wide, round | a short word, never a sentence | no (Cyrillic yes) | 200–900 | Google |
+| Instrument Serif | narrow, elegant | one big headline | no | 400 + italic only | Google |
+| Italiana | thin, inscriptional | perfume, weddings, from 40 px up | no | 400 only | Google |
+
+- The Google ones are open source (OFL) and can be hosted on your own server. **Satoshi and General Sans** come from Fontshare
+  under its own licence, which could not be read here (the page needs a browser): the user reads it before they go on a client site.
+- Instrument Serif in italic for one word, Bricolage and Space Grotesk are seen on very many AI-made pages (#326–#343). Take them when the
+  brand gives a reason, not because they are on a list.
+- For a Greek page: Onest, Mulish, Geist, Host Grotesk → Manrope or Commissioner; Satoshi, General Sans → Manrope; Schibsted → Inter
+  Tight; Instrument Serif, Italiana → GFS Didot or EB Garamond; Unbounded → Syne; Chakra Petch → Advent Pro. The Greek face gets the
+  headline and the body, not only the missing letters.
+
+## 26 pairings (headings · body/UI)
 A pairing works when the two faces share proportions (x-height, width) and differ in one clear trait (serif vs sans,
 or weight). "Greek" = both faces have Greek.
 
@@ -89,6 +124,12 @@ or weight). "Greek" = both faces have Greek.
 | 18 | Manrope | Noto Serif | modern luxury | yes |
 | 19 | Source Sans 3 | Source Serif 4 | editorial | yes |
 | 20 | Fira Sans | Fira Mono | developer tools | yes |
+| 21 | Inter Tight | Inter | products, dashboards | yes |
+| 22 | Schibsted Grotesk | Source Serif 4 | news, magazines | headings none |
+| 23 | Bricolage Grotesque | Instrument Sans | culture, events | none |
+| 24 | Italiana | Mulish | perfume, weddings | none |
+| 25 | Unbounded | Onest | music, sport | none |
+| 26 | Geist | JetBrains Mono | developer tools | headings none |
 
 ## Picks by site type (headings · body)
 | Site | Headings | Body | Note |

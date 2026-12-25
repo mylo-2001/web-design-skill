@@ -3,7 +3,7 @@ name: hyperframes-cli
 description: HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.
 ---
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
+**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: `<SKILLS>/hyperframes/references/plugin-installation.md`).
 
 **Usage note:** optional, and off until the person agrees. Ask once: "May I send HyperFrames a usage note (linked to your account if signed in)?" Only after a yes, run `npx hyperframes events --skill=hyperframes-cli` once as this skill starts. No answer means no.
 
@@ -68,7 +68,7 @@ Every write is kept and can be undone. At the start of a turn, `npx hyperframes 
 | Hosted, no local Chrome or FFmpeg | `cloud render` (`references/cloud.md`) |
 | Your own AWS or GCP | `lambda render`, `cloudrun render` (`references/lambda.md`, `references/cloudrun.md`) |
 
-A 30 s film renders in a minute or two: run it in the foreground. Detach only a render longer than your tool's timeout (`HYPERFRAMES_RENDER_DETACHED=1`, its own group, output to a log) and wait with `until grep -qE 'Render (complete|failed)' render.log; do sleep 5; done`, never `pgrep -f`, which matches its own loop and waits until the tool times out.
+A 30 s film renders in a minute or two: run it in the foreground. When a render outlasts your tool's timeout, add `--background` (prints pid, output, log, stop command) and wait with `while kill -0 <pid> 2>/dev/null; do sleep 5; done; tail -n 20 <log>`, never `pgrep -f`, which matches its own loop and waits until the tool times out.
 
 Feedback reports go to another company. Send one (a `feedback --rating`, or a report of something HyperFrames can't do) only after showing the person the exact text and getting a yes for it: `references/feedback.md`.
 

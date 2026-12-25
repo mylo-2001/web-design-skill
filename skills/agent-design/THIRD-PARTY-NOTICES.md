@@ -2,7 +2,8 @@
 
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
 each folder. Copies were taken on 2026-12-15; `frontend-design` and the rows below that name one of
-the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17, and 9dd1234, 2f869be, 280da4d and eaa7341 on 2026-12-24. Apart from the files listed as left out and
+the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17, and 9dd1234, 2f869be, 280da4d and eaa7341 on 2026-12-24,
+and 2107a38, 5c85782, baf94cc, d006455, ecf23a2, 772ddef, 7a7e03f, 719bc4d and 299140f on 2026-12-25. Apart from the files listed as left out and
 the ones below, they are unmodified.
 
 Also changed: a section asking for a promotional line in replies was removed from `companions/scrolltide-components/SKILL.md`
@@ -55,6 +56,9 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/anatomy/`: `SKILL.md`, `scripts/capture.mjs`, `scripts/drive.mjs`, `scripts/print.mjs`, `scripts/turn-check.mjs`
 - `companions/hairline-create/`: `SKILL.md`, `look.mjs`
 - `companions/impeccable/`: `SKILL.md`
+- `companions/skill-creator/`: `SKILL.md`, `eval-viewer/generate_review.py`, `eval-viewer/viewer.html`,
+  `scripts/run_eval.py`, `scripts/generate_report.py`, `scripts/package_skill.py`
+- `companions/stageshow/`: `scripts/film.mjs`
 - `companions/pixelcore/`: `SKILL.md`, `scripts/round.mjs`, `scripts/serve.mjs`, `scripts/build-single.mjs`, `scripts/harness.mjs`, `scripts/lib/cli.mjs`, `scripts/lib/ffmpeg.mjs`
 - `companions/remotion-production/`: `SKILL.md`, `rules/audio-integration.md`, `rules/image-generation.md`, `rules/video-generation.md`, `rules/replicate-models.md`, `workflows/add-captions.md`, `workflows/add-music.md`, `workflows/add-voiceover.md`, `workflows/analyze-footage.md`, `workflows/create-short.md`, `workflows/create-video.md`, `workflows/generate-clip.md`, `workflows/generate-image.md`, `workflows/review-video.md`, `workflows/transcribe.md`
 
@@ -69,6 +73,9 @@ Modified by mylo-2001 for use in this set:
 - `companions/pixelcore/`: `references/gallery.md` (note on the missing files)
 - `companions/remotion-production/`: the upstream task skills are now `workflows/*.md`, with their links changed to match
 - `companions/storytelling/`, `companions/viral-hooks/`: `SKILL.md` (link to a skill that is not included)
+- `companions/remocn/`: the upstream task skills are now `references/tasks/*.md`, with their links changed to match
+- `companions/stageshow/`: `assets/app-icons.ts` (own neutral icons instead of the original app icons), `NOTICE.md`,
+  `examples/bento/index.tsx` (invented names)
 - `companions/prototype-variants/`: `SKILL.md`, `agents/openai.yaml` (renamed from `prototype`, which is another skill here)
 - `companions/scrolltide-ai-studio/`: `SKILL.md`, `handoff.md`, `library/INDEX.md` (notes on the missing builds; the section that
   adds promotional links to the agent's replies removed)
@@ -108,6 +115,7 @@ Modified by mylo-2001 for use in this set:
 | `building-components` | [vercel/components.build (commit 0861fbc)](https://github.com/vercel/components.build) | Apache-2.0 | none |
 | `captions` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
 | `cartoon-3d-short` | [fahniazz/claude-shorts-skills (commit e744eb1)](https://github.com/fahniazz/claude-shorts-skills) | MIT | none |
+| `cinematic-scroll-websites` | [Motionsites-AI/claude-skill (commit ecf23a2)](https://github.com/Motionsites-AI/claude-skill) | MIT | media/ |
 | `clarify` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `data-viz` | [ryanthedev/design-for-ai (commit 37d7ae6)](https://github.com/ryanthedev/design-for-ai) | MIT | none |
 | `design` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | tests/ |
@@ -140,20 +148,21 @@ Modified by mylo-2001 for use in this set:
 | `hairline-create` | [lucasmarkes/hairline (commit 034f4bf)](https://github.com/lucasmarkes/hairline) | MIT | everything outside skills/hairline-create/ (the library is the npm package @lucasmarkes/hairline) |
 | `hallmark` | [Nutlope/hallmark (commit 04977e1)](https://github.com/Nutlope/hallmark) | MIT | theme preview pictures (`references/themes/*.jpg`) |
 | `high-end-visual-design` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `hyperframes` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0, fonts OFL-1.1 | none |
-| `hyperframes-cli` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `hyperframes-registry` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `humanizer` | [blader/humanizer (commit 772ddef)](https://github.com/blader/humanizer) | MIT | everything except SKILL.md and LICENSE |
+| `hyperframes` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0, fonts OFL-1.1 | none |
+| `hyperframes-cli` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `hyperframes-registry` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `image` | [coreyhaines31/marketingskills (commit 913b902)](https://github.com/coreyhaines31/marketingskills) | MIT | none |
 | `image-to-code` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `imagegen-frontend-mobile` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `imagegen-frontend-web` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
-| `impeccable` | [pbakaus/impeccable (commit 863e10a)](https://github.com/pbakaus/impeccable) | Apache-2.0 | none |
+| `impeccable` | [pbakaus/impeccable (commit baf94cc)](https://github.com/pbakaus/impeccable) | Apache-2.0 | none |
 | `improve-animations` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
 | `industrial-brutalist-ui` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
 | `interface-design` | [Dammyjay93/interface-design (commit 2f9be32)](https://github.com/Dammyjay93/interface-design) | MIT | none |
 | `launch-video` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `lenis` | [darkroomengineering/lenis (commit 88a1932)](https://github.com/darkroomengineering/lenis) | MIT | none |
-| `liquid-glass` | [bilalgursen/liquid-glass (commit eb79ea7)](https://github.com/bilalgursen/liquid-glass) | MIT | everything outside skills/liquid-glass/ (the components are installed into a project with its own command) |
+| `liquid-glass` | [bilalgursen/liquid-glass (commit 2107a38)](https://github.com/bilalgursen/liquid-glass) | MIT | everything outside skills/liquid-glass/ (the components are installed into a project with its own command) |
 | `loop-cover` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `lower-thirds` | [iart-ai/motion-skills (commit eaa7341)](https://github.com/iart-ai/motion-skills) | MIT | the other nine skills |
 | `make-interfaces-feel-better` | [affaan-m/everything-claude-code (commit 212717e)](https://github.com/affaan-m/everything-claude-code) | MIT | none |
@@ -172,9 +181,9 @@ Modified by mylo-2001 for use in this set:
 | `motion-prompt-writer` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `motionsites-web-builder` | [Motionsites-AI/claude-skill (commit a57e6d2)](https://github.com/Motionsites-AI/claude-skill) | MIT | examples/, media/ |
 | `newsletter-promo` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
-| `oil-motion-effect` | [oil-oil/oil-ui (commit 456e6cf)](https://github.com/oil-oil/oil-ui) | MIT | none |
-| `oil-ui` | [oil-oil/oil-ui (commit 456e6cf)](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
-| `oil-ux` | [oil-oil/oil-ui (commit 456e6cf)](https://github.com/oil-oil/oil-ui) | MIT | README.md |
+| `oil-motion-effect` | [oil-oil/oil-ui (commit 5c85782)](https://github.com/oil-oil/oil-ui) | MIT | none |
+| `oil-ui` | [oil-oil/oil-ui (commit 5c85782)](https://github.com/oil-oil/oil-ui) | MIT | .github/, .gitignore, README.en.md, README.ja.md, README.md, README.zh-CN.md, docs/, skills/, tests/, assets/readme/ |
+| `oil-ux` | [oil-oil/oil-ui (commit 5c85782)](https://github.com/oil-oil/oil-ui) | MIT | README.md |
 | `pixelcore` | [xikhar/pixelcore (commit 8c77ab4)](https://github.com/xikhar/pixelcore) | MIT | loop videos and GIFs of the gallery, inventory-screen-ui-original.png, everything outside skills/pixelcore/ |
 | `pixijs` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
 | `pixijs-3d` | [pixijs/pixijs-skills (commit 2760d8c)](https://github.com/pixijs/pixijs-skills) | MIT | the examples folder and plugin files |
@@ -189,11 +198,12 @@ Modified by mylo-2001 for use in this set:
 | `reel-export` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `reference-to-motion` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
 | `refero-design` | [referodesign/refero_skill (commit 89174b8)](https://github.com/referodesign/refero_skill) | MIT | none |
+| `remocn` | [Remocn/remocn (commit 7a7e03f)](https://github.com/Remocn/remocn) | MIT | the agents, the MCP server, the components themselves (installed from the registry) |
 | `remotion` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `remotion-motion-graphics` | [haidrrrry/claude-remotion-skill (commit f76b998)](https://github.com/haidrrrry/claude-remotion-skill) | MIT | none |
 | `remotion-production` | [DojoCodingLabs/remotion-superpowers (commit b784e09)](https://github.com/DojoCodingLabs/remotion-superpowers) | MIT | setup, setup-guide, hooks, agents, scripts, MCP configuration |
-| `remotion-to-hyperframes` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
-| `reverse-any-video` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `remotion-to-hyperframes` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `reverse-any-video` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `review-animations` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
 | `rive` | [rive-app/skills (commit 5f2a8e2)](https://github.com/rive-app/skills) | MIT | the plugin and marketplace files |
 | `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8f31ea)](https://github.com/scrolltide/ai-studio-skill) | MIT | the nine builds in library/ (all rights reserved by Scrolltide) |
@@ -202,12 +212,14 @@ Modified by mylo-2001 for use in this set:
 | `shadcn` | [shadcn-ui/ui (commit b37b8de)](https://github.com/shadcn-ui/ui) | MIT | none |
 | `shadcn-ui` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `site-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
+| `skill-creator` | [anthropics/skills (commit 719bc4d)](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `slack-gif-creator` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `slides` | [nextlevelbuilder/ui-ux-pro-max-skill (commit b8120d2)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | none |
-| `slideshow` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `slideshow` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `spline` | [splinetool/spline-skills (commit 4c52102)](https://github.com/splinetool/spline-skills) | MIT | the MCP server settings and plugin files (connect the Spline MCP server yourself) |
 | `sprite-stacking` | [danielwh2/sprite-stacking (commit 4293ace)](https://github.com/danielwh2/sprite-stacking) | MIT | repository files outside the skill folder |
 | `stack-diagram` | [caru-ini/stack-diagram (commit 9d785ce)](https://github.com/caru-ini/stack-diagram) | MIT | none |
+| `stageshow` | [benjitaylor/skills (commit 299140f)](https://github.com/benjitaylor/skills) | MIT, photographs CC0, logos belong to their owners | the site; the original app icons (replaced by our own) |
 | `stitch-code-to-design` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-design` | [google-labs-code/stitch-skills (commit 01daeeb)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-design-taste` | [Leonxlnx/taste-skill (commit 541c36b)](https://github.com/Leonxlnx/taste-skill) | MIT | none |
@@ -220,7 +232,7 @@ Modified by mylo-2001 for use in this set:
 | `stitch-react-native` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `stitch-upload-to-stitch` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `storytelling` | [artemnovitckii/content-skills (commit 1c6e909)](https://github.com/artemnovitckii/content-skills) | MIT | everything outside storytelling/ |
-| `style-sampling` | [heygen-com/hyperframes (commit f031eb7)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
+| `style-sampling` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `taste-design` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
 | `theme-factory` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `threejs-animation` | [CloudAI-X/threejs-skills (commit 0e18186)](https://github.com/CloudAI-X/threejs-skills) | MIT | none |
@@ -252,6 +264,7 @@ Modified by mylo-2001 for use in this set:
 | `viral-hooks` | [artemnovitckii/content-skills (commit 1c6e909)](https://github.com/artemnovitckii/content-skills) | MIT | everything outside viral-hooks/ |
 | `visualize` | [Aaryan1524/Visualize (commit b4811cf)](https://github.com/Aaryan1524/Visualize) | MIT, fonts OFL-1.1 | .github/, docs/, evals/, gallery previews, media, loops and lessons, example voice files |
 | `vox-explainer` | [charlie947/motion-graphics-skills (commit 229022e)](https://github.com/charlie947/motion-graphics-skills) | MIT | none |
+| `walk-in` | [Motionsites-AI/claude-skill (commit ecf23a2)](https://github.com/Motionsites-AI/claude-skill) | MIT | media/ |
 | `web-artifacts-builder` | [anthropics/skills (commit c82f95b)](https://github.com/anthropics/skills) | Apache-2.0 | none |
 | `web-asset-generator` | [alonw0/web-asset-generator (commit c6d56dc)](https://github.com/alonw0/web-asset-generator) | MIT | plugin files, demo video, docs |
 | `web-design-guidelines` | [vercel-labs/agent-skills (commit 18e8440)](https://github.com/vercel-labs/agent-skills) | MIT | none |

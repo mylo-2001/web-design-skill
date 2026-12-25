@@ -16,6 +16,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `signature-web-experiences` - ten ambitious scene concepts with effort, risk and a cheaper substitute. **Module:** `references/signature-web-experiences/guide.md`
 - `awwwards` - award-tier pages; a source of scenes; not for admin UI. **Bundled:** `companions/awwwards/SKILL.md`
 - `motionsites-web-builder` - cinematic landing pages from section references. **Bundled:** `companions/motionsites-web-builder/SKILL.md`
+- `cinematic-scroll-websites` - a page where scrolling plays a film or a drawn scene; ten finished designs with their prompts. **Bundled:** `companions/cinematic-scroll-websites/SKILL.md`
+- `walk-in` - the first screen walks the visitor into a real place (shop, hotel, gym); six finished sites with their prompts. **Bundled:** `companions/walk-in/SKILL.md`
 - `reanimate` - rebuild a section or motion from a site or recording. **Bundled:** `companions/reanimate/SKILL.md`
 
 ## 2 Taste and character
@@ -46,6 +48,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `unslop` - give an AI-looking UI its own character. **Bundled:** `companions/unslop/SKILL.md`
 - `unslop-anything` - the same for mobile apps and other frameworks. **Bundled:** `companions/unslop-anything/SKILL.md`
 - `anti-ai-writing` - remove AI patterns from text. **Bundled:** `companions/anti-ai-writing/SKILL.md`
+- `skill-creator` - write a new skill or improve one, with test prompts and a page to compare the results. **Bundled:** `companions/skill-creator/SKILL.md`
+- `humanizer` - rewrite a text so that it no longer reads as made by AI, with a check for facts that must stay. **Bundled:** `companions/humanizer/SKILL.md`
 - `dumbify` - make a text simple to understand. **Bundled:** `companions/dumbify/SKILL.md`
 
 ## 3 Craft library and UX rules
@@ -200,6 +204,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `animated-chart` - looping chart with exact values. **Bundled:** `companions/animated-chart/SKILL.md`
 - `bang-motion` - cinematic openers and explainers with GSAP. **Bundled:** `companions/bang-motion/SKILL.md`
 - `remotion-motion-graphics` - video in React. **Bundled:** `companions/remotion-motion-graphics/SKILL.md`
+- `remocn` - ready Remotion components through the shadcn registry: scenes, text, transitions; storyboard and render. **Bundled:** `companions/remocn/SKILL.md`
 - `remotion` - walkthrough video of a Stitch project. **Bundled:** `companions/remotion/SKILL.md`
 - `hyperframes` - video from HTML: launch films, explainers, charts, maps, captions, overlays. **Bundled:** `companions/hyperframes/SKILL.md`
 - `hyperframes-cli` - scaffold, check, preview and render a HyperFrames project. **Bundled:** `companions/hyperframes-cli/SKILL.md`
@@ -209,6 +214,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `reverse-any-video` - rebuild a video file as an editable HyperFrames project. **Bundled:** `companions/reverse-any-video/SKILL.md`
 - `remotion-to-hyperframes` - port Remotion, Lottie, Three.js or CSS animation to HyperFrames. **Bundled:** `companions/remotion-to-hyperframes/SKILL.md`
 - `launch-video` - 30-45 second product launch. **Bundled:** `companions/launch-video/SKILL.md`
+- `stageshow` - drawn product UI that looks real, as a still or a cursor walkthrough: windows, dashboards, phones, bento grids; React. **Bundled:** `companions/stageshow/SKILL.md`
 - `apple-launch-film` - Apple-style Mac launch film. **Bundled:** `companions/apple-launch-film/SKILL.md`
 - `title-sequence-3d` - 3D title sequence. **Bundled:** `companions/title-sequence-3d/SKILL.md`
 - `milestone-reveal` - points gather into your number. **Bundled:** `companions/milestone-reveal/SKILL.md`

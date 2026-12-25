@@ -295,7 +295,7 @@ export default function Demo() {
           <span key={i} className="h-px bg-black/10 dark:bg-white/10" />
         ))}
       </div>
-      <GlassButton size="xl" tint={0.3} className="rounded-2xl" icon={<HugeiconsIcon icon={PlusIcon} />} iconPosition="start">
+      <GlassButton size="xl" className="rounded-2xl" icon={<HugeiconsIcon icon={PlusIcon} />} iconPosition="start">
         New project
       </GlassButton>
       <GlassButton size="xl" material="tinted" className="rounded-2xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
@@ -335,10 +335,10 @@ export default function Demo() {
           />
         ))}
       </div>
-      <GlassButton size="lg" tint={0.2} aria-label="Add" className="w-12 !px-0">
+      <GlassButton size="lg" aria-label="Add" className="w-12 !px-0">
         <HugeiconsIcon icon={PlusIcon} />
       </GlassButton>
-      <GlassButton size="lg" tint={0.2}>
+      <GlassButton size="lg">
         Hold and drag
       </GlassButton>
       <GlassButton size="lg" material="tinted" aria-label="Record" className="w-12 bg-neutral-900 !px-0 text-white dark:bg-white dark:text-neutral-900">
@@ -361,10 +361,11 @@ Two buttons that come near each other melt into one body, as two drops of liquid
 | --- | --- | --- | --- |
 | `tempo` | `'default' \| 'quick'` | `'default'` | On `GlassButton`: `quick`: the label changes in 250 ms instead of about 400 (Emil Kowalski's timings). Left out: the page's tempo (`setGlassTempo`), else `default`, the speed it was made with. |
 | `material` | `'clear' \| 'tinted'` | `'clear'` | Clear bends the page; tinted uses the background colour. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`; clear glass only. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you give a `tint`. |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Height 32, 40, 48 or 64 px. |
 | `icon` | `ReactNode` | — | An icon element (e.g. a Hugeicons icon). |
 | `iconPosition` | `'start' \| 'end'` | `'end'` | Which side the icon sits on. |
-| `tint` | `number` | `0.6` | Clear glass only: how much tint covers the backdrop (0–1). |
+| `tint` | `number` | `0.6` | Clear glass only: how much tint covers the backdrop (0–1). Left out, glass with text behind it covers 0.85 and blurs by 3 px, as Card does, so the label reads. |
 | `asChild` | `boolean` | `false` | Put the glass on the single child element instead of a `<button>`. |
 | `pull` | `boolean` | `true` | Hold and drag: the button follows the pointer a little way, stretches along the pull and swings back when let go. |
 | `…rest` | `button attributes` | — | Passed to the button: `onClick`, `disabled`, `type`, and UI SDK's `pendingAnnouncement` and `focusableWhenDisabled`. |
@@ -443,6 +444,8 @@ export default function Demo() {
 ```bash
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/action-button.json
 ```
+
+The button itself (no second press while the action runs, the busy state, focus, a disabled `<fieldset>`) is UI SDK's Button, so Action Button needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
 
 ## Usage
 
@@ -553,14 +556,16 @@ This is Sweep (`sweepPage` of `glass-sweep.ts`), called from the button: `onActi
 | `icon` | `ReactNode` | `arrow` | The droplet's idle icon. |
 | `sweep` | `boolean \| { change?: () => unknown; from?: SweepFrom; colors?: string[] \| null; tune?: Partial<typeof SWEEP> }` | `false` | Turns the page on a success: when the action is done the page is drawn a little towards where the wave will leave from, then a wave of colour crosses the screen with the success, and what `change` did, behind it. `from`, `colors` and `tune` (numbers of `SWEEP` for this turn alone) as on Sweep. |
 | `material` | `'clear' \| 'tinted'` | `'clear'` | As on GlassButton. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`; clear glass only. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you give a `tint`. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Height 32, 40 or 48 px. |
-| `…rest` | `button attributes` | — | Passed to the `<button>` (not `onClick`: use `onAction`). |
+| `…rest` | `UI SDK Button props` | — | Passed to UI SDK's Button and on to the `<button>`: `disabled`, `focusableWhenDisabled`, `type`, `ref` and any attribute (not `onClick`: use `onAction`). |
 
 ## Accessibility
 
 - A real `<button>`; Enter and Space run the action.
 - Pending sets `aria-busy`, and pending or done sets `aria-disabled` instead of `disabled`, so focus stays on the button.
-- A `role="status"` region announces the pending and success labels.
+- While it is pending or done a press does nothing: `onAction` does not run again and, with `type="submit"`, its form is not sent again.
+- A `role="status"` region announces the pending, success and error labels.
 - With reduced motion the droplet and labels switch without animation, and `sweep` plays nothing: the page just turns.
 
 Source: https://liquidglass.onemorethink.dev/docs/action-button
@@ -762,6 +767,8 @@ Already have tabs (Radix Tabs, your own radio group)? Put the lens on them with 
 - Hide the highlight while the lens moves: `[[data-glass-moving]_&]:opacity-0`.
 - Under the lens a label reads in the selected colour, cut to the shape of the glass; give the selected label its unselected colour while the lens is away from it with `[[data-glass-traveling]_&]:…`, and leave colour transitions off the labels.
 
+Where the page has text behind the track, the track covers it and the labels turn a shade stronger, so the options read. A `bg-*` class of your own on the track turns that off.
+
 ## API reference
 
 | Prop | Type | Default | Description |
@@ -772,6 +779,7 @@ Already have tabs (Radix Tabs, your own radio group)? Put the lens on them with 
 | `aria-label` | `string` | — | Required: names the group for screen readers. |
 | `name` | `string` | — | Submits the selected value under this name with the form around it. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Segment height 28, 32 or 40 px. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`; `hybrid` and `frosted` make the track glass too. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you colour it with your own classes. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Side by side or stacked. |
 | `highlightClassName` | `string` | `'bg-white dark:bg-neutral-700'` | Classes of the resting pill; its background is the lens colour. |
 | `GlassLens value` | `string \| number \| null` | — | Your own markup: the selected value; any change moves the lens. |
@@ -785,6 +793,164 @@ Already have tabs (Radix Tabs, your own radio group)? Put the lens on them with 
 - With reduced motion the pill simply jumps.
 
 Source: https://liquidglass.onemorethink.dev/docs/tabs
+
+# GlassTabBar
+
+> A floating bar of glass for the main sections of an app.
+
+```tsx
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FavouriteIcon, LibraryIcon, MusicNote03Icon, UserIcon } from '@hugeicons/core-free-icons'
+
+import { GlassTabBar, GlassTabBarPanel } from '@/components/liquid-glass/glass-tab-bar'
+
+const items = [
+  { value: 'music', label: 'Music', icon: <HugeiconsIcon icon={MusicNote03Icon} /> },
+  { value: 'library', label: 'Library', icon: <HugeiconsIcon icon={LibraryIcon} /> },
+  { value: 'saved', label: 'Saved', icon: <HugeiconsIcon icon={FavouriteIcon} /> },
+  { value: 'profile', label: 'Profile', icon: <HugeiconsIcon icon={UserIcon} /> },
+] as const
+
+const COLS = 13
+const ROWS = 7
+
+/** 1 around the middle of the grid, falling to 0 at its edge. */
+const fade = (col: number, row: number) => {
+  const distance = Math.hypot((col - (COLS - 1) / 2) / (COLS / 2), (row - (ROWS - 1) / 2) / (ROWS / 2))
+  return Math.min(1, Math.max(0, (1 - distance) / 0.45))
+}
+
+// Press a tab, or drag the chosen one along the bar and past either end: the bar stretches after
+// the pointer and springs back. The panels hold each section's content; only their names here.
+// Behind the bar, only the Press demo's fine grid on the page's own colour, centred on it: plain
+// DOM, every cell draws its own top and left line, fainter towards the edge.
+export default function Demo() {
+  return (
+    <div className="relative isolate flex h-[22rem] w-full max-w-xl items-center justify-center">
+      <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(13,40px)]">
+        {Array.from({ length: COLS * ROWS }, (_, i) => (
+          <span key={i} className="relative size-10" style={{ opacity: fade(i % COLS, Math.floor(i / COLS)) }}>
+            <span className="absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10" />
+            <span className="absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10" />
+          </span>
+        ))}
+      </div>
+      <GlassTabBar items={items} aria-label="Music library">
+        {items.map((item) => (
+          <GlassTabBarPanel key={item.value} value={item.value} className="sr-only">
+            {item.label}
+          </GlassTabBarPanel>
+        ))}
+      </GlassTabBar>
+    </div>
+  )
+}
+```
+
+**Use it for**
+
+- The main sections of an app, always in reach: Home, Library, Saved, Profile.
+- Two to five sections, each with an icon and one short word.
+
+**Not for**
+
+- Switching a view or a range inside one section: use `GlassTabs`.
+- Actions such as New or Share: use `GlassButtonGroup`.
+
+```bash
+npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/tab-bar.json
+```
+
+> The behaviour (one tab stop, arrow keys, each tab tied to its panel) comes from UI SDK's Tabs, so Tab Bar needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
+
+## Usage
+
+```tsx
+import { GlassTabBar, GlassTabBarPanel } from '@/components/liquid-glass/glass-tab-bar'
+
+const [tab, setTab] = useState('home')
+
+<GlassTabBar
+  aria-label="Sections"
+  value={tab}
+  onValueChange={setTab}
+  items={[
+    { value: 'home', label: 'Home', icon: <HomeIcon /> },
+    { value: 'saved', label: 'Saved', icon: <HeartIcon /> },
+  ]}
+  className="fixed bottom-6 left-1/2 -translate-x-1/2"
+>
+  <GlassTabBarPanel value="home">…</GlassTabBarPanel>
+  <GlassTabBarPanel value="saved">…</GlassTabBarPanel>
+</GlassTabBar>
+```
+
+## Motion
+
+Press a tab and the selection comes to it and lifts into a lens that magnifies the icon and its word in the selected colour. Drag, and the lens follows, longer and thinner while it speeds up; let go, and it lands on the tab under the pointer. The bar swells a little under the press and lights up from where it landed, as a button does but more softly. Dragged past an end it stretches after the pointer, ever more slowly, and springs back when you let go. The arrow keys slide the selection without lifting it.
+
+The motion, its numbers and the way the lens bends the bar are those of the tab bar in moerat's Liquid Glass (`unzoid/liquid-glass` on GitHub, MIT), taken from its source, and so is the light of its `frosted` lens. The bar's glass and the `liquid` lens are this kit's own.
+
+## The lens
+
+The lens has two glasses. `frosted`, the default, is lit from above like the bar, with a fine line and a soft shadow round it. `lens="liquid"` is the kit's own clear glass, with a bright rim. A bar with `surface="liquid"` lifts the `liquid` lens unless you say otherwise.
+
+### Two lenses
+
+```tsx
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Home03Icon, Mail01Icon, Search01Icon, UserIcon } from '@hugeicons/core-free-icons'
+
+import { GlassTabBar } from '@/components/liquid-glass/glass-tab-bar'
+
+const items = [
+  { value: 'home', label: 'Home', icon: <HugeiconsIcon icon={Home03Icon} /> },
+  { value: 'search', label: 'Search', icon: <HugeiconsIcon icon={Search01Icon} /> },
+  { value: 'inbox', label: 'Inbox', icon: <HugeiconsIcon icon={Mail01Icon} /> },
+  { value: 'profile', label: 'Profile', icon: <HugeiconsIcon icon={UserIcon} /> },
+] as const
+
+// The same bar twice; only the lens differs, so press or drag to see it.
+export default function Demo() {
+  return (
+    <div className="flex w-full max-w-xl flex-col items-center gap-14 py-14">
+      <GlassTabBar items={items} aria-label="Frosted lens" />
+      <GlassTabBar items={items} aria-label="Liquid lens" lens="liquid" />
+    </div>
+  )
+}
+```
+
+## Placing it
+
+The panels come before the bar in the page, and `className` places the bar: pinned to the bottom of the window, or `absolute` in a frame of your own. Each tab asks for 86 px and they share less evenly, so five fill a phone. Leave the last row of a panel room to scroll clear of the bar.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ value, label, icon, disabled? }[]` | — | The sections, in order. Icons are drawn at 28 px. |
+| `value` | `string` | — | Selected section (controlled). |
+| `defaultValue` | `string` | `items[0].value` | Where to start when the bar keeps its own value. |
+| `onValueChange` | `(value) => void` | — | Called with the new value, when the press is let go. |
+| `aria-label` | `string` | — | Required: names the bar for screen readers. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you give `tint`, `blur` or `optics`. |
+| `lens` | `'frosted' \| 'liquid'` | `'frosted'` | The glass of the lens the selection lifts into. On a `liquid` bar the default is `liquid`. |
+| `tint` | `number` | `0.6` | How much of the glass's own colour covers what is behind the bar (0–1). With neither this nor `blur`, a bar over text covers 0.85 and blurs by 3 px, as Card does. |
+| `blur` | `number` | `0` | How much the bar frosts what is behind it, in px. |
+| `live` | `boolean` | `false` | Read the page on every frame, for something that moves behind the bar by itself. |
+| `optics` | `GlassOptics` | — | Fine-tuning of the bar's glass. |
+| `className / style` | `string / CSSProperties` | — | Places and sizes the bar. `--tab-bar-accent` is the selected tab's colour (default: a deep blue, light on a dark page, that reads on the glass). |
+| `GlassTabBarPanel value` | `string` | — | The section this content belongs to. |
+| `GlassTabBarPanel keepMounted` | `boolean` | `true` | Keeps the section's state while another is shown. |
+
+## Accessibility
+
+- Tabs pattern: one tab stop, the arrow keys, Home and End move the selection, and each tab names its panel.
+- Every tab has a visible word; its icon is hidden from screen readers.
+- With reduced motion, or without WebGL2, the selection simply jumps.
+
+Source: https://liquidglass.onemorethink.dev/docs/tab-bar
 
 # GlassBadge
 
@@ -1152,6 +1318,8 @@ export default function Demo() {
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/slide-to-confirm.json
 ```
 
+The behaviour (the native range input that takes the focus, the arrow keys, a screen reader's own gestures, ARIA) comes from UI SDK's Slider, so Slide to Confirm needs `@ui-sdk/core` and `@ui-sdk/react`. The install command adds them at the exact version this was built on: UI SDK is in beta and its API may still change.
+
 ## Usage
 
 ```tsx
@@ -1169,7 +1337,7 @@ import { GlassSlideToConfirm } from '@/components/liquid-glass'
 
 ## The flow
 
-- **Idle.** The thumb rests at the start as frosted white glass; the instruction is written in the track, dim, and a band of light keeps crossing it (`shimmer`).
+- **Idle.** The thumb rests at the start as clear glass; the instruction is written in the track, dim, and a band of light keeps crossing it (`shimmer`).
 - **Drag.** The thumb turns to clear glass and bends the fill and the label it passes; its chevron stays in place, in the fill's text colour. It stays round while held, and speed stretches it along its travel. The fill trails a moment behind, joined to the thumb by a bridge that thins as they pull apart, and the track and the fill swell around the thumb like a membrane. Pushed against the start the wall gives a little, and the thumb stays round there.
 - **Let go early.** Below `threshold` the thumb springs back; the fill's tail follows and is absorbed after it.
 - **The end.** A thumb carried to the end confirms there, without waiting for the finger to lift.
@@ -1198,7 +1366,7 @@ export default function Demo() {
 
 `fill={false}` leaves the track bare: the thumb pulls no fill behind it and bends the label alone, its icon dark on a light page and white on a dark one; `fillClassName` then colours only the success. `mirror` lets the held thumb's rim mirror the page around the track, so a colourful neighbour (the orange button in the preview at the top of this page) lights the rim that faces it, and the icon inside glows. Both are off unless you ask: the thumb mirrors only while it is clear, never at rest.
 
-Colour the fill with `fillClassName`: its `bg-*` is the fill, its `text-*` is the label written on it, and the thumb's icon while the glass is clear. At rest the thumb is always frosted white glass with a dark icon (a flat white disc without WebGL2). The control fills its container, so set the width on a parent or with `className`.
+Colour the fill with `fillClassName`: its `bg-*` is the fill, its `text-*` is the label written on it, and the thumb's icon while the glass is clear. At rest the thumb is clear glass, its icon dark on a light page and white on a dark one; while the action runs it is white (a flat white disc without WebGL2). The control fills its container, so set the width on a parent or with `className`.
 
 ## API reference
 
@@ -1224,9 +1392,9 @@ Colour the fill with `fillClassName`: its `bg-*` is the fill, its `text-*` is th
 
 ## Accessibility
 
-- A real `role="slider"` named by its label, with `aria-valuenow` kept in step with the thumb.
-- Arrow keys move the thumb in tenths, Page Up and Page Down in quarters, Home returns it and End confirms. Holding Space or Enter glides it to the end; letting go early springs it back.
-- A `role="status"` region announces the pending, success and error labels. While pending or confirmed the slider is `aria-disabled`.
+- A native range input named by the instruction, over the whole track: a phone's screen reader finds it anywhere on it and moves it with its own gestures. Its value is where the slide was sent: a step, the end, or back at the start.
+- Arrow keys move the thumb in tenths, Page Up and Page Down in fifths, Home returns it and End confirms. Holding Space or Enter glides it to the end; letting go early springs it back.
+- A `role="status"` region announces the pending, success and error labels. While pending or confirmed the slider keeps the focus and is `aria-readonly`.
 - Success is never colour alone: the chevron becomes a check and the label is written beside it.
 - Vertical page scroll still works over the control on touch. With reduced motion each state shows at once.
 
@@ -1234,7 +1402,7 @@ Source: https://liquidglass.onemorethink.dev/docs/slide-to-confirm
 
 # GlassCard
 
-> A card made of frosted glass. Your content sits on it; its face blurs and tints whatever lies behind so the text stays readable, and its rim pulls it towards the centre.
+> A card made of glass, frosted or clear. Your content sits on it, and the glass answers what lies behind so the text stays readable.
 
 ```tsx
 import { HugeiconsIcon } from '@hugeicons/react'
@@ -1314,7 +1482,7 @@ export default function Demo() {
         <div className="text-[12px] leading-snug font-semibold">
           <HugeiconsIcon icon={CloudIcon} className="mb-1 size-4 fill-current" />
           <p>Cloudy</p>
-          <p className="opacity-60">H:19° L:15°</p>
+          <p className="opacity-80">H:19° L:15°</p>
         </div>
       </GlassCard>
 
@@ -1329,7 +1497,7 @@ export default function Demo() {
               <span className="w-1 shrink-0 rounded-full" style={{ background: e.colour }} />
               <span>
                 <span className="block text-[13px] leading-tight font-semibold">{e.title}</span>
-                <span className="block text-[11px] font-medium opacity-60">{e.note}</span>
+                <span className="block text-[11px] font-medium opacity-80">{e.note}</span>
               </span>
             </li>
           ))}
@@ -1339,6 +1507,10 @@ export default function Demo() {
   )
 }
 ```
+
+## Playground
+
+Try it live: https://liquidglass.onemorethink.dev/docs/card#playground
 
 **Use it for**
 
@@ -1368,8 +1540,11 @@ import { GlassCard } from '@/components/liquid-glass'
 // Something moves behind it: repaint what it bends every frame.
 <GlassCard live className="size-44 p-4">…</GlassCard>
 
-// Clearer glass: no frost, less tint.
-<GlassCard blur={0} tint={0.3} className="w-64 p-5">…</GlassCard>
+// Clear glass: sharp, bent at the rim.
+<GlassCard surface="clear" className="w-64 p-5">…</GlassCard>
+
+// Frostier, and coloured. The colour's opacity is its strength.
+<GlassCard tintAmount="tinted" tintColor="#0088ff40" className="w-64 p-5">…</GlassCard>
 ```
 
 ## Examples
@@ -1482,7 +1657,7 @@ export default function Demo() {
 
 Over a still backdrop, like the wallpaper here, the card needs no `live`. Like every glass in the kit it repaints only when something changes, and draws nothing at rest. Turn `live` on only when content moves behind the card, as with the rows of colour above: the card then draws every frame while it is on screen.
 
-The rim pulls what is behind towards the card's centre, by 6.5% of the viewport, fading fast, close to the edge, so type and colour stretch along it. The face then frosts the bent picture with a 3 px blur (`blur`), makes its colours 1.5 times as vivid and covers it with a tint (`tint`): 85% white on a light page, 62% of a dark grey on a dark one. Light glass draws no line at its edge; dark glass carries a white hairline along its rim. There is no colour split or light, only a soft drop shadow. Unlike a button, the card stays still under the pointer: it holds content, it does not swell. Size and padding come from your classes, and the glass takes the card's corners: `rounded-[28px]` by default, any `rounded-*` class to change them. Text on clear glass follows the tone the glass ends up (`data-glass-tone`), so it reads on light and dark backdrops. For a coloured card, use `material="tinted"` with a `bg-*` class.
+By default the card is `frosted`: what lies behind it is blurred and drawn towards white, or towards black on a dark page. `tintAmount` gives more or less of that. `surface="clear"` has no frost at all: the page shows sharp, bends at the rim and parts into its colours there. Both answer what is behind them. Over text, frosted glass evens out and casts a deeper shadow; clear glass darkens and blurs a little over bright or busy content, and the card's text turns light or dark to match (`data-glass-tone`). `adaptive={false}` turns that off. `tintColor` colours either glass, as strongly as the colour is opaque. The two materials, their numbers and the way they adapt are ported from the open-source `unzoid/liquid-glass` (MIT). `surface="liquid"` is the kit's own card, with `tint`, `blur` and `optics` to tune it. The card stays still under the pointer: it holds content, it does not swell. Size and padding come from your classes, and the glass takes the card's corners: `rounded-[28px]` by default, any `rounded-*` class to change them. For an opaque card, use `material="tinted"` with a `bg-*` class.
 
 ## API reference
 
@@ -1490,8 +1665,12 @@ The rim pulls what is behind towards the card's centre, by 6.5% of the viewport,
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | The card's content. |
 | `material` | `'clear' \| 'tinted'` | `'clear'` | Clear bends what is behind; tinted uses the background colour. |
-| `tint` | `number` | `0.85 / 0.62` | Clear glass only: how much tint covers the backdrop (0–1): white on a light page (0.85), a dark grey on a dark one (0.62). Yours applies to both. |
-| `blur` | `number` | `3` | Clear glass only: how much the backdrop is frosted, in px like CSS `blur()`. `0` shows it sharp. |
+| `surface` | `'frosted' \| 'clear' \| 'liquid' \| 'hybrid'` | `'frosted'` | Which glass: milky `frosted`; `clear`, sharp and bent at the rim; the kit's own `liquid`; or `hybrid`, frosted with a bright rim. Without it, the nearest `GlassSurfaceProvider` decides, else `frosted`, or `liquid` where you give `tint`, `blur` or `optics`. |
+| `tintAmount` | `'clear' \| 'default' \| 'tinted' \| number` | `'default'` | `frosted` only: how much of the material there is, from 0 (`clear`) to 1 (`tinted`). |
+| `tintColor` | `string` | — | `frosted` and `clear`: colours the glass. Any CSS colour; its opacity is the strength (`#0088ff40` a little, `#0088ffb3` a lot). |
+| `adaptive` | `boolean` | `true` | `frosted` and `clear`: the glass answers what is behind it, so your text stays readable. |
+| `tint` | `number` | `0.85 / 0.62` | `liquid` only: how much tint covers the backdrop (0–1): white on a light page (0.85), a dark grey on a dark one (0.62). Yours applies to both. |
+| `blur` | `number` | `3` | `liquid` only: how much the backdrop is frosted, in px like CSS `blur()`. `0` shows it sharp. |
 | `live` | `boolean` | `false` | Repaint the backdrop every frame, for content that moves behind the card. |
 | `className` | `string` | — | Size, padding, corners (`rounded-*`) and, for tinted glass, colour (`bg-*`). |
 | `…rest` | `div attributes` | — | Passed to the `<div>` (`role`, `aria-label`, `onClick`…). |
@@ -1598,6 +1777,7 @@ export default function Demo() {
 - A native range input does the work: arrow keys, Home, End and Page Up / Down, and screen readers announce the value.
 - The `label` names the input.
 - With reduced motion the glass follows without springs.
+- Without WebGL2 it is a plain track with a white thumb.
 
 Source: https://liquidglass.onemorethink.dev/docs/slider
 
@@ -1685,6 +1865,7 @@ export default function Demo() {
 - A `<button role="switch">` with `aria-checked`: Space and Enter flip it.
 - The `label` is a real `<label>` tied to the button.
 - With reduced motion the knob simply jumps.
+- Without WebGL2 it is a plain track with a white knob.
 
 Source: https://liquidglass.onemorethink.dev/docs/switch
 
@@ -1777,6 +1958,7 @@ export default function Demo() {
 - A `<button role="checkbox">` with `aria-checked`: Space toggles it.
 - The `label` is a real `<label>` tied to the button.
 - With reduced motion the mark and the cap change without springs.
+- Without WebGL2 it is a plain box with its mark.
 
 Source: https://liquidglass.onemorethink.dev/docs/checkbox
 
@@ -1831,6 +2013,7 @@ export default function Demo() {
 **Use it for**
 
 - Picking one option from a short list that should stay out of the way until asked for.
+- A long list, with `search` and `group`: it is found by typing and scanned by its headings.
 - A form field: the value is submitted under `name`.
 
 **Not for**
@@ -1865,7 +2048,55 @@ const [speed, setSpeed] = useState<string | null>(null)
 />
 ```
 
-Opening, the list swells out of the whole button, the neck between them stretches and snaps, both halves take the jolt and the options arrive one after another. Closing is the opening played backwards, frame for frame; reopen it on the way and it carries on from there. The button wears Button's glass, with its light and shadow. Once the neck lets go, the list settles into Card's frost with no light of its own: a thin line draws its edge and a soft shadow lifts it off the page. The glass is clear, so it needs something behind it to bend.
+Opening, the list swells out of the whole button, the neck between them stretches and snaps, both halves take the jolt and the options arrive one after another. Closing is the opening played backwards, frame for frame; reopen it on the way and it carries on from there. The button wears Button's glass, with its light and shadow. Once the neck lets go, the list settles into a frosted glass of its own in Card's frame: light along its rim, a thin dark line outside it, and a soft shadow that lifts it off the page. The glass is clear, so it needs something behind it to bend.
+
+## A long list
+
+Give the options a `group` and they stand under its name; keep the options of one group next to each other. `search` puts a field over the list, and its text is the field's placeholder and its name. Typing narrows the list by an option's label or its group's name; case and accents are compared by the rules of the browser's language. The letters that match stand out, a group with nothing left goes, and `empty` is what shows when nothing matches. The two work apart as well.
+
+### Search and groups
+
+```tsx
+import { useState } from 'react'
+
+import { GlassSelect } from '@/components/liquid-glass/glass-select'
+
+const cities = {
+  Türkiye: ['Ankara', 'Antalya', 'İstanbul', 'İzmir'],
+  Germany: ['Berlin', 'Hamburg', 'Munich'],
+  Spain: ['Barcelona', 'Madrid', 'Seville'],
+  Japan: ['Kyoto', 'Osaka', 'Tokyo'],
+}
+const options = Object.entries(cities).flatMap(([group, names]) => names.map((name) => ({ value: name, label: name, group })))
+
+const COLS = 13
+const ROWS = 13
+
+/** 1 around the middle of the grid, falling to 0 at its edge. */
+const fade = (col: number, row: number) => {
+  const distance = Math.hypot((col - (COLS - 1) / 2) / (COLS / 2), (row - (ROWS - 1) / 2) / (ROWS / 2))
+  return Math.min(1, Math.max(0, (1 - distance) / 0.45))
+}
+
+// A long list: its options stand under the name of their group, and the field over them narrows
+// them as you type. Try "an", or a country's name.
+export default function Demo() {
+  const [value, setValue] = useState<string | null>('İzmir')
+  return (
+    <div className="relative isolate flex h-[34rem] w-full max-w-xl items-start justify-center pt-10">
+      <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(13,40px)]">
+        {Array.from({ length: COLS * ROWS }, (_, i) => (
+          <span key={i} className="relative size-10" style={{ opacity: fade(i % COLS, Math.floor(i / COLS)) }}>
+            <span className="absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10" />
+            <span className="absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10" />
+          </span>
+        ))}
+      </div>
+      <GlassSelect label="City" placeholder="Choose a city" search="Search cities" empty="No city found" options={options} value={value} onValueChange={setValue} />
+    </div>
+  )
+}
+```
 
 ## Your own popup
 
@@ -1901,8 +2132,11 @@ const popup = useGlassPopup()
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tempo` | `'default' \| 'quick'` | `'default'` | On `GlassSelect`: `quick`: it opens in 250 ms and closes in 200 (Emil Kowalski's timings), the same motion played faster. Left out: the page's tempo (`setGlassTempo`), else `default`, the speed it was made with. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | On `GlassSelect`: which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted` for the control; what opens is always frosted. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`. |
 | `label` | `ReactNode` | — | The field's label, tied to the button. |
-| `options` | `{ value: string; label: ReactNode; disabled?: boolean }[]` | — | The choices, in order. |
+| `options` | `{ value: string; label: ReactNode; disabled?: boolean; group?: string }[]` | — | The choices, in order. Those with the same `group`, next to each other, stand under its name. |
+| `search` | `string` | — | Puts a search field over the list; the text is its placeholder and its name. |
+| `empty` | `ReactNode` | `'No results'` | Shown when nothing matches the search. |
 | `value` | `string \| null` | — | The selected value (controlled). `null` = nothing selected. |
 | `defaultValue` | `string \| null` | — | The starting value when the select keeps its own state. |
 | `onValueChange` | `(value: string \| null) => void` | — | Called with the new value. |
@@ -1942,12 +2176,11 @@ const fade = (col: number, row: number) => {
 }
 
 // The actions of a message. Some share a body of glass, some stand apart: nested groups, with
-// the outer one only spacing them. The glass is white unless a group brings its own colour,
-// as the back button does. Back and Snooze are icons until the pointer, a finger or the
+// the outer one only spacing them. The glass is clear: it bends the grid behind it, and its rim
+// mirrors what lies beside it. Back and Snooze are icons until the pointer, a finger or the
 // keyboard's focus is on them: then their word comes in beside the icon (`reveal`) and the
 // bodies beside them make room. Archive and Report have their word where the row fits
-// (`--glass-open`) and do the same where it does not (a phone). Snooze stands apart in clear
-// glass (`material="clear"`): it bends the grid, and its rim mirrors the white glass beside it.
+// (`--glass-open`) and do the same where it does not (a phone).
 // The three dots stand apart and are a Menu: their glass grows down into the menu and the dots
 // go, and it runs back the same way.
 // Point at a body and it swells; press and it grows. Behind them, the Press demo's fine grid
@@ -1965,7 +2198,7 @@ export default function Demo() {
         ))}
       </div>
       <GlassButtonGroup aria-label="Message">
-        <GlassButtonGroup className="bg-neutral-900 text-white">
+        <GlassButtonGroup>
           <GlassButtonGroupItem reveal="Back">
             <HugeiconsIcon icon={ArrowLeft02Icon} />
           </GlassButtonGroupItem>
@@ -1978,7 +2211,7 @@ export default function Demo() {
             <HugeiconsIcon icon={Flag02Icon} />
           </GlassButtonGroupItem>
         </GlassButtonGroup>
-        <GlassButtonGroup material="clear">
+        <GlassButtonGroup>
           <GlassButtonGroupItem reveal="Snooze">
             <HugeiconsIcon icon={Clock01Icon} />
           </GlassButtonGroupItem>
@@ -2052,7 +2285,7 @@ import {
 </GlassButtonGroup>
 ```
 
-The group is the glass, and the glass is Button's, with its light and shadow. It is tinted white, on light and dark pages alike, unless you colour it. Its items are plain buttons lying in it, with no glass of their own. Do not put a Button inside: a lens within a lens bends nothing. The items get no background of their own under the pointer: the glass answers for the whole group.
+The group is the glass, and the glass is Button's, with its light and shadow. It is clear glass, which bends the page behind it, unless you colour it. Its items are plain buttons lying in it, with no glass of their own. Do not put a Button inside: a lens within a lens bends nothing. The items get no background of their own under the pointer: the glass answers for the whole group.
 
 ## Together and apart
 
@@ -2092,7 +2325,7 @@ For the actions that do not fit, wrap one group in a Menu and put its trigger on
 
 ## Examples
 
-### Tinted, split, text and sizes
+### Split, text and sizes
 
 ```tsx
 import { HugeiconsIcon } from '@hugeicons/react'
@@ -2100,20 +2333,20 @@ import { ChevronDownIcon, CopyIcon, GitBranchIcon } from '@hugeicons/core-free-i
 
 import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator, GlassButtonGroupText } from '@/components/liquid-glass'
 
-// The glass takes the group's own background class. Top: a split button, the main action
+// Clear glass on the page's own colour, with nothing behind it to bend. Top: a split button, the main action
 // and its options in one body. Bottom: text that is not a button, and the three sizes.
 export default function Demo() {
   return (
     <div className="flex flex-col items-center gap-10">
       <div className="flex flex-wrap items-center justify-center gap-4">
-        <GlassButtonGroup size="lg" className="bg-blue-600 text-white">
+        <GlassButtonGroup size="lg">
           <GlassButtonGroupItem>Follow</GlassButtonGroupItem>
           <GlassButtonGroupSeparator />
           <GlassButtonGroupItem aria-label="Follow options">
             <HugeiconsIcon icon={ChevronDownIcon} />
           </GlassButtonGroupItem>
         </GlassButtonGroup>
-        <GlassButtonGroup size="lg" className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
+        <GlassButtonGroup size="lg">
           <GlassButtonGroupText>
             <HugeiconsIcon icon={GitBranchIcon} />
             main
@@ -2127,7 +2360,7 @@ export default function Demo() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-4">
         {(['sm', 'md', 'lg'] as const).map((size) => (
-          <GlassButtonGroup key={size} size={size} className="bg-emerald-600 text-white">
+          <GlassButtonGroup key={size} size={size}>
             <GlassButtonGroupItem>Cut</GlassButtonGroupItem>
             <GlassButtonGroupItem>Copy</GlassButtonGroupItem>
             <GlassButtonGroupItem>Paste</GlassButtonGroupItem>
@@ -2139,7 +2372,7 @@ export default function Demo() {
 }
 ```
 
-Colour the glass with a normal class on the group, such as `bg-blue-600 text-white`; `material="clear"` makes it clear glass that bends the page. A separator between a main action and a small second item makes a split button. `GlassButtonGroupText` is text that is not a button: a unit, a branch name, a count.
+Colour the glass with a normal class on the group, such as `bg-blue-600 text-white`; without one it is clear glass that bends the page, and `material="tinted"` makes it white. A separator between a main action and a small second item makes a split button. `GlassButtonGroupText` is text that is not a button: a unit, a branch name, a count.
 
 ### Vertical
 
@@ -2194,7 +2427,8 @@ export default function Demo() {
 | `tempo` | `'default' \| 'quick'` | `'default'` | On `GlassButtonGroup`: `quick`: the label changes in 250 ms instead of about 400 (Emil Kowalski's timings). Left out: the page's tempo (`setGlassTempo`), else `default`, the speed it was made with. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Side by side or stacked. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Height of a horizontal group: 32, 40 or 48 px. The items follow. |
-| `material` | `'tinted' \| 'clear'` | `'tinted'` | Tinted is white, or the colour of your own `bg-*` class; clear bends the page. |
+| `material` | `'clear' \| 'tinted'` | `'clear'` | Clear bends the page. A `bg-*` class of your own makes it `tinted`, in that colour; `tinted` without one is white. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`; clear glass only. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you give a `tint`. |
 | `tint` | `number` | `0.6` | Clear glass only: how much tint covers the backdrop (0–1). |
 | `disabled` | `boolean` | `false` | Stops every item from being used. They stay reachable with the arrow keys, so the group keeps its tab stop. |
 | `loop` | `boolean` | `true` | Whether the arrow keys wrap from the last item to the first. Set it on the outermost group. |
@@ -2438,9 +2672,8 @@ const fade = (col: number, row: number) => {
 }
 
 // The actions of a message. Some share a body of glass, some stand apart: nested groups, with
-// the outer one only spacing them. The glass is white unless a group brings its own colour,
-// as the back button does. Snooze stands apart in clear glass (`material="clear"`): it bends the
-// grid, and its rim mirrors the white glass beside it. The three dots stand apart and unfold
+// the outer one only spacing them. The glass is clear: it bends the grid behind it, and its rim
+// mirrors what lies beside it. The three dots stand apart and unfold
 // into a menu that settles around them.
 // Where the row would not fit (a phone), the labels step aside and the icons carry it.
 // Point at a body and it swells; press and it grows. Behind them, the Press demo's fine grid
@@ -2458,7 +2691,7 @@ export default function Demo() {
         ))}
       </div>
       <GlassButtonGroup aria-label="Message">
-        <GlassButtonGroup className="bg-neutral-900 text-white">
+        <GlassButtonGroup>
           <GlassButtonGroupItem aria-label="Back" className="px-0">
             <HugeiconsIcon icon={ArrowLeft02Icon} />
           </GlassButtonGroupItem>
@@ -2473,7 +2706,7 @@ export default function Demo() {
             <span className="@max-[440px]:sr-only">Report</span>
           </GlassButtonGroupItem>
         </GlassButtonGroup>
-        <GlassButtonGroup material="clear">
+        <GlassButtonGroup>
           <GlassButtonGroupItem className="@max-[440px]:px-0">
             <HugeiconsIcon icon={Clock01Icon} />
             <span className="@max-[440px]:sr-only">Snooze</span>
@@ -2520,6 +2753,7 @@ export default function Demo() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tempo` | `'default' \| 'quick'` | `'default'` | On `GlassDropdownMenu`: `quick`: it opens in 250 ms and closes in 200 (Emil Kowalski's timings), the same motion played faster. Left out: the page's tempo (`setGlassTempo`), else `default`, the speed it was made with. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | On `GlassDropdownMenu`: which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted` for the control; what opens is always frosted. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`. |
 | `open / defaultOpen / onOpenChange` | `boolean / boolean / (open: boolean) => void` | — | On `GlassDropdownMenu`: control the menu yourself, or let it keep its own state. |
 | `over` | `'center' \| 'edge'` | — | On `GlassDropdownMenu`: the button unfolds into the menu. `center`: the menu settles around it. `edge`: it grows from the button's own edge, away from it. Left out, the list swells out of the control on a neck. |
 | `from` | `'top' \| 'bottom'` | `'top'` | On `GlassDropdownMenu`, with `over`: which way the menu comes into place. `top`: the button is thrown down and the menu comes down from above. `bottom`: the other way up. |
@@ -2677,6 +2911,7 @@ const popup = useGlassPopup({ opening: 'morph' })
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tempo` | `'default' \| 'quick'` | `'default'` | On `GlassPopover`: `quick`: it opens in 250 ms and closes in 200 (Emil Kowalski's timings), the same motion played faster. Left out: the page's tempo (`setGlassTempo`), else `default`, the speed it was made with. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | On `GlassPopover`: which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted` for the control; what opens is always frosted. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`. |
 | `open / defaultOpen / onOpenChange` | `boolean / boolean / (open: boolean) => void` | — | On `GlassPopover`: control the popover yourself, or let it keep its own state. |
 | `modal` | `boolean \| 'trap-focus'` | `false` | `false` leaves the page usable, and focus leaving the popover closes it; `true` makes the page inert. |
 | `GlassPopoverTrigger className` | `string` | — | Classes for the button: 3rem tall with Button's glass by default. Any height works: the popover follows it. |
@@ -2820,7 +3055,7 @@ import {
 </GlassMenu>
 ```
 
-The button's glass is the menu. Pressed, its outline is thrown towards the menu as a pill and swells into it: the edge that faces the menu runs ahead on a spring of its own and the size follows on another, so the edge by the button is carried along behind the body, the glass lands a little past the menu and comes back to it, and only then takes the menu's own corners. The button's label goes at once, and the items come into focus under the glass a little larger than they are and settle to their size. The opening is the context menu of iOS 26, measured frame by frame on a recording and played over this menu's own time (`MENU` in `engine.ts`). While the menu is out the button is not there: it has become the menu. Closing, the glass shrinks back into the button, box to box, and a close turned round half way carries on from where it is, at the speed it has. The trigger wears Button's clear glass, so it needs something behind it to bend.
+The button's glass is the menu. Pressed, its outline is thrown towards the menu as a pill and swells into it: the edge that faces the menu runs ahead on a spring of its own and the size follows on another, so the edge by the button is carried along behind the body, the glass lands a little past the menu and comes back to it, and only then takes the menu's own corners. The button's label goes at once, and the items come into focus under the glass a little larger than they are and settle to their size. The opening was measured frame by frame on a recording of a native context menu and is played over this menu's own time (`MENU` in `engine.ts`). While the menu is out the button is not there: it has become the menu. Closing, the glass shrinks back into the button, box to box, and a close turned round half way carries on from where it is, at the speed it has. The trigger wears Button's clear glass, so it needs something behind it to bend.
 
 ## On any side
 
@@ -3025,12 +3260,11 @@ const fade = (col: number, row: number) => {
 }
 
 // The actions of a message. Some share a body of glass, some stand apart: nested groups, with
-// the outer one only spacing them. The glass is white unless a group brings its own colour,
-// as the back button does. Back and Snooze are icons until the pointer, a finger or the
+// the outer one only spacing them. The glass is clear: it bends the grid behind it, and its rim
+// mirrors what lies beside it. Back and Snooze are icons until the pointer, a finger or the
 // keyboard's focus is on them: then their word comes in beside the icon (`reveal`) and the
 // bodies beside them make room. Archive and Report have their word where the row fits
-// (`--glass-open`) and do the same where it does not (a phone). Snooze stands apart in clear
-// glass (`material="clear"`): it bends the grid, and its rim mirrors the white glass beside it.
+// (`--glass-open`) and do the same where it does not (a phone).
 // The three dots stand apart and are a Menu: their glass grows down into the menu and the dots
 // go, and it runs back the same way.
 // Point at a body and it swells; press and it grows. Behind them, the Press demo's fine grid
@@ -3048,7 +3282,7 @@ export default function Demo() {
         ))}
       </div>
       <GlassButtonGroup aria-label="Message">
-        <GlassButtonGroup className="bg-neutral-900 text-white">
+        <GlassButtonGroup>
           <GlassButtonGroupItem reveal="Back">
             <HugeiconsIcon icon={ArrowLeft02Icon} />
           </GlassButtonGroupItem>
@@ -3061,7 +3295,7 @@ export default function Demo() {
             <HugeiconsIcon icon={Flag02Icon} />
           </GlassButtonGroupItem>
         </GlassButtonGroup>
-        <GlassButtonGroup material="clear">
+        <GlassButtonGroup>
           <GlassButtonGroupItem reveal="Snooze">
             <HugeiconsIcon icon={Clock01Icon} />
           </GlassButtonGroupItem>
@@ -3111,6 +3345,7 @@ Menu is built on `GlassPopup`: `useGlassPopup({ opening: 'grow' })` gives any co
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tempo` | `'default' \| 'quick'` | `'default'` | On `GlassMenu`: `quick`: it opens in 250 ms and closes in 200 (Emil Kowalski's timings), the same motion played faster. Left out: the page's tempo (`setGlassTempo`), else `default`, the speed it was made with. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | On `GlassMenu`: which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted` for the control; what opens is always frosted. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`. |
 | `open / defaultOpen / onOpenChange` | `boolean / boolean / (open: boolean) => void` | — | On `GlassMenu`: control the menu yourself, or let it keep its own state. |
 | `GlassMenuTrigger className` | `string` | — | The button is a pill 48px tall. `w-12 px-0` makes it round for a single icon (give it an `aria-label`). |
 | `GlassMenuTrigger asChild` | `boolean` | `false` | Put the trigger on its single child (a `GlassButtonGroupItem`) instead of a glass button of its own: the group's glass grows into the menu. |
@@ -3325,6 +3560,7 @@ const layers: GlassSearchLayer[] = [
 | `empty` | `ReactNode` | `'No results'` | Shown when nothing matches. Write it in the page's language. |
 | `limit` | `number` | `50` | The most results listed at once. |
 | `material` | `'clear' \| 'tinted'` | `'clear'` | Clear glass frosts and bends what is behind; tinted takes the colour of your own `bg-*` class. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`; clear glass only. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you give `tint`, `blur` or `optics`. |
 | `tint` | `number` | `0.74` | Clear glass: how much tint covers the backdrop (0–1). |
 | `blur` | `number` | `3.5` | Clear glass: how much the backdrop is frosted, in px. |
 | `className` | `string` | — | Sizes the field; it is 20rem wide by default and always 48px tall at rest. |
@@ -3501,6 +3737,7 @@ Submit a form with a value that fails its check (`required`, `type="email"`, `pa
 | `value / defaultValue / onValueChange` | `UI SDK Input` | — | As on UI SDK's Input: the value, for a controlled field, or the one it starts with; and the change, with its reason (`input-change`, `clear-press`, `reset`, `imperative`). `details.cancel()` keeps the text as it was. |
 | `controller` | `InputController` | — | From `createInputController()` of `@ui-sdk/react/input`: reads, writes, clears and focuses the field from anywhere. |
 | `material` | `'clear' \| 'tinted'` | `'clear'` | Clear glass frosts and bends what is behind; tinted takes the colour of your own `bg-*` class. |
+| `surface` | `'hybrid' \| 'liquid' \| 'frosted'` | `'hybrid'` | Which glass: `hybrid`, frosted with a bright rim, the clear `liquid` or the milky `frosted`; clear glass only. Without it, the nearest `GlassSurfaceProvider` decides, else `hybrid`, or `liquid` where you give `tint`, `blur` or `optics`. |
 | `tint` | `number` | `0.74` | Clear glass: how much tint covers the backdrop (0–1). |
 | `blur` | `number` | `3.5` | Clear glass: how much the backdrop is frosted, in px. |
 | `className` | `string` | — | On the glass: its width (18rem by default) and, for tinted glass, its `bg-*`. |
@@ -3634,7 +3871,7 @@ import {
 </GlassDialog>
 ```
 
-The page dims and stops answering, and the pane comes up in the middle of the screen: it fades up as it grows from a little under its size, lands a little past it and settles. It wears the glass of every surface that opens over the page (a Popover, a Menu, the list of a Select), tuned so that what is on the pane reads over a page of text: a 60% tint (white, or black on a dark page), a 10 px frost in place of Card's 3, and a rim that bends the page it covers, close to the edge. It takes Card's `tint`, `blur` and `optics`, and its text follows the tone of the glass. It only fades and grows about its own middle and never slides, so the page the glass shows is the page behind it at every moment. Closing is quicker than opening: the pane sinks a little and goes, and the dim lifts with it. A press on a Close part lights the pane where it lands. The trigger is a GlassButton and takes its props (`material`, `size`, `icon`); `asChild` puts it on an element of your own.
+The page dims and stops answering, and the pane comes up in the middle of the screen: it fades up as it grows from a little under its size, lands a little past it and settles. It wears the glass of every surface that opens over the page (a Popover, a Menu, the list of a Select), tuned so that what is on the pane reads over a page of text: a 60% tint (white; on a dark page 70% of the controls' own grey), a 10 px frost in place of Card's 3, and a rim that bends the page it covers, close to the edge. It takes Card's `tint`, `blur` and `optics`, and its text follows the tone of the glass. It only fades and grows about its own middle and never slides, so the page the glass shows is the page behind it at every moment. Closing is quicker than opening: the pane sinks a little and goes, and the dim lifts with it. A press on a Close part lights the pane where it lands. The trigger is a GlassButton and takes its props (`material`, `size`, `icon`); `asChild` puts it on an element of your own.
 
 ## Inside the pane
 
@@ -3943,7 +4180,7 @@ The pane is never a scroll box itself: the glass is drawn a little past its edge
 | `GlassDialogTrigger asChild` | `boolean` | `false` | Put the trigger on its single child (your own button, a `GlassButtonGroupItem`) instead of a GlassButton. |
 | `GlassDialogTrigger shortcut` | `string` | — | Keys that open it, as `mod+k` (Command on Apple platforms, Control elsewhere). |
 | `GlassDialogContent dim` | `number` | `0.3` | How dark the page goes behind the pane, 0–1. `0` leaves it as it is. |
-| `GlassDialogContent tint / blur / optics` | `number / number / GlassOptics` | `0.6 / 10.25` | The pane's glass, as on Card: how much tint covers the page, how much it is frosted (px), and the fine-tuning. |
+| `GlassDialogContent tint / blur / optics` | `number / number / GlassOptics` | `0.6 (0.7 dark) / 10.25` | The pane's glass, as on Card: how much tint covers the page, how much it is frosted (px), and the fine-tuning. |
 | `GlassDialogContent inline` | `boolean` | `false` | Keep the pane and its dim inside the positioned box around the dialog instead of over the page. |
 | `GlassDialogContent initialFocus / finalFocus` | `string \| Element \| () => Element` | — | Where focus goes as it opens (default: the first focusable element) and after it closes (default: where it was). |
 | `GlassDialogContent className` | `string` | — | Classes for the pane: `w-[min(28rem,calc(100%-2rem))]` (`20rem` for an alert), `rounded-[38px]`, `px-[22px] pt-[23px] pb-3.5`, `gap-4` by default. |
@@ -4087,7 +4324,7 @@ Closed, every item is a pill as wide as its label. Press one and it grows into a
 
 A card is closed by Escape, by `GlassAccordionClose`, or by opening another: its own label is gone while it is open. `GlassAccordionPrevious` and `GlassAccordionNext` open the item above or below without closing the card, and skip disabled items. The three buttons show only while a card is open and are yours to place, with classes; leave them out if you do not need them. The items go inside `GlassAccordionList`, and a card is at most 400 px wide and never wider than the accordion less 80 px. `value` and `onValueChange` say which card is open (a list, as UI SDK keeps it), to show something beside the list that goes with it.
 
-The pills wear the glass of everything that opens over the page, Dialog's pane among them: a 60% tint (white, or black on a dark page), a 10 px frost and a rim that bends the page close to the edge. So put the accordion over something: a picture, a coloured section, a page of text. `tint`, `blur` and `optics` on `GlassAccordion` set your own, and the text follows the tone of the glass.
+The pills wear the glass of everything that opens over the page, Dialog's pane among them: a 60% tint (white; on a dark page 70% of the controls' own grey), a 10 px frost and a rim that bends the page close to the edge. So put the accordion over something: a picture, a coloured section, a page of text. `tint`, `blur` and `optics` on `GlassAccordion` set your own, and the text follows the tone of the glass.
 
 ## Tiles
 
@@ -4202,7 +4439,7 @@ Closed content leaves the page. `keepMounted` keeps it in the HTML, hidden, so a
 | `collapsible` | `boolean` | `true` | Whether the open item can close. `false` keeps one open. |
 | `disabled` | `boolean` | `false` | Stops every item from opening or closing. On `GlassAccordionItem`: that item. |
 | `bounce` | `boolean` | `true` | Tiles: whether the height goes a little past its size before it settles. |
-| `tint / blur / optics` | `number / number / GlassOptics` | `0.6 / 10.25` | The glass, as on Card: how much tint covers the page, how much it is frosted (px), and the fine-tuning. |
+| `tint / blur / optics` | `number / number / GlassOptics` | `0.6 (0.7 dark) / 10.25` | The glass, as on Card: how much tint covers the page, how much it is frosted (px), and the fine-tuning. |
 | `keepMounted / hiddenUntilFound` | `boolean` | `false` | Keep closed content in the page, hidden; let find in page open it. Also on `GlassAccordionContent`, for one item. |
 | `controller` | `AccordionController` | — | From `createAccordionController()`: opens, closes and toggles items from anywhere (`open(value)`, `closeAll()`). |
 | `GlassAccordionList className` | `string` | — | Pills: the column the items stand in (`flex flex-col items-start gap-3`). |
@@ -4531,7 +4768,7 @@ page?.end()
 | `GlassToaster offset` | `number` | `16` | How far the stack keeps from the edges of the screen, in px. |
 | `GlassToaster toaster` | `Toaster` | — | From `createToaster()`: a second queue, for a second toaster with its own toasts. |
 | `GlassToaster shortcut / aria-label` | `string \| null / string` | `'F6' / 'Notifications'` | The key that moves focus into the stack and back (`null` turns it off), and the name of the region: set it in the page's language. |
-| `GlassToaster tint / blur / optics` | `number / number / GlassOptics` | `0.6 / 10.25` | The toasts' glass, as on Card: how much tint covers the page, how much it is frosted (px), and the fine-tuning. |
+| `GlassToaster tint / blur / optics` | `number / number / GlassOptics` | `0.6 (0.7 dark) / 10.25` | The toasts' glass, as on Card: how much tint covers the page, how much it is frosted (px), and the fine-tuning. |
 | `GlassToaster children` | `(toast, item) => ReactNode` | — | Renders each toast, with `GlassToast` and its parts. Left out, a toast shows its icon, title, description, cancel button and action. |
 | `GlassToast icon` | `ReactNode` | — | What stands before the text, in place of the type's icon. `null`: nothing. |
 | `GlassToast className` | `string` | — | Classes for the pane: `rounded-[22px]` by default. |
@@ -4583,7 +4820,7 @@ const Say = ({ en, tr }: { en: string; tr: string }) => (
 
 // Flick a reel: it glides on and lands on an entry. Drag the year past its end and it stretches
 // back. The buttons set the value through UI SDK's controller and the reels turn to it, one after
-// another; the orange and the green are tinted glass, the middle one clear. The band across the
+// another; the orange and the green are tinted glass, the middle one clear all through (`surface="liquid"`). The band across the
 // reels is a flat fill, not glass, and nothing is drawn behind them. The reels, the buttons and the
 // line under them speak the page's language.
 export default function Demo() {
@@ -4602,7 +4839,7 @@ export default function Demo() {
         <GlassButton size="sm" material="tinted" className="bg-orange-500 text-white" onClick={() => send.setValue(at(0).slice(0, 11) + pad(Math.min(23, new Date().getHours() + 1)) + ':00')}>
           <Say en="In an hour" tr="Bir saat sonra" />
         </GlassButton>
-        <GlassButton size="sm" onClick={() => send.setValue(at(1))}>
+        <GlassButton size="sm" surface="liquid" onClick={() => send.setValue(at(1))}>
           <Say en="Tomorrow, 9:00" tr="Yarın, 09:00" />
         </GlassButton>
         <GlassButton size="sm" material="tinted" className="bg-purple-600 text-white" onClick={() => send.setValue(at(nextMonday()))}>
@@ -4941,7 +5178,7 @@ SWEEP.colors = GREEN
 
 ## After a slide
 
-A Slide to Confirm is pulled before it is confirmed, and the page can lean in with the pull: `pullPage(slider)` draws the page in a little as the thumb goes, and takes it back with the thumb when it is let go early. The `sweepPage` that the slide's `onConfirm` calls carries on from where the slide left the page. Give it the slide itself, the element with `role="slider"`. A box around the slide marked `data-sweep-keep` is what the page leans in around, instead of the track alone: a held thumb's shadow falls outside the track, and the picture of the page would cut it off there. The picture fades out over the box's padding, from its edge inwards (over the narrowest of the four), so what the glass casts into that room, the light of a thumb that ended in success too, fades with it and is never cut on a line. Something above the control that moves by itself (a marquee) is marked `data-sweep-above`, and the lean stops short of it.
+A Slide to Confirm is pulled before it is confirmed, and the page can lean in with the pull: `pullPage(slider)` draws the page in a little as the thumb goes, and takes it back with the thumb when it is let go early. The `sweepPage` that the slide's `onConfirm` calls carries on from where the slide left the page. Give it the slide itself, the element with `data-glass-value`. A box around the slide marked `data-sweep-keep` is what the page leans in around, instead of the track alone: a held thumb's shadow falls outside the track, and the picture of the page would cut it off there. The picture fades out over the box's padding, from its edge inwards (over the narrowest of the four), so what the glass casts into that room, the light of a thumb that ended in success too, fades with it and is never cut on a line. Something above the control that moves by itself (a marquee) is marked `data-sweep-above`, and the lean stops short of it.
 
 ```tsx
 import { useEffect, useRef } from 'react'
@@ -4950,7 +5187,7 @@ import { GlassSlideToConfirm } from '@/components/liquid-glass'
 import { pullPage, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 
 const slide = useRef<HTMLDivElement>(null)
-const slider = () => slide.current?.querySelector('[role="slider"]')
+const slider = () => slide.current?.querySelector('[data-glass-value]')
 
 // The page leans in as the thumb is pulled. What it returns stops it.
 useEffect(() => {
@@ -5008,7 +5245,7 @@ function turnTheme(next: 'light' | 'dark', button: Element) {
 | `above` | `number` | — | A line of the viewport the lean does not reach above, in CSS px from its top: what runs by itself up there (a marquee) is left alone. `sweepFrom` gives the bottom of anything above the control marked `data-sweep-above`. |
 | `tune` | `Partial<typeof SWEEP>` | — | Numbers of `SWEEP` for this turn alone (see "A turn of its own"). `from` and `colors` win over it. |
 | `sweepFrom(control, from?)` | `(Element, from?) => { at, keep, under, span, above, from }` | — | What a sweep from a control is given, ready to spread into `sweepPage`. The point is where the wave comes from: on a side, the place of that side in line with the control; with `center`, the control's middle, or for a slide the far end of its track, where the slide ended. |
-| `pullPage(slider, from?)` | `(Element, from?) => () => void` | — | The page leans in as a slide is pulled, before its sweep; `slider` is the element with `role="slider"`. Returns what stops it. |
+| `pullPage(slider, from?)` | `(Element, from?) => () => void` | — | The page leans in as a slide is pulled, before its sweep; `slider` is the element with `data-glass-value`. Returns what stops it. |
 | `warmSweep(control?, from?)` | `(Element?, from?) => () => void` | — | Makes what the first sweep needs ahead of it, while the page is idle: the lean's picture of the page and the shaders of the lean and of the wave. Made as they are first needed, they are made in the middle of the gesture, and the first turn drops frames a repeat does not. `pullPage` calls it by itself, `SWEEP.warm` ms after it is called (0: never); call it yourself for a sweep that starts from a button. Returns what stops it. |
 | `SWEEP` | `object` | — | The defaults every sweep reads as it begins: `from`, `colors`, and the numbers of the turn (see above). |
 

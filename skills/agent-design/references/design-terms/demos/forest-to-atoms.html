@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>From the forest to one atom (#1057)</title>
+<meta name="description" content="One continuous zoom from a redwood forest, 100 metres wide, to a magnesium atom, 0.1 nanometres wide. Drawn by code, no library, no network.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23102a22'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23b9d98a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b9d98a'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ink:#f3f1e6;--dim:#cfd2c4;--panel:#0c1613e8;--leaf:#c4e08f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0c1613;color:var(--ink);font:1rem/1.45 var(--sans);overflow:hidden;font-variant-numeric:tabular-nums lining-nums}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+main{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;pointer-events:none}
+main>*{pointer-events:auto}
+.now{align-self:end;justify-self:start;margin:0 0 20px max(28px,env(safe-area-inset-left));padding:16px 20px 18px;background:var(--panel);max-width:min(23rem,calc(100vw - 24px));border-radius:4px}
+h1{font:400 1rem/1.3 var(--sans);color:var(--dim)}
+.size{font:400 clamp(2.1rem,5vw,3.2rem)/1.05 var(--serif);letter-spacing:-.01em;margin:2px 0 8px}
+.now h2{font:600 1.05rem/1.3 var(--sans)}
+.now p{color:var(--dim);margin-top:2px;min-height:4.4em}
+.bar{height:26px;position:relative;margin-top:12px;font-size:.875rem;max-width:100%}
+.bar i{position:absolute;left:0;bottom:0;height:7px;border:2px solid var(--ink);border-top:0;width:100px;max-width:100%}
+.bar span{position:absolute;left:0;top:-3px;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);padding:12px max(28px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left))}
+.ctl button,.sp label{min-height:44px;min-width:44px;border-radius:4px;cursor:pointer;touch-action:manipulation}
+#play{border:0;background:var(--leaf);color:#13210f;font-weight:600;padding:0 18px;min-width:6.2em}
+#play:active{transform:scale(.97)}
+.sp{border:0;padding:0;display:flex;min-width:0}
+.sp label{position:relative;display:grid;place-items:center;padding:0 12px;border:1px solid #6f7d70}
+.sp label:first-of-type{border-radius:4px 0 0 4px}.sp label:last-of-type{border-radius:0 4px 4px 0;border-left:0}
+.sp input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sp label:has(:checked){background:var(--ink);color:#13210f;font-weight:600}
+.sp label:has(:focus-visible){outline:3px solid var(--leaf);outline-offset:3px;z-index:1}
+.rail{position:relative;padding:0 11px}
+input[type=range]{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#7d8a7c}
+input[type=range]::-moz-range-track{height:3px;background:#7d8a7c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--leaf);border:3px solid #13210f}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--leaf);border:3px solid #13210f}
+.ticks{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--dim);margin-top:-8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.no{position:fixed;inset:0;padding:10vh 28px;background:#102a22;overflow:auto}
+.no li{margin:.5em 0}
+[hidden]{display:none!important}
+@media(max-width:620px){.ctl{grid-template-columns:auto 1fr;gap:8px 12px;padding-left:16px;padding-right:16px}.rail{grid-column:1/-1}.sp{justify-self:end}.now{margin:0 0 12px 12px;padding:12px 14px}.now p{font-size:.9375rem}}
+@media(max-height:460px){.now p{display:none}.now{margin-bottom:10px;padding:10px 14px}.size{font-size:1.7rem;margin-bottom:2px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <section class="now" aria-labelledby="t">
+    <h1 id="t">The view is this wide</h1>
+    <div class="size" id="size">100 m</div>
+    <h2 id="name"></h2><p id="say"></p>
+    <div class="bar" aria-hidden="true"><span id="bl"></span><i id="bi"></i></div>
+    <div class="sr" aria-live="polite" id="live"></div>
+  </section>
+  <div class="ctl">
+    <button id="play" type="button">Pause</button>
+    <fieldset class="sp"><legend class="sr">Speed</legend>
+      <label><input type="radio" name="s" value="1" checked>1×</label><label><input type="radio" name="s" value="3">3×</label></fieldset>
+    <div class="rail"><input id="z" type="range" min="0" max="1200" value="0" step="1" aria-label="Zoom"><div class="ticks" aria-hidden="true"><span>100 m</span><span>0.1 mm</span><span>0.1 nm</span></div></div>
+  </div>
+</main>
+<script>
+'use strict';
+// Z = log10 of the width of the view in metres: 2 (100 m) ... -10 (0.1 nm). Everything reads this one number.
+const STOPS=[
+ [2,'A redwood forest','Coast redwoods. The big one has a trunk about five metres thick.'],
+ [.75,'One trunk','The bark can be 30 cm thick. Its deep furrows run straight up.'],
+ [-.4,'The bark','Redwoods sprout straight from the bark. We are heading for that green shoot.'],
+ [-1.15,'A shoot','Flat needles in two rows, one to two and a half centimetres long.'],
+ [-2.3,'One needle','A raised middle line, and on both sides a pale band. The needle breathes there.'],
+ [-3.5,'The skin of the needle','Long cells like floor boards. The small mouths between them are stomata: they let the air in.'],
+ [-4.35,'A stoma','Two guard cells open and close the gap. The green grains inside them are chloroplasts.'],
+ [-5.2,'A chloroplast','About six thousandths of a millimetre long. Here light becomes sugar.'],
+ [-6.15,'A granum','A stack of flat sacs, a new one every 16 nanometres. Smaller than light can show: the colours from here on are invented.'],
+ [-7.25,'The membrane','Two layers of fat molecules, tail to tail. The large bodies in it are proteins that catch light.'],
+ [-8.2,'Inside a protein','Coiled ribbons hold flat green molecules in place, a few nanometres apart.'],
+ [-8.75,'Chlorophyll','The green of every leaf. A ring of carbon and nitrogen, and one magnesium atom in the middle.'],
+ [-9.9,'The magnesium atom','No surface any more, only where electrons are likely to be. The nucleus is still about 14,000 times smaller than this view.']];
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const PRE=`precision highp float;
+uniform vec2 R,C;uniform float U,Z,T;
+float h1(vec2 p){p=fract(p*vec2(.1031,.1030)+.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+vec2 h2(vec2 p){return vec2(h1(p),h1(p+71.7));}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+// how much of a detail of size s is visible when a pixel is e wide
+float fbm3(vec2 p){return .54*ns(p)+.28*ns(mat2(1.6,1.2,-1.2,1.6)*p+3.7)+.14*ns(p*4.1+9.1);}
+float vis(float s,float e){return smoothstep(.5,3.,s/e);}
+float cap(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
+
+float fd(float hi,float lo){return smoothstep(hi,lo,Z);} // 0 above hi, 1 below lo`;
+// one small program per scale: [name, code, first and last zoom at which it is seen]. One big program would block the page while it compiles.
+const SCENES=[
+['forest',`vec3 forest(vec2 q,float e){
+  // q metres; ground 34 m below, eye level near the focus
+  float up=clamp((q.y+34.)/90.,0.,1.);
+  vec3 fog=mix(vec3(.63,.69,.58),vec3(.90,.89,.72),smoothstep(.1,.85,up)*(1.-.35*smoothstep(0.,55.,abs(q.x-14.))));
+  vec3 c=fog;
+  for(int i=0;i<5;i++){
+    float f=float(i),w=mix(7.,23.,f/4.),tw=mix(.7,2.1,f/4.);
+    float cx=floor(q.x/w+f*.37),r=h1(vec2(cx,f*9.+2.));
+    float x=(cx+.5-f*.37)*w+(r-.5)*w*.55;
+    float g=-34.+(4.-f)*2.6;
+    float ww=tw*(.7+.6*h1(vec2(cx,f+40.)))*(1.+1.1*exp(-(q.y-g)*.28))*(1.-.004*(q.y+34.));
+    float m=smoothstep(ww+e,ww-e,abs(q.x-x+.4*sin(q.y*.03+r*9.)))*step(g,q.y);
+    float near=pow(f/4.,1.35);
+    vec3 t=mix(vec3(.20,.17,.14),vec3(.24,.13,.09),near)*(.72+.5*ns(vec2((q.x-x)*4./tw,q.y*.09)))*(1.+.35*(x-q.x)/ww*-1.);
+    if(abs(x)>3.5||f<3.5)c=mix(c,mix(fog*.93,t,.12+.80*near),m);
+    // boughs: flat sprays that hang from the trunks
+    vec2 b=vec2(q.x/w*2.6+f*7.,(q.y+abs(q.x-x)*.42)/mix(3.4,6.5,near));
+    float br=fbm3(b)*.75+.35*fbm3(q*mix(1.3,.75,near)+f*20.);
+    float hi=smoothstep(-14.+f*7.,26.+f*5.,q.y)*smoothstep(w*.55,0.,abs(q.x-x));
+    float lm=smoothstep(.63,.70,br+.22*hi-.10);
+    vec3 lf=mix(vec3(.16,.23,.13),vec3(.10,.17,.075),near)*(.7+.9*fbm3(q*1.7+f));
+    c=mix(c,mix(fog*.96,lf,.10+.78*near),lm*hi);
+    // ferns and young trees on the ground
+    float gr=g+1.5+2.2*fbm3(vec2(q.x*.55+f*13.,f))+.9*ns(vec2(q.x*2.6,f));
+    vec3 fe=mix(vec3(.27,.36,.17),vec3(.17,.28,.09),near)*(.55+.9*fbm3(q*vec2(1.6,2.4)+f*3.));
+    c=mix(c,mix(fog,fe,.22+.70*near),smoothstep(gr+.3,gr-.3,q.y));
+  }
+  // sun shafts
+  float an=(q.x*.93+q.y*.42);
+  float sh=pow(ns(vec2(an*.16,3.)),3.)*smoothstep(-30.,30.,q.y);
+  c+=vec3(.95,.86,.55)*sh*.55;
+  return c;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+0.);vec2 q=u*w;float e=w/U;
+  vec4 s=vec4(forest(q,e),1.);
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,3,.35],
+['trunk',`float barkH(vec2 q,float e){
+  q.x+=.05*(ns(vec2(q.x*2.,q.y*.5))-.5)+.02*(ns(q*vec2(9.,2.))-.5);
+  float h=0.;
+  float a=ns(vec2(q.x*5.5,q.y*.42));h+=(1.-pow(abs(2.*a-1.),.55))*-1.*vis(.2,e);
+  a=ns(vec2(q.x*17.+3.,q.y*1.5));h+=(1.-pow(abs(2.*a-1.),.6))*-.5*vis(.06,e);
+  a=ns(vec2(q.x*62.,q.y*4.5));h+=(a-.5)*.42*vis(.016,e);
+  a=ns(vec2(q.x*260.,q.y*13.));h+=(a-.5)*.26*vis(.004,e);
+  a=ns(vec2(q.x*1100.,q.y*60.));h+=(a-.5)*.16*vis(.0009,e);
+  return h;}
+vec3 bark(vec2 q,float e){
+  float d=max(e*1.5,.0016),h=barkH(q,e),hx=barkH(q+vec2(d,0),e);
+  float k=clamp((h-hx)*.03/d,-1.,1.);
+  vec3 c=mix(vec3(.13,.065,.045),vec3(.50,.285,.19),smoothstep(-1.35,.05,h));
+  c=mix(c,vec3(.56,.44,.36),.35*smoothstep(.45,.8,fbm(q*vec2(2.2,.5)+5.)));
+  c*=1.+.55*k;
+  c=mix(c,vec3(.27,.33,.13),.55*smoothstep(.57,.75,fbm(q*vec2(3.,1.6)+9.))*vis(.05,e));
+  return c;}
+vec4 trunk(vec2 q,float e){
+  float hw=2.55*(1.+.9*exp(-(q.y+33.)*.26))*(1.-.0045*q.y);
+  float s=q.x/hw,m=smoothstep(hw+e,hw-e,abs(q.x)),n=sqrt(max(0.,1.-s*s));
+  vec3 b=bark(vec2(asin(clamp(s,-.999,.999))*hw,q.y),e/max(n,.25));
+  b*=.30+.85*smoothstep(-1.,.9,s*.75+n*.45);
+  b+=vec3(.55,.52,.36)*pow(max(0.,s),5.)*.45*smoothstep(1.,3.,hw);
+  float far=smoothstep(.6,2.,Z);b=mix(b,vec3(.66,.68,.55),.10*far+.10*far*smoothstep(5.,40.,q.y));
+  float gr=-32.+2.6*fbm3(vec2(q.x*.5+4.,1.));
+  b=mix(b,vec3(.13,.21,.07)*(.6+1.1*fbm3(q*vec2(1.6,2.6))),smoothstep(gr+.4,gr-.4,q.y)*far);
+  return vec4(b,m);}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+0.);vec2 q=u*w;float e=w/U;
+  vec4 s=trunk(q,e);
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,3,-2.95],
+['shoot',`vec4 needle(vec2 p,float L,float W,float e){ // p.x along
+  float t=clamp(p.x/L,0.,1.),w=W*pow(max(0.,sin(3.1416*pow(t,.72)*.985+.02)),.38)*(1.-.35*t);
+  float a=smoothstep(w+e,w-e,abs(p.y))*step(0.,p.x)*step(p.x,L);
+  float s=p.y/max(w,1e-6);
+  vec3 c=mix(vec3(.17,.34,.10),vec3(.33,.52,.18),.5+.5*s);
+  c*=.80+.35*ns(vec2(p.x*900.,p.y*5000.))*vis(.0003,e)+.12;
+  float band=smoothstep(.16,.30,abs(s))*smoothstep(.80,.62,abs(s));
+  c=mix(c,vec3(.68,.77,.60),band*.62);
+  float mid=smoothstep(.17,.04,abs(s));c=mix(c,vec3(.42,.58,.24)*(1.+.3*s*4.),mid*.8);
+  c*=1.-.35*smoothstep(.75,1.,abs(s));
+  return vec4(c,a);}
+vec4 shoot(vec2 q,float e){
+  // the focus lies in the pale band of one needle
+  mat2 r=mat2(.829,.559,-.559,.829);
+  vec4 o=vec4(0);
+  vec2 p=r*q+vec2(.0088,-.00047);              // needle frame: it starts on the stem
+  // stem: through needle origin, perpendicular-ish
+  vec2 n0=vec2(.0,0.);vec2 sd=normalize(vec2(-.42,1.));
+  // shadow on the bark
+  float shd=0.;
+  for(int i=-7;i<=8;i++){float f=float(i);
+    float k=1.-abs(f)*.055;if(f>0.)k=1.-f*.085;
+    for(int j=0;j<2;j++){float sgn=j==0?1.:-1.;
+      vec2 b=n0+sd*(f*.0052+(j==0?0.:.0026));
+      float an=(f*.035+.02*sin(f*4.1+float(j)))*sgn;
+      vec2 v=(p-b)*vec2(sgn,1.);
+      if(j==1){v=mat2(.72,.69,-.69,.72)*v;}
+      v=mat2(cos(an),sin(an),-sin(an),cos(an))*v;
+      if(i==0&&j==0)continue;
+      float L=.0185*k,W=.00105*(.8+.2*k);
+      if(v.x>-.002&&v.x<L+.003&&abs(v.y-.0012)<.003)shd=max(shd,smoothstep(.0016,.0003,abs(v.y+.0013)-.0006*sin(3.1416*clamp(v.x/L,0.,1.)))*smoothstep(0.,.002,v.x)*smoothstep(L*1.02,L*.80,v.x));
+      vec4 m=needle(v,L,W,e);m.rgb*=.78+.22*h1(vec2(f,float(j)));
+      o=mix(o,vec4(m.rgb,1.),m.a);
+    }}
+  float ds=dot(p-n0,vec2(sd.y,-sd.x)),al=dot(p-n0,sd);
+  float sw=.00085*(1.-al*9.),sm=smoothstep(sw+e,sw-e,abs(ds))*step(-.05,al)*step(al,.046);
+  o=mix(o,vec4(mix(vec3(.30,.36,.13),vec3(.55,.52,.25),.5-.5*ds/sw),1.),sm);
+  vec4 m=needle(p,.0195,.00108,e);
+  o=mix(o,vec4(m.rgb,1.),m.a);
+  if(o.a<.5)o=vec4(o.rgb*o.a,max(o.a,shd*.55));
+  return o;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+0.);vec2 q=u*w;float e=w/U;
+  vec4 s=shoot(q,e);s.a*=fd(.35,-.1);
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,0.35,-2.95],
+['skin',`vec3 chl(vec2 v,vec2 r,float e,vec3 c){ // small chloroplast disc
+  float d=length(v/r);vec3 g=mix(vec3(.36,.62,.16),vec3(.16,.40,.08),smoothstep(.2,1.,d));
+  g+=.10*step(.55,ns(v*3.1))*vis(.4,e);
+  return mix(c,g,smoothstep(1.+e/r.x,1.-e/r.x,d));}
+vec3 skin(vec2 q,float e){
+  vec2 p=q+vec2(8.6,3.);               // stoma centre
+  // rows of cells, 22 um high; every other row carries stomata
+  float H=24.;
+  float y=p.y+2.2*sin(p.x*.021)+1.2*sin(p.x*.06+1.);
+  float row=floor(y/H+.5),fy=(y/H+.5-row-.5)*H;
+  float r=h1(vec2(row,5.)),Lx=128.;
+  float cx=p.x/Lx+(mod(row,2.)<.5?.5:r),ci=floor(cx),fx=(cx-ci-.5)*Lx;
+  fx+=(h1(vec2(ci,row))-.5)*0.;
+  float edge=min(H*.5-abs(fy),(Lx*.5-abs(fx)));
+  float wall=smoothstep(2.4,.5,edge);
+  float puff=smoothstep(0.,9.,edge);
+  vec3 c=mix(vec3(.34,.50,.23),vec3(.62,.74,.42),puff);
+  c*=.86+.20*ns(p*.16+row*4.)+.12*ns(p*.9)*vis(1.,e);
+  c=mix(c,vec3(.80,.86,.62),wall*.75);
+  c=mix(c,vec3(.25,.38,.17),smoothstep(.9,.1,edge)*.6);
+  // wax grains
+  vec2 wg=floor(p*.9);c+=.13*step(.86,h1(wg))*smoothstep(.5,.2,length(fract(p*.9)-.5))*vis(.6,e);
+  // stomata: even rows, one per 64 um
+  float sr=step(mod(row,2.),.5);
+  vec2 sc=vec2((fract(p.x/64.+.5)-.5)*64.,fy);
+  if(sr>.5){
+    if(abs(row)<.5&&abs(p.x)<32.)sc=p; 
+    vec2 g=sc/vec2(23.,11.);float d=length(g);
+    float in1=smoothstep(1.+e/14.,1.-e/14.,d);
+    vec2 pg=sc/vec2(12.,2.0);float pd=length(pg);
+    vec3 gc=mix(vec3(.47,.66,.30),vec3(.70,.83,.50),smoothstep(1.,.35,abs(d-.62)*2.2));
+    gc*=.9+.16*ns(sc*.55);
+    // chloroplasts along the two cells
+    for(int i=0;i<7;i++){float f=float(i)-3.;float s=1.;
+      for(int j=0;j<2;j++){s=j==0?1.:-1.;
+        vec2 o=vec2(f*5.4+(j==0?0.:2.1),s*(6.1-.22*f*f)+.7*sin(f*7.+s));
+        if(j==0&&i==4)continue; if(j==0&&i==5)o.x+=1.7; if(j==0&&i==3)o.x-=.6;
+        vec2 v=sc-o;float a=.35*f*-s*.28;v=mat2(cos(a),sin(a),-sin(a),cos(a))*v;
+        gc=chl(v,vec2(2.75,1.55),e,gc);}}
+    vec2 v0=sc-vec2(8.6,3.);                  // the one we enter
+    if(abs(row)<.5&&abs(p.x)<32.||true){vec2 v=v0;gc=chl(v,vec2(3.05,1.5),e,gc);}
+    float rim=smoothstep(.10,.0,abs(d-1.));gc=mix(gc,vec3(.86,.91,.68),rim*.8);
+    float lip=smoothstep(1.75,1.05,pd);gc=mix(gc,vec3(.83,.90,.62),lip*.85);
+    gc=mix(gc,vec3(.035,.07,.03),smoothstep(1.+e/2.,1.-e/2.,pd));
+    c=mix(c*(1.-.28*smoothstep(1.25,1.,d)),gc,in1);
+  }
+  return c;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+6.);vec2 q=u*w;float e=w/U;
+  vec4 s=vec4(skin(q,e),fd(-2.55,-2.95));
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-2.55,-4.75],
+['chloroplast',`vec3 stackAt(vec2 v,float w,float h,float e,vec3 c){
+  float m=smoothstep(w+e,w-e,abs(v.x))*smoothstep(h+e,h-e,abs(v.y));
+  float l=.5+.5*cos(v.y/.016*6.2832);l=mix(.5,l,vis(.012,e));
+  vec3 g=mix(vec3(.05,.21,.06),vec3(.20,.47,.13),l);
+  return mix(c,g,m);}
+vec4 plast(vec2 q,float e){
+  float d=length(q/vec2(3.05,1.5));
+  float a=smoothstep(1.+e/1.5,1.-e/1.5,d);
+  vec3 c=mix(vec3(.50,.71,.27),vec3(.38,.60,.19),d);
+  c*=.92+.14*ns(q*9.)*vis(.08,e)+.06*ns(q*70.)*vis(.012,e);
+  // long single membranes that join the stacks
+  float wv=q.y+.05*sin(q.x*2.3+1.)+.03*sin(q.x*5.);
+  float ln=smoothstep(.030,.010,abs(fract(wv/.16)-.5)*.16);
+  c=mix(c,vec3(.13,.36,.10),ln*.75*smoothstep(1.,.86,d)*vis(.02,e)*step(.28,ns(q*vec2(1.6,6.)+3.)));
+  // stacks
+  vec2 cs=vec2(.92,.56);
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    vec2 id=floor(q/cs+.5)+vec2(float(i),float(j));
+    vec2 o=id*cs;if(id!=vec2(0))o+=(h2(id+4.)-.5)*vec2(.40,.20)+vec2(mod(id.y,2.)*.42,0.);
+    if(length(o/vec2(2.62,1.12))>1.)continue;
+    float hh=id==vec2(0)?.1840:.10+.11*h1(id+9.),ww=id==vec2(0)?.235:.17+.09*h1(id);
+    c=stackAt(q-o,ww,hh,e,c);}
+  // starch and oil
+  vec2 st=(q-vec2(-1.72,-.10))/vec2(.40,.20);c=mix(c,vec3(.90,.90,.78),smoothstep(1.05,.95,length(st)));
+  st=(q-vec2(1.55,.33))/vec2(.34,.15);c=mix(c,vec3(.88,.89,.76),smoothstep(1.06,.94,length(st)));
+  for(int i=0;i<6;i++){vec2 o=(h2(vec2(float(i),3.))-.5)*vec2(4.4,1.9);if(length(o/vec2(2.7,1.2))<1.&&length(o)>.4)c=mix(c,vec3(.87,.74,.25),smoothstep(.062,.045,length(q-o)));}
+  // double envelope
+  float ed=(1.-d)*1.7;c=mix(c,vec3(.14,.33,.10),smoothstep(.028,.012,abs(ed-.035))+smoothstep(.028,.012,abs(ed-.105)));
+  return vec4(c,a);}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+6.);vec2 q=u*w;float e=w/U;
+  vec4 s=plast(q,e);s.a*=fd(-4.45,-4.75);
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-4.45,-5.95],
+['granum',`vec3 granum(vec2 q,float e){
+  vec2 p=q;p.y+=2.*sin(p.x*.011)+1.1*sin(p.x*.031+1.);p.y-=1.1*sin(1.);
+  float n=floor(p.y/16.+.5),y=p.y-n*16.;            // sac n: membranes at y=0 and y=8
+  float w=235.+16.*(h1(vec2(n,1.))-.5);
+  float inS=step(abs(n-.0),11.5);
+  vec3 st=mix(vec3(.45,.66,.24),vec3(.55,.73,.32),ns(q*.03))*(.88+.2*ns(q*.25)*vis(3.,e));
+  // ribosomes and enzyme grains outside
+  vec2 g=q/19.,gi=floor(g);float gr=smoothstep(.42,.30,length(fract(g)-.5+(h2(gi)-.5)*.3))*step(.45,h1(gi+3.));
+  st=mix(st,vec3(.34,.52,.20),gr*.55);
+  vec3 c=st;
+  float X=abs(p.x);
+  float m=smoothstep(w+e,w-e,X)*inS;
+  vec3 lum=vec3(.74,.84,.47),gap=vec3(.27,.47,.16);
+  vec3 s=(y>0.&&y<8.)?lum:gap;
+  float m1=smoothstep(2.3+e,1.7,min(abs(y),abs(y-8.)));if(y<-6.)m1=max(m1,smoothstep(2.3+e,1.7,abs(y+8.)));
+  s=mix(s,vec3(.07,.24,.07),m1*mix(.55,1.,vis(4.,e)));
+  // light-catching bodies sit in the membranes
+  float mb=abs(y)<abs(y-8.)?0.:8.;float px=p.x/17.+h1(vec2(n,mb))*3.;float pi=floor(px);
+  float bd=length((vec2((fract(px)-.5)*17.,y-mb))/vec2(5.6,3.7));
+  s=mix(s,mix(vec3(.17,.50,.15),vec3(.42,.74,.25),clamp(.5-(y-mb)*.12,0.,1.)),smoothstep(1.1,.9,bd)*step(.30,h1(vec2(pi,n*3.+mb)))*vis(4.,e));
+  // rounded end of each sac
+  float en=smoothstep(3.,0.,abs(X-w))*step(0.,y)*step(y,8.);s=mix(s,vec3(.07,.24,.07),en);
+  c=mix(c,s,m);
+  return c;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+9.);vec2 q=u*w;float e=w/U;
+  vec4 s=vec4(granum(q,e),fd(-5.62,-5.95));
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-5.62,-7.05],
+['membrane',`float blob(vec2 v,vec2 r,float k){float a=atan(v.y,v.x);return length(v/r)+.07*sin(a*3.+k)+.05*sin(a*5.+k*2.);}
+vec3 membrane(vec2 q,float e){
+  vec3 c=vec3(0);
+  float n=floor(q.y/8.+.5),y=q.y-n*8.;
+  float wob=.35*sin(q.x*.35+n*2.+T*.35);y+=wob;
+  bool l=mod(n+(y>0.?0.:-1.),2.)<.5;
+  c=l?vec3(.60,.74,.40):vec3(.20,.37,.16);
+  c*=.90+.16*ns(q*1.6+T*.05);
+  // water and small ions
+  vec2 g=q*2.4+vec2(0.,T*.10);vec2 gi=floor(g);c+=.09*smoothstep(.34,.18,length(fract(g)-.5+(h2(gi)-.5)*.4))*step(.4,h1(gi))*vis(.2,e);
+  float ay=abs(y);
+  if(ay<2.9){
+    vec3 t=vec3(.80,.62,.25)*.62;
+    float x=q.x/.62;float xi=floor(x);
+    float sw=.13*sin(y*5.+xi*2.3+T*.8);
+    float tl=abs(abs(fract(x)-.5+sw*.5)-.17)*.62;
+    t=mix(t,vec3(.96,.82,.46),smoothstep(.085+e,.045,tl));
+    t*=.75+.25*smoothstep(0.,.5,ay);
+    c=mix(c,t,smoothstep(1.95,1.75,ay));
+    vec2 hd=vec2((fract(x)-.5)*.62,ay-1.98-.05*sin(xi*3.+T));
+    float hh=length(hd)/.31;vec3 hc=mix(vec3(.98,.90,.66),vec3(.62,.38,.14),smoothstep(.0,1.,length(hd-vec2(-.09,.10))/.42));
+    c=mix(c,hc,smoothstep(1.+e/.3,1.-e/.3,hh));
+  }
+  // proteins, 17 nm apart; the one at 0 is where we go
+  float px=q.x/17.+(n==0.?.5:h1(vec2(n,4.)));float pi=floor(px);vec2 v=vec2((fract(px)-.5)*17.,y);
+  if(n==0.||h1(vec2(pi,n))>.35){
+    float k=h1(vec2(pi,n))*6.+(n==0.&&pi==0.?1.:0.);
+    float b1=blob(v,vec2(5.9,3.55),k),b2=blob(v-vec2(-2.6,-1.55),vec2(2.5,1.75),k+2.);
+    float b=min(b1,b2);
+    vec2 hl=v-vec2(-2.,1.6);
+    vec3 pc=mix(vec3(.47,.78,.33),vec3(.08,.30,.12),smoothstep(.0,7.5,length(hl)));
+    pc*=.80+.42*ns(v*1.7+k)*vis(.4,e)+.10*ns(v*6.+k)*vis(.12,e);
+    pc=mix(pc,vec3(.03,.15,.06),smoothstep(.82,1.,b)*.75);
+    c=mix(c*mix(1.,.72,smoothstep(1.35,1.,b)),pc,smoothstep(1.+e/4.,1.-e/4.,b));
+  }
+  return c;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+9.);vec2 q=u*w;float e=w/U;
+  vec4 s=vec4(membrane(q,e),fd(-6.82,-7.05));
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-6.82,-8.05],
+['protein',`vec3 helix(vec2 v,float L,float ph,vec3 col,vec3 bg,float e){ // axis along y
+  if(abs(v.x)>.75||abs(v.y)>L+.3)return bg;
+  float P=.54,r=.42;vec3 c=bg;
+  float w=6.2832/P;
+  // ribbon: back strands first
+  for(int s=0;s<2;s++){
+    float best=9.,bz=0.;
+    for(int i=-1;i<=1;i++){
+      float t0=(asin(clamp(v.x/r,-1.,1.)));
+      float th=s==0?3.14159-t0:t0;
+      float y0=(th+ph)/w;float k=floor((v.y-y0)/P+.5)+float(i)*0.;
+      float dy=abs(v.y-y0-k*P);if(dy<best){best=dy;bz=cos(th);}
+    }
+    float hw=.135*(.55+.45*abs(bz))+.03;float a=smoothstep(hw+e,hw-e,best)*smoothstep(r+.04+e,r+.04-e,abs(v.x))*smoothstep(L+e,L-e,abs(v.y));
+    vec3 rc=col*(s==0?.45:.80+.45*bz*(.6-v.x*.7));rc+=s==1?.16*smoothstep(.09,.0,abs(best-.03)):0.;
+    rc*=1.-.45*smoothstep(hw*.7,hw,best);
+    c=mix(c,rc,a);
+  }
+  return c;}
+vec3 protein(vec2 q,float e){
+  vec3 c=mix(vec3(.050,.135,.100),vec3(.030,.080,.070),length(q)*.12);
+  c+=.035*fbm(q*1.4+T*.03);
+  // loose chain behind
+  for(int i=0;i<3;i++){float f=float(i);float y=2.6*sin(q.x*.55+f*2.1)+(f-1.)*1.5+.3*sin(q.x*2.1+f);c=mix(c,vec3(.16,.33,.27),.5*smoothstep(.13,.05,abs(q.y-y)*.8));}
+  for(int i=0;i<7;i++){float f=float(i);
+    vec2 o=vec2((f-3.)*1.75+(f<3.?-.35:f>3.?.35:0.),.5*sin(f*2.4));
+    if(i==3)o=vec2(-1.25,2.9);
+    float a=.22*sin(f*1.9+.6);vec2 v=q-o;v=mat2(cos(a),sin(a),-sin(a),cos(a))*v;
+    vec3 col=mod(f,3.)<.5?vec3(.89,.62,.33):mod(f,3.)<1.5?vec3(.45,.68,.72):vec3(.80,.74,.52);
+    c=helix(v,i==3?1.2:2.3,f*1.3,col,c,e);}
+  // neighbouring chlorophylls, seen from afar
+  for(int i=0;i<5;i++){float f=float(i);vec2 o=vec2(i==0?-3.3:i==1?3.4:i==2?-5.6:i==3?5.7:2.1,i==0?-1.9:i==1?1.7:i==2?1.8:i==3?-1.6:-3.2);
+    vec2 v=q-o;float a=f*1.1;v=mat2(cos(a),sin(a),-sin(a),cos(a))*v;v.y*=1.7;
+    float d=length(v);float rg=smoothstep(.20,.10,abs(d-.52));
+    c=mix(c,vec3(.36,.80,.28),rg);c=mix(c,vec3(.80,.95,.45),smoothstep(.16,.10,d));
+    c=mix(c,vec3(.30,.60,.24),smoothstep(.10,.04,cap(v,vec2(.6,0),vec2(1.5,.5*sin(f))))*.9);}
+  return c;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+9.);vec2 q=u*w;float e=w/U;
+  vec4 s=vec4(mix(protein(q,e),vec3(.020,.048,.044),.86*fd(-8.35,-8.75)),fd(-7.78,-8.05));
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-7.78,-9.42],
+['molecule',`uniform vec4 A[46];uniform vec4 B[50];
+vec4 molecule(vec2 q,float e){
+  vec4 o=vec4(0);float zb=-9.;
+  vec3 L=normalize(vec3(-.45,.62,.65));
+  for(int i=0;i<50;i++){vec4 b=B[i];if(b.x>90.)break;
+    vec2 d=b.zw-b.xy,v=q-b.xy;float t=clamp(dot(v,d)/dot(d,d),0.,1.);vec2 n=v-d*t;float r=length(n);
+    if(r<.13+e){float z=sqrt(max(0.,.0169-r*r));vec3 N=normalize(vec3(n,z+1e-4));
+      float a=smoothstep(.13+e,.13-e,r);vec3 c=vec3(.62,.72,.60)*(.28+.8*max(0.,dot(N,L)));o=mix(o,vec4(c,1.),a);}}
+  for(int i=0;i<46;i++){vec4 a=A[i];if(a.x>90.)break;
+    vec2 v=q-a.xy;float r=a.z,d=length(v);
+    if(d<r+e){float z=sqrt(max(0.,r*r-d*d));vec3 N=vec3(v,z)/r;
+      vec3 k=a.w<.5?vec3(.73,.95,.38):a.w<1.5?vec3(.34,.40,.38):a.w<2.5?vec3(.33,.55,.93):vec3(.90,.36,.27);
+      float df=max(0.,dot(N,L));vec3 c=k*(.20+.92*df)+vec3(1.,1.,.92)*pow(max(0.,dot(reflect(-L,N),vec3(0,0,1))),26.)*.55;
+      c+=k*.25*pow(1.-N.z,2.5);
+      o=mix(o,vec4(c,1.),smoothstep(r+e,r-e,d));}}
+  return o;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+10.);vec2 q=u*w;float e=w/U;
+  vec4 s=molecule(q,e);float g=exp(-dot(q,q)*.11)*.10;s=mix(vec4(.5,.9,.4,g),vec4(s.rgb,1.),s.a);s.a*=fd(-7.78,-8.05);
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-7.78,-9.42],
+['atom',`vec3 atom(vec2 q,float e){
+  float r=length(q);
+  float dens=.95*exp(-pow((r-.26)/.15,2.))*(1.-.35*smoothstep(.1,.0,r))+1.25*exp(-r/.045)+.35*exp(-r/.30);
+  vec3 c=vec3(.012,.026,.030);
+  c+=vec3(.42,.80,.36)*dens*.30;
+  c+=vec3(.95,1.,.75)*exp(-r/.030)*.55;
+  // dots: each one a place where an electron could be found
+  for(int k=0;k<3;k++){float s=k==0?.014:k==1?.021:.031;float f=float(k);
+    vec2 g=q/s+f*31.;vec2 id=floor(g);float ph=h1(id+f*17.);float tk=floor(T*1.6+ph*7.);
+    vec2 o=(h2(id+tk*3.1+f)-.5)*.7;float d=length(fract(g)-.5-o);
+    float on=step(h1(id*1.7+tk+f*5.),clamp(dens*.62,0.,.92));
+    float li=sin(3.1416*fract(T*1.6+ph*7.));
+    c+=mix(vec3(.55,.95,.45),vec3(.98,1.,.82),h1(id+2.))*on*li*smoothstep(.26,.08,d)*vis(s*.5,e)*(k==2?.6:.85);}
+  return c;}
+void main(){vec2 u=(gl_FragCoord.xy-C)/U;float w=pow(10.,Z+10.);vec2 q=u*w;float e=w/U;
+  vec4 s=vec4(atom(q,e),fd(-9.18,-9.42));
+  float v=length(gl_FragCoord.xy/R-.5);s.rgb*=1.-.42*v*v;s.rgb+=(h1(gl_FragCoord.xy)-.5)/255.;gl_FragColor=s;}`,-9.18,-11]];
+// the molecule: a flat ring with real bond lengths, in angstrom
+function mol(){
+  const at=[],bo=[],P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],D=Math.PI/180,add=(p,r,k)=>(at.push([p[0],p[1],r,k]),at.length-1);
+  const mg=add([0,0],.86,0),ca=[],cb=[],me=[];
+  for(let i=0;i<4;i++){const a=(i*90+45)*D,n=add(P(2.06,a),.40,2);bo.push([mg,n]);
+    const c1=add(P(3.03,a-21.6*D),.38,1),c2=add(P(3.03,a+21.6*D),.38,1),b1=add(P(4.27,a-9.2*D),.38,1),b2=add(P(4.27,a+9.2*D),.38,1);
+    bo.push([n,c1],[n,c2],[c1,b1],[c2,b2],[b1,b2]);ca.push([c1,c2]);cb.push([b1,b2]);}
+  for(let i=0;i<4;i++){const m=add(P(3.42,(i*90+90)*D),.38,1);me.push(m);bo.push([ca[i][1],m],[m,ca[(i+1)%4][0]]);}
+  const out=(i,len,turn,k,r)=>{const q=at[i],a=Math.atan2(q[1],q[0])+turn,n=add([q[0]+len*Math.cos(a),q[1]+len*Math.sin(a)],r||.38,k==null?1:k);bo.push([i,n]);return n};
+  const v=out(cb[1][0],1.48,-.35);out(v,1.34,.75);                       // vinyl
+  out(cb[1][1],1.5,.35);out(cb[0][1],1.5,.35);const et=out(cb[0][0],1.5,-.35);out(et,1.52,-.7);out(cb[2][0],1.5,-.35); // methyls, ethyl
+  const k1=add([2.1,-4.85],.38,1),k2=add([.65,-4.86],.38,1),ox=add([2.95,-5.75],.36,3);bo.push([cb[3][0],k1],[k1,k2],[k2,me[2]],[k1,ox]);  // fifth ring with its oxygen
+  // the long tail starts here
+  let q=out(cb[2][1],1.52,.35),a=-95*D;for(let i=0;i<7;i++){const p=at[q],b=a+(i%2?.55:-.55),n=add([p[0]+1.5*Math.cos(b),p[1]+1.5*Math.sin(b)],i==1?.36:.38,i==1?3:1);bo.push([q,n]);q=n;}
+  return {A:at.slice(0,46),B:bo.slice(0,50).map(([i,j])=>[at[i][0],at[i][1],at[j][0],at[j][1]])};
+}
+const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let Z=2,dir=-1,speed=1,on=!calm.matches,last=0,hold=0,clock=0,stop=-1,scale=1,U=1,C=[0,0],W=1,H=1,raf=0,dirty=true,slow=0;
+const fmt=m=>{const u=[[1,'m'],[.01,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm']];let [k,n]=u.find(([k])=>m>=k*.9995)||u[4];const v=m/k;return (v>=9.95?Math.round(v):v>=.995?+v.toFixed(1):+v.toFixed(2)).toString()+' '+n};
+function nice(m){const p=Math.pow(10,Math.floor(Math.log10(m)+1e-9)),f=m/p;return p*(f>=5?5:f>=2?2:1)}
+function text(){
+  $('size').textContent=fmt(Math.pow(10,Z));
+  const perPx=Math.pow(10,Z)/(U/scale),n=nice(Math.min(190,innerWidth-90)*perPx);$('bi').style.width=n/perPx+'px';$('bl').textContent=fmt(n);
+  let k=0;for(let i=1;i<STOPS.length;i++)if(Z<=(STOPS[i][0]+(STOPS[i-1][0]-STOPS[i][0])*.42))k=i;
+  if(k!==stop){stop=k;$('name').textContent=STOPS[k][1];$('say').textContent=STOPS[k][2];if(!on)$('live').textContent=STOPS[k][1]+'. '+STOPS[k][2]}
+  if(document.activeElement!==$('z')||on)$('z').value=Math.round((2-Z)*100);
+  $('z').setAttribute('aria-valuetext',fmt(Math.pow(10,Z))+', '+STOPS[k][1]);
+}
+function size(){scale=Math.min(devicePixelRatio||1,1.5)*(slow?.6:1);W=cv.width=Math.max(1,Math.round(innerWidth*scale));H=cv.height=Math.max(1,Math.round(innerHeight*scale));const wide=innerWidth>innerHeight*1.15;C=[W*(wide?.66:.5),H*(wide?.56:.63)];U=Math.min(W,H*1.6);if(gl)gl.viewport(0,0,W,H);dirty=true}
+function draw(){if(!gl||gl.isContextLost())return;if(waits())return;gl.disable(gl.BLEND);cv.style.opacity=1;
+  for(const p of PR){if(Z>p.hi||Z<p.lo)continue;if(!ready(p))continue;const l=p.loc;gl.useProgram(p.o);gl.uniform2f(l.R,W,H);gl.uniform2f(l.C,...C);gl.uniform1f(l.U,U);gl.uniform1f(l.Z,Z);gl.uniform1f(l.T,clock%600);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.BLEND)}}
+const PACE=12/42;                                          // decades a second at 1x: 42 s one way
+let times=[];
+function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);if(last&&now-last<400){times.push(now-last);if(times.length>40){const a=times.sort((x,y)=>x-y)[20];if(a>34&&!slow){slow=1;size()}times=[]}}last=now;
+  if(on){clock+=dt;if(hold>0)hold-=dt*speed;else if(!waits()){Z+=dir*dt*PACE*speed;if(Z<=-10){Z=-10;dir=1;hold=2}if(Z>=2){Z=2;dir=-1;hold=2}}dirty=true}
+  if(dirty){dirty=waits();text();draw()}
+  if((on||dirty)&&!document.hidden)raf=requestAnimationFrame(frame)}
+function wake(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+function set(v){on=v;$('play').textContent=on?'Pause':'Play';if(on&&Z<=-10)dir=1;if(on&&Z>=2)dir=-1;wake()}
+$('play').onclick=()=>set(!on);
+document.querySelectorAll('[name=s]').forEach(r=>r.onchange=()=>{speed=+r.value;hold=0;wake()});
+$('z').oninput=e=>{const n=2-e.target.value/100;if(n!==Z)dir=n<Z?-1:1;if(on)set(false);Z=n;hold=0;dirty=true;wake()};
+$('z').onkeydown=e=>{const s=STOPS.map(x=>x[0]);let n=null;if(e.key==='PageDown'||e.key==='PageUp'){n=e.key==='PageUp'?s.find(v=>v<Z-.01):[...s].reverse().find(v=>v>Z+.01);if(n==null)n=e.key==='PageUp'?-10:2}if(n!=null){e.preventDefault();set(false);Z=n;$('z').value=Math.round((2-Z)*100);dirty=true;wake()}};
+addEventListener('keydown',e=>{if(e.key===' '&&!/BUTTON|INPUT/.test(e.target.tagName)){e.preventDefault();set(!on)}});
+addEventListener('resize',()=>{size();wake()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+calm.addEventListener('change',()=>{if(calm.matches)set(false)});
+function plain(){cv.hidden=true;const d=document.createElement('div');d.className='no';d.innerHTML='<h1>This page draws with WebGL, which is off here. The journey in words:</h1><ol></ol>';STOPS.forEach(s=>{const l=document.createElement('li');l.textContent=fmt(Math.pow(10,s[0]))+': '+s[1]+'. '+s[2];d.lastChild.append(l)});document.querySelector('main').hidden=true;document.body.append(d)}
+let PR=[],par=null;
+const mk=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o};
+// asking for the result of a program waits for it, so ask only when the browser says it is done
+function ready(p){
+  if(p.loc)return true;if(p.bad||par&&!gl.getProgramParameter(p.o,par.COMPLETION_STATUS_KHR))return false;
+  if(!gl.getProgramParameter(p.o,gl.LINK_STATUS)){p.bad=true;if(!gl.isContextLost())console.error(p.name,gl.getShaderInfoLog(p.f)||gl.getProgramInfoLog(p.o));return false}
+  gl.useProgram(p.o);p.loc={};for(const n of['R','C','U','Z','T'])p.loc[n]=gl.getUniformLocation(p.o,n);
+  if(p.name==='molecule'){const m=mol(),pad=(a,n)=>{const o=new Float32Array(n*4).fill(99);a.forEach((v,i)=>o.set(v,i*4));return o};gl.uniform4fv(gl.getUniformLocation(p.o,'A'),pad(m.A,46));gl.uniform4fv(gl.getUniformLocation(p.o,'B'),pad(m.B,50))}
+  return true}
+function start(){
+  par=gl.getExtension('KHR_parallel_shader_compile');
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE);
+  PR=SCENES.map(([name,code,hi,lo])=>{const o=gl.createProgram(),f=mk(gl.FRAGMENT_SHADER,PRE+'\n'+code);gl.attachShader(o,mk(gl.VERTEX_SHADER,VS));gl.attachShader(o,f);gl.bindAttribLocation(o,0,'a');gl.linkProgram(o);return{name,o,f,hi,lo,loc:null}});
+  return true}
+// the journey waits at a scale that is not ready yet
+const waits=()=>PR.some(p=>!p.bad&&Z<=p.hi&&Z>=p.lo&&!ready(p));
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();PR=[]});
+cv.addEventListener('webglcontextrestored',()=>{start();size();wake()});
+if(!gl||!start())plain();else{size();set(on);window.__zoom={ready:()=>PR.map(p=>[p.name,ready(p),!!p.bad]),set:v=>{set(false);Z=v;clock=3;text();draw()},get:()=>Z}}
+</script>
+</body>
+</html>

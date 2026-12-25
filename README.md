@@ -1,7 +1,7 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 180
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 186
 open-source design skills in one tree.
 
 <p>
@@ -77,6 +77,48 @@ Ask for what you need and name the skill:
 > Use agent-design to review this landing page and fix what looks AI-made.
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
+
+## Seven navigations
+
+Full screen, morphing, notch, top drawer, page switcher, product bar and bottom floating. They work with finger, mouse and keyboard. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxvii.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1058-poster.png"><img src="media/m-1058.webp" width="100%" alt="A coral menu comes down from the top and pushes the page with the swimmer a little down; the letters of each link rise"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1062-poster.png"><img src="media/m-1062.webp" width="100%" alt="The page gets smaller and stands in a row with the other pages; one is chosen and opens to full size"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1063-poster.png"><img src="media/m-1063.webp" width="100%" alt="A product bar opens into a panel; name and buy button move to a new place and four kettles can be chosen"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1059-poster.png"><img src="media/m-1059.webp" width="100%" alt="One menu panel changes width, height and place from Tiles to Projects to Visit"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1060-poster.png"><img src="media/m-1060.webp" width="100%" alt="A small black notch gets wider on scrolling and a marker moves along the section names"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1061-poster.png"><img src="media/m-1061.webp" width="100%" alt="A white drawer comes from the top, the cherry page behind gets dark and the links arrive one after the other"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1064-poster.png"><img src="media/m-1064.webp" width="100%" alt="A bar at the bottom turns into a round close button while the menu grows above it"></picture></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+## From a forest to an atom, app screens and app parts
+
+One continuous zoom from a redwood forest to a magnesium atom, eighteen rules that make an app screen look finished, and twelve app parts that work with finger, mouse and keyboard. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxvi.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1057-poster.png"><img src="media/m-1057.webp" width="100%" alt="A camera goes from a redwood forest through the bark, a needle and a chlorophyll molecule to an atom, with the size shown at each step"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1027-poster.png"><img src="media/m-1027.webp" width="100%" alt="Three rough app screens are fixed one rule at a time: icon, titles, photos, spacing, dates, colours"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1045-poster.png"><img src="media/m-1045.webp" width="100%" alt="A picker wheel for day, hour and minute is dragged and settles on Friday 8 May at 14:15"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1049-poster.png"><img src="media/m-1049.webp" width="100%" alt="A search field finds the chain and the spokes although both words are typed wrong"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1056-poster.png"><img src="media/m-1056.webp" width="100%" alt="A right click on a repair job opens a menu; one job is pinned, another is removed and can be brought back"></picture></td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ## Footers and section transitions
 
@@ -254,13 +296,21 @@ Haptics, Sign in with Apple, swipe to delete, offline and retry, deep links, wid
 </tr>
 </table>
 
+## Six more companion skills
+
+- **Whole pages:** [walk-in](skills/agent-design/companions/walk-in/SKILL.md) (the first screen walks the visitor into a real place), [cinematic-scroll-websites](skills/agent-design/companions/cinematic-scroll-websites/SKILL.md) (film scenes that move with the scroll)
+- **Product pictures and video:** [stageshow](skills/agent-design/companions/stageshow/SKILL.md) (drawn product screens, still or with a moving cursor), [remocn](skills/agent-design/companions/remocn/SKILL.md) (ready Remotion scenes and titles)
+- **Writing:** [humanizer](skills/agent-design/companions/humanizer/SKILL.md) (texts that do not read as made by AI), [skill-creator](skills/agent-design/companions/skill-creator/SKILL.md) (write and test your own skill)
+
+The font list now has [44 fonts](skills/agent-design/references/design-terms/typography-library.md), each with its Greek support noted.
+
 ## Ten more companion skills
 
 - **Three.js:** [threejs-asset-pipeline](skills/agent-design/companions/threejs-asset-pipeline/SKILL.md), [threejs-performance](skills/agent-design/companions/threejs-performance/SKILL.md), [threejs-physics](skills/agent-design/companions/threejs-physics/SKILL.md), [threejs-labels](skills/agent-design/companions/threejs-labels/SKILL.md), [threejs-audio](skills/agent-design/companions/threejs-audio/SKILL.md), [threejs-exporters](skills/agent-design/companions/threejs-exporters/SKILL.md), [threejs-webxr](skills/agent-design/companions/threejs-webxr/SKILL.md)
 - **Components and backgrounds, each with a script that checks every state:** [scrolltide-components](skills/agent-design/companions/scrolltide-components/SKILL.md), [scrolltide-shaders](skills/agent-design/companions/scrolltide-shaders/SKILL.md)
 - **Video:** [lower-thirds](skills/agent-design/companions/lower-thirds/SKILL.md) (name titles with a transparent background)
 
-And an overview of [thirty tools for video and 3D](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
+And an overview of [thirty-five tools for video and 3D](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
 
 ## Twelve new companion skills
 
@@ -693,7 +743,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
-| `design-terms` | Craft rules, 220 palettes with measured contrast, 29 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |
+| `design-terms` | Craft rules, 220 palettes with measured contrast, 44 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |
 | `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |
 | `product-stages` | E-shop first screens for any shop's products: four ready, 14 more described |
 | `scroll-effects` | Ten scroll effects, CSS first |
@@ -716,7 +766,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 
 ### Bundled companion skills
 
-180 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+186 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
@@ -729,7 +779,7 @@ The agent reads `SKILL.md` first and opens a module or companion only when a ste
 - **Python 3** is needed only for the optional lookup script, which reads single entries by code.
 - **Google Stitch:** the Stitch skills need the Stitch MCP server and your own API key. See the
   [setup guide](https://github.com/google-labs-code/stitch-skills).
-- **Size:** about 55 MB on disk. Only the files a step needs are read.
+- **Size:** about 63 MB on disk. Only the files a step needs are read.
 - **Review before use:** some companions contain scripts. The skill tells the agent to ask before running one that installs
   software, uses an API key or sends files out.
 

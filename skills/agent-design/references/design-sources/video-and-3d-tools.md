@@ -1,4 +1,4 @@
-# Video and 3D tools looked at on 2026-12-24
+# Video and 3D tools looked at on 2026-12-24 and 25
 
 What each one is, and why it is a skill here, only a source, or neither. Licences and dates were read on GitHub on that
 day. "Not run" means read about, not tested. Check again before using one in client work.
@@ -17,6 +17,9 @@ day. "Not run" means read about, not tested. Check again before using one in cli
 
 | Tool | What it adds | Before you use it |
 |---|---|---|
+| `ManimCommunity/manim` | films that explain maths, scales, diagrams and code; every movement is Python | MIT. Version 0.22.1 run here, example below. Not for product films |
+| `remotion-dev/skills` | Remotion's own rules for writing Remotion code | **no licence file: install it from there, do not copy it.** `npx skills add remotion-dev/skills` |
+| `Remocn/remocn` | ready Remotion scenes, titles and transitions through the shadcn registry | MIT; skill `remocn` |
 | `kajisho5/ffmpeg-skill` | 41 cutting tools that check their own result, and an MCP server | MIT. 138 scripts, not read in full. For plain cuts `ffmpeg` is enough |
 | `ychoi-kr/claude-ffmpeg-skill` | common ffmpeg commands | MIT. Its installer deletes and rewrites its own folder |
 | `AgriciDaniel/claude-shorts` | long recording to captioned vertical clips | MIT. Installs Remotion and a speech model |
@@ -36,6 +39,8 @@ day. "Not run" means read about, not tested. Check again before using one in cli
 
 | Tool | What it gives | Before you use it |
 |---|---|---|
+| `mrdoob/three.js` | the 3D library itself, with its examples | MIT. For writing scenes use the `threejs-*` family; the examples folder is the best place to see one feature alone |
+| `INSANE0777/Awwwards-mcp` | an MCP server that looks through Awwwards: sites, scores, colours, fonts | MIT, 45 tools, Node 22.13 or newer, no key, one request a second. `claude mcp add awwwards -- npx -y awwwards-mcp`. Not run. The sites belong to their makers |
 | `gokayfem/shader-skills` | a tested GLSL library, checker and offline preview | MIT. The skill is `shader-art-coding`, about 7 MB |
 | `scrolltide/components-skill`, `scrolltide/shaders-skill` | components and looping backgrounds with a check script | MIT; skills `scrolltide-components` and `scrolltide-shaders` |
 | `CloudAI-X/threejs-skills` | 18 three.js skills | MIT; the `threejs-*` family |
@@ -44,3 +49,33 @@ day. "Not run" means read about, not tested. Check again before using one in cli
 | motion.dev/examples | 559 examples for React, JS and Vue | many are part of paid Motion+ |
 | magicui.design | copy-paste animated components | see `magic-ui` |
 | gsap.com/showcase, threejs.org | finished sites and demos | for looking; skills `gsap-*` and `threejs-*` |
+
+## Manim, the shortest useful start
+
+`python -m venv v`, then `v/Scripts/python -m pip install manim` (macOS, Linux: `v/bin/python`). Run on 2026-12-25 on Windows with
+Python 3.14: the scene below made a 3.3-second film. The first run took about 50 seconds.
+
+```python
+from manim import *
+
+
+class ScaleSteps(Scene):
+    """Each step is ten times closer: the bar keeps its length, only the number changes."""
+
+    def construct(self):
+        self.camera.background_color = "#0c1613"
+        bar = Line(LEFT * 2, RIGHT * 2, color="#c4e08f", stroke_width=8)
+        power = ValueTracker(2)
+        label = always_redraw(
+            lambda: Text(f"10^{power.get_value():.1f} m", font="Consolas", font_size=40).next_to(bar, UP)
+        )
+        self.play(Create(bar), FadeIn(label))
+        self.play(power.animate.set_value(-10), run_time=2, rate_func=linear)
+        self.wait(0.3)
+```
+
+`python -m manim render -ql scene.py ScaleSteps` for a quick look, `-qh` for 1080p, `-t --format webm` for a transparent background.
+
+- `MathTex` needs LaTeX, a separate and big install. `Text` does not, and it writes Greek.
+- `always_redraw` for a label that follows a value, as here; without it the text stays the same.
+- For a page: export without sound, `muted loop playsinline`, a poster, and a still picture for reduced motion.
