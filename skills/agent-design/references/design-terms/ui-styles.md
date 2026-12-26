@@ -5,6 +5,10 @@ Load this file when a request names one of these styles, or when building a page
 **Choosing a style is not done here.** Which style fits a brief (best for / avoid when / fit matrix) is decided by
 `references/site-style-director/styles.md`. This file only says how to build the chosen one well.
 
+Fifteen more styles, each with a finished first screen (constructivism, wabi-sabi, acid graphics, surrealism, psychedelic, luxury
+typography, Memphis, Victorian, cybercore, grunge, bohemian, synthwave, Swiss, maximalism, ethereal): #1072–#1086 in
+`references/design-terms/effects-catalogue-xxxviii.md`.
+
 **Rules for every style:**
 - Each recipe is a set of tokens (colour, type, radius, border, shadow, texture) plus the signature CSS.
 - Text contrast is ≥ 4.5:1 for body text and ≥ 3:1 for large text and UI boundaries, in every state. A style is

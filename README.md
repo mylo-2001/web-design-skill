@@ -78,6 +78,38 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Fifteen design styles
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/styles-fifteen-poster.png">
+  <img src="media/styles-fifteen.webp" width="100%" alt="Fifteen first screens in turn: a red and black welding poster, a mended bowl, liquid chrome, a door in the desert, wavy concert letters, one huge thin name, Memphis shapes, a Victorian label, a wire knot, torn paper, a woven rug, a neon grid, a red tram poster, flowered wallpaper and soft light.">
+</picture>
+
+Constructivism, wabi-sabi, acid graphics, surrealism, psychedelic, luxury typography, Memphis, Victorian, cybercore, grunge, bohemian, synthwave, Swiss design, maximalism and ethereal. Each has its idea, its build and where it does not fit. Our own code, no library. [How to build each one](skills/agent-design/references/design-terms/effects-catalogue-xxxviii.md)
+
+## Seven card effects
+
+UI overlay, image reveal, shape change, text reveal, background change, micro interactions and linked preview. They work with finger, mouse and keyboard. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxviii.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1066-poster.png"><img src="media/m-1066.webp" width="100%" alt="Three walks as numbers; pointing at one opens a photo in a circle"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1069-poster.png"><img src="media/m-1069.webp" width="100%" alt="Toys on cards: stripes, a warm glow and a green arch come in behind them"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1065-poster.png"><img src="media/m-1065.webp" width="100%" alt="A house, a boat and a field: the photo goes soft and a chart, a checklist or a curve appears on it"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1071-poster.png"><img src="media/m-1071.webp" width="100%" alt="A list of rooms; the picture on the right changes to the one you point at"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1067-poster.png"><img src="media/m-1067.webp" width="100%" alt="White cards with plates of food lose a corner, get a notch or are cut like a ticket"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1068-poster.png"><img src="media/m-1068.webp" width="100%" alt="Quiet cards show a quote, a short biography and one sentence in giant running letters"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1070-poster.png"><img src="media/m-1070.webp" width="100%" alt="The sun rises, a needle turns and rain falls in three small weather cards"></picture></td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Seven navigations
 
 Full screen, morphing, notch, top drawer, page switcher, product bar and bottom floating. They work with finger, mouse and keyboard. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xxxvii.md)

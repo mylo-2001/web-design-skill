@@ -29,7 +29,7 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | Style | Signature | Best for | Avoid when | Build notes |
 |---|---|---|---|---|
 | **Minimalism** | lots of space, 1-2 colours, few elements, strong type | premium products, portfolios, focused landing pages | content is dense or the brand needs energy | spacing scale on 8px, max 2 font weights per family |
-| **Swiss design** | strict grid, asymmetric layouts, big sans-serif type, flush-left, red/black/white | corporate, architecture, engineering, editorial data | brand wants warmth/playfulness; numbers and codes start to swallow the explanation | 12-col grid, Inter/Helvetica-like grotesk, numbered sections |
+| **Swiss design** | strict grid, asymmetric layouts, big sans-serif type, flush-left, red/black/white | corporate, architecture, engineering, editorial data | brand wants warmth/playfulness; numbers and codes start to swallow the explanation | 12-col grid, Inter/Helvetica-like grotesk, numbered sections; recipe #1084 |
 | **Neo-Swiss** | Swiss grid with extreme scale jumps, tight tracking, one flat colour, cropped type | studios, architecture, culture | long reading; warm brands | captions ≥ 12 px; recipe: `references/design-terms/effects-catalogue-xii.md` #630 |
 | **Editorial** | magazine layout, serif headlines, pull quotes, varied column widths | content brands, reports, case studies, fashion, boutique hotels | short transactional flows; finding a product takes many steps | serif + sans pairing, generous line-height (1.6+), drop caps optional |
 | **Bento grid** | rounded tiles of different sizes, each one idea | product features, dashboards, "what we do" sections | linear storytelling | CSS grid with `grid-template-areas`; tiles 16-24px radius; one accent tile |
@@ -60,7 +60,7 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 
 | Style | Signature | Best for | Avoid when | Build notes |
 |---|---|---|---|---|
-| **Maximalism** | many colours, patterns, layered type and images | fashion, culture, campaigns | conversion-critical flows | still keep one clear CTA path; contrast checks per layer |
+| **Maximalism** | many colours, patterns, layered type and images | fashion, culture, campaigns | conversion-critical flows | still keep one clear CTA path; contrast checks per layer; recipe #1085 |
 | **Brutalism** | raw, default-looking HTML, hard borders, mono fonts, harsh colours | creative studios, dev tools with attitude | trust-sensitive sectors (finance, health) | visible grid lines, no radius, big type; must stay usable |
 | **Futuristic** | dark UI, neon accents, thin lines, HUD details, 3D | tech launches, gaming, AI | long reading | pair with grid shader or rings effect; reduce glow on text |
 | **Cinematic** | staged light, depth, steady typography | cars, tourism | there is no material for a vertical crop | shoot or crop portrait first; text stays in the DOM |
@@ -70,15 +70,25 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | **Graffiti** | spray textures, tags, street art lettering | streetwear, events, music | institutional | treat as illustration layer, keep UI text clean |
 | **Neo-brutalism** | flat bright fills, thick black outlines, hard offset shadows (no blur), chunky type | startups, creative tools, campaigns that want friendly-raw | luxury; trust-sensitive flows; when decoration looks like a button | press = move into the shadow; recipe #346 |
 | **CRT terminal** | phosphor green/amber mono text on black, scanlines, curvature, typing cursor | dev tools, status/system stories, events | long reading; general business | flicker < 3/s or none; recipe #354 |
-| **Surreal design** | dreamlike compositions, impossible objects, collage of scales | art direction, campaigns | data or forms | hero imagery does the work; UI stays simple |
+| **Surreal design** | dreamlike compositions, impossible objects, collage of scales | art direction, campaigns | data or forms | hero imagery does the work; UI stays simple; recipe #1075 |
 | **Dot matrix** | LED or printed-dot grid for headlines and figures, plain type for the rest | audio, hardware, transport, events | long text in dots | real text under the canvas; `design-terms` #429, #258 |
 | **Mascot-led** | one drawn character carries the brand, reacts and explains | food, kids, consumer apps | serious B2B, health, legal | a character the brand owns; `design-terms` #266–#287 |
+| **Acid graphics** | liquid chrome, one poisonous colour on black, stretched heavy type | clubs, music, streetwear | anything that is read for longer | recipe #1074 in `references/design-terms/effects-catalogue-xxxviii.md` |
+| **Psychedelic** | letters that fill the space, echoing rings of colour | concerts, records, drinks | health, money, dense information | slow, with a stop button; recipe #1076 |
+| **Luxury typography** | one name across the whole width, high contrast, much space | fashion, jewellery, one expensive product | large catalogues | recipe #1077 |
+| **Cybercore** | cold silver light, wire nets, clear plates, one electric blue | hardware, repair, sound | visitors who are not at home with technology | not neon on black (that is cyberpunk); recipe #1080 |
+| **Grunge** | torn paper, worn letters, tape, handwriting | bands, skate, flea markets | trust and tidiness sell | no filter on buttons or body text; recipe #1081 |
+| **Ethereal** | light through thin cloth, pale ground, dark words | meditation, skin care, choral music | urgent messages | recipe #1086 |
 | **Kinetic type** | the words are the picture: one family, one moving behaviour | festivals, music, agencies, launches | reading-heavy pages | one behaviour everywhere, body text still, loops pause; recipe #631 |
 
 ## 5. Era and art styles (accents, campaigns, illustration-led brands)
 
 | Style | Signature | Notes |
 |---|---|---|
+| **Constructivism** | one diagonal, red, black and paper, circle and wedge, condensed capitals | schools, theatre, sport events; body text stays level; recipe #1072 in `references/design-terms/effects-catalogue-xxxviii.md` |
+| **Wabi-sabi** | one worn object, mineral tones, much empty space | ceramics, tea, small hotels; no movement; recipe #1073 |
+| **Memphis** | squiggles, stripes, hard shadows, flat colours that do not match | furniture, toys, ice cream; at most five shapes; recipe #1078 |
+| **Synthwave** | slit sun, moving grid, chrome letters | radio, arcades, night events; not as a sign for "technology"; recipe #1083 |
 | **Retro** | warm palettes, grain, rounded serif/display type, 60s-80s cues | grain via tiny noise texture overlay at 3-6 % opacity |
 | **Retro-futurism** | the 50s-70s idea of the future: streamlined curves, sunbursts, orbits, enamel colours | events, drinks, travel, energy; not the neon-grid synthwave template; recipe #629 in `references/design-terms/effects-catalogue-xii.md` |
 | **Pop art** | halftone dots, bold outlines, primary colours, comic captions | halftone via CSS radial-gradient pattern or SVG |
@@ -86,8 +96,8 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | **Collage art** | cut-out photos, paper textures, mixed media | layered absolutely-positioned images; mind LCP image size |
 | **Pixel art** | 8/16-bit sprites, pixel fonts | `image-rendering: pixelated`; pair with pixel-beam effect |
 | **Hand-written** | handwriting fonts, sketchy lines, notes | handwriting only for accents, never body text |
-| **Bohemian** | earthy tones, organic shapes, natural textures, patterns | lifestyle, crafts, hospitality |
-| **Victorian style** | ornate frames, serif display, engraving textures, deep colours | heritage brands, wine, editorial accents |
+| **Bohemian** | earthy tones, organic shapes, natural textures, patterns | lifestyle, crafts, hospitality; recipe #1082 |
+| **Victorian style** | ornate frames, serif display, engraving textures, deep colours | heritage brands, wine, editorial accents; recipe #1079 |
 | **Heritage** | historical documents, engraving, small captions | wineries, handmade goods; fails when the history is invented |
 | **Retro OS** | early desktop OS: bevelled grey windows, title bars, bitmap chrome fonts, dialogs | evoke the era, never copy a vendor's trademarked UI; recipe #350 |
 | **Hand-drawn sketch** | wobbly outlines, marker fills, hatching, handwritten notes | seeded jitter so shapes do not reshuffle; recipe #351 |
