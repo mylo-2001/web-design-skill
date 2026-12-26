@@ -78,6 +78,49 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Twenty-two pieces of our own
+
+Four navigations, four footers, four heroes, four scroll texts and six buttons that we thought up ourselves. In each, a thing from the trade does the job of the interface: a buoy marks your page, a receipt lists your visit, a magnifying glass explains the small print. They work with mouse, finger and keyboard. Our own code, no library. [How each one works and for whom](skills/agent-design/references/design-terms/effects-catalogue-xxxix.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1089-poster.png"><img src="media/m-1089.webp" width="100%" alt="A map unfolds in four strips; its places are the pages"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1092-poster.png"><img src="media/m-1092.webp" width="100%" alt="A printer gives out a receipt of the visit, then it is torn off"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1095-poster.png"><img src="media/m-1095.webp" width="100%" alt="Hanging pieces; when the lamp is in the right place their shadow reads Halo"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1096-poster.png"><img src="media/m-1096.webp" width="100%" alt="A billboard of three-sided slats turns to the next poster"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1087-poster.png"><img src="media/m-1087.webp" width="100%" alt="Links float as buoys on moving water"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1091-poster.png"><img src="media/m-1091.webp" width="100%" alt="A zip opens on scroll and the footer is inside"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1088-poster.png"><img src="media/m-1088.webp" width="100%" alt="The sun moves along the menu and the page changes from breakfast to dinner"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1093-poster.png"><img src="media/m-1093.webp" width="100%" alt="Every click plants a flower in the footer"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1090-poster.png"><img src="media/m-1090.webp" width="100%" alt="Shirts, trousers, dresses and socks hang on a line and swing on scroll"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1094-poster.png"><img src="media/m-1094.webp" width="100%" alt="Links hang as metal tubes and strike each other"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1098-poster.png"><img src="media/m-1098.webp" width="100%" alt="A headline is woven row by row, then the yarn changes to yellow"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1097-poster.png"><img src="media/m-1097.webp" width="100%" alt="A red ball jumps over the letters of a headline and lands on the button"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1100-poster.png"><img src="media/m-1100.webp" width="100%" alt="A radio dial: noise between the stations, clear sentences on them"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1101-poster.png"><img src="media/m-1101.webp" width="100%" alt="A magnifying glass over small print shows what it means"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1099-poster.png"><img src="media/m-1099.webp" width="100%" alt="Water covers a sentence in the sand and leaves the next one"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1102-poster.png"><img src="media/m-1102.webp" width="100%" alt="The tiles of a headline fall one after the other"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/own-buttons-poster.png"><img src="media/own-buttons.webp" width="100%" alt="Six buttons: wax seal, ticket, kettle, clapperboard, price tag and door"></picture></td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Fifteen design styles
 
 <picture>

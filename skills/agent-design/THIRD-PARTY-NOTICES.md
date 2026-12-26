@@ -273,7 +273,7 @@ Modified by mylo-2001 for use in this set:
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
 - `make-interfaces-feel-better` and the `motion-*` React skills were copied from a community collection.
-- `references/design-terms/demos/styles-fifteen.html` contains Latin subsets of 18 fonts under the SIL Open Font License 1.1; authors and
+- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html` and `own-heroes-text-buttons.html` (same folder) contain Latin subsets of 18 fonts under the SIL Open Font License 1.1; authors and
   licence text are in `references/design-terms/demos/OFL-fonts.txt`.
 - `hallmark` lists photos hosted on Wikimedia Commons in `scripts/photos.json`; each photo keeps its own licence (CC0, public
   domain, CC BY or CC BY-SA). No photo files are included here.
