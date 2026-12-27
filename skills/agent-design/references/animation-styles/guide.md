@@ -79,6 +79,12 @@ For a serious business UI, use the style only in illustrations, empty states, lo
 - **Web:** three.js `InstancedMesh` for bricks, `MeshPhysicalMaterial` with `clearcoat: 1`; CSS version with isometric `transform` and `radial-gradient` studs.
 - **Prompt:** "built from generic interlocking toy bricks, visible studs, glossy plastic, macro photography, stop-motion". Say "toy bricks"; never a brand name or logo.
 
+## Seven film looks
+
+**Load `references/animation-styles/film-looks.md` when** the user wants a short film or video prompt: exploding product, drone flythrough, a building
+that builds itself, glass and mist reveal, anime action, light painting, moving oil paint. Each with shots, a prompt with [brackets],
+the way in code and what usually goes wrong. The prompts were not run.
+
 ## Rules for every style
 
 1. **Frame rate is part of the style.** Stepped styles (clay, pixel, bricks, low-poly, anime action) use `steps()` or a fixed-rate ticker, not easing.

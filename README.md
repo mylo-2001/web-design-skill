@@ -78,6 +78,54 @@ Ask for what you need and name the skill:
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
+## Nine scenes and fifteen small motions
+
+Particles in swirling air, light beams, coffee, posters painted in code, a logo that becomes the menu. Then the small things: a ticket that grows, a dial that clicks, a switch that goes a little too far. They work with mouse, finger and keyboard, and each has a still version for people who switch motion off. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xl.md)
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1113-poster.png"><img src="media/m-1113.webp" width="100%" alt="The seeds of a dandelion blow away, swirl and settle as the word Meadow"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1115-poster.png"><img src="media/m-1115.webp" width="100%" alt="Six posters stand on a curved wall that turns with the scroll"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1116-poster.png"><img src="media/m-1116.webp" width="100%" alt="Soft stripes round the sun sharpen into beams of light through a forest"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1117-poster.png"><img src="media/m-1117.webp" width="100%" alt="Colours flow like milk in coffee, first calm, then folded twice"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1114-poster.png"><img src="media/m-1114.webp" width="100%" alt="Bands of colour climb over a glazed vase with a bright edge"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1112-poster.png"><img src="media/m-1112.webp" width="100%" alt="A lighthouse made of signs prints from the top down"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1111-poster.png"><img src="media/m-1111.webp" width="100%" alt="The letters of SWELL come from above and below, meet and part again"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1109-poster.png"><img src="media/m-1109.webp" width="100%" alt="Pointing at a link in a text shows a small picture of the place"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1110-poster.png"><img src="media/m-1110.webp" width="100%" alt="The name Halyard shrinks to its H, which turns into the menu button"></picture></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-top-poster.png"><img src="media/small-top.webp" width="100%" alt="A photo appears out of blinking dots while one word changes colour, then the line under the menu moves from link to link"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-water-poster.png"><img src="media/small-water.webp" width="100%" alt="A line reads a chart, a round knob clicks from step to step, a switch goes too far and settles, a red badge pops in"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-tickets-poster.png"><img src="media/small-tickets.webp" width="100%" alt="Three tickets; the one you point at grows and shows its text"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-drag-poster.png"><img src="media/small-drag.webp" width="100%" alt="A disc with the word Drag pulls a row of lake pictures"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-join-poster.png"><img src="media/small-join.webp" width="100%" alt="Short bars fill as the steps of a form are done; an arrow flips when a panel opens"></picture></td>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-ask-poster.png"><img src="media/small-ask.webp" width="100%" alt="An assistant thinks: its notes move up two lines at a time and fade at the edges"></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-rows-poster.png"><img src="media/small-rows.webp" width="100%" alt="The row under the pointer fills with colour and its text steps in"></picture></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+New as well: [seven film looks](skills/agent-design/references/animation-styles/film-looks.md) with shots and prompts, from a product that comes apart in mid-air to a logo drawn with light. The prompts have not been run.
+
 ## Twenty-two pieces of our own
 
 Four navigations, four footers, four heroes, four scroll texts and six buttons that we thought up ourselves. In each, a thing from the trade does the job of the interface: a buoy marks your page, a receipt lists your visit, a magnifying glass explains the small print. They work with mouse, finger and keyboard. Our own code, no library. [How each one works and for whom](skills/agent-design/references/design-terms/effects-catalogue-xxxix.md)
@@ -385,7 +433,7 @@ The font list now has [44 fonts](skills/agent-design/references/design-terms/typ
 - **Components and backgrounds, each with a script that checks every state:** [scrolltide-components](skills/agent-design/companions/scrolltide-components/SKILL.md), [scrolltide-shaders](skills/agent-design/companions/scrolltide-shaders/SKILL.md)
 - **Video:** [lower-thirds](skills/agent-design/companions/lower-thirds/SKILL.md) (name titles with a transparent background)
 
-And an overview of [thirty-six tools for video and 3D](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
+And an overview of [sixty-one tools for video, AI video, 3D and games](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.
 
 ## Twelve new companion skills
 
@@ -827,7 +875,7 @@ entries in the [effects catalogue](skills/agent-design/references/design-terms/e
 | `react-three-fiber` | 3D in React: a tested starter that draws only when needed, models, keyboard access |
 | `motion-effects-catalog` | 29 named motion effects with values |
 | `ui-animation-principles` | Animation principles applied to UI |
-| `animation-styles` | Ten drawn looks, from claymation to pixel art |
+| `animation-styles` | Ten drawn looks, from claymation to pixel art, and seven film looks |
 | `signature-web-experiences` | Ten showpiece concepts with effort, risk and a cheaper substitute |
 | `film-techniques` | Camera, focus, time, cuts and looks of film, and what each becomes on a page |
 | `code-motion` | Short films and loops drawn by code, with 120 scene ideas |

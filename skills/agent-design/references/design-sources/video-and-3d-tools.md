@@ -1,7 +1,7 @@
-# Video and 3D tools looked at on 2026-12-24 and 25
+# Video and 3D tools looked at between 2026-12-24 and 28
 
-What each one is, and why it is a skill here, only a source, or neither. Licences and dates were read on GitHub on that
-day. "Not run" means read about, not tested. Check again before using one in client work.
+What each one is, and why it is a skill here, only a source, or neither. Licences and dates were read on GitHub in those
+days. "Not run" means read about, not tested. Check again before using one in client work.
 
 ## 3D models and scans
 
@@ -35,6 +35,52 @@ day. "Not run" means read about, not tested. Check again before using one in cli
 | `zhuyansen/awesome-claude-video-skills` | a list of 180 video projects with grades | the list is CC0; every project has its own licence |
 | `mattypark/Motion-graphics-skill` | motion video director | **no licence: read it, take nothing** |
 | `LPengYang/MotionClone` (also `Bujiazi/MotionClone`) | copies the motion of one clip into another | **no licence**; research code from 2025 |
+
+## AI video models
+
+They run on your own machine with a strong NVIDIA card, or in ComfyUI. None was run here. "Older" means that newer models do the
+same job better; take them only for the special thing they do.
+
+| Tool | What it does | Before you use it |
+|---|---|---|
+| `Wan-Video/Wan2.1`, `Wan2.2` | text or picture to video | Apache-2.0. The small 2.1 model needs about 8 GB of graphics memory and makes 480p. 2.2 is the newer one |
+| `Lightricks/LTX-Video` | fast video from text or picture | replaced by LTX-2.5 in `Lightricks/LTX-2`. Code Apache-2.0; the weights carry their own licence, read it first |
+| `Tencent-Hunyuan/HunyuanVideo` | text to video | **its licence does not apply in the EU, the UK and South Korea: do not use it or its results there** |
+| `Doubiiu/ToonCrafter` | the drawings between two cartoon frames | Apache-2.0. 512 × 320, at most 16 frames, about 10 to 27 GB. Research, 2025 |
+| `guoyww/AnimateDiff` | motion for Stable Diffusion pictures | Apache-2.0. Older (2024); the picture model has its own licence |
+| `Kosinkadink/ComfyUI-AnimateDiff-Evolved` | the same inside ComfyUI, with longer clips | Apache-2.0, still looked after |
+| `magic-research/magic-animate` | a still person follows a recorded movement | BSD-3-Clause. Older. Only with the consent of the person in the picture |
+| `facebookresearch/AnimatedDrawings` | a child's drawing gets a skeleton and walks | MIT, **archived in 2025**: works as it is, no fixes |
+| `Comfy-Org/ComfyUI` | the workbench where such models are joined as nodes | GPL-3.0. Add-on nodes are programs by strangers: read them first |
+| `xinntao/Real-ESRGAN` | makes pictures and frames larger and cleaner | BSD-3-Clause. It invents detail: not for documents or proof |
+| `hzwer/ECCV2022-RIFE` | adds frames between frames, for slow motion | MIT. Tears at fast cuts and thin lines |
+| `TachibanaYoshino/AnimeGANv2`, `v3` | photo or video to anime look | **non-commercial only**; paid work needs the author's written permission |
+
+## Drawing, sound and film in code
+
+| Tool | What it does | Before you use it |
+|---|---|---|
+| Krita | painting and frame-by-frame animation | GPL-3.0; what you draw is yours |
+| LibreSprite | pixel art and sprite sheets | GPL-2.0. Goes with style 3 of `animation-styles` |
+| `airbnb/lottie-web` | plays After Effects animations on a page | MIT. Every file has its own licence. For something that answers to input take `rive` |
+| `DanielSWolf/rhubarb-lip-sync` | mouth shapes from a voice recording | MIT; the result is yours. Best with English; for other languages use its phonetic mode |
+| `SYSTRAN/faster-whisper` | speech to text with times, for captions | MIT. Runs on your machine after one download |
+| `librosa/librosa` | finds beats and loudness, to cut on the music | ISC, Python |
+| `motion-canvas/motion-canvas` | explaining films written in TypeScript | MIT. `remotion` is the way with skills here |
+| `remotion-dev/remotion` | films written in React | free for one person and for companies of up to 3 people; **larger companies need a paid licence** |
+| `alchaincyf/huashu-motion` | a workshop for product films: preview, checks, sound, export | MIT, GSAP under its own licence, the Huashu character is not free. Node 22 and Chrome. Its instructions were read in part, **not reviewed in full and not installed** |
+| `Vincentwei1021/anything2explainer` | a topic becomes an explaining film | **PolyForm Noncommercial**: the films are yours, using the kit in paid work needs permission. Not copied. Instructions in Chinese |
+
+## Games and physics
+
+| Tool | What it does | Before you use it |
+|---|---|---|
+| `jrouwe/JoltPhysics` | 3D physics for large games | MIT, C++. For a web page Rapier is simpler (`threejs-physics`) |
+| `pmndrs/react-three-rapier` | Rapier physics as React components | MIT. With `react-three-fiber` |
+| `recastnavigation/recastnavigation` | figures find their way round obstacles | Zlib, C++ |
+| `TokisanGames/Terrain3D` | large landscapes | MIT, only for Godot 4 |
+| `Zylann/godot_voxel` | worlds of blocks and caves | MIT, only for Godot |
+| `effekseer/Effekseer` | an editor for explosions, fire and magic | MIT. Has a player for the web |
 
 ## Code for the page
 

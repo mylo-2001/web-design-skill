@@ -5,7 +5,7 @@ description: Build scroll-driven websites (pinned scroll films, layered parallax
 
 # Scrolltide AI Studio
 
-> Copy without the nine library builds: their licence does not allow passing them on. `library/INDEX.md` lists them with
+> Copy without the twelve library builds: their licence does not allow passing them on. `library/INDEX.md` lists them with
 > their pages. With the user's agreement, `npx skills add scrolltide/ai-studio-skill` installs the author's full version.
 > Without a build, start from `patterns/INDEX.md` and `house-style.md`.
 
@@ -117,7 +117,7 @@ claim a visual check you didn't do.
 
 ## Files
 
-- `library/INDEX.md`: the nine free builds, what each one's scroll moment is, what it needs.
+- `library/INDEX.md`: the twelve free builds, what each one's scroll moment is, what it needs.
 - `library/*.md`: the builds themselves. Not in this copy; see the note at the top.
 - `house-style.md`: the look, measured from 317 Scrolltide builds.
 - `patterns/INDEX.md` and `patterns/*.md`: scroll patterns with working code.

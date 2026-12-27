@@ -207,7 +207,7 @@ Modified by mylo-2001 for use in this set:
 | `reverse-any-video` | [heygen-com/hyperframes (commit d006455)](https://github.com/heygen-com/hyperframes) | Apache-2.0 | none |
 | `review-animations` | [emilkowalski/skills (commit 2f93ed7)](https://github.com/emilkowalski/skills) | MIT | none |
 | `rive` | [rive-app/skills (commit 5f2a8e2)](https://github.com/rive-app/skills) | MIT | the plugin and marketplace files |
-| `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8f31ea)](https://github.com/scrolltide/ai-studio-skill) | MIT | the nine builds in library/ (all rights reserved by Scrolltide) |
+| `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8c10b2)](https://github.com/scrolltide/ai-studio-skill) | MIT | the twelve builds in library/ (all rights reserved by Scrolltide) |
 | `scrolltide-components` | [scrolltide/components-skill (commit 2f869be)](https://github.com/scrolltide/components-skill) | MIT | demo/, docs/, tools/ |
 | `scrolltide-shaders` | [scrolltide/shaders-skill (commit 280da4d)](https://github.com/scrolltide/shaders-skill) | MIT | demo/, docs/, tools/ |
 | `shadcn` | [shadcn-ui/ui (commit b37b8de)](https://github.com/shadcn-ui/ui) | MIT | none |
@@ -273,7 +273,7 @@ Modified by mylo-2001 for use in this set:
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
 - `make-interfaces-feel-better` and the `motion-*` React skills were copied from a community collection.
-- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html` and `own-heroes-text-buttons.html` (same folder) contain Latin subsets of 18 fonts under the SIL Open Font License 1.1; authors and
+- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html`, `own-heroes-text-buttons.html`, `scenes-nine.html` and `small-motions-fifteen.html` (same folder) contain Latin subsets of 18 fonts under the SIL Open Font License 1.1; authors and
   licence text are in `references/design-terms/demos/OFL-fonts.txt`.
 - `hallmark` lists photos hosted on Wikimedia Commons in `scripts/photos.json`; each photo keeps its own licence (CC0, public
   domain, CC BY or CC BY-SA). No photo files are included here.

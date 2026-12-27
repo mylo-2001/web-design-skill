@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.28.0"
+  version: "1.29.0"
 ---
 
 # Agent Design
@@ -41,7 +41,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | `react-three-fiber` | a 3D object or scene inside a React page |
 | `motion-effects-catalog` | picking a named motion effect and its values |
 | `ui-animation-principles` | deciding timing, easing and weight of UI motion |
-| `animation-styles` | a drawn look is wanted: clay, anime, pixel, comic, low-poly |
+| `animation-styles` | a drawn look is wanted: clay, anime, pixel, comic, low-poly; or a short film: exploding product, drone, self-building house, light painting |
 | `signature-web-experiences` | an immersive or award-level showpiece is on the table |
 | `ux-laws` | justifying or auditing sizes, choices, response times and grouping |
 | `erp-design` | building or reviewing business software: ERP, back office, admin panels, internal tools (tokens, component set, page anatomy, tables as cards on phones) |

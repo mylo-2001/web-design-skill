@@ -1,4 +1,4 @@
-Fonts embedded in styles-fifteen.html, own-navs-footers.html and own-heroes-text-buttons.html
+Fonts embedded in styles-fifteen.html, own-navs-footers.html, own-heroes-text-buttons.html, scenes-nine.html and small-motions-fifteen.html
 
 Each is a Latin subset of the font named in the second column, under another name (first column), so that no reserved
 font name is used. All are licensed under the SIL Open Font License, Version 1.1, printed below.
