@@ -1,0 +1,58 @@
+"""Writes ../index.html, the live page of this repository.  python -X utf8 site/build.py
+New demo: add a line to DEMOS (clip = name in media/, or a picture in site/posters/)."""
+import re, html, pathlib
+H = pathlib.Path(__file__).parent; R = H.parent
+D = 'skills/agent-design/references/design-terms/demos/'; P = 'skills/agent-design/references/product-stages/demos/'
+REPO = 'https://github.com/mylo-2001/web-design-skill'; URL = 'https://mylo-2001.github.io/web-design-skill/'
+# file, name, trade, ground, ink, button, button text
+SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17140f|#ece7df
+02-saas|Forkbay|Developer tool|#0a0c0a|#e6ebe4|#c8f53c|#0a0c0a
+03-barbershop|Strop & Steel|Barbershop|#4e0f14|#efe6d4|#efe6d4|#4e0f14
+04-ai|Marginalia|AI assistant|#07080a|#e9edf2|#e9edf2|#07080a
+05-restaurant|Το Αλάτι|Taverna, in Greek|#f7f8f5|#123563|#123563|#ffffff
+06-architecture|Okkerlund Raum|Architects|#ffffff|#0d0d0d|#0d0d0d|#ffffff
+07-gym|Hardcount|Boxing gym|#0a0a0a|#f2f2ee|#d4ff1a|#000000
+08-realestate|Parcel & Pane|Flats on a map|#f4f6f8|#1f2b37|#1f2b37|#ffffff
+09-lawfirm|Halberd & Wren|Solicitors|#111c33|#f3eee2|#f3eee2|#111c33
+10-dental|Μέντα|Dentist, in Greek|#d9f4e9|#0d4a3d|#0d4a3d|#ffffff
+11-fashion|Nullform|Streetwear|#0f0f0e|#ecebe4|#ecebe4|#0f0f0e
+12-coffee|Fennick|Coffee roaster|#24150e|#fbf3e6|#e8c79c|#24150e
+13-festival|Oscilla|Music festival|#050505|#f2f2f2|#c8ff1a|#050505
+14-fintech|Tallow|Finance app|#ffffff|#0a4a46|#0a4a46|#ffffff
+15-travel|Αλμύρα|Island travel, in Greek|#f5fbfd|#0d2b45|#0d2b45|#ffffff
+16-photographer|Ilse Varga|Photographer|#1c0d0a|#efe5d8|#efe5d8|#1c0d0a
+17-hotel|Anavra|Cliff hotel|#ece2cf|#2a2a1f|#4f5a2c|#fbf9f4
+18-ev|Varn|Electric car|#111316|#e7ebef|#36b6ff|#06121b
+19-bakery|Pistache & Rose|Patisserie|#f7d9df|#3d2218|#3d2218|#fff6ee
+20-nonprofit|Hundred Hills|Tree planting|#f6f3ea|#1d4a2f|#1d4a2f|#f6f3ea'''.split('\n')]
+START = 2
+DEMOS = [
+ ('First screens', [('scenes-nine','m-1113','Particles, light beams and coffee'),('heroes-seven','h-987','Seven first screens that do something'),('own-heroes-text-buttons','m-1096','Billboard, loom, tide and wax seal'),('heroes-twenty','h-globe','Twenty animated heroes'),('styles-fifteen','styles-fifteen','Fifteen design styles')]),
+ ('Things with a body', [('plus-ten','p-burn','Paper that burns, fur, frost and sushi'),('object-sections-ten','o-lemons','Sections with an object in them'),('demo-sections-ten','l-crates','Sections built on one gesture'),('webgl-seven','s-grass','Grass, a galaxy and a night city'),('named-six','n-critters','Fuzzy critters and glass folders'),('forest-to-atoms','m-1057','From a forest to one atom')]),
+ ('Scroll and text', [('scroll-seven','m-1000','Seven scroll transitions'),('section-transitions-seven','m-1020','From one section into the next'),('text-scroll-seven','m-992','Text that moves with the scroll'),('text-eighteen','txt-fall','Eighteen text animations'),('image-sections-seven','i-orbit','Pictures that move with the scroll'),('carousels-ten','c-rolodex','Carousels and product films'),('effects-xix','x-storm','Seventeen page effects')]),
+ ('Menus and footers', [('own-navs-footers','m-1087','Buoys, a folded map, a receipt'),('navigations-seven','m-1058','Seven navigations'),('footers-seven','m-1013','Seven footers'),('menus-and-states-thirteen','m-drill','Menus and button states')]),
+ ('Sections', [('cards-seven','m-1069','Seven card effects'),('services-seven','svc-cards','Seven services sections'),('team-seven','m-1007','Seven ways to show a team'),('testimonials-seven','t-tilt','Seven testimonial sections'),('portfolio-five','+portfolio-five','Five things a portfolio needs')]),
+ ('Apps and small motions', [('small-motions-fifteen','small-water','Fifteen small motions on one page'),('app-parts-twelve','m-1049','Twelve app parts'),('app-features-twenty','q-app','Twenty features a finished app has'),('app-controls-ten','+app-controls-ten','Ten controls you can feel'),('app-screen-eighteen','m-1027','Eighteen rules for an app screen'),('everyday-seven','e-bill','Seven everyday tools'),('charts-fifteen','c-sankey','Fifteen animated charts'),('creative-fifteen','k-dandelion','Fifteen creative effects'),('ui-motion-fifteen','u-load','Fifteen interface motions'),('ai-motion-fifteen','a-paint','Fifteen motions for AI tools'),('details-fifteen','d-plane','Fifteen small details'),('button-hovers','buttons','Eleven button hovers')]),
+ ('Shops', [(P+'colour-flood','shop-flood','One product, one colour, one word'),(P+'outfit-ring','shop-ring','Shop the whole look'),(P+'rail-and-builder','shop-rail','Clothes rail and build-your-own bowl')]),
+]
+def lum(h):
+    c = [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]; c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+def cr(a, b): a, b = sorted((lum(a), lum(b))); return (b + .05) / (a + .05)
+for s in SITES: assert cr(s[3], s[4]) >= 7 and cr(s[5], s[6]) >= 4.5, s
+e = html.escape
+font = (R / D / 'small-motions-fifteen.html').read_text('utf8')
+faces = ''.join(re.search(r'@font-face\{[^}]*' + n + r'["\';,][^}]*\}', font).group(0) for n in ('DsSwiss', 'DsSwissText'))
+tabs = ''.join(f'<li><button type="button" data-i="{i}" aria-pressed="{"true" if i == START else "false"}"><img src="site/thumbs/{s[0]}.webp" width="320" height="200" alt=""{"" if i < 9 else " loading=lazy"}><b>{e(s[1])}</b><span>{e(s[2])}</span></button></li>' for i, s in enumerate(SITES))
+def card(f, clip, name, big):
+    f = (f if '/' in f else D + f) + '.html'; assert (R / f).exists(), f
+    if clip[0] == '+': img, mv = f'site/posters/{clip[1:]}.webp', ''
+    else: img, mv = f'media/{clip}-poster.png', f' data-clip="media/{clip}.webp"'
+    assert (R / img).exists(), img
+    return f'<li{" class=big" if big else ""}><a href="{f}"><img src="{img}"{mv} width="560" height="350" loading="lazy" alt=""><span>{e(name)}</span></a></li>'
+fx = ''.join(f'<section class="grp"><h3>{e(g)}</h3><ul>{"".join(card(*x, i == 0) for i, x in enumerate(l))}</ul></section>' for g, l in DEMOS)
+n = sum(len(l) for _, l in DEMOS)
+t = (H / 'page.html').read_text('utf8').replace('{{BA}}', (H / 'before-after.html').read_text('utf8'))
+for k, v in dict(FACES=faces, TABS=tabs, FX=fx, N=str(n), REPO=REPO, URL=URL, JS_SITES=__import__('json').dumps([[s[0], s[1], s[2], *s[3:]] for s in SITES], ensure_ascii=False), G=SITES[START][3], I=SITES[START][4], B=SITES[START][5], BI=SITES[START][6], S0=SITES[START][0], N0=e(SITES[START][1]), T0=e(SITES[START][2])).items(): t = t.replace('{{' + k + '}}', v)
+assert '{{' not in t
+(R / 'index.html').write_text(t, 'utf8', newline='\n'); print('index.html', len(t.encode()) // 1024, 'KB', n, 'demos')

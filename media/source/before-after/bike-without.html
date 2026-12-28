@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaak · Bicycle repair and hand-built wheels in Ghent</title>
+<meta name="description" content="Small bicycle repair shop in Ghent. Walk-ins in the morning, booked repairs in the afternoon, wheels built by hand.">
+<style>
+  :root {
+    --paper: #f3efe6;
+    --ink: #1c231f;
+    --soft: #56605a;
+    --accent: #c2410c;
+    --green: #1f4d3a;
+    --line: #d6cfbf;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3, .logo { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.1; }
+  h1 { font-size: clamp(2.5rem, 6.5vw, 4.6rem); letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 20px; }
+  h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
+  .logo { font-size: 1.8rem; font-weight: 700; text-decoration: none; }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; border: 2px solid var(--accent); border-radius: 999px; padding: 11px 24px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #9a3409; border-color: #9a3409; text-decoration: none; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 48px 80px; }
+  .hero p { font-size: 1.2rem; color: var(--soft); max-width: 32em; margin-block: 20px 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .wheel { width: 100%; max-width: 420px; justify-self: center; }
+  .wheel .spin { transform-origin: 200px 200px; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  section { padding-block: 72px; scroll-margin-top: 10px; }
+  .day { background: var(--green); color: #f6f1e4; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .split > div { border-top: 3px solid #e8a06f; padding-top: 20px; }
+  .big { font-size: 2.2rem; font-family: Georgia, serif; margin-bottom: 8px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+
+  .wheels { border-block: 1px solid var(--line); }
+  ol { list-style: none; counter-reset: step; }
+  ol li { counter-increment: step; padding: 16px 0 16px 52px; position: relative; border-bottom: 1px solid var(--line); }
+  ol li::before { content: counter(step); position: absolute; left: 0; top: 16px; width: 32px; height: 32px; border: 2px solid var(--accent); border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
+
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: block; font-weight: 600; font-size: .95rem; }
+  input, select, textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #9a9384; border-radius: 8px; }
+  textarea { resize: vertical; min-height: 100px; }
+  .full { grid-column: 1 / -1; }
+  .hint { color: var(--soft); font-size: .9rem; font-weight: 400; }
+  #result { background: #fbeadd; border-radius: 10px; padding: 18px; }
+  #result pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.5 ui-monospace, Consolas, monospace; margin-block: 12px; }
+
+  footer { background: var(--ink); color: #e9e4d8; padding-block: 56px; }
+  footer .cards { gap: 32px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+
+  @media (max-width: 800px) {
+    .hero, .split, .cards, form { grid-template-columns: 1fr; }
+    .hero { padding-block: 24px 56px; }
+    nav a:not(.btn) { display: none; }
+    section { padding-block: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .wheel .spin { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="logo" href="#top">Spaak</a>
+  <nav aria-label="Main">
+    <a href="#repairs">Repairs</a>
+    <a href="#wheels">Wheels</a>
+    <a href="#visit">Visit</a>
+    <a class="btn" href="#book">Book a repair</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Your bike, back on the cobbles.</h1>
+      <p>Spaak is a small repair shop in Ghent. Two mechanics fix everyday bikes, and build wheels by hand, one spoke at a time.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book an afternoon repair</a>
+        <a class="btn ghost" href="#how">Or walk in before noon</a>
+      </div>
+    </div>
+    <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Drawing of a hand-laced bicycle wheel">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#1c231f" stroke-width="16"/>
+      <circle cx="200" cy="200" r="172" fill="none" stroke="#1f4d3a" stroke-width="9"/>
+      <g class="spin">
+        <g id="spokes" stroke="#56605a" stroke-width="1.6"></g>
+        <circle cx="200" cy="200" r="30" fill="#f3efe6" stroke="#1c231f" stroke-width="6"/>
+        <circle cx="200" cy="200" r="9" fill="#c2410c"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="day" id="how">
+    <div class="wrap">
+      <h2>How the day works</h2>
+      <div class="split">
+        <div>
+          <p class="big">Morning: walk in</p>
+          <p>No appointment needed. Roll up with your flat tyre, loose brake or skipping chain. First come, first served. If it turns out to be a bigger job, we'll agree on a time for it.</p>
+        </div>
+        <div>
+          <p class="big">Afternoon: by booking</p>
+          <p>Services, drivetrain work, wheel truing and anything that needs time on the stand. Pick a slot so a mechanic is free for your bike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="repairs">
+    <div class="wrap">
+      <h2>What we fix</h2>
+      <div class="cards">
+        <div class="card"><h3>Quick fixes</h3><p>Punctures, brake pads, cables, lights, a chain that keeps coming off.</p></div>
+        <div class="card"><h3>Full service</h3><p>Brakes, gears, bearings and bolts checked and adjusted. We tell you what's worn before we replace it.</p></div>
+        <div class="card"><h3>Wheel work</h3><p>Truing, broken spokes, hub bearings, and rebuilding a good hub onto a new rim.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wheels" id="wheels">
+    <div class="wrap split">
+      <div style="border:0;padding:0">
+        <h2>Wheels built by hand</h2>
+        <p>For loaded commuters, touring bikes, cargo bikes, or the road bike you care about. We choose rim, hub and spokes around your weight, your load and your roads.</p>
+        <p style="margin-top:24px"><a class="btn ghost" href="#book" data-job="Hand-built wheel">Ask about a wheel</a></p>
+      </div>
+      <ol>
+        <li><strong>Talk.</strong> How you ride, what you carry, what broke last time.</li>
+        <li><strong>Lace.</strong> Every spoke goes in by hand.</li>
+        <li><strong>Tension and true.</strong> Brought up evenly, round and straight, then stress-relieved and checked again.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2>Book a repair</h2>
+      <p style="margin-bottom:24px">Choose an afternoon that suits you. This writes an email to the shop; your slot is booked once we reply to confirm it.</p>
+      <form id="booking">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone or email<input name="contact" required></label>
+        <label>What do you need?
+          <select name="job" required>
+            <option value="">Choose one</option>
+            <option>Puncture or quick fix</option>
+            <option>Brakes or gears</option>
+            <option>Full service</option>
+            <option>Wheel truing or spokes</option>
+            <option>Hand-built wheel</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Type of bike
+          <select name="bike">
+            <option>City bike</option>
+            <option>Road or gravel bike</option>
+            <option>Cargo bike</option>
+            <option>E-bike</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Day <span class="hint">(Tuesday to Saturday)</span><input type="date" name="date" required></label>
+        <label>Drop-off time
+          <select name="time" required>
+            <option value="">Choose a time</option>
+            <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+          </select>
+        </label>
+        <label class="full">What's wrong? <span class="hint">(optional)</span><textarea name="notes" placeholder="For example: rear wheel wobbles since I hit a tram rail."></textarea></label>
+        <div class="full"><button class="btn" type="submit">Write my booking email</button></div>
+        <div class="full" id="result" role="status" hidden>
+          <strong>Not sent yet.</strong> Press send in your email app. If nothing opened, copy this text and email it to <span id="address"></span>.
+          <pre id="message" tabindex="-1"></pre>
+          <div class="actions">
+            <a class="btn" id="mail" href="#">Open email again</a>
+            <button class="btn ghost" type="button" id="copy">Copy text</button>
+          </div>
+        </div>
+        <noscript><p class="full">Booking needs JavaScript. Please email hello@spaak.example instead.</p></noscript>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="visit">
+  <div class="wrap cards">
+    <div>
+      <h3>Find us</h3>
+      <!-- PLACEHOLDER: real street address -->
+      <p>Voorbeeldstraat 1<br>9000 Ghent</p>
+    </div>
+    <div>
+      <h3>Opening hours</h3>
+      <!-- PLACEHOLDER: real hours. Also update the booking days and times above and in the script. -->
+      <dl>
+        <dt>Tue–Sat</dt><dd>09:00–12:00 walk-ins</dd>
+        <dt></dt><dd>13:00–18:00 bookings</dd>
+        <dt>Sun–Mon</dt><dd>Closed</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <!-- PLACEHOLDER: real email and phone. Also update SHOP_EMAIL in the script. -->
+      <p><a href="mailto:hello@spaak.example">hello@spaak.example</a><br>Phone: +32 9 000 00 00</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SHOP_EMAIL = "hello@spaak.example"; // PLACEHOLDER
+
+  // 32 spokes, crossed: each hub hole is offset from its rim hole, alternating direction.
+  var group = document.getElementById("spokes");
+  for (var i = 0; i < 32; i++) {
+    var rim = i * Math.PI / 16;
+    var hub = rim + (i % 2 ? 1 : -1) * 1.25;
+    var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", 200 + 28 * Math.cos(hub));
+    line.setAttribute("y1", 200 + 28 * Math.sin(hub));
+    line.setAttribute("x2", 200 + 168 * Math.cos(rim));
+    line.setAttribute("y2", 200 + 168 * Math.sin(rim));
+    group.appendChild(line);
+  }
+
+  var form = document.getElementById("booking");
+  var date = form.elements.date;
+  var result = document.getElementById("result");
+  var message = document.getElementById("message");
+  var mail = document.getElementById("mail");
+  var copy = document.getElementById("copy");
+  document.getElementById("address").textContent = SHOP_EMAIL;
+
+  // Earliest bookable day is tomorrow, latest is 60 days out (local time).
+  function iso(offset) {
+    var d = new Date();
+    d.setDate(d.getDate() + offset);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  date.min = iso(1);
+  date.max = iso(60);
+
+  function checkDate() {
+    var day = date.value ? new Date(date.value + "T12:00").getDay() : -1;
+    date.setCustomValidity(day === 0 || day === 1 ? "We're closed on Sunday and Monday. Please pick Tuesday to Saturday." : "");
+  }
+  date.addEventListener("input", checkDate);
+  date.addEventListener("change", checkDate);
+
+  document.querySelectorAll("[data-job]").forEach(function (link) {
+    link.addEventListener("click", function () { form.elements.job.value = link.dataset.job; });
+  });
+
+  // Hide an outdated message as soon as the details change.
+  form.addEventListener("input", function () { result.hidden = true; });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    checkDate();
+    if (!form.reportValidity()) return;
+    var f = form.elements;
+    var day = new Date(date.value + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var subject = "Repair booking: " + day + " at " + f.time.value;
+    var body = [
+      "Hello Spaak,",
+      "",
+      "I'd like to book a repair.",
+      "Day: " + day,
+      "Drop-off: " + f.time.value,
+      "Job: " + f.job.value,
+      "Bike: " + f.bike.value,
+      "Notes: " + (f.notes.value.trim() || "none"),
+      "",
+      "Name: " + f.name.value.trim(),
+      "Contact: " + f.contact.value.trim()
+    ].join("\n");
+    message.textContent = body;
+    mail.href = "mailto:" + SHOP_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    copy.textContent = "Copy text";
+    result.hidden = false;
+    message.focus();
+    window.location.href = mail.href;
+  });
+
+  copy.addEventListener("click", function () {
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(message);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      copy.textContent = "Selected: now copy it";
+    }
+    if (!navigator.clipboard) return fallback();
+    navigator.clipboard.writeText(message.textContent).then(function () { copy.textContent = "Copied"; }, fallback);
+  });
+})();
+</script>
+</body>
+</html>

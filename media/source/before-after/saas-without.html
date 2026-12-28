@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly: invoice reminders for freelancers</title>
+<meta name="description" content="Ledgerly sends polite payment reminders, then firmer ones, and shows you who still owes what.">
+<style>
+  :root{
+    --paper:#f6f3ea; --card:#fffdf7; --ink:#182a22; --soft:#56655d;
+    --line:#d8d3c3; --green:#1f6b4a; --green-dark:#154d35; --red:#a8362a; --amber:#8a5a00;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
+  h1{font-size:clamp(2.4rem,5.5vw,3.9rem);letter-spacing:-.02em}
+  h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:12px}
+  h3{font-size:1.3rem;margin-bottom:6px}
+  p.lead{color:var(--soft);font-size:1.15rem;max-width:36em}
+  a{color:var(--green)}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font:700 1.4rem var(--serif);color:var(--ink);text-decoration:none}
+  .logo span{color:var(--green)}
+  .btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:6px;
+    padding:12px 22px;font:600 1rem var(--sans);cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--green-dark)}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .hero{border:0;padding-top:40px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+  .hero p.lead{margin:20px 0 28px}
+  .hero .alt{margin-left:18px}
+
+  .ledger{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 18px 40px -24px rgba(24,42,34,.45);padding:22px}
+  .ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .total{font:2.2rem var(--serif);font-variant-numeric:tabular-nums}
+  .small{font-size:.85rem;color:var(--soft)}
+  ul.rows{list-style:none;margin-top:14px}
+  .rows li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;
+    padding:12px 0;border-top:1px solid var(--line)}
+  .rows .amt{font-variant-numeric:tabular-nums;font-weight:600}
+  .rows button{font:600 .8rem var(--sans);background:none;border:1px solid var(--line);
+    border-radius:5px;padding:5px 9px;cursor:pointer;color:var(--ink);min-width:88px}
+  .rows button:hover{border-color:var(--green)}
+  .rows li.paid .who,.rows li.paid .amt{text-decoration:line-through;opacity:.55}
+  .tag{display:block;font-size:.8rem;color:var(--soft)}
+  .tag.late{color:var(--red)} .tag.warn{color:var(--amber)}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+  .tabs button{background:none;border:1px solid var(--line);border-radius:30px;padding:9px 18px;
+    font:600 .95rem var(--sans);color:var(--ink);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .mail{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);
+    border-radius:8px;padding:24px;max-width:680px}
+  .mail[data-tone="1"]{border-left-color:var(--amber)}
+  .mail[data-tone="2"]{border-left-color:var(--red)}
+  .mail .subject{font-weight:700;margin-bottom:12px}
+  .mail .body{white-space:pre-line}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+  .steps li::before{content:counter(s);font:2rem var(--serif);color:var(--green)}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0;max-width:720px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin-top:8px;color:var(--soft)}
+
+  .trial{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:56px 24px;text-align:center;margin-bottom:48px}
+  .trial p{opacity:.85;margin-bottom:24px}
+  form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  input[type=email]{font:1rem var(--sans);padding:12px 14px;border-radius:6px;border:1px solid var(--line);width:min(340px,100%)}
+  .trial .btn{background:#d9f0a3;color:var(--ink)}
+  #status{margin:16px 0 0;min-height:1.6em}
+  footer{padding:0 0 32px;color:var(--soft);font-size:.9rem}
+
+  @media (max-width:820px){
+    .hero,.steps{grid-template-columns:1fr}
+    .hero .alt{display:block;margin:14px 0 0}
+  }
+  @media (max-width:440px){
+    .rows li{grid-template-columns:1fr auto}
+    .rows button{grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="logo" href="#">Ledger<span>ly</span></a>
+  <a class="btn" href="#trial">Start free trial</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>You did the work. Stop chasing the money.</h1>
+      <p class="lead">Ledgerly sends polite payment reminders, follows up with firmer ones if they're ignored, and shows you exactly who still owes what.</p>
+      <a class="btn" href="#trial">Start free trial</a>
+      <a class="alt" href="#reminders">Read the reminders</a>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <div>
+          <div class="small">Still owed to you</div>
+          <div class="total" id="total" aria-live="polite">$6,130</div>
+        </div>
+        <div class="small">Sample data. Try marking one paid.</div>
+      </div>
+      <ul class="rows" id="rows">
+        <li data-amount="3200">
+          <div class="who">Northside Studio<span class="tag late">31 days late · final notice sent</span></div>
+          <span class="amt">$3,200</span>
+          <button type="button" aria-pressed="false">Mark paid</button>
+        </li>
+        <li data-amount="1850">
+          <div class="who">Harbor &amp; Pine<span class="tag warn">12 days late · firm reminder sent</span></div>
+          <span class="amt">$1,850</span>
+          <button type="button" aria-pressed="false">Mark paid</button>
+        </li>
+        <li data-amount="1080">
+          <div class="who">Juniper Café<span class="tag">Due in 3 days · friendly heads-up sent</span></div>
+          <span class="amt">$1,080</span>
+          <button type="button" aria-pressed="false">Mark paid</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reminders">
+    <h2>Polite first. Firmer when it counts.</h2>
+    <p class="lead">You shouldn't have to work out how to ask for your own money at 11pm. Here is how the tone changes as an invoice gets older.</p>
+    <div class="tabs" role="tablist" aria-label="Reminder stage">
+      <button type="button" role="tab" id="tab0" aria-controls="mail" aria-selected="true">Friendly nudge</button>
+      <button type="button" role="tab" id="tab1" aria-controls="mail" aria-selected="false" tabindex="-1">Firm reminder</button>
+      <button type="button" role="tab" id="tab2" aria-controls="mail" aria-selected="false" tabindex="-1">Final notice</button>
+    </div>
+    <article class="mail" id="mail" role="tabpanel" aria-labelledby="tab0" data-tone="0" tabindex="0">
+      <p class="small" id="when">Example: 1 day after the due date</p>
+      <p class="subject" id="subject">Quick reminder: invoice #104</p>
+      <p class="body" id="body">Hi Sam,
+
+Just a friendly note that invoice #104 for $1,850 was due yesterday. If it's already on its way, please ignore this.
+
+Thanks so much,
+Alex</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Add your invoice</h3><p>Enter the client, the amount and the due date.</p></li>
+      <li><h3>Ledgerly follows up</h3><p>Reminders start politely and get firmer while the invoice stays unpaid.</p></li>
+      <li><h3>See who owes what</h3><p>One list shows every open balance and how late it is. Mark an invoice paid and it drops off your total.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Fair questions</h2>
+    <details>
+      <summary>Will reminders annoy my good clients?</summary>
+      <p>The first message is written for someone who simply forgot. The firmer wording is only for invoices that stay unpaid.</p>
+    </details>
+    <details>
+      <summary>What if a client has already paid?</summary>
+      <p>Mark the invoice paid and it leaves your list of money owed, so there's nothing left to chase.</p>
+    </details>
+    <details>
+      <summary>Is Ledgerly a debt collection agency?</summary>
+      <p>No. Ledgerly helps you send reminders about your own invoices. It doesn't collect debts for you or give legal advice.</p>
+    </details>
+  </section>
+
+  <section class="trial" id="trial">
+    <h2>Start your free trial</h2>
+    <p>Put your open invoices in one place and let the follow-ups begin.</p>
+    <form id="signup">
+      <label for="email" hidden>Email address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
+      <button class="btn" type="submit">Start free trial</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+
+<footer class="wrap">© <span id="year">2026</span> Ledgerly</footer>
+
+<script>
+  // Set this to your real sign-up page. The email is passed as ?email=
+  const SIGNUP_URL = "";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Sample ledger
+  const rows = [...document.querySelectorAll("#rows li")];
+  rows.forEach(row => {
+    const button = row.querySelector("button");
+    button.addEventListener("click", () => {
+      const paid = row.classList.toggle("paid");
+      button.textContent = paid ? "Undo" : "Mark paid";
+      button.setAttribute("aria-pressed", paid);
+      const owed = rows.filter(r => !r.classList.contains("paid"))
+                       .reduce((sum, r) => sum + Number(r.dataset.amount), 0);
+      document.getElementById("total").textContent = "$" + owed.toLocaleString("en-US");
+    });
+  });
+
+  // Reminder tabs
+  const mails = [
+    ["Example: 1 day after the due date", "Quick reminder: invoice #104",
+     "Hi Sam,\n\nJust a friendly note that invoice #104 for $1,850 was due yesterday. If it's already on its way, please ignore this.\n\nThanks so much,\nAlex"],
+    ["Example: 10 days after the due date", "Overdue: invoice #104 ($1,850)",
+     "Hi Sam,\n\nInvoice #104 for $1,850 is now 10 days overdue. Please arrange payment this week, or reply with the date I can expect it.\n\nThank you,\nAlex"],
+    ["Example: 30 days after the due date", "Final notice: invoice #104",
+     "Sam,\n\nInvoice #104 for $1,850 is 30 days overdue and I haven't received payment. Please pay within 7 days. After that I will pause further work and consider my next steps.\n\nAlex"]
+  ];
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(i) {
+    tabs.forEach((t, n) => {
+      t.setAttribute("aria-selected", n === i);
+      t.tabIndex = n === i ? 0 : -1;
+    });
+    const [when, subject, body] = mails[i];
+    document.getElementById("when").textContent = when;
+    document.getElementById("subject").textContent = subject;
+    document.getElementById("body").textContent = body;
+    const panel = document.getElementById("mail");
+    panel.dataset.tone = i;
+    panel.setAttribute("aria-labelledby", "tab" + i);
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = (i + step + tabs.length) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  // Trial form
+  document.getElementById("signup").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    if (SIGNUP_URL) {
+      const url = new URL(SIGNUP_URL, location.href);
+      url.searchParams.set("email", email);
+      location.assign(url);
+    } else {
+      document.getElementById("status").textContent =
+        "Sign-up isn't open yet, so your email has not been saved.";
+    }
+  });
+</script>
+</body>
+</html>
