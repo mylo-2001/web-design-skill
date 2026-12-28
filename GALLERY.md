@@ -3,6 +3,25 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Five details that feel expensive
+
+A menu that changes shape, an edge that glows in the colour of the photo, a quiet bento grid, tilted panels that pile up, and a footer under the page. Click a picture to try it. [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xli.md)
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#top"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1134-poster.png"><img src="media/m-1134.webp" width="100%" alt="The next section rises over northern lights as a soft curve that glows in their colour"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#nights"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1136-poster.png"><img src="media/m-1136.webp" width="100%" alt="Four big coloured panels come from left and right and pile up, slightly tilted"></picture></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#book"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1137-poster.png"><img src="media/m-1137.webp" width="100%" alt="The last section lifts and drags four coloured strips off the footer"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1133-poster.png"><img src="media/m-1133.webp" width="100%" alt="A menu panel changes size and place from one item to the next"></picture></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#why"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1135-poster.png"><img src="media/m-1135.webp" width="100%" alt="Small pictures in five plain cards react to the pointer"></picture></a></td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Nine scenes and fifteen small motions
 
 Particles in swirling air, light beams, coffee, posters painted in code, a logo that becomes the menu. Then the small things: a ticket that grows, a dial that clicks, a switch that goes a little too far. They work with mouse, finger and keyboard, and each has a still version for people who switch motion off. Our own code, no library. [How each one works and when to use it](skills/agent-design/references/design-terms/effects-catalogue-xl.md)

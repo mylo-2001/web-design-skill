@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 186
 open-source design skills in one tree.
 
-**[Try it live: twenty websites and 42 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: twenty websites and 43 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -102,6 +102,10 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#top"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1134-poster.png"><img src="media/m-1134.webp" width="100%" alt="The next section rises over northern lights as a soft curve that glows in their colour"></picture></a><br>An edge that glows like the photo</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#nights"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1136-poster.png"><img src="media/m-1136.webp" width="100%" alt="Four big coloured panels come from left and right and pile up, slightly tilted"></picture></a><br>Panels that stack from both sides</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scenes-nine.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1113-poster.png"><img src="media/m-1113.webp" width="100%" alt="The seeds of a dandelion swirl and settle as the word Meadow"></picture></a><br>Particles, light beams, coffee</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/plus-ten.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-burn-poster.png"><img src="media/p-burn.webp" width="100%" alt="A note on a dark desk catches fire"></picture></a><br>Paper that burns, fur, frost, sushi</td>
 </tr>
@@ -119,7 +123,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 42 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 43 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 

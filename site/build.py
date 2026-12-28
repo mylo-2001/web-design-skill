@@ -1,5 +1,5 @@
 """Writes ../index.html, the live page of this repository.  python -X utf8 site/build.py
-New demo: add a line to DEMOS (clip = name in media/, or a picture in site/posters/)."""
+New demo: add a line to DEMOS (file#part opens at that part; clip = name in media/, or a picture in site/posters/)."""
 import re, html, pathlib
 H = pathlib.Path(__file__).parent; R = H.parent
 D = 'skills/agent-design/references/design-terms/demos/'; P = 'skills/agent-design/references/product-stages/demos/'
@@ -27,6 +27,7 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 20-nonprofit|Hundred Hills|Tree planting|#f6f3ea|#1d4a2f|#1d4a2f|#f6f3ea'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Five details that feel expensive', [('premium-details-five#top','m-1134','An edge that glows like the photo'),('premium-details-five#bar','m-1133','A menu that changes shape'),('premium-details-five#why','m-1135','A quiet bento grid'),('premium-details-five#nights','m-1136','Panels that stack from both sides'),('premium-details-five#book','m-1137','A footer under the page')]),
  ('First screens', [('scenes-nine','m-1113','Particles, light beams and coffee'),('heroes-seven','h-987','Seven first screens that do something'),('own-heroes-text-buttons','m-1096','Billboard, loom, tide and wax seal'),('heroes-twenty','h-globe','Twenty animated heroes'),('styles-fifteen','styles-fifteen','Fifteen design styles')]),
  ('Things with a body', [('plus-ten','p-burn','Paper that burns, fur, frost and sushi'),('object-sections-ten','o-lemons','Sections with an object in them'),('demo-sections-ten','l-crates','Sections built on one gesture'),('webgl-seven','s-grass','Grass, a galaxy and a night city'),('named-six','n-critters','Fuzzy critters and glass folders'),('forest-to-atoms','m-1057','From a forest to one atom')]),
  ('Scroll and text', [('scroll-seven','m-1000','Seven scroll transitions'),('section-transitions-seven','m-1020','From one section into the next'),('text-scroll-seven','m-992','Text that moves with the scroll'),('text-eighteen','txt-fall','Eighteen text animations'),('image-sections-seven','i-orbit','Pictures that move with the scroll'),('carousels-ten','c-rolodex','Carousels and product films'),('effects-xix','x-storm','Seventeen page effects')]),
@@ -45,13 +46,13 @@ font = (R / D / 'small-motions-fifteen.html').read_text('utf8')
 faces = ''.join(re.search(r'@font-face\{[^}]*' + n + r'["\';,][^}]*\}', font).group(0) for n in ('DsSwiss', 'DsSwissText'))
 tabs = ''.join(f'<li><button type="button" data-i="{i}" aria-pressed="{"true" if i == START else "false"}"><img src="site/thumbs/{s[0]}.webp" width="320" height="200" alt=""{"" if i < 9 else " loading=lazy"}><b>{e(s[1])}</b><span>{e(s[2])}</span></button></li>' for i, s in enumerate(SITES))
 def card(f, clip, name, big):
-    f = (f if '/' in f else D + f) + '.html'; assert (R / f).exists(), f
+    f, _, at = f.partition('#'); f = (f if '/' in f else D + f) + '.html'; at = at and '#' + at; assert (R / f).exists(), f
     if clip[0] == '+': img, mv = f'site/posters/{clip[1:]}.webp', ''
     else: img, mv = f'media/{clip}-poster.png', f' data-clip="media/{clip}.webp"'
     assert (R / img).exists(), img
-    return f'<li{" class=big" if big else ""}><a href="{f}"><img src="{img}"{mv} width="560" height="350" loading="lazy" alt=""><span>{e(name)}</span></a></li>'
+    return f'<li{" class=big" if big else ""}><a href="{f}{at}"><img src="{img}"{mv} width="560" height="350" loading="lazy" alt=""><span>{e(name)}</span></a></li>'
 fx = ''.join(f'<section class="grp"><h3>{e(g)}</h3><ul>{"".join(card(*x, i == 0) for i, x in enumerate(l))}</ul></section>' for g, l in DEMOS)
-n = sum(len(l) for _, l in DEMOS)
+n = len({x[0].split('#')[0] for _, l in DEMOS for x in l})
 t = (H / 'page.html').read_text('utf8').replace('{{BA}}', (H / 'before-after.html').read_text('utf8'))
 for k, v in dict(FACES=faces, TABS=tabs, FX=fx, N=str(n), REPO=REPO, URL=URL, JS_SITES=__import__('json').dumps([[s[0], s[1], s[2], *s[3:]] for s in SITES], ensure_ascii=False), G=SITES[START][3], I=SITES[START][4], B=SITES[START][5], BI=SITES[START][6], S0=SITES[START][0], N0=e(SITES[START][1]), T0=e(SITES[START][2])).items(): t = t.replace('{{' + k + '}}', v)
 assert '{{' not in t
