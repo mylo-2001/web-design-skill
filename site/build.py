@@ -37,6 +37,55 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Five navigations that open well', [
+    ('navigations-five#n1163', 'm-1163', 'A drop-down whose picture follows you'),
+    ('navigations-five#n1164', 'm-1164', 'A header that grows into a panel'),
+    ('navigations-five#n1165', 'm-1165', 'Links that lay under the page'),
+    ('navigations-five#n1166', 'm-1166', 'A bubble that becomes the second menu'),
+    ('navigations-five#n1167', 'm-1167', 'A bar that opens upwards'),
+ ]),
+ ('Fifteen scroll effects', [
+    ('scroll-fifteen#top', 'm-1168', 'A headline that grows'),
+    ('scroll-fifteen#fan', 'm-1169', 'Cards that fan out'),
+    ('scroll-fifteen#list', 'm-1170', 'Tiles that lean with your speed'),
+    ('scroll-fifteen#inside', 'm-1171', 'Cards that turn over'),
+    ('scroll-fifteen#made', 'm-1172', 'A timeline that fills'),
+    ('scroll-fifteen#fruit', 'm-1173', 'Rows from left and right'),
+    ('scroll-fifteen#cold', 'm-1174', 'A tunnel of lollies'),
+    ('scroll-fifteen#app', 'm-1175', 'A phone that stays'),
+    ('scroll-fifteen#map', 'm-1176', 'A map that comes up flat'),
+    ('scroll-fifteen#wide', 'm-1177', 'Letters that make room'),
+    ('scroll-fifteen#snaps', 'm-1178', 'Pictures that tidy themselves'),
+    ('scroll-fifteen#shut', 'm-1179', 'Strips that fold away'),
+    ('scroll-fifteen#wall', 'm-1180', 'One tile, then fifteen'),
+    ('scroll-fifteen#fan', 'm-1181', 'Dots that show the way'),
+    ('scroll-fifteen#fan', 'm-1182', 'A button that comes along'),
+ ]),
+ ('Seven page transitions', [
+    ('page-transitions-seven#tea', 'tr-bend', 'Bending images'),
+    ('page-transitions-seven#kites', 'tr-scribble', 'Blue scribble'),
+    ('page-transitions-seven#keys', 'tr-clip', 'Clip reveal'),
+    ('page-transitions-seven#bells', 'tr-sweep', 'Fade and sweep'),
+    ('page-transitions-seven#shells', 'tr-stack', 'Colour stack'),
+    ('page-transitions-seven#hats', 'tr-diagonal', 'Diagonal clip reveal'),
+    ('page-transitions-seven#lamps', 'tr-logo', 'Logo cover'),
+ ]),
+ ('Five accordions', [
+    ('accordions-five#pan', 'ac-panels', 'Image panels'),
+    ('accordions-five#cab', 'ac-features', 'Features that show themselves'),
+    ('accordions-five#stops', 'ac-full', 'A full-screen accordion'),
+    ('accordions-five#say', 'ac-voices', 'Voices side by side'),
+    ('accordions-five#ask', 'ac-small', 'The classic, with care'),
+ ]),
+ ('Seven footers, live', [
+    ('footers-live-seven#f356', 'ft-frost', 'Frosted glass'),
+    ('footers-live-seven#f357', 'ft-reveal', 'Under the page'),
+    ('footers-live-seven#f358', 'ft-letters', 'Letters that stretch'),
+    ('footers-live-seven#f359', 'ft-parallax', 'Hills at different speeds'),
+    ('footers-live-seven#f360', 'ft-logo', 'A blurred logo'),
+    ('footers-live-seven#f361', 'ft-stairs', 'A staircase'),
+    ('footers-live-seven#f362', 'ft-hover', 'A picture at the pointer'),
+ ]),
  ('Optical prints and engraving', [
     ('physical-phenomena#lenticular', '+print-lenticular', 'Lenticular'),
     ('physical-phenomena#heat', '+print-heat', 'Thermochromic print'),
@@ -66,6 +115,7 @@ DEMOS = [
  ('Menus and footers', [('own-navs-footers','m-1087','Buoys, a folded map, a receipt'),('navigations-seven','m-1058','Seven navigations'),('footers-seven','m-1013','Seven footers'),('menus-and-states-thirteen','m-drill','Menus and button states')]),
  ('Sections', [('cards-seven','m-1069','Seven card effects'),('services-seven','svc-cards','Seven services sections'),('team-seven','m-1007','Seven ways to show a team'),('testimonials-seven','t-tilt','Seven testimonial sections'),('portfolio-five','+portfolio-five','Five things a portfolio needs')]),
  ('Apps and small motions', [('small-motions-fifteen','small-water','Fifteen small motions on one page'),('app-parts-twelve','m-1049','Twelve app parts'),('app-features-twenty','q-app','Twenty features a finished app has'),('app-controls-ten','+app-controls-ten','Ten controls you can feel'),('app-screen-eighteen','m-1027','Eighteen rules for an app screen'),('everyday-seven','e-bill','Seven everyday tools'),('charts-fifteen','c-sankey','Fifteen animated charts'),('creative-fifteen','k-dandelion','Fifteen creative effects'),('ui-motion-fifteen','u-load','Fifteen interface motions'),('ai-motion-fifteen','a-paint','Fifteen motions for AI tools'),('details-fifteen','d-plane','Fifteen small details'),('button-hovers','buttons','Eleven button hovers')]),
+ ('Ready code and small tools', [('effects-xv','+effects-xv','A header that opens in steps'),('effects-xvi','+effects-xvi','Pictures rebuilt from tiles'),('interface-tips','+interface-tips','States, sheets and placeholders'),('type-scale','+type-scale','Type sizes, before and after'),('skills/agent-design/references/code-motion/demos/loop','+loop','A film loop drawn by code')]),
  ('Shops', [(P+'colour-flood','shop-flood','One product, one colour, one word'),(P+'outfit-ring','shop-ring','Shop the whole look'),(P+'rail-and-builder','shop-rail','Clothes rail and build-your-own bowl')]),
 ]
 def lum(h):

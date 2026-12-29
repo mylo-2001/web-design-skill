@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 186
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 45 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 55 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -117,6 +117,18 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1166"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1166-poster.png"><img src="media/m-1166.webp" width="100%" alt="A bubble that becomes the second menu"></picture></a><br>A bubble that becomes the second menu</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wide"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1177-poster.png"><img src="media/m-1177.webp" width="100%" alt="Letters that make room"></picture></a><br>Letters that make room</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#tea"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-bend-poster.png"><img src="media/tr-bend.webp" width="100%" alt="Bending images"></picture></a><br>Bending images</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#pan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-panels-poster.png"><img src="media/ac-panels.webp" width="100%" alt="Image panels"></picture></a><br>Image panels</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f358"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-letters-poster.png"><img src="media/ft-letters.webp" width="100%" alt="Letters that stretch"></picture></a><br>Letters that stretch</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wall"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1180-poster.png"><img src="media/m-1180.webp" width="100%" alt="One tile, then fifteen"></picture></a><br>One tile, then fifteen</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#toys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1139-poster.png"><img src="media/m-1139.webp" width="100%" alt="A ball, a top and a boat fly in an arc and drop into a basket"></picture></a><br>An arc into the basket</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#post"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1143-poster.png"><img src="media/m-1143.webp" width="100%" alt="A postcard is sucked into its button and another comes out"></picture></a><br>A postcard sucked into its button</td>
 </tr>
@@ -142,7 +154,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 45 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 55 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 

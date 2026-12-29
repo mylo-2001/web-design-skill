@@ -3,6 +3,129 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Five navigations that open well
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xliv.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1163"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1163-poster.png"><img src="media/m-1163.webp" width="100%" alt="A drop-down whose picture follows you"></picture></a><br>A drop-down whose picture follows you</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1164"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1164-poster.png"><img src="media/m-1164.webp" width="100%" alt="A header that grows into a panel"></picture></a><br>A header that grows into a panel</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1165"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1165-poster.png"><img src="media/m-1165.webp" width="100%" alt="Links that lay under the page"></picture></a><br>Links that lay under the page</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1166"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1166-poster.png"><img src="media/m-1166.webp" width="100%" alt="A bubble that becomes the second menu"></picture></a><br>A bubble that becomes the second menu</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1167"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1167-poster.png"><img src="media/m-1167.webp" width="100%" alt="A bar that opens upwards"></picture></a><br>A bar that opens upwards</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+## Fifteen scroll effects
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlv.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#top"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1168-poster.png"><img src="media/m-1168.webp" width="100%" alt="A headline that grows"></picture></a><br>A headline that grows</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#fan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1169-poster.png"><img src="media/m-1169.webp" width="100%" alt="Cards that fan out"></picture></a><br>Cards that fan out</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#list"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1170-poster.png"><img src="media/m-1170.webp" width="100%" alt="Tiles that lean with your speed"></picture></a><br>Tiles that lean with your speed</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#inside"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1171-poster.png"><img src="media/m-1171.webp" width="100%" alt="Cards that turn over"></picture></a><br>Cards that turn over</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#made"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1172-poster.png"><img src="media/m-1172.webp" width="100%" alt="A timeline that fills"></picture></a><br>A timeline that fills</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#fruit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1173-poster.png"><img src="media/m-1173.webp" width="100%" alt="Rows from left and right"></picture></a><br>Rows from left and right</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#cold"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1174-poster.png"><img src="media/m-1174.webp" width="100%" alt="A tunnel of lollies"></picture></a><br>A tunnel of lollies</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1175-poster.png"><img src="media/m-1175.webp" width="100%" alt="A phone that stays"></picture></a><br>A phone that stays</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#map"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1176-poster.png"><img src="media/m-1176.webp" width="100%" alt="A map that comes up flat"></picture></a><br>A map that comes up flat</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wide"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1177-poster.png"><img src="media/m-1177.webp" width="100%" alt="Letters that make room"></picture></a><br>Letters that make room</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#snaps"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1178-poster.png"><img src="media/m-1178.webp" width="100%" alt="Pictures that tidy themselves"></picture></a><br>Pictures that tidy themselves</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#shut"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1179-poster.png"><img src="media/m-1179.webp" width="100%" alt="Strips that fold away"></picture></a><br>Strips that fold away</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wall"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1180-poster.png"><img src="media/m-1180.webp" width="100%" alt="One tile, then fifteen"></picture></a><br>One tile, then fifteen</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#fan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1181-poster.png"><img src="media/m-1181.webp" width="100%" alt="Dots that show the way"></picture></a><br>Dots that show the way</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#fan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1182-poster.png"><img src="media/m-1182.webp" width="100%" alt="A button that comes along"></picture></a><br>A button that comes along</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+## Seven page transitions
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#tea"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-bend-poster.png"><img src="media/tr-bend.webp" width="100%" alt="Bending images"></picture></a><br>Bending images</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#kites"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-scribble-poster.png"><img src="media/tr-scribble.webp" width="100%" alt="Blue scribble"></picture></a><br>Blue scribble</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#keys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-clip-poster.png"><img src="media/tr-clip.webp" width="100%" alt="Clip reveal"></picture></a><br>Clip reveal</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#bells"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-sweep-poster.png"><img src="media/tr-sweep.webp" width="100%" alt="Fade and sweep"></picture></a><br>Fade and sweep</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#shells"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-stack-poster.png"><img src="media/tr-stack.webp" width="100%" alt="Colour stack"></picture></a><br>Colour stack</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#hats"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-diagonal-poster.png"><img src="media/tr-diagonal.webp" width="100%" alt="Diagonal clip reveal"></picture></a><br>Diagonal clip reveal</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#lamps"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-logo-poster.png"><img src="media/tr-logo.webp" width="100%" alt="Logo cover"></picture></a><br>Logo cover</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+## Five accordions
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#pan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-panels-poster.png"><img src="media/ac-panels.webp" width="100%" alt="Image panels"></picture></a><br>Image panels</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#cab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-features-poster.png"><img src="media/ac-features.webp" width="100%" alt="Features that show themselves"></picture></a><br>Features that show themselves</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#stops"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-full-poster.png"><img src="media/ac-full.webp" width="100%" alt="A full-screen accordion"></picture></a><br>A full-screen accordion</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#say"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-voices-poster.png"><img src="media/ac-voices.webp" width="100%" alt="Voices side by side"></picture></a><br>Voices side by side</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#ask"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-small-poster.png"><img src="media/ac-small.webp" width="100%" alt="The classic, with care"></picture></a><br>The classic, with care</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+## Seven footers, live
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f356"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-frost-poster.png"><img src="media/ft-frost.webp" width="100%" alt="Frosted glass"></picture></a><br>Frosted glass</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f357"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-reveal-poster.png"><img src="media/ft-reveal.webp" width="100%" alt="Under the page"></picture></a><br>Under the page</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f358"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-letters-poster.png"><img src="media/ft-letters.webp" width="100%" alt="Letters that stretch"></picture></a><br>Letters that stretch</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f359"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-parallax-poster.png"><img src="media/ft-parallax.webp" width="100%" alt="Hills at different speeds"></picture></a><br>Hills at different speeds</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f360"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-logo-poster.png"><img src="media/ft-logo.webp" width="100%" alt="A blurred logo"></picture></a><br>A blurred logo</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f361"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-stairs-poster.png"><img src="media/ft-stairs.webp" width="100%" alt="A staircase"></picture></a><br>A staircase</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f362"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-hover-poster.png"><img src="media/ft-hover.webp" width="100%" alt="A picture at the pointer"></picture></a><br>A picture at the pointer</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Physical phenomena
 
 [Implementation notes](skills/agent-design/references/design-terms/effects-catalogue-xliii.md) · [Open the lab](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html)

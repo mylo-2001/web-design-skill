@@ -711,6 +711,18 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue XLVI (#1183–#1188): page transitions, accordions and footers, live
+
+**Load `references/design-terms/effects-catalogue-xlvi.md` when** you want ready code for a **page transition (bending images, scribble, clip reveal, fade and sweep, colour stack, diagonal clip, logo cover)**, an **accordion (image panels, product features with hover, full screen, testimonials side by side, small interactions)** or one of the **seven footers #356–#362** (frosted glass, background reveal, stretching letters, parallax, blurred logo, staircase, hover image). Demo: `references/design-terms/demos/page-transitions-seven.html`, `references/design-terms/demos/accordions-five.html`, `references/design-terms/demos/footers-live-seven.html`.
+
+## Effects catalogue XLV (#1168–#1182): fifteen scroll effects
+
+**Load `references/design-terms/effects-catalogue-xlv.md` when** a page should react to the scroll: **scale-up headline, cards fan out, skew scroll, card flip in, timeline fill, zigzag slide-in, depth tunnel, pinned phone, 3D tilt flatten, letter spread, scatter gallery, collapsing strips, zoom-out grid, section dots, sticky call-to-action button**. Has a table by need, one engine for all, and where sticky headers, footer reveal, expanding video, text mask and scrub sequence are. Demo: `references/design-terms/demos/scroll-fifteen.html`.
+
+## Effects catalogue XLIV (#1163–#1167): five navigations that open well
+
+**Load `references/design-terms/effects-catalogue-xliv.md` when** a menu should open like a choreography: **morphing drop-down whose picture follows the link, header that expands into a panel, page that moves and is cut to reveal the links under it, round button that becomes a drawer with a bubble that becomes the second menu, bottom bar that opens upwards**. Has a table by need. Demo: `references/design-terms/demos/navigations-five.html`.
+
 ## Effects catalogue XLIII (#1148–#1162) · Physical phenomena
 
 **Load [effects-catalogue-xliii.md](effects-catalogue-xliii.md)** for Lenticular, Thermochromic print, Scanimation, Guilloché, Jacquard, Zoetrope, Volvelle, Kinetic sand, Planisphere, Pinhole camera, Thermal receipt, Seismograph, Kamishibai, Guillotine, Tidal interface. [Interactive studies](demos/physical-phenomena.html).
