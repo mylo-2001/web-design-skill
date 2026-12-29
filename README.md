@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 186
 open-source design skills in one tree.
 
-**[Try it live: twenty websites and 43 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 45 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -21,7 +21,22 @@ open-source design skills in one tree.
 *A page for an invented lamp, built with recipes from this skill: spotlight headline, dial, stacking cards, sticky list.
 [Open it live](https://mylo-2001.github.io/web-design-skill/media/source/film.html).*
 
-## 20 websites, one skill
+## 30 websites, one skill
+
+[Explore fifteen interactive studies](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html) ? [How to build them](skills/agent-design/references/design-terms/effects-catalogue-xliii.md)
+
+- [Aegean Salt](https://mylo-2001.github.io/web-design-skill/media/source/showcase/21-aegean-salt.html) ? Greek salt pans
+- [Maison Num?ro](https://mylo-2001.github.io/web-design-skill/media/source/showcase/22-maison-numero.html) ? Fine fragrance
+- [Atelier Thread](https://mylo-2001.github.io/web-design-skill/media/source/showcase/23-atelier-thread.html) ? Knitwear studio
+- [Observatory 1894](https://mylo-2001.github.io/web-design-skill/media/source/showcase/24-observatory.html) ? Astronomy museum
+- [Ink Reserve](https://mylo-2001.github.io/web-design-skill/media/source/showcase/25-ink-reserve.html) ? Collectors? editions
+- [Paper Stories](https://mylo-2001.github.io/web-design-skill/media/source/showcase/26-paper-stories.html) ? Picture theatre
+- [Midnight Diner](https://mylo-2001.github.io/web-design-skill/media/source/showcase/27-midnight-diner.html) ? Late-night kitchen
+- [Motion Archive](https://mylo-2001.github.io/web-design-skill/media/source/showcase/28-motion-archive.html) ? Animation studio
+- [Dune Retreat](https://mylo-2001.github.io/web-design-skill/media/source/showcase/29-dune-retreat.html) ? Desert hotel
+- [Second Sight](https://mylo-2001.github.io/web-design-skill/media/source/showcase/30-second-sight.html) ? Creative direction
+
+These ten fictional sites share local CSS, JavaScript and AI-generated artwork. The original twenty appear in the film below.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="media/showcase-20-grid.jpg">
@@ -102,6 +117,10 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#toys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1139-poster.png"><img src="media/m-1139.webp" width="100%" alt="A ball, a top and a boat fly in an arc and drop into a basket"></picture></a><br>An arc into the basket</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#post"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1143-poster.png"><img src="media/m-1143.webp" width="100%" alt="A postcard is sucked into its button and another comes out"></picture></a><br>A postcard sucked into its button</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#top"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1134-poster.png"><img src="media/m-1134.webp" width="100%" alt="The next section rises over northern lights as a soft curve that glows in their colour"></picture></a><br>An edge that glows like the photo</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#nights"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1136-poster.png"><img src="media/m-1136.webp" width="100%" alt="Four big coloured panels come from left and right and pile up, slightly tilted"></picture></a><br>Panels that stack from both sides</td>
 </tr>
@@ -123,7 +142,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 43 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 45 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 

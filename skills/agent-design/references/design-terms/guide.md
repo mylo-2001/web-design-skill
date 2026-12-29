@@ -711,6 +711,14 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue XLIII (#1148?#1162) ? Physical phenomena
+
+**Load [effects-catalogue-xliii.md](effects-catalogue-xliii.md)** for Lenticular, Thermochromic print, Scanimation, Guilloch?, Jacquard, Zoetrope, Volvelle, Kinetic sand, Planisphere, Pinhole camera, Thermal receipt, Seismograph, Kamishibai, Guillotine, Tidal interface. [Interactive studies](demos/physical-phenomena.html).
+
+## Effects catalogue XLII (#1138–#1147): ten high-craft transitions
+
+**Load `references/design-terms/effects-catalogue-xlii.md` when** a change of state should feel made by hand: **screen-edge glow while an app is working (as with Siri), arc path into the basket, squash and stretch, text morph where shared letters slide, staggered fan of buttons, genie effect into a button, icon swap with blur, odometer digits, icon that opens into a search bar, loading ring that becomes a ticked checkbox**. Has a table by moment and the rule that every motion can be interrupted. Demo: `references/design-terms/demos/transitions-ten.html`.
+
 ## Effects catalogue XLI (#1133–#1137): five details that make a page feel expensive
 
 **Load `references/design-terms/effects-catalogue-xli.md` when** a page should feel premium without looking busy: **morphing menu whose content shifts, glowing curved edge in the colour of the photo between two sections, minimal bento grid with one reacting picture per card, big tilted panels that stack from left and right, revealing footer that drags coloured strips**. Demo: `references/design-terms/demos/premium-details-five.html`.

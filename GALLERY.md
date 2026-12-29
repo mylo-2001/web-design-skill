@@ -3,6 +3,53 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Physical phenomena
+
+[Implementation notes](skills/agent-design/references/design-terms/effects-catalogue-xliii.md) ? [Open the lab](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html)
+
+- [1148 ? Lenticular](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#lenticular)
+- [1149 ? Thermochromic print](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#heat)
+- [1150 ? Scanimation](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#scan)
+- [1151 ? Guilloch?](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#engrave)
+- [1152 ? Jacquard](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#loom)
+- [1153 ? Zoetrope](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#drum)
+- [1154 ? Volvelle](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#wheel)
+- [1155 ? Kinetic sand](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#sand)
+- [1156 ? Planisphere](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#stars)
+- [1157 ? Pinhole camera](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#iris)
+- [1158 ? Thermal receipt](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#receipt)
+- [1159 ? Seismograph](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#trace)
+- [1160 ? Kamishibai](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#story)
+- [1161 ? Guillotine](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#cut)
+- [1162 ? Tidal interface](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#tide)
+
+## Ten high-craft transitions
+
+One toy shop where a ball flies into the basket, a postcard is sucked into its button and a price rolls to its new value. Every motion can be interrupted, works with the keyboard and has a still version. Our own code, no library. Click a picture to try it. [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlii.md)
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#toys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1139-poster.png"><img src="media/m-1139.webp" width="100%" alt="A ball, a top and a boat fly in an arc and drop into a basket"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#post"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1143-poster.png"><img src="media/m-1143.webp" width="100%" alt="A postcard is sucked into its button and another comes out"></picture></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#up"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1140-poster.png"><img src="media/m-1140.webp" width="100%" alt="A big ball flattens, jumps, stretches and lands"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#ask"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1138-poster.png"><img src="media/m-1138.webp" width="100%" alt="The edge of the screen glows in moving colours while the shop thinks"></picture></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#basket"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1145-poster.png"><img src="media/m-1145.webp" width="100%" alt="The digits of a total roll and blur as toys are added"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#basket"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1141-poster.png"><img src="media/m-1141.webp" width="100%" alt="Arrives on Tuesday turns into Arrives on Thursday, shared letters slide"></picture></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#basket"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1147-poster.png"><img src="media/m-1147.webp" width="100%" alt="Loading rings close, turn into boxes and draw a tick"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#train"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1144-poster.png"><img src="media/m-1144.webp" width="100%" alt="Play, light and copy icons blur into their other state"></picture></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#up"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1142-poster.png"><img src="media/m-1142.webp" width="100%" alt="Five colour buttons fan out one after another"></picture></a></td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#up"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1146-poster.png"><img src="media/m-1146.webp" width="100%" alt="A magnifying glass opens into a search field"></picture></a></td>
+</tr>
+</table>
+
 ## Five details that feel expensive
 
 A menu that changes shape, an edge that glows in the colour of the photo, a quiet bento grid, tilted panels that pile up, and a footer under the page. Click a picture to try it. [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xli.md)
