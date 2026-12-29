@@ -5,23 +5,23 @@ themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#e
 
 ## Physical phenomena
 
-[Implementation notes](skills/agent-design/references/design-terms/effects-catalogue-xliii.md) ? [Open the lab](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html)
+[Implementation notes](skills/agent-design/references/design-terms/effects-catalogue-xliii.md) · [Open the lab](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html)
 
-- [1148 ? Lenticular](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#lenticular)
-- [1149 ? Thermochromic print](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#heat)
-- [1150 ? Scanimation](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#scan)
-- [1151 ? Guilloch?](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#engrave)
-- [1152 ? Jacquard](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#loom)
-- [1153 ? Zoetrope](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#drum)
-- [1154 ? Volvelle](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#wheel)
-- [1155 ? Kinetic sand](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#sand)
-- [1156 ? Planisphere](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#stars)
-- [1157 ? Pinhole camera](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#iris)
-- [1158 ? Thermal receipt](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#receipt)
-- [1159 ? Seismograph](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#trace)
-- [1160 ? Kamishibai](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#story)
-- [1161 ? Guillotine](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#cut)
-- [1162 ? Tidal interface](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#tide)
+- [1148 · Lenticular](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#lenticular)
+- [1149 · Thermochromic print](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#heat)
+- [1150 · Scanimation](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#scan)
+- [1151 · Guilloché](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#engrave)
+- [1152 · Jacquard](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#loom)
+- [1153 · Zoetrope](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#drum)
+- [1154 · Volvelle](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#wheel)
+- [1155 · Kinetic sand](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#sand)
+- [1156 · Planisphere](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#stars)
+- [1157 · Pinhole camera](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#iris)
+- [1158 · Thermal receipt](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#receipt)
+- [1159 · Seismograph](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#trace)
+- [1160 · Kamishibai](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#story)
+- [1161 · Guillotine](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#cut)
+- [1162 · Tidal interface](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html#tide)
 
 ## Ten high-craft transitions
 

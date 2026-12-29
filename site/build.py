@@ -24,9 +24,40 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 17-hotel|Anavra|Cliff hotel|#ece2cf|#2a2a1f|#4f5a2c|#fbf9f4
 18-ev|Varn|Electric car|#111316|#e7ebef|#36b6ff|#06121b
 19-bakery|Pistache & Rose|Patisserie|#f7d9df|#3d2218|#3d2218|#fff6ee
-20-nonprofit|Hundred Hills|Tree planting|#f6f3ea|#1d4a2f|#1d4a2f|#f6f3ea'''.split('\n')]
+20-nonprofit|Hundred Hills|Tree planting|#f6f3ea|#1d4a2f|#1d4a2f|#f6f3ea
+21-aegean-salt|Aegean Salt|Greek salt pans|#f6f5eb|#103f76|#103f76|#f6f5eb
+22-maison-numero|Maison Numéro|Fine fragrance|#350811|#ffe1c4|#ffe1c4|#350811
+23-atelier-thread|Atelier Thread|Knitwear studio|#ede6d7|#371211|#371211|#ede6d7
+24-observatory|Observatory 1894|Astronomy museum|#091d38|#ffebc5|#ffebc5|#091d38
+25-ink-reserve|Ink Reserve|Collectors’ editions|#062721|#f1dfab|#f1dfab|#062721
+26-paper-stories|Paper Stories|Picture theatre|#ffe7bb|#452118|#452118|#ffe7bb
+27-midnight-diner|Midnight Diner|Late-night kitchen|#ffcf51|#441516|#441516|#ffcf51
+28-motion-archive|Motion Archive|Animation studio|#201c24|#ffecd0|#ffecd0|#201c24
+29-dune-retreat|Dune Retreat|Desert hotel|#f6ebd9|#4b281b|#4b281b|#f6ebd9
+30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Optical prints and engraving', [
+    ('physical-phenomena#lenticular', '+print-lenticular', 'Lenticular'),
+    ('physical-phenomena#heat', '+print-heat', 'Thermochromic print'),
+    ('physical-phenomena#scan', '+print-scan', 'Scanimation'),
+    ('physical-phenomena#engrave', '+print-engrave', 'Guilloché'),
+    ('physical-phenomena#loom', '+print-loom', 'Jacquard'),
+ ]),
+ ('Paper, thread and moving pictures', [
+    ('physical-phenomena#drum', '+print-drum', 'Zoetrope'),
+    ('physical-phenomena#wheel', '+print-wheel', 'Volvelle'),
+    ('physical-phenomena#sand', '+print-sand', 'Kinetic sand'),
+    ('physical-phenomena#stars', '+print-stars', 'Planisphere'),
+    ('physical-phenomena#iris', '+print-iris', 'Pinhole camera'),
+ ]),
+ ('Instruments and the elements', [
+    ('physical-phenomena#receipt', '+print-receipt', 'Thermal receipt'),
+    ('physical-phenomena#trace', '+print-trace', 'Seismograph'),
+    ('physical-phenomena#story', '+print-story', 'Kamishibai'),
+    ('physical-phenomena#cut', '+print-cut', 'Guillotine'),
+    ('physical-phenomena#tide', '+print-tide', 'Tidal interface'),
+ ]),
  ('Ten high-craft transitions', [('transitions-ten#toys','m-1139','An arc into the basket'),('transitions-ten#post','m-1143','A postcard sucked into its button'),('transitions-ten#up','m-1140','A ball that squashes and stretches'),('transitions-ten#ask','m-1138','A screen edge that glows while it thinks'),('transitions-ten#basket','m-1145','A total that rolls like an odometer'),('transitions-ten#basket','m-1141','A word that turns into another'),('transitions-ten#basket','m-1147','A ring that becomes a tick'),('transitions-ten#train','m-1144','Icons that blur into each other'),('transitions-ten#up','m-1142','Buttons that fan out in turn'),('transitions-ten#up','m-1146','An icon that opens into search')]),
  ('Five details that feel expensive', [('premium-details-five#top','m-1134','An edge that glows like the photo'),('premium-details-five#bar','m-1133','A menu that changes shape'),('premium-details-five#why','m-1135','A quiet bento grid'),('premium-details-five#nights','m-1136','Panels that stack from both sides'),('premium-details-five#book','m-1137','A footer under the page')]),
  ('First screens', [('scenes-nine','m-1113','Particles, light beams and coffee'),('heroes-seven','h-987','Seven first screens that do something'),('own-heroes-text-buttons','m-1096','Billboard, loom, tide and wax seal'),('heroes-twenty','h-globe','Twenty animated heroes'),('styles-fifteen','styles-fifteen','Fifteen design styles')]),

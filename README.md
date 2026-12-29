@@ -23,18 +23,18 @@ open-source design skills in one tree.
 
 ## 30 websites, one skill
 
-[Explore fifteen interactive studies](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html) ? [How to build them](skills/agent-design/references/design-terms/effects-catalogue-xliii.md)
+[Explore fifteen interactive studies](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html) · [How to build them](skills/agent-design/references/design-terms/effects-catalogue-xliii.md)
 
-- [Aegean Salt](https://mylo-2001.github.io/web-design-skill/media/source/showcase/21-aegean-salt.html) ? Greek salt pans
-- [Maison Num?ro](https://mylo-2001.github.io/web-design-skill/media/source/showcase/22-maison-numero.html) ? Fine fragrance
-- [Atelier Thread](https://mylo-2001.github.io/web-design-skill/media/source/showcase/23-atelier-thread.html) ? Knitwear studio
-- [Observatory 1894](https://mylo-2001.github.io/web-design-skill/media/source/showcase/24-observatory.html) ? Astronomy museum
-- [Ink Reserve](https://mylo-2001.github.io/web-design-skill/media/source/showcase/25-ink-reserve.html) ? Collectors? editions
-- [Paper Stories](https://mylo-2001.github.io/web-design-skill/media/source/showcase/26-paper-stories.html) ? Picture theatre
-- [Midnight Diner](https://mylo-2001.github.io/web-design-skill/media/source/showcase/27-midnight-diner.html) ? Late-night kitchen
-- [Motion Archive](https://mylo-2001.github.io/web-design-skill/media/source/showcase/28-motion-archive.html) ? Animation studio
-- [Dune Retreat](https://mylo-2001.github.io/web-design-skill/media/source/showcase/29-dune-retreat.html) ? Desert hotel
-- [Second Sight](https://mylo-2001.github.io/web-design-skill/media/source/showcase/30-second-sight.html) ? Creative direction
+- [Aegean Salt](https://mylo-2001.github.io/web-design-skill/media/source/showcase/21-aegean-salt.html) · Greek salt pans
+- [Maison Numéro](https://mylo-2001.github.io/web-design-skill/media/source/showcase/22-maison-numero.html) · Fine fragrance
+- [Atelier Thread](https://mylo-2001.github.io/web-design-skill/media/source/showcase/23-atelier-thread.html) · Knitwear studio
+- [Observatory 1894](https://mylo-2001.github.io/web-design-skill/media/source/showcase/24-observatory.html) · Astronomy museum
+- [Ink Reserve](https://mylo-2001.github.io/web-design-skill/media/source/showcase/25-ink-reserve.html) · Collectors’ editions
+- [Paper Stories](https://mylo-2001.github.io/web-design-skill/media/source/showcase/26-paper-stories.html) · Picture theatre
+- [Midnight Diner](https://mylo-2001.github.io/web-design-skill/media/source/showcase/27-midnight-diner.html) · Late-night kitchen
+- [Motion Archive](https://mylo-2001.github.io/web-design-skill/media/source/showcase/28-motion-archive.html) · Animation studio
+- [Dune Retreat](https://mylo-2001.github.io/web-design-skill/media/source/showcase/29-dune-retreat.html) · Desert hotel
+- [Second Sight](https://mylo-2001.github.io/web-design-skill/media/source/showcase/30-second-sight.html) · Creative direction
 
 These ten fictional sites share local CSS, JavaScript and AI-generated artwork. The original twenty appear in the film below.
 

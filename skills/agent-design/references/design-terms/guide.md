@@ -711,9 +711,9 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
-## Effects catalogue XLIII (#1148?#1162) ? Physical phenomena
+## Effects catalogue XLIII (#1148–#1162) · Physical phenomena
 
-**Load [effects-catalogue-xliii.md](effects-catalogue-xliii.md)** for Lenticular, Thermochromic print, Scanimation, Guilloch?, Jacquard, Zoetrope, Volvelle, Kinetic sand, Planisphere, Pinhole camera, Thermal receipt, Seismograph, Kamishibai, Guillotine, Tidal interface. [Interactive studies](demos/physical-phenomena.html).
+**Load [effects-catalogue-xliii.md](effects-catalogue-xliii.md)** for Lenticular, Thermochromic print, Scanimation, Guilloché, Jacquard, Zoetrope, Volvelle, Kinetic sand, Planisphere, Pinhole camera, Thermal receipt, Seismograph, Kamishibai, Guillotine, Tidal interface. [Interactive studies](demos/physical-phenomena.html).
 
 ## Effects catalogue XLII (#1138–#1147): ten high-craft transitions
 

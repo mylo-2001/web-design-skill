@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune Retreat · Desert hotel</title>
+<link rel="stylesheet" href="../../../skills/agent-design/references/design-terms/demos/physical/print.css">
+<script defer src="../../../skills/agent-design/references/design-terms/demos/physical/print.js"></script>
+</head>
+<body class="s29" style="--paper:#f6ebd9;--ink:#4b281b">
+<nav><b>Dune Retreat</b><a href="#index">Plan a stay ↓</a></nav>
+<main>
+<section>
+  <div><span class="tag">Private stays   /   The palm court</span>
+    <h1>A room<br>in the sun</h1>
+    <p>Six rooms around a courtyard pool. Brush the sand aside for a first look at the terracotta walls and shaded arches.</p>
+    <a class="go" href="#index">Plan a stay ↘</a>
+  </div>
+  <figure data-study="sand"></figure>
+</section>
+<section id="index">
+  <div><h2>Plan a stay</h2>
+    <details open><summary>Garden room</summary><p>A king bed, private patio and breakfast for two. The pool is eight steps from the door.</p></details>
+    <details><summary>Roof suite</summary><p>A separate lounge opens onto a west-facing terrace. Dinner is served upstairs at sunset.</p></details>
+    <details><summary>Arrival</summary><p>Check in from 15.00 and leave by noon. The shuttle meets the afternoon train at the north entrance.</p></details>
+    <label>Nights <input id="stay" type="range" min="1" max="14" value="3"></label>
+<select id="suite" aria-label="Room"><option value="165">Garden room</option><option value="250">Roof suite</option></select>
+<output id="cost"></output>
+<script>
+const nights=document.querySelector('#stay'), room=document.querySelector('#suite')
+function quote(){document.querySelector('#cost').textContent=nights.value+' night(s) · €'+nights.value*room.value+' including breakfast'}
+nights.oninput=room.onchange=quote
+quote()
+</script>
+  </div>
+  <img src="../../../skills/agent-design/references/design-terms/demos/physical/hotel.webp" width="720" height="720" alt="Dune Retreat · Desert hotel">
+</section>
+
+</main>
+<footer>Dune Retreat · Design study <a href="#">Back to top ↑</a></footer>
+</body></html>
