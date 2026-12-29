@@ -90,6 +90,7 @@ same job better; take them only for the special thing they do.
 | `INSANE0777/Awwwards-mcp` | an MCP server that looks through Awwwards: sites, scores, colours, fonts | MIT, 45 tools, Node 22.13 or newer, no key, one request a second. `claude mcp add awwwards -- npx -y awwwards-mcp`. Not run. The sites belong to their makers |
 | `gokayfem/shader-skills` | a tested GLSL library, checker and offline preview | MIT. The skill is `shader-art-coding`, about 7 MB |
 | `scrolltide/components-skill`, `scrolltide/shaders-skill` | components and looping backgrounds with a check script | MIT; skills `scrolltide-components` and `scrolltide-shaders` |
+| `scrolltide/sections-skill`, `scrolltide/ui-skill` | page sections and dashboards, each with a check script | MIT, one footer may not be passed on; skills `scrolltide-sections` and `scrolltide-ui` |
 | `CloudAI-X/threejs-skills` | 18 three.js skills | MIT; the `threejs-*` family |
 | `FreekHeijting/Three.js-Claude-Skill-Package` | 24 three.js skills | MIT. Same ground as the family above, so not added |
 | `schteppe/p2.js` | 2D physics | MIT, **no longer developed (last change 2022)**. Take matter-js or Rapier (`threejs-physics`) |

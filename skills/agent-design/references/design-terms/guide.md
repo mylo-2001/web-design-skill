@@ -711,6 +711,14 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue XLVIII (#1210–#1219): ten small worlds that feel huge
+
+**Load `references/design-terms/effects-catalogue-xlviii.md` when** a page or browser game needs a **3D world you can walk or sail in**, or a place must feel large: hedge camera, glass palace, lake wake, river to the sea, canopy city, season shift, shoal depth, farm roads, paper forest, bottomless shaft. Has the five rules for size and what ray-marched scenes cost. Demo: `references/design-terms/demos/worlds-ten.html`.
+
+## Effects catalogue XLVII (#1189–#1209): twenty-one design words, shown on one pear
+
+**Load `references/design-terms/effects-catalogue-xlvii.md` when** the user names a look with one word and you must agree what it means, or you need its value: **kinetic typography, chromatic aberration, glassmorphism, optical alignment, squircle, masked reveal, mesh reveal, mesh gradient, parallax, dithering, bento grid, stagger, overshoot, duotone, tabular figures, rubber banding, halftone, variable font, skeuomorphism, scrim, negative space**. Each with and without. Demo: `references/design-terms/demos/design-words.html`.
+
 ## Effects catalogue XLVI (#1183–#1188): page transitions, accordions and footers, live
 
 **Load `references/design-terms/effects-catalogue-xlvi.md` when** you want ready code for a **page transition (bending images, scribble, clip reveal, fade and sweep, colour stack, diagonal clip, logo cover)**, an **accordion (image panels, product features with hover, full screen, testimonials side by side, small interactions)** or one of the **seven footers #356–#362** (frosted glass, background reveal, stretching letters, parallax, blurred logo, staircase, hover image). Demo: `references/design-terms/demos/page-transitions-seven.html`, `references/design-terms/demos/accordions-five.html`, `references/design-terms/demos/footers-live-seven.html`.

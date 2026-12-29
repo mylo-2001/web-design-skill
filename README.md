@@ -1,10 +1,10 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 186
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 192
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 55 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 57 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -117,6 +117,14 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#canopy"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1214-poster.png"><img src="media/m-1214.webp" width="100%" alt="Canopy city"></picture></a><br>Canopy city</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#seasons"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1215-poster.png"><img src="media/m-1215.webp" width="100%" alt="Season shift"></picture></a><br>Season shift</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#shoal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1216-poster.png"><img src="media/m-1216.webp" width="100%" alt="Shoal depth"></picture></a><br>Shoal depth</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#farm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1217-poster.png"><img src="media/m-1217.webp" width="100%" alt="Farm roads"></picture></a><br>Farm roads</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1166"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1166-poster.png"><img src="media/m-1166.webp" width="100%" alt="A bubble that becomes the second menu"></picture></a><br>A bubble that becomes the second menu</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wide"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1177-poster.png"><img src="media/m-1177.webp" width="100%" alt="Letters that make room"></picture></a><br>Letters that make room</td>
 </tr>
@@ -154,7 +162,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 55 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 57 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
@@ -185,7 +193,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 ### Bundled companion skills
 
-186 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+192 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 

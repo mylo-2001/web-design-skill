@@ -3,6 +3,84 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten small worlds that feel huge
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlviii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#hedge"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1210-poster.png"><img src="media/m-1210.webp" width="100%" alt="Hedge camera"></picture></a><br>Hedge camera</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#dome"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1211-poster.png"><img src="media/m-1211.webp" width="100%" alt="Glass palace"></picture></a><br>Glass palace</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#lake"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1212-poster.png"><img src="media/m-1212.webp" width="100%" alt="Lake wake"></picture></a><br>Lake wake</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#river"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1213-poster.png"><img src="media/m-1213.webp" width="100%" alt="River to the sea"></picture></a><br>River to the sea</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#canopy"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1214-poster.png"><img src="media/m-1214.webp" width="100%" alt="Canopy city"></picture></a><br>Canopy city</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#seasons"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1215-poster.png"><img src="media/m-1215.webp" width="100%" alt="Season shift"></picture></a><br>Season shift</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#shoal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1216-poster.png"><img src="media/m-1216.webp" width="100%" alt="Shoal depth"></picture></a><br>Shoal depth</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#farm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1217-poster.png"><img src="media/m-1217.webp" width="100%" alt="Farm roads"></picture></a><br>Farm roads</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#paper"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1218-poster.png"><img src="media/m-1218.webp" width="100%" alt="Paper forest"></picture></a><br>Paper forest</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#shaft"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1219-poster.png"><img src="media/m-1219.webp" width="100%" alt="Bottomless shaft"></picture></a><br>Bottomless shaft</td>
+</tr>
+</table>
+
+## Twenty-one design words, with and without
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xlvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#kinetic"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1189-poster.png"><img src="media/m-1189.webp" width="100%" alt="Kinetic typography: words that act"></picture></a><br>Kinetic typography: words that act</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#aberration"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1190-poster.png"><img src="media/m-1190.webp" width="100%" alt="Chromatic aberration: colours that slip"></picture></a><br>Chromatic aberration: colours that slip</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1191-poster.png"><img src="media/m-1191.webp" width="100%" alt="Glassmorphism: frosted glass"></picture></a><br>Glassmorphism: frosted glass</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#optical"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1192-poster.png"><img src="media/m-1192.webp" width="100%" alt="Optical alignment: where it looks right"></picture></a><br>Optical alignment: where it looks right</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#squircle"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1193-poster.png"><img src="media/m-1193.webp" width="100%" alt="Squircle: a softer corner"></picture></a><br>Squircle: a softer corner</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#masked"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1194-poster.png"><img src="media/m-1194.webp" width="100%" alt="Masked reveal: lines from behind an edge"></picture></a><br>Masked reveal: lines from behind an edge</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#mesh-reveal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1195-poster.png"><img src="media/m-1195.webp" width="100%" alt="Mesh reveal: a picture on a net"></picture></a><br>Mesh reveal: a picture on a net</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#mesh-gradient"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1196-poster.png"><img src="media/m-1196.webp" width="100%" alt="Mesh gradient: colours that melt"></picture></a><br>Mesh gradient: colours that melt</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#parallax"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1197-poster.png"><img src="media/m-1197.webp" width="100%" alt="Parallax: near and far"></picture></a><br>Parallax: near and far</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#dithering"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1198-poster.png"><img src="media/m-1198.webp" width="100%" alt="Dithering: two colours, many shades"></picture></a><br>Dithering: two colours, many shades</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#bento"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1199-poster.png"><img src="media/m-1199.webp" width="100%" alt="Bento grid: size says what matters"></picture></a><br>Bento grid: size says what matters</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#stagger"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1200-poster.png"><img src="media/m-1200.webp" width="100%" alt="Stagger: one after the other"></picture></a><br>Stagger: one after the other</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#overshoot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1201-poster.png"><img src="media/m-1201.webp" width="100%" alt="Overshoot: a little too far"></picture></a><br>Overshoot: a little too far</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#duotone"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1202-poster.png"><img src="media/m-1202.webp" width="100%" alt="Duotone: two inks"></picture></a><br>Duotone: two inks</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#tabular"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1203-poster.png"><img src="media/m-1203.webp" width="100%" alt="Tabular figures: numbers that stay still"></picture></a><br>Tabular figures: numbers that stay still</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#rubber"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1204-poster.png"><img src="media/m-1204.webp" width="100%" alt="Rubber banding: the end that gives way"></picture></a><br>Rubber banding: the end that gives way</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#halftone"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1205-poster.png"><img src="media/m-1205.webp" width="100%" alt="Halftone: dots like a newspaper"></picture></a><br>Halftone: dots like a newspaper</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#variable"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1206-poster.png"><img src="media/m-1206.webp" width="100%" alt="Variable font: weight that moves"></picture></a><br>Variable font: weight that moves</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#skeuomorphism"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1207-poster.png"><img src="media/m-1207.webp" width="100%" alt="Skeuomorphism: a knob you can turn"></picture></a><br>Skeuomorphism: a knob you can turn</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#scrim"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1208-poster.png"><img src="media/m-1208.webp" width="100%" alt="Scrim: a shade for the words"></picture></a><br>Scrim: a shade for the words</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/design-words.html#negative"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1209-poster.png"><img src="media/m-1209.webp" width="100%" alt="Negative space: room to breathe"></picture></a><br>Negative space: room to breathe</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Five navigations that open well
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-xliv.md). Click a picture to try it.
@@ -544,7 +622,8 @@ The font list now has [44 fonts](skills/agent-design/references/design-terms/typ
 ## Ten more companion skills
 
 - **Three.js:** [threejs-asset-pipeline](skills/agent-design/companions/threejs-asset-pipeline/SKILL.md), [threejs-performance](skills/agent-design/companions/threejs-performance/SKILL.md), [threejs-physics](skills/agent-design/companions/threejs-physics/SKILL.md), [threejs-labels](skills/agent-design/companions/threejs-labels/SKILL.md), [threejs-audio](skills/agent-design/companions/threejs-audio/SKILL.md), [threejs-exporters](skills/agent-design/companions/threejs-exporters/SKILL.md), [threejs-webxr](skills/agent-design/companions/threejs-webxr/SKILL.md)
-- **Components and backgrounds, each with a script that checks every state:** [scrolltide-components](skills/agent-design/companions/scrolltide-components/SKILL.md), [scrolltide-shaders](skills/agent-design/companions/scrolltide-shaders/SKILL.md)
+- **Components and backgrounds, each with a script that checks every state:** [scrolltide-components](skills/agent-design/companions/scrolltide-components/SKILL.md), [scrolltide-shaders](skills/agent-design/companions/scrolltide-shaders/SKILL.md), [scrolltide-sections](skills/agent-design/companions/scrolltide-sections/SKILL.md), [scrolltide-ui](skills/agent-design/companions/scrolltide-ui/SKILL.md)
+- **From a sketch, a talk or a picture:** [sketch-to-3d](skills/agent-design/companions/sketch-to-3d/SKILL.md), [cinematic-deck](skills/agent-design/companions/cinematic-deck/SKILL.md), [explainer-video](skills/agent-design/companions/explainer-video/SKILL.md), [interactive-greeting-card](skills/agent-design/companions/interactive-greeting-card/SKILL.md)
 - **Video:** [lower-thirds](skills/agent-design/companions/lower-thirds/SKILL.md) (name titles with a transparent background)
 
 And an overview of [sixty-one tools for video, AI video, 3D and games](skills/agent-design/references/design-sources/video-and-3d-tools.md): what each does, its licence and what it needs.

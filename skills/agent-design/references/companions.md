@@ -53,6 +53,7 @@ Complete skills by other authors live in `companions/<name>/`. Each folder keeps
 | `diagram-design` | `cathrynlavery/diagram-design` | 6 MB of templates |
 | `figma`, `media-use` | `heygen-com/hyperframes` | helpers for HyperFrames; 2.5 MB of sounds, a generic name that clashes with Figma's own skills |
 | `nano-banana` | `kingbootoshi/nano-banana-2-skill` | installs software with a piped script and needs a paid API key |
+| `drop-a-line` (one footer) | `scrolltide/sections-skill` | free to use in your sites, not to pass on |
 | `naiade`, `selene` and seven more builds | `scrolltide/ai-studio-skill` | free to use in your sites, not to pass on |
 | `pixelfx` | `patch-gg/pixelfx` | installs software with a piped script and needs an account |
 | `remotion-best-practices` | `remotion-dev/skills` | no licence in the repository, so it may not be copied; Remotion's own rules for Remotion code |

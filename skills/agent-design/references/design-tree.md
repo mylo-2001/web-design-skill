@@ -133,6 +133,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `threejs-audio` - music and sound with a place in the scene. **Bundled:** `companions/threejs-audio/SKILL.md`
 - `threejs-exporters` - save as GLB, STL, USDZ or picture. **Bundled:** `companions/threejs-exporters/SKILL.md`
 - `threejs-webxr` - VR and AR, controllers and hands. **Bundled:** `companions/threejs-webxr/SKILL.md`
+- `sketch-to-3d` - a 3D model draws itself as a marker sketch, then wipes to the real render; video or live web version. Needs Node, ffmpeg and Playwright. **Bundled:** `companions/sketch-to-3d/SKILL.md`
 - `shader-art-coding` - GLSL fragment shaders with a tested library, checker and preview. **Not bundled:** 7 MB, see `references/companions.md`.
 
 ## 8 Build and components
@@ -161,10 +162,12 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `react-vite-dashboard` - Stitch designs to a React and Vite dashboard. **Bundled:** `companions/react-vite-dashboard/SKILL.md`
 - `shadcn-ui` - building with shadcn/ui from Stitch designs; `shadcn` is the official skill. **Bundled:** `companions/shadcn-ui/SKILL.md`
 - `scrolltide-components` - physical React components (tilt, liquid button, carousel) checked in every state by a script. **Bundled:** `companions/scrolltide-components/SKILL.md`
+- `scrolltide-sections` - page sections that survive any host page, checked by a script on a hostile page. **Bundled:** `companions/scrolltide-sections/SKILL.md`
 
 ## 9 Product UI, data and accessibility
 
 - `interface-design` - dashboards, admin, settings, tools. **Bundled:** `companions/interface-design/SKILL.md`
+- `scrolltide-ui` - dashboards and admin screens with numbers that add up; a script checks contrast, clipping, focus and the sums. **Bundled:** `companions/scrolltide-ui/SKILL.md`
 - `data-viz` - chart choice and honest encoding. **Bundled:** `companions/data-viz/SKILL.md`
 - `frontend-a11y` - semantic HTML, ARIA, focus, forms in React. **Bundled:** `companions/frontend-a11y/SKILL.md`
 - `ui-design` - its Audit rules and Break mode (worst-case data); direction and build stay with the coordinator. **Bundled:** `companions/ui-design/SKILL.md`
@@ -182,7 +185,9 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `canvas-design` - posters and art as PNG or PDF. Separate install: `anthropics/skills`
 - `theme-factory` - themes for slides, documents, pages. **Bundled:** `companions/theme-factory/SKILL.md`
 - `slides` - HTML presentations. **Bundled:** `companions/slides/SKILL.md`
+- `interactive-greeting-card` - a picture and a message become a folded 3D card in WebGL with foil that catches the light; one offline HTML file. **Bundled:** `companions/interactive-greeting-card/SKILL.md`
 - `frontend-slides` - animated HTML decks with style previews, PPTX conversion and PDF export. **Bundled:** `companions/frontend-slides/SKILL.md`
+- `cinematic-deck` - a talk becomes a real-time 3D film deck that plays by itself or steps beat by beat. **Bundled:** `companions/cinematic-deck/SKILL.md`
 - `web-asset-generator` - favicons, app icons and Open Graph images from a logo or text. **Bundled:** `companions/web-asset-generator/SKILL.md`
 - `diagram-design` - branded diagrams. Separate install: `cathrynlavery/diagram-design`
 - `stack-diagram` - architecture diagrams with real logos. **Bundled:** `companions/stack-diagram/SKILL.md`
@@ -220,6 +225,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `title-sequence-3d` - 3D title sequence. **Bundled:** `companions/title-sequence-3d/SKILL.md`
 - `milestone-reveal` - points gather into your number. **Bundled:** `companions/milestone-reveal/SKILL.md`
 - `vox-explainer` - paper-collage documentary explainer. **Bundled:** `companions/vox-explainer/SKILL.md`
+- `explainer-video` - script, storyboard, narration and caption timing for a 30 to 90 second explainer; two check scripts. **Bundled:** `companions/explainer-video/SKILL.md`
 - `loop-cover` - article cover to looping GIF. **Bundled:** `companions/loop-cover/SKILL.md`
 - `newsletter-promo` - newsletter edition to short promo. **Bundled:** `companions/newsletter-promo/SKILL.md`
 - `reel-export` - any motion video to a clean vertical reel. **Bundled:** `companions/reel-export/SKILL.md`

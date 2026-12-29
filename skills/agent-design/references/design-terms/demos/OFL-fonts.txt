@@ -1,4 +1,4 @@
-Fonts embedded in styles-fifteen.html, own-navs-footers.html, own-heroes-text-buttons.html, scenes-nine.html, small-motions-fifteen.html, premium-details-five.html, transitions-ten.html, navigations-five.html, scroll-fifteen.html, page-transitions-seven.html, accordions-five.html and footers-live-seven.html
+Fonts embedded in styles-fifteen.html, own-navs-footers.html, own-heroes-text-buttons.html, scenes-nine.html, small-motions-fifteen.html, premium-details-five.html, transitions-ten.html, navigations-five.html, scroll-fifteen.html, page-transitions-seven.html, accordions-five.html, footers-live-seven.html, design-words.html and worlds-ten.html
 
 Each is a Latin subset of the font named in the second column, under another name (first column), so that no reserved
 font name is used. All are licensed under the SIL Open Font License, Version 1.1, printed below.
@@ -108,3 +108,5 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+DsFlex (design-words.html): Bricolage Grotesque, variable weight 200 to 800, Latin subset. Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage). SIL Open Font License 1.1, as above.

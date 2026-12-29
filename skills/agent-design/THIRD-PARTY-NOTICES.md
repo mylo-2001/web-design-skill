@@ -3,11 +3,11 @@
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
 each folder. Copies were taken on 2026-12-15; `frontend-design` and the rows below that name one of
 the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17, and 9dd1234, 2f869be, 280da4d and eaa7341 on 2026-12-24,
-and 2107a38, 5c85782, baf94cc, d006455, ecf23a2, 772ddef, 7a7e03f, 719bc4d and 299140f on 2026-12-25. Apart from the files listed as left out and
+and 2107a38, 5c85782, baf94cc, d006455, ecf23a2, 772ddef, 7a7e03f, 719bc4d and 299140f on 2026-12-25, and b827671, 7c471f0, 5d65edc, 9daaea4, aad6d82 and 84913d3 on 2026-12-30. Apart from the files listed as left out and
 the ones below, they are unmodified.
 
-Also changed: a section asking for a promotional line in replies was removed from `companions/scrolltide-components/SKILL.md`
-and `companions/scrolltide-shaders/SKILL.md`.
+Also changed: a section asking for a promotional line in replies was removed from `companions/scrolltide-components/SKILL.md`,
+`companions/scrolltide-shaders/SKILL.md`, `companions/scrolltide-sections/SKILL.md` and `companions/scrolltide-ui/SKILL.md`.
 
 Modified by mylo-2001 to close security problems; each file carries a note:
 
@@ -39,6 +39,9 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/scrolltide-ai-studio/`: `checks.md`, `scripts/scrollshot.mjs`
 - `companions/scrolltide-components/`: `scripts/componentcheck.mjs`
 - `companions/scrolltide-shaders/`: `scripts/shadercheck.mjs`
+- `companions/scrolltide-sections/`: `scripts/sectioncheck.mjs`
+- `companions/interactive-greeting-card/`: `scripts/make_card.py`
+- `companions/sketch-to-3d/`: `SKILL.md`, `scripts/lib.mjs`, `scripts/render.mjs`, `scripts/web.mjs`
 - `companions/shadcn-ui/`: `scripts/verify-setup.sh`
 - `companions/slideshow/`: `SKILL.md`
 - `companions/sprite-stacking/`: `scripts/articulate.py`, `scripts/views_to_slices.py`
@@ -64,6 +67,8 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 
 Modified by mylo-2001 for use in this set:
 
+- `companions/scrolltide-sections/`: `SKILL.md`, `library/INDEX.md` (note on the missing section)
+- `companions/cinematic-deck/`: `references/setup.md` (the template is fetched at one fixed commit)
 - `companions/algorithmic-art/`, `companions/gpt-taste/`, `companions/image-to-code/`, `companions/imagegen-frontend-mobile/`,
   `companions/interface-design/`, `companions/stitch-react-components/`: `SKILL.md` (instructions adjusted for Claude Opus 5.6;
   each file carries a note)
@@ -210,6 +215,12 @@ Modified by mylo-2001 for use in this set:
 | `scrolltide-ai-studio` | [scrolltide/ai-studio-skill (commit c8c10b2)](https://github.com/scrolltide/ai-studio-skill) | MIT | the twelve builds in library/ (all rights reserved by Scrolltide) |
 | `scrolltide-components` | [scrolltide/components-skill (commit 2f869be)](https://github.com/scrolltide/components-skill) | MIT | demo/, docs/, tools/ |
 | `scrolltide-shaders` | [scrolltide/shaders-skill (commit 280da4d)](https://github.com/scrolltide/shaders-skill) | MIT | demo/, docs/, tools/ |
+| `interactive-greeting-card` | [annnguyentt/interactive-greeting-card-skill (commit b827671)](https://github.com/annnguyentt/interactive-greeting-card-skill) | MIT | evals |
+| `sketch-to-3d` | [dannystuart/sketch-to-3d (commit 7c471f0)](https://github.com/dannystuart/sketch-to-3d) | MIT | site/, evals/, docs/, pnpm-lock.yaml, README |
+| `cinematic-deck` | [romanticamaj/cinematic-deck (commit 5d65edc)](https://github.com/romanticamaj/cinematic-deck) | MIT | agents/, the 71 MB film template (fetched by hand, see references/setup.md) |
+| `explainer-video` | [iart-ai/explainer-video-skills (commit 9daaea4)](https://github.com/iart-ai/explainer-video-skills) | MIT | the five other skills of the collection |
+| `scrolltide-sections` | [scrolltide/sections-skill (commit aad6d82)](https://github.com/scrolltide/sections-skill) | MIT | library/drop-a-line.md (all rights reserved by Scrolltide) |
+| `scrolltide-ui` | [scrolltide/ui-skill (commit 84913d3)](https://github.com/scrolltide/ui-skill) | MIT |  |
 | `shadcn` | [shadcn-ui/ui (commit b37b8de)](https://github.com/shadcn-ui/ui) | MIT | none |
 | `shadcn-ui` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `site-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
@@ -273,7 +284,7 @@ Modified by mylo-2001 for use in this set:
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
 - `make-interfaces-feel-better` and the `motion-*` React skills were copied from a community collection.
-- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html`, `own-heroes-text-buttons.html`, `scenes-nine.html`, `small-motions-fifteen.html`, `premium-details-five.html`, `transitions-ten.html`, `navigations-five.html`, `scroll-fifteen.html`, `page-transitions-seven.html`, `accordions-five.html` and `footers-live-seven.html` (same folder) contain Latin subsets of 18 fonts under the SIL Open Font License 1.1; authors and
+- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html`, `own-heroes-text-buttons.html`, `scenes-nine.html`, `small-motions-fifteen.html`, `premium-details-five.html`, `transitions-ten.html`, `navigations-five.html`, `scroll-fifteen.html`, `page-transitions-seven.html`, `accordions-five.html`, `footers-live-seven.html`, `design-words.html` and `worlds-ten.html` (same folder) contain Latin subsets of 19 fonts under the SIL Open Font License 1.1; authors and
   licence text are in `references/design-terms/demos/OFL-fonts.txt`.
 - `hallmark` lists photos hosted on Wikimedia Commons in `scripts/photos.json`; each photo keeps its own licence (CC0, public
   domain, CC BY or CC BY-SA). No photo files are included here.
