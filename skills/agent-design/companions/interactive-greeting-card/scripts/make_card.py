@@ -15,6 +15,7 @@ The card data is JSON. One card can be written at the top level; several go in "
 references/options.md for every setting, and references/living-cards.md for "live".
 """
 
+# Changed by mylo-2001: pictures on a network share are refused; the page is filled in one pass and lang is checked.
 import argparse
 import base64
 import html
@@ -22,6 +23,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -362,16 +364,21 @@ def build(config, base_dir, out, max_side=MAX_SIDE, check_only=False):
     data = {'page': page, 'cards': embedded}
     template = open(os.path.join(ASSETS, 'template.html'), encoding='utf-8').read()
     renderer = open(os.path.join(ASSETS, 'greeting-card.js'), encoding='utf-8').read()
-    page_html = (
-        template.replace('__LANG__', html.escape(config.get('lang', 'en')))
-        .replace('__TITLE__', html.escape(title))
-        .replace('__DESCRIPTION__', html.escape(description))
-        .replace('__HINT__', html.escape(hint))
-        .replace('__CANVAS_LABEL__', html.escape(label))
-        .replace('/*__FONTS__*/', font_css())
-        .replace('__CARD_DATA__', json_safe(json.dumps(data, ensure_ascii=False)))
-        .replace('__RENDERER__', script_safe(renderer))
-    )
+    lang = str(config.get('lang', 'en'))
+    if not re.fullmatch(r'[A-Za-z0-9-]{1,35}', lang):
+        raise SystemExit('lang must be a language code such as en or pt-BR')
+    # one pass: a value that holds the name of another placeholder is never filled a second time
+    values = {
+        '__LANG__': lang,
+        '__TITLE__': html.escape(title),
+        '__DESCRIPTION__': html.escape(description),
+        '__HINT__': html.escape(hint),
+        '__CANVAS_LABEL__': html.escape(label),
+        '/*__FONTS__*/': font_css(),
+        '__CARD_DATA__': json_safe(json.dumps(data, ensure_ascii=False)),
+        '__RENDERER__': script_safe(renderer),
+    }
+    page_html = re.sub('|'.join(re.escape(k) for k in values), lambda m: values[m.group(0)], template)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page_html)

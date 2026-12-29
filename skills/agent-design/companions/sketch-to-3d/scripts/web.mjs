@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Changed by mylo-2001: a model can only bring files from its own folder; programs are found by their full path.
+// Changed by mylo-2001: a model can only bring data and picture files from its own folder and never replaces the player;
+// values written into pages are escaped; programs are found by their full path.
 // Pack the live draw-on into a folder you drop into a website.
 //   node web.mjs <model file | --code module.js> --out <dir> [--play view|load|scroll|hover|click] [--end hold|loop|spin] [look options as render.mjs]
 // Writes <out>/sketch-to-3d/ (the folder for the site: sketch-player.js with three.js inside, the model, decoders/ only
@@ -60,12 +61,17 @@ if (ext === '.glb') {
   const b = fs.readFileSync(src);
   gltfJson = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
 } else if (ext === '.gltf') gltfJson = JSON.parse(fs.readFileSync(src, 'utf8'));
+// a model may bring only its data and pictures, and never a file this script writes itself
+const ASSET = /\.(bin|png|jpe?g|webp|avif|ktx2)$/i;
+const OWN = new Set(['sketch-player.js', 'poster.jpg', '.entry.js', file.toLowerCase()]);
 if (ext === '.gltf')
   for (const r of [...(gltfJson.buffers ?? []), ...(gltfJson.images ?? [])]) if (r.uri && !r.uri.startsWith('data:')) {
     // the file list comes from the model: a path that leaves the model's folder would copy a private file onto the site
     const uri = decodeURIComponent(r.uri);
     const from = inside(path.dirname(src), uri), to = inside(out, uri);
     if (!from || !to) throw new Error(`the model points to a file outside its own folder: ${JSON.stringify(uri.slice(0, 120))}`);
+    const rel = path.relative(out, to).split(path.sep).join('/').toLowerCase();
+    if (!ASSET.test(rel) || OWN.has(rel) || rel.startsWith('decoders/')) throw new Error(`the model asks for a file it may not bring: ${JSON.stringify(uri.slice(0, 120))}`);
     fs.cpSync(from, to);
   }
 if (ext === '.obj' && fs.existsSync(src.replace(/\.obj$/i, '.mtl'))) fs.copyFileSync(src.replace(/\.obj$/i, '.mtl'), path.join(out, name + '.mtl'));
@@ -86,16 +92,19 @@ const id = opt('id', `sketch-${name}`).replace(/[^\w-]+/g, '-'); // goes into th
 const ratio = `${pw} / ${ph}`;
 // where the folder will live on the site; an address from the site's root works from any page
 const base = opt('base', '/sketch-to-3d/').replace(/\/?$/, '/');
+if (!/^(https?:\/\/[\w.:-]+)?[\w.\/~%@-]*$/.test(base) || base.includes('--')) throw new Error('--base may hold only letters, digits and . / ~ % @ - _');
+// JSON that is safe inside a script, a comment and a page
+const js = (v) => JSON.stringify(v).replace(/[<>&\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 
 // the paste-in code for one way of playing. pin needs a tall track around a sticky element
 const codeFor = (opts, elId, src) => {
-  const call = JSON.stringify(opts);
+  const call = js(opts);
   const box = opts.play === 'pin'
     ? `<section data-sketch-track style="height: 300vh;">\n  <div id="${elId}" style="position: sticky; top: 0; height: 100vh;"></div>\n</section>`
     : `<div id="${elId}" style="width: 100%; aspect-ratio: ${ratio};"></div>`;
   return `${box}\n<script type="module">\n  import {mount} from '${src}sketch-player.js';\n  mount(document.getElementById('${elId}'), ${call});\n</script>`;
 };
-const call = JSON.stringify(o);
+const call = js(o);
 const snippet = `<!-- sketch-to-3d. Put the "sketch-to-3d" folder on your site at ${base} then paste this where it should appear. -->
 ${codeFor(o, id, base)}
 
@@ -170,7 +179,7 @@ fs.writeFileSync(
 ${modes.map(panel).join('\n')}
 <script type="module">
   import {mount} from './sketch-to-3d/sketch-player.js';
-  const modes = ${JSON.stringify(Object.fromEntries(modes.map((m) => [m.key, m.opts])))};
+  const modes = ${js(Object.fromEntries(modes.map((m) => [m.key, m.opts])))};
   const players = {};
   const show = async (key) => {
     document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === key));
