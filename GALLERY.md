@@ -3,6 +3,33 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten things in a small hotel
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxiii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#pool"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1435-poster.png"><img src="media/m-1435.webp" width="100%" alt="Headline on the pool floor"></picture></a><br>Headline on the pool floor</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#fog"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1436-poster.png"><img src="media/m-1436.webp" width="100%" alt="Fogged window"></picture></a><br>Fogged window</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#lamp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1437-poster.png"><img src="media/m-1437.webp" width="100%" alt="Lamp with a pull cord"></picture></a><br>Lamp with a pull cord</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#key"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1438-poster.png"><img src="media/m-1438.webp" width="100%" alt="Swinging room key"></picture></a><br>Swinging room key</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#vinyl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1439-poster.png"><img src="media/m-1439.webp" width="100%" alt="Record player"></picture></a><br>Record player</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#shelf"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1440-poster.png"><img src="media/m-1440.webp" width="100%" alt="Spines that turn"></picture></a><br>Spines that turn</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#sun"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1441-poster.png"><img src="media/m-1441.webp" width="100%" alt="Letters as a sundial"></picture></a><br>Letters as a sundial</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#foil"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1442-poster.png"><img src="media/m-1442.webp" width="100%" alt="Number from foil balloons"></picture></a><br>Number from foil balloons</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#trunk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1443-poster.png"><img src="media/m-1443.webp" width="100%" alt="Peeling stickers"></picture></a><br>Peeling stickers</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#post"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1444-poster.png"><img src="media/m-1444.webp" width="100%" alt="Postcard that becomes a plane"></picture></a><br>Postcard that becomes a plane</td>
+</tr>
+</table>
+
 ## A landing page in ten sections
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxi.md). Click a picture to try it.

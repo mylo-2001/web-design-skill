@@ -37,6 +37,18 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Ten things in a small hotel', [
+    ('small-hotel-ten#pool', 'm-1435', 'Headline on the pool floor'),
+    ('small-hotel-ten#fog', 'm-1436', 'Fogged window'),
+    ('small-hotel-ten#lamp', 'm-1437', 'Lamp with a pull cord'),
+    ('small-hotel-ten#key', 'm-1438', 'Swinging room key'),
+    ('small-hotel-ten#vinyl', 'm-1439', 'Record player'),
+    ('small-hotel-ten#shelf', 'm-1440', 'Spines that turn'),
+    ('small-hotel-ten#sun', 'm-1441', 'Letters as a sundial'),
+    ('small-hotel-ten#foil', 'm-1442', 'Number from foil balloons'),
+    ('small-hotel-ten#trunk', 'm-1443', 'Peeling stickers'),
+    ('small-hotel-ten#post', 'm-1444', 'Postcard that becomes a plane'),
+ ]),
  ('A landing page in ten sections', [
     ('slow-post-ten#carriers', 'm-1419', 'Headline brought by carriers'),
     ('slow-post-ten#train', 'm-1420', 'Steps as a train'),

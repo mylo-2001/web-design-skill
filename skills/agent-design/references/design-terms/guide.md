@@ -711,6 +711,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LXIII (#1435–#1444): ten things in a small hotel
+
+**Load `references/design-terms/effects-catalogue-lxiii.md` when** a page needs **one real object to play with**: headline on a pool floor, fogged window to wipe, lamp with a pull cord for light and dark, swinging key as a picker, record player, book spines that turn, letters as a sundial, foil balloon numbers, peeling stickers, a form that folds into a paper plane. Hotel, spa, travel, birthday, playlist, opening hours, contact. Ready code: [small-hotel-ten.html](demos/small-hotel-ten.html). Greek: πισίνα, νερό, θολό τζάμι, λάμπα με κορδόνι, κλειδί δωματίου, πικάπ, βιβλιοθήκη, ηλιακό ρολόι, μπαλόνια, αυτοκόλλητα, χάρτινο αεροπλάνο, ξενοδοχείο.
+
 ## Effects catalogue LXII (#1429–#1434): six interactive website sections
 
 **Load [effects-catalogue-lxii.md](effects-catalogue-lxii.md)** for studio portfolio reels that align by project, a full-screen menu with inline previews, campaign art direction across aspect ratios, a SaaS headline that splits a chart, fragrance notes over time or a responsive logo system. [Try the six sections](demos/studio-sections-six.html).

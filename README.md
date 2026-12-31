@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 78 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 79 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -119,6 +119,10 @@ Click a picture to open the page and play with it. Our own code, no library.
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#pool"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1435-poster.png"><img src="media/m-1435.webp" width="100%" alt="Headline on the pool floor"></picture></a><br>Headline on the pool floor</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#foil"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1442-poster.png"><img src="media/m-1442.webp" width="100%" alt="Number from foil balloons"></picture></a><br>Number from foil balloons</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#carriers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1419-poster.png"><img src="media/m-1419.webp" width="100%" alt="Headline brought by carriers"></picture></a><br>Headline brought by carriers</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#train"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1420-poster.png"><img src="media/m-1420.webp" width="100%" alt="Steps as a train"></picture></a><br>Steps as a train</td>
 </tr>
@@ -200,7 +204,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 78 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 79 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
