@@ -1,0 +1,1 @@
+# Empty on purpose. Bun reads bunfig.toml from the current folder, and such a file can run code; --config=<this file> stops that.

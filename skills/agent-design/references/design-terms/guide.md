@@ -711,6 +711,34 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LIII (#1309–#1328): ten 3D scenes to touch and ten worlds for a team of agents
+
+**Load `references/design-terms/effects-catalogue-liii.md` when** a hero, product story or playful page needs a **small 3D scene that answers to swipe, steer or tap**, or AI agents, a team or tasks should become a place: quarry bridge, rainbow race, shoe in midair, orbit, crowd, towers, capsule, storm, inbox cards, lanterns, galaxy, watch, wave, bot city, robot, code city, desks, floor plan, pencil race, bike ride. Demo: `references/design-terms/demos/interactive-3d-ten.html`, `references/design-terms/demos/agent-worlds-ten.html`.
+
+## Effects catalogue LII (#1297–#1308): twelve words that make 3D look real
+
+**Load `references/design-terms/effects-catalogue-lii.md` when** a 3D scene **looks flat, fake or like plastic**, or the user asks to "make it look real": HDRI sky, water shader, planar reflection, textures, normal maps, soft shadows, ambient occlusion, particles, environment map, volumetric light, path tracing, colour grade. Has the order and the three.js name of each. Demo: `references/design-terms/demos/render-words-twelve.html`.
+
+## Effects catalogue LI (#1255–#1296): twenty-two small rules and one poster in twenty styles
+
+**Load `references/design-terms/effects-catalogue-li.md` when** you check small things of a finished screen (**quotes, orphans, dashes, units, links, one star per screen, pulse, focus**), or the user must choose a **graphic style** by pointing: minimalism, maximalism, futuristic, vector, collage, retro, cyberpunk, pop art, glass, clay, pixel, editorial, Y2K, Swiss, surreal, bohemian, Victorian, graffiti, aurora, handwritten. Demo: `references/design-terms/demos/small-rules.html`, `references/design-terms/demos/poster-styles-twenty.html`.
+
+## Effects catalogue L (#1246–#1254): eight crafted footers and a menu made better in nine steps
+
+**Load `references/design-terms/effects-catalogue-l.md` when** a footer should be **a picture with a reason** (sky swap, high key, speed lines, golden hour, duotone, oil painting, starfield, hatching), or a **menu looks crowded or cheap** and has to become a calm glass panel; has the exact easings. Demo: `references/design-terms/demos/footers-scenes-eight.html`, `references/design-terms/demos/menu-nine-steps.html`.
+
+## Effects catalogue XLIX (#1220–#1245): sixteen ways to wait and ten details of touch
+
+**Load `references/design-terms/effects-catalogue-xlix.md` when** you need a **loading or progress state** that fits the job (comet ring, elastic dots, liquid, odometer, skeleton sweep, halftone, orbit, bars, check morph, button morph, hourglass, infinity, card shuffle, grid ripple, thinking text, Newton’s cradle), or a **phone-like detail**: pill split, dock wave, header shake, step back, card tuck, lens, jiggle, wheel picker, ripple, dust. Demo: `references/design-terms/demos/waiting-sixteen.html`, `references/design-terms/demos/touch-details-ten.html`.
+
+## Skin, eyes, hands and a character from Blender
+
+**Load `references/design-terms/realistic-people-and-turntables.md` when** a rendered person looks like plastic, a scene needs **skin, eyes, hands or cloth**, or a **character should turn 360°** out of Blender. Techniques and values, not tried by us.
+
+## Ten names people ask for, and what to take from them
+
+**Load `references/design-terms/ten-reference-names.md` when** the user says **"like Apple, Duolingo, Linear, Pentagram, Muji, Airbnb, Aesop, Notion, Stripe or Framer"**: what they mean by it, what to take and what to leave.
+
 ## Effects catalogue XLVIII (#1210–#1219): ten small worlds that feel huge
 
 **Load `references/design-terms/effects-catalogue-xlviii.md` when** a page or browser game needs a **3D world you can walk or sail in**, or a place must feel large: hedge camera, glass palace, lake wake, river to the sea, canopy city, season shift, shoal depth, farm roads, paper forest, bottomless shaft. Has the five rules for size and what ray-marched scenes cost. Demo: `references/design-terms/demos/worlds-ten.html`.

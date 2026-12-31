@@ -3,7 +3,7 @@
 The skills in `companions/` were written by the authors below and stay under their own licences. The licence text is in
 each folder. Copies were taken on 2026-12-15; `frontend-design` and the rows below that name one of
 the commits 8e00a8e, c8f31ea, b4811cf, 4293ace, e744eb1, 0cf239c or a81aca2 on 2026-12-16, and the commits 04977e1 and 823aa67 on 2026-12-17, and 9dd1234, 2f869be, 280da4d and eaa7341 on 2026-12-24,
-and 2107a38, 5c85782, baf94cc, d006455, ecf23a2, 772ddef, 7a7e03f, 719bc4d and 299140f on 2026-12-25, and b827671, 7c471f0, 5d65edc, 9daaea4, aad6d82 and 84913d3 on 2026-12-30. Apart from the files listed as left out and
+and 2107a38, 5c85782, baf94cc, d006455, ecf23a2, 772ddef, 7a7e03f, 719bc4d and 299140f on 2026-12-25, and b827671, 7c471f0, 5d65edc, 9daaea4, aad6d82, 84913d3 on 2026-12-30, and 4aeef54, e4430a8, eaa7341, 096fc18, 3d3278a, f9be468, a8f100a, e822e1e and 97cabb3 on 2026-12-31. Apart from the files listed as left out and
 the ones below, they are unmodified.
 
 Also changed: a section asking for a promotional line in replies was removed from `companions/scrolltide-components/SKILL.md`,
@@ -41,6 +41,12 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/scrolltide-shaders/`: `scripts/shadercheck.mjs`
 - `companions/scrolltide-sections/`: `scripts/sectioncheck.mjs`
 - `companions/interactive-greeting-card/`: `scripts/make_card.py`
+- `companions/ascii-diorama/`: `scripts/serve.mjs`, `SKILL.md`
+- `companions/cool-particles/`: `bin/cp.mjs`, `bin/empty.toml` (added), `SKILL.md`
+- `companions/fun-isometric/`: `bin/fi.mjs`, `bin/empty.toml` (added), `SKILL.md`
+- `companions/javascript-animation/`: `scripts/asset-audit.mjs`, `scripts/layout-check.mjs`, `scripts/render.mjs`, `SKILL.md`
+- `companions/line-art-animation/`: `scripts/clip.ts`
+- `companions/soundtrack/`: `scripts/sync-check.mjs`, `references/ai-music.md`
 - `companions/sketch-to-3d/`: `SKILL.md`, `scripts/lib.mjs`, `scripts/render.mjs`, `scripts/web.mjs`
 - `companions/shadcn-ui/`: `scripts/verify-setup.sh`
 - `companions/slideshow/`: `SKILL.md`
@@ -67,6 +73,13 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 
 Modified by mylo-2001 for use in this set:
 
+- `companions/accessible-animation/`, `companions/ascii-animation/`, `companions/lottie-animation/`, `companions/svg-animation/`,
+  `companions/particle-system/`, `companions/chart-animation/`: `SKILL.md` and `references/` (faults in the examples corrected, Windows paths,
+  no mention of scripts that are not included)
+- `companions/motion-art-direction/`: `SKILL.md` (narrower description)
+- `companions/line-art-animation/`: `SKILL.md`, `references/matching.md`, `scripts/capture.ts` (paths, no download from social networks, Windows browsers)
+- `companions/project-scan-ui/`, `companions/hover-particle-dissolve/`, `companions/animate-ink-landscapes/`: `SKILL.md` (links to parts that are not included)
+- `companions/threejs-cinematic-scenes/`: `SKILL.md`, `references/` (what is only upstream, what costs money)
 - `companions/scrolltide-sections/`: `SKILL.md`, `library/INDEX.md` (note on the missing section)
 - `companions/cinematic-deck/`: `references/setup.md` (the template is fetched at one fixed commit)
 - `companions/algorithmic-art/`, `companions/gpt-taste/`, `companions/image-to-code/`, `companions/imagegen-frontend-mobile/`,
@@ -221,6 +234,23 @@ Modified by mylo-2001 for use in this set:
 | `explainer-video` | [iart-ai/explainer-video-skills (commit 9daaea4)](https://github.com/iart-ai/explainer-video-skills) | MIT | the five other skills of the collection |
 | `scrolltide-sections` | [scrolltide/sections-skill (commit aad6d82)](https://github.com/scrolltide/sections-skill) | MIT | library/drop-a-line.md (all rights reserved by Scrolltide) |
 | `scrolltide-ui` | [scrolltide/ui-skill (commit 84913d3)](https://github.com/scrolltide/ui-skill) | MIT |  |
+| `accessible-animation` | [iart-ai/web-animation-skills (commit 4aeef54)](https://github.com/iart-ai/web-animation-skills) | MIT | scripts/ |
+| `ascii-animation` | [iart-ai/web-animation-skills (commit 4aeef54)](https://github.com/iart-ai/web-animation-skills) | MIT | scripts/ except img-to-ascii.mjs |
+| `lottie-animation` | [iart-ai/web-animation-skills (commit 4aeef54)](https://github.com/iart-ai/web-animation-skills) | MIT | scripts/ |
+| `svg-animation` | [iart-ai/web-animation-skills (commit 4aeef54)](https://github.com/iart-ai/web-animation-skills) | MIT | scripts/ |
+| `particle-system` | [iart-ai/webgl-animation-skills (commit e4430a8)](https://github.com/iart-ai/webgl-animation-skills) | MIT | scripts/ |
+| `chart-animation` | [iart-ai/motion-skills (commit eaa7341)](https://github.com/iart-ai/motion-skills) | MIT | scripts/seek-shot.sh |
+| `motion-art-direction` | [iart-ai/motion-skills (commit eaa7341)](https://github.com/iart-ai/motion-skills) | MIT | scripts/ |
+| `javascript-animation` | [iart-ai/javascript-animation-skills (commit 096fc18)](https://github.com/iart-ai/javascript-animation-skills) | MIT | the other skills of the collection |
+| `soundtrack` | [iart-ai/javascript-animation-skills (commit 096fc18)](https://github.com/iart-ai/javascript-animation-skills) | MIT | the other skills of the collection |
+| `ascii-diorama` | [JDhruv14/ascii-diorama (commit 3d3278a)](https://github.com/JDhruv14/ascii-diorama) | MIT; the starter fox is CC BY 4.0 and fetched on demand | examples, media |
+| `line-art-animation` | [JDhruv14/line-art-animation (commit f9be468)](https://github.com/JDhruv14/line-art-animation) | MIT | the MCP server, plugin files, lockfile |
+| `cool-particles` | [kelvinkn17/skills (commit a8f100a)](https://github.com/kelvinkn17/skills) | MIT | the site, publishing files |
+| `fun-isometric` | [kelvinkn17/skills (commit a8f100a)](https://github.com/kelvinkn17/skills) | MIT | the site, publishing files |
+| `project-scan-ui` | [MengTo/Skills (commit e822e1e)](https://github.com/MengTo/Skills) | MIT | demo/, pictures |
+| `hover-particle-dissolve` | [MengTo/Skills (commit e822e1e)](https://github.com/MengTo/Skills) | MIT | demo/ |
+| `animate-ink-landscapes` | [MengTo/Skills (commit e822e1e)](https://github.com/MengTo/Skills) | MIT | demo/, pictures |
+| `threejs-cinematic-scenes` | [michaelheina/threejs-cinematic-skill-for-agents (commit 97cabb3)](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) | MIT | example/, tools/ |
 | `shadcn` | [shadcn-ui/ui (commit b37b8de)](https://github.com/shadcn-ui/ui) | MIT | none |
 | `shadcn-ui` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | tests/ |
 | `site-md` | [google-labs-code/stitch-skills (commit 10b1e07)](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | none |
@@ -284,7 +314,7 @@ Modified by mylo-2001 for use in this set:
 - `anti-ui-slop` was copied from a local install; its original repository was not located.
 - `vercel-composition-patterns` is authored by Vercel and was copied from the kokonutui repository.
 - `make-interfaces-feel-better` and the `motion-*` React skills were copied from a community collection.
-- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html`, `own-heroes-text-buttons.html`, `scenes-nine.html`, `small-motions-fifteen.html`, `premium-details-five.html`, `transitions-ten.html`, `navigations-five.html`, `scroll-fifteen.html`, `page-transitions-seven.html`, `accordions-five.html`, `footers-live-seven.html`, `design-words.html` and `worlds-ten.html` (same folder) contain Latin subsets of 19 fonts under the SIL Open Font License 1.1; authors and
+- `references/design-terms/demos/styles-fifteen.html`, `own-navs-footers.html`, `own-heroes-text-buttons.html`, `scenes-nine.html`, `small-motions-fifteen.html`, `premium-details-five.html`, `transitions-ten.html`, `navigations-five.html`, `scroll-fifteen.html`, `page-transitions-seven.html`, `accordions-five.html`, `footers-live-seven.html`, `design-words.html`, `worlds-ten.html`, `waiting-sixteen.html`, `touch-details-ten.html`, `footers-scenes-eight.html`, `menu-nine-steps.html`, `small-rules.html`, `poster-styles-twenty.html`, `render-words-twelve.html`, `interactive-3d-ten.html`, `agent-worlds-ten.html` (same folder) contain Latin subsets of 19 fonts under the SIL Open Font License 1.1; authors and
   licence text are in `references/design-terms/demos/OFL-fonts.txt`.
 - `hallmark` lists photos hosted on Wikimedia Commons in `scripts/photos.json`; each photo keeps its own licence (CC0, public
   domain, CC BY or CC BY-SA). No photo files are included here.

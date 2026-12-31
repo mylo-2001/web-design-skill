@@ -14,6 +14,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `refero-design` - study real product screens before designing. **Bundled:** `companions/refero-design/SKILL.md`
 - `design-dna` - extract tokens, style and effects from a reference image or site. **Bundled:** `companions/design-dna/SKILL.md`
 - `signature-web-experiences` - ten ambitious scene concepts with effort, risk and a cheaper substitute. **Module:** `references/signature-web-experiences/guide.md`
+- `project-scan-ui` - a beam of light leaves a 3D object, crosses the page and uncovers a glass panel. **Bundled:** `companions/project-scan-ui/SKILL.md`
 - `awwwards` - award-tier pages; a source of scenes; not for admin UI. **Bundled:** `companions/awwwards/SKILL.md`
 - `motionsites-web-builder` - cinematic landing pages from section references. **Bundled:** `companions/motionsites-web-builder/SKILL.md`
 - `cinematic-scroll-websites` - a page where scrolling plays a film or a drawn scene; ten finished designs with their prompts. **Bundled:** `companions/cinematic-scroll-websites/SKILL.md`
@@ -86,11 +87,15 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `review-animations` - strict review of motion code. **Bundled:** `companions/review-animations/SKILL.md`
 - `oil-motion-effect` - press, switch, overlay and page motion; finds jank frame by frame. **Bundled:** `companions/oil-motion-effect/SKILL.md`
 - `animated-icons` - choose, license-check and wire animated icons. **Module:** `references/animated-icons/guide.md`
+- `fun-isometric` - small isometric icons from code that move on hover, exported as SVG, React or film. **Bundled:** `companions/fun-isometric/SKILL.md`
+- `svg-animation` - SVG that draws itself, changes shape or follows a path; which SVGO settings break it. **Bundled:** `companions/svg-animation/SKILL.md`
+- `lottie-animation` - Lottie and dotLottie on a page: play, scroll, segments, themes, file size, still picture for reduced motion. **Bundled:** `companions/lottie-animation/SKILL.md`
 - `motion-foundations` - React: tokens, springs, reduced motion. **Bundled:** `companions/motion-foundations/SKILL.md`
 - `motion-patterns` - React: modal, toast, stagger, page patterns. **Bundled:** `companions/motion-patterns/SKILL.md`
 - `motion-advanced` - React: drag, gestures, text, SVG. **Bundled:** `companions/motion-advanced/SKILL.md`
 - `react-view-transitions` - React: shared elements and route transitions. **Bundled:** `companions/react-view-transitions/SKILL.md`
 - `animejs` - anime.js 5: animate, timelines, stagger, scroll sync, text split, SVG draw and morph, drag, layout; tested. **Module:** `references/animejs/guide.md`
+- `javascript-animation` - a film drawn by one HTML page in code, frame by frame, with checks for layout and outside files. Needs Node, ffmpeg, playwright-core. **Bundled:** `companions/javascript-animation/SKILL.md`
 - `theatre-js` - Theatre.js: keyframed sequences edited visually, saved as JSON, played or scrubbed by scroll; Studio only in development; tested. **Module:** `references/theatre-js/guide.md`
 - `rive-web` - putting a Rive .riv file on a web page: loading, inputs and data binding, events, resize, off-screen pause, wasm self-hosting, cleanup; tested. **Module:** `references/rive-web/guide.md`
 - `rive` - Rive files and the Rive CLI (official skill); pair with rive-web for the web runtime. **Bundled:** `companions/rive/SKILL.md`
@@ -118,6 +123,9 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `threejs-animation` - clips, morphs, skeletons. **Bundled:** `companions/threejs-animation/SKILL.md`
 - `threejs-interaction` - raycasting, controls. **Bundled:** `companions/threejs-interaction/SKILL.md`
 - `threejs-shaders` - GLSL. **Bundled:** `companions/threejs-shaders/SKILL.md`
+- `hover-particle-dissolve` - the touched part of a 3D model breaks into grains and comes back. **Bundled:** `companions/hover-particle-dissolve/SKILL.md`
+- `cool-particles` - a logo, picture or shape becomes a cloud of dots that forms, scatters and answers the pointer; React and three.js. **Bundled:** `companions/cool-particles/SKILL.md`
+- `particle-system` - particles in canvas, WebGL points or on the graphics card: forces, life, snow, smoke, sparks, picture to dots. **Bundled:** `companions/particle-system/SKILL.md`
 - `threejs-postprocessing` - bloom, depth of field. **Bundled:** `companions/threejs-postprocessing/SKILL.md`
 - `sprite-stacking` - rotatable fake-3D pixel art from four views, for Canvas, Godot, Unity or Phaser. **Bundled:** `companions/sprite-stacking/SKILL.md`
 - `algorithmic-art` - seeded p5.js art. **Bundled:** `companions/algorithmic-art/SKILL.md`
@@ -125,6 +133,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `babylonjs` - Babylon.js 9: a full 3D engine for configurators, games and heavy 3D apps; imports, WebGPU fallback, glTF, picking, pause, dispose; tested. **Module:** `references/babylonjs/guide.md`
 - `ogl` - OGL: a tiny WebGL library for one shader effect, image distortion or a small 3D scene where three.js is too big; tested. **Module:** `references/ogl/guide.md`
 - `ascii-rest` - animated ASCII art for pages, READMEs and terminals. **Bundled:** `companions/ascii-rest/SKILL.md`
+- `ascii-diorama` - a small 3D scene shown in characters that visitors can turn; three.js with a starter. **Bundled:** `companions/ascii-diorama/SKILL.md`
+- `ascii-animation` - pictures, video and 3D drawn in characters, in colour or plain, with a script that turns an image into text. **Bundled:** `companions/ascii-animation/SKILL.md`
 - `pixelcore` - pixel-art scenes, loops and games with real light, in WebGL2. **Bundled:** `companions/pixelcore/SKILL.md`
 - `threejs-asset-pipeline` - smaller GLB files: Draco, meshopt, KTX2, WebP. **Bundled:** `companions/threejs-asset-pipeline/SKILL.md`
 - `threejs-performance` - find out why a scene is slow; fewer draw calls, instancing, LOD. **Bundled:** `companions/threejs-performance/SKILL.md`
@@ -170,6 +180,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `scrolltide-ui` - dashboards and admin screens with numbers that add up; a script checks contrast, clipping, focus and the sums. **Bundled:** `companions/scrolltide-ui/SKILL.md`
 - `data-viz` - chart choice and honest encoding. **Bundled:** `companions/data-viz/SKILL.md`
 - `frontend-a11y` - semantic HTML, ARIA, focus, forms in React. **Bundled:** `companions/frontend-a11y/SKILL.md`
+- `accessible-animation` - motion that respects reduced motion: what to remove, soften or keep, a pause button, focus, and how to test both states. **Bundled:** `companions/accessible-animation/SKILL.md`
 - `ui-design` - its Audit rules and Break mode (worst-case data); direction and build stay with the coordinator. **Bundled:** `companions/ui-design/SKILL.md`
 - `ui-verification` - browser probes: keyboard focus walk, hit targets, 320 px overflow, failed requests, layout shift. **Bundled:** `companions/ui-verification/SKILL.md`
 
@@ -192,6 +203,8 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `diagram-design` - branded diagrams. Separate install: `cathrynlavery/diagram-design`
 - `stack-diagram` - architecture diagrams with real logos. **Bundled:** `companions/stack-diagram/SKILL.md`
 - `dimensional-drawing` - technical drawing sheet of a component or product. **Bundled:** `companions/dimensional-drawing/SKILL.md`
+- `animate-ink-landscapes` - an ink landscape that is drawn stroke by stroke, then washed with colour. **Bundled:** `companions/animate-ink-landscapes/SKILL.md`
+- `line-art-animation` - figures and places drawn in one ink line that walk and move; TypeScript kit with two examples. **Bundled:** `companions/line-art-animation/SKILL.md`
 - `dimensional-drawing-motion` - the same sheet as a short film. **Bundled:** `companions/dimensional-drawing-motion/SKILL.md`
 - `anatomy` - interactive isometric SVG figure of an object, with shading and a live readout. **Bundled:** `companions/anatomy/SKILL.md`
 - `hairline-create` - one isometric line figure that answers the pointer, as a single HTML file. **Bundled:** `companions/hairline-create/SKILL.md`
@@ -203,10 +216,13 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `code-motion` - films drawn by one `seek(t)` function: exact springs, beat grid, seamless loops, 120 scene ideas, export; tested loop. **Module:** `references/code-motion/guide.md`
 - `film-techniques` - every usual film technique (camera, lens, time, cuts, light, type, hand-made looks) with its web version; the useful ones for pages are marked. **Module:** `references/film-techniques/guide.md`
 - `motion-brief-writer` - rough idea to exact build brief. **Bundled:** `companions/motion-brief-writer/SKILL.md`
+- `soundtrack` - music and sounds for a film made in code, and a check that cuts land on the beat. Its AI music part costs money: ask first. **Bundled:** `companions/soundtrack/SKILL.md`
+- `motion-art-direction` - the rules of a motion film before anyone animates: one easing, one timing, one transition, what stays still. **Bundled:** `companions/motion-art-direction/SKILL.md`
 - `motion-prompt-writer` - an 8-part prompt for one looping graphic. **Bundled:** `companions/motion-prompt-writer/SKILL.md`
 - `reference-to-motion` - references to a scene-by-scene prompt. **Bundled:** `companions/reference-to-motion/SKILL.md`
 - `motion-effects` - 16 branded 8-second effects. **Bundled:** `companions/motion-effects/SKILL.md`
 - `animated-chart` - looping chart with exact values. **Bundled:** `companions/animated-chart/SKILL.md`
+- `chart-animation` - charts for a film: growing bars, bar race, lines that draw, counting numbers, cleaned data. **Bundled:** `companions/chart-animation/SKILL.md`
 - `bang-motion` - cinematic openers and explainers with GSAP. **Bundled:** `companions/bang-motion/SKILL.md`
 - `remotion-motion-graphics` - video in React. **Bundled:** `companions/remotion-motion-graphics/SKILL.md`
 - `remocn` - ready Remotion components through the shadcn registry: scenes, text, transitions; storyboard and render. **Bundled:** `companions/remocn/SKILL.md`
@@ -223,6 +239,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 - `stageshow` - drawn product UI that looks real, as a still or a cursor walkthrough: windows, dashboards, phones, bento grids; React. **Bundled:** `companions/stageshow/SKILL.md`
 - `apple-launch-film` - Apple-style Mac launch film. **Bundled:** `companions/apple-launch-film/SKILL.md`
 - `title-sequence-3d` - 3D title sequence. **Bundled:** `companions/title-sequence-3d/SKILL.md`
+- `threejs-cinematic-scenes` - film-like three.js scenes: light, lens, water, city, vehicles, sound, trailer; checks by picture. **Bundled:** `companions/threejs-cinematic-scenes/SKILL.md`
 - `milestone-reveal` - points gather into your number. **Bundled:** `companions/milestone-reveal/SKILL.md`
 - `vox-explainer` - paper-collage documentary explainer. **Bundled:** `companions/vox-explainer/SKILL.md`
 - `explainer-video` - script, storyboard, narration and caption timing for a 30 to 90 second explainer; two check scripts. **Bundled:** `companions/explainer-video/SKILL.md`

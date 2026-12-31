@@ -1,4 +1,4 @@
-# Video and 3D tools looked at between 2026-12-24 and 28
+# Video and 3D tools looked at between 2026-12-24 and 31
 
 What each one is, and why it is a skill here, only a source, or neither. Licences and dates were read on GitHub in those
 days. "Not run" means read about, not tested. Check again before using one in client work.
@@ -11,6 +11,9 @@ days. "Not run" means read about, not tested. Check again before using one in cl
 | `ahujasid/mcp-for-blender` | an agent drives an open Blender | GPL-3.0; runs any code inside Blender. The `blender-*` skills work without it |
 | `facebookresearch/map-anything` | photos of a place become a 3D scene with real sizes | Apache-2.0 code, each model has its own licence. A research model, wants a strong graphics card. Not run |
 | `VAST-AI-Research/UniRig` | a skeleton for a finished 3D model | MIT; needs an NVIDIA card with 8 GB. Not run. Without one: `blender-character-rigging` |
+| `Moh4696/open-3d-skills` (abb53d2) | nine skills for 3D scenes, scroll films and product shots | MIT. Read and used on one machine; not in this repo |
+| `pasqualevitiello/plotter` (83c627f), `lurkar/just-add-z` (d1e12a9), `RobLe3/cc-blender-skill` (a2634b5), `mintdotgg/mint-threejs-skills` (8154839), `xikhar/papercraft` (d47993e) | plotter drawings; depth for flat things; Blender by script; three.js skills; paper models | MIT. Not read in full, not installed |
+| `EL4CTEO/blender-skills` (b41afe2) | 28 Blender skills for Blender 5.2+ | MIT; compared on 2026-12-31, the installed `blender-*` skills are the same |
 | `Tencent-Hunyuan/Hunyuan3D-2.1` | a picture becomes a textured model | **Its licence does not apply in the EU, the UK and South Korea: do not use it or its results there.** Needs 10 to 29 GB of graphics memory |
 
 ## Making and cutting video
@@ -33,6 +36,18 @@ days. "Not run" means read about, not tested. Check again before using one in cl
 | `lemomo-ai/lemo-opuscar` | 99 film styles made in code | code MIT, guides CC BY-NC with an extra permission: **films you make with it are yours, paid and client work included, no credit needed**; samples by others that you use keep their own terms. The guides themselves may be shared only without profit and with credit, so they are not copied here. Its setup fetches the newest version at every use |
 | `JuneYaooo/rea-video` | takes a finished video apart shot by shot: how each was made, text, sound, rhythm, and a plan to remake it | Apache-2.0, Python and ffmpeg, no key needed. Instructions in Chinese. `--vlm` sends clips to an outside company. Open the report of an unknown video offline |
 | `zhuyansen/awesome-claude-video-skills` | a list of 180 video projects with grades | the list is CC0; every project has its own licence |
+| `Hype-yolo/claude-motion-skill` (607fe98), `krisyangdev/motionboard` (c9bbe62), `kiselas/every-frame-is-code` (d4f0a5d), `sharbelxyz/motion-director` (a21ffbf), `Nyxera0x/cutaway` (5d8f1c6), `Phantom-Con-Artist/unparalleled-motion-design` (180c1ff), `kelano86/what-if-animation` (8092fb5), `ItsssssJack/claude-video-2` (18891e4), `rossark0/rossark-motion-skill` (dc7bd50) | skills for motion films, boards, cutaways and explainers | MIT. Not read in full, not installed: read the scripts before you run them |
+| `aldegad/sprite-gen` (354ca26), `charolettebradford1361985svo-bit/stable-sprite-animation` (92056f5) | sprite sheets with a figure that stays the same | Apache-2.0 and MIT. Not read in full. They call paid picture models |
+| `illodev/drawn-by-code` (713156c), `remi-kailli/blender-procedural-animation-skill` (66dc2e9) | cartoons in code; procedural movement in Blender | MIT for the code only: the ElevenLabs sounds of the first, the characters and brand of the second are not free |
+| `feitangyuan/motion-web` | motion pages | **CC BY-NC: not for paid work**, not copied |
+| `imMamdouhaboammar/motion-graphics-skills` | motion graphics skills | **proprietary: read it, take nothing** |
+| `WyattBlue/auto-editor` | cuts silence out of a recording | Unlicense, runs on your machine. Listen to every cut |
+| `browser-use/video-use` | an agent edits raw footage by its transcript | MIT. Its speech service needs a key and gets your sound. Not run |
+| `mifi/lossless-cut` | cuts and joins without a new encode | GPL-2.0, a program with windows. Cuts land on key frames |
+| `jamiepine/voicebox` | speech with a voice copied from a sample, on your machine | MIT. Only with the consent of the person whose voice it is. Not run |
+| `OpenCut-app/OpenCut` | a video editor in the browser | MIT; the project moved to `OpenCut-app/editor`. Not run |
+| `heygen-com/hyperframes` | films written in HTML | Apache-2.0; the `hyperframes` skills |
+| `openai/whisper` | speech to text | MIT. `faster-whisper` below does the same faster |
 | `mattypark/Motion-graphics-skill` | motion video director | **no licence: read it, take nothing** |
 | `LPengYang/MotionClone` (also `Bujiazi/MotionClone`) | copies the motion of one clip into another | **no licence**; research code from 2025 |
 
@@ -91,6 +106,7 @@ same job better; take them only for the special thing they do.
 | `gokayfem/shader-skills` | a tested GLSL library, checker and offline preview | MIT. The skill is `shader-art-coding`, about 7 MB |
 | `scrolltide/components-skill`, `scrolltide/shaders-skill` | components and looping backgrounds with a check script | MIT; skills `scrolltide-components` and `scrolltide-shaders` |
 | `scrolltide/sections-skill`, `scrolltide/ui-skill` | page sections and dashboards, each with a check script | MIT, one footer may not be passed on; skills `scrolltide-sections` and `scrolltide-ui` |
+| `MengTo/Skills` (e822e1e) | 310 skills for 3D and web pages: cursor robot, rain on glass, motorbike ride, rooms | MIT. Three are here: `project-scan-ui`, `hover-particle-dissolve`, `animate-ink-landscapes`. The others were not read |
 | `CloudAI-X/threejs-skills` | 18 three.js skills | MIT; the `threejs-*` family |
 | `FreekHeijting/Three.js-Claude-Skill-Package` | 24 three.js skills | MIT. Same ground as the family above, so not added |
 | `schteppe/p2.js` | 2D physics | MIT, **no longer developed (last change 2022)**. Take matter-js or Rapier (`threejs-physics`) |

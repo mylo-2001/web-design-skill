@@ -1,10 +1,10 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 192
+direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 57 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 66 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -117,6 +117,14 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#quarry"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1309-poster.png"><img src="media/m-1309.webp" width="100%" alt="The quarry comes alive"></picture></a><br>The quarry comes alive</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#shoe"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1311-poster.png"><img src="media/m-1311.webp" width="100%" alt="Build a shoe in midair"></picture></a><br>Build a shoe in midair</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/agent-worlds-ten.html#plan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1326-poster.png"><img src="media/m-1326.webp" width="100%" alt="Walk into a floor plan"></picture></a><br>Walk into a floor plan</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/render-words-twelve.html#12"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1308-poster.png"><img src="media/m-1308.webp" width="100%" alt="Colour grade"></picture></a><br>Colour grade</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#canopy"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1214-poster.png"><img src="media/m-1214.webp" width="100%" alt="Canopy city"></picture></a><br>Canopy city</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#seasons"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1215-poster.png"><img src="media/m-1215.webp" width="100%" alt="Season shift"></picture></a><br>Season shift</td>
 </tr>
@@ -162,7 +170,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 57 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 66 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
@@ -193,7 +201,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 ### Bundled companion skills
 
-192 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
+209 skills by other authors are included with their licences: GSAP, Lenis, Three.js, shadcn, React motion, taste and
 review skills, Google Stitch, brand and slides, HyperFrames, motion graphics and video. See the [full tree](skills/agent-design/references/design-tree.md) and
 the [authors and licences](skills/agent-design/THIRD-PARTY-NOTICES.md).
 
