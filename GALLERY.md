@@ -3,6 +3,33 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten lessons at a sailing school
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxv.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#wind"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1450-poster.png"><img src="media/m-1450.webp" width="100%" alt="A wind you can turn"></picture></a><br>A wind you can turn</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#seats"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1451-poster.png"><img src="media/m-1451.webp" width="100%" alt="Seat plan with &quot;sit us together&quot;"></picture></a><br>Seat plan with "sit us together"</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#chart"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1452-poster.png"><img src="media/m-1452.webp" width="100%" alt="Chart above, cut below"></picture></a><br>Chart above, cut below</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#knot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1453-poster.png"><img src="media/m-1453.webp" width="100%" alt="A knot that ties itself"></picture></a><br>A knot that ties itself</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#flags"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1454-poster.png"><img src="media/m-1454.webp" width="100%" alt="Your name in signal flags"></picture></a><br>Your name in signal flags</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#year"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1455-poster.png"><img src="media/m-1455.webp" width="100%" alt="A year as a spiral that unrolls"></picture></a><br>A year as a spiral that unrolls</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#vote"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1456-poster.png"><img src="media/m-1456.webp" width="100%" alt="Votes that change their shape"></picture></a><br>Votes that change their shape</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#hold"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1457-poster.png"><img src="media/m-1457.webp" width="100%" alt="Circles inside circles"></picture></a><br>Circles inside circles</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#warm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1458-poster.png"><img src="media/m-1458.webp" width="100%" alt="A planet with lines of equal warmth"></picture></a><br>A planet with lines of equal warmth</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#bars"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1459-poster.png"><img src="media/m-1459.webp" width="100%" alt="A picture made of bars"></picture></a><br>A picture made of bars</td>
+</tr>
+</table>
+
 ## Five hotels that share nothing
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxiv.md). Click a picture to try it.

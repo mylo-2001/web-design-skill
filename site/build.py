@@ -37,6 +37,18 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Ten lessons at a sailing school', [
+    ('sailing-school-ten#wind', 'm-1450', 'A wind you can turn'),
+    ('sailing-school-ten#seats', 'm-1451', 'Seat plan with "sit us together"'),
+    ('sailing-school-ten#chart', 'm-1452', 'Chart above, cut below'),
+    ('sailing-school-ten#knot', 'm-1453', 'A knot that ties itself'),
+    ('sailing-school-ten#flags', 'm-1454', 'Your name in signal flags'),
+    ('sailing-school-ten#year', 'm-1455', 'A year as a spiral that unrolls'),
+    ('sailing-school-ten#vote', 'm-1456', 'Votes that change their shape'),
+    ('sailing-school-ten#hold', 'm-1457', 'Circles inside circles'),
+    ('sailing-school-ten#warm', 'm-1458', 'A planet with lines of equal warmth'),
+    ('sailing-school-ten#bars', 'm-1459', 'A picture made of bars'),
+ ]),
  ('Five hotels that share nothing', [
     ('five-hotels#film', 'm-1445', 'The Last Ferry: fullscreen film, camera from the ferry into one lit window'),
     ('five-hotels#cover', 'm-1446', 'Kolumne: magazine cover, vertical index, rooms as articles that run sideways'),

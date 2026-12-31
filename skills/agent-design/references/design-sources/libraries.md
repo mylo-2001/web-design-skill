@@ -47,13 +47,15 @@ Read once, for effects #1329 to #1396. Ideas only: no code, picture or text was 
 | uberdesigner.ai/library | templates, sections and components made with AI; about 700 entries in the list | full list of titles, some previews |
 | annnimate.com | 187 GSAP components | full list with descriptions. Paid |
 | recent.design | about 300 showcases of animation and design | full list. Says "reference only" |
-| reactbits.dev, kokonutui.com, ui.watermelon.sh | React components | full lists. React Bits is MIT with Commons Clause |
-| animejs.com, echarts.apache.org | engines with example pages | example pages |
+| reactbits.dev, kokonutui.com, ui.watermelon.sh | React components | full lists; the page of every public component opened and photographed at rest, on hover and after a press. Many Watermelon blocks showed only their loading state. React Bits is MIT with Commons Clause |
+| animejs.com | engine with documentation | all pages photographed |
 | motionsites.ai, prompt-motion.com, getlayers.ai/templates | page templates and prompts | lists; Prompt Motion says "reference only" |
 | 21st.dev/community/components | React components by many authors | front lists only |
-| forthemakers.design, boringweb.gallery/studios, details.so/inspo | small libraries of details and studio sites | lists |
+| forthemakers.design, details.so/inspo | small libraries of details | titles, descriptions |
+| boringweb.gallery/studios | design studios | list; 148 of the studios' own sites opened and scrolled |
 | viewportui.com | short films of interface ideas | titles. Says "reference only" |
-| inspora.design | websites and logos | partly; it limits fast reading, go slowly |
+| inspora.design | websites and logos | the first pages only, then a check for bots stops scripts, also at slow speed (2027-01-01). Not worked around: open it yourself |
+| echarts.apache.org/examples | 329 chart examples | all of them as pictures and names; the moving ones were not played one by one |
 | regards.design | websites and website animations | public pages only. Search and Discover are for people; agents are sent to its own connector |
 | memorabl.es | memorable sites | front page; inner pages refused |
 | landing.love | 12,242 filmed website sections in 18 kinds (hero, menu, pricing, FAQ, footer…), each with the effect it uses | the first page of all 18 kinds, about 290 clips, two moments of each, in an ordinary browser. Scripts are stopped at the door. Its connector for agents is paid |

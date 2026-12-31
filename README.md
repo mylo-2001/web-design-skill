@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 29 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 80 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 81 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -138,6 +138,10 @@ Click a picture to open the page and play with it. Our own code, no library.
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#warm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1458-poster.png"><img src="media/m-1458.webp" width="100%" alt="A planet with lines of equal warmth"></picture></a><br>A planet with lines of equal warmth</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#knot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1453-poster.png"><img src="media/m-1453.webp" width="100%" alt="A knot that ties itself"></picture></a><br>A knot that ties itself</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#pool"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1435-poster.png"><img src="media/m-1435.webp" width="100%" alt="Headline on the pool floor"></picture></a><br>Headline on the pool floor</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#foil"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1442-poster.png"><img src="media/m-1442.webp" width="100%" alt="Number from foil balloons"></picture></a><br>Number from foil balloons</td>
 </tr>
@@ -223,7 +227,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 80 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 81 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
