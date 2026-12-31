@@ -17,25 +17,15 @@
 // Options: --card N (which entry of CARDS), --scale 2 (3840x2160 from a 1920x1080 page).
 // Moments are frames (90) or seconds (1.5s).
 //
-// Needs: node >= 18, `npm i --prefix <skill> playwright-core`, ffmpeg, and Chrome installed (or `npx playwright install chromium` once).
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createRequire } from 'node:module';
+// Needs: node >= 18, `npm i --prefix <skill> playwright-core`, ffmpeg, and Chrome installed (or `node <skill>/node_modules/playwright-core/cli.js install chromium` once).
+import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
-import { writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { resolve, join, parse } from 'node:path';
 import { tmpdir } from 'node:os';
 
-// changed by mylo-2001, 2026-12-31: playwright is loaded from this skill's own node_modules only. import('playwright-core')
-// would also search every folder above, which is the visited project when the skill is installed inside it.
-const SKILL = resolve(fileURLToPath(new URL('..', import.meta.url)));
-async function loadChromium() {
-  const need = createRequire(import.meta.url);
-  for (const name of ['playwright-core', 'playwright']) {
-    const dir = join(SKILL, 'node_modules', name);
-    if (existsSync(join(dir, 'package.json'))) return need(dir).chromium;
-  }
-  throw new Error(`playwright-core not found. After asking the user, run: npm i --prefix "${SKILL}" playwright-core`);
-}
+// changed by mylo-2001, 2026-12-31: playwright and all it asks for load from this skill's own node_modules only
+import { loadChromium } from './load-chromium.mjs';
 
 const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i < 0 ? undefined : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };

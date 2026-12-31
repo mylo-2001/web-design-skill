@@ -88,4 +88,4 @@ Render stills of the frames you change instead of re-rendering the whole film ea
 - `references/character.md`: only when there's a character.
 - `references/qc.md`: the self-check list.
 
-Requirements: Node 18+, ffmpeg, Chrome (or `npx playwright install chromium`), and `npm i --prefix <skill> playwright-core` (ask first; without `--prefix` npm may install into a project above). The scripts do not load it from the project you are in.
+Requirements: Node 18+, ffmpeg, Chrome (or `node <skill>/node_modules/playwright-core/cli.js install chromium`), and `npm i --prefix <skill> playwright-core` (ask first; without `--prefix` npm may install into a project above). The scripts do not load it from the project you are in.

@@ -150,6 +150,7 @@ For a self-contained web ASCII piece (generative field, image/video→ASCII, `As
 **Verify loop — render → freeze → screenshot → check:** render at a few simulated times (`?t=0`, `?t=1000`, `?t=2000`), screenshot each, and check **fidelity** (ramp reads dark→light correctly, motion evolves) plus **artifacts** (vertical stretch from missing cell-aspect correction, wrong invert on a light bg, clipped grid, FOUC before the monospace font loads — fonts settle the cell metrics, so wait). Any headless tool works:
 
 ```bash
+# npx runs the copy of playwright in the current project: only in a project you trust
 npx --no-install playwright screenshot --wait-for-timeout=500 "file:///$(cygpath -m "$PWD" 2>/dev/null || echo "$PWD")/ascii.html?t=1000" frame-mid.png
 ```
 

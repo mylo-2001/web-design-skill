@@ -182,6 +182,7 @@ For a self-contained demo the deliverable is **one HTML file that opens directly
 **Verify loop — screenshot BOTH states:** capture the normal path AND the reduced path, mid-animation each, and confirm Tier-1 motion is gone, Tier-2 is a short fade, Tier-3 survives. Emulate the preference for the CSS layer (Playwright `browser.newContext({ reducedMotion: "reduce" })`; the agent's browser tool can emulate it too):
 
 ```bash
+# npx runs the copy of playwright in the current project: only in a project you trust
 npx --no-install playwright screenshot --wait-for-timeout=500 "file:///$(cygpath -m "$PWD" 2>/dev/null || echo "$PWD")/demo.html?t=0.6" normal.png
 # this forces the JS path only; for the CSS path take the picture in a script with browser.newContext({ reducedMotion: "reduce" })
 npx --no-install playwright screenshot --wait-for-timeout=500 "file:///$(cygpath -m "$PWD" 2>/dev/null || echo "$PWD")/demo.html?t=0.6&reduce=1" reduced.png

@@ -14,13 +14,14 @@
 //                           in magenta, with the spot ringed. A tap that shows no magenta does
 //                           nothing; magenta in the wrong place means a patch is misplaced.
 //
-// Needs Node and Playwright with a Chromium (npm i playwright && npx playwright install chromium).
+// Needs Node and Playwright with a Chromium (npm i --prefix <skill> playwright-core, then node <skill>/node_modules/playwright-core/cli.js install chromium).
 // Without a GPU it renders in software, which is slow but fine.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+// changed by mylo-2001, 2026-12-31: playwright and all it asks for load from this skill's own node_modules only
+import { loadChromium, SKILL } from './load-chromium.mjs';
 
 const USAGE = 'usage: node snapshot.mjs card.html [out-dir] [--size 1200x900] [--card 1] [--live]';
 const positional = [];
@@ -43,12 +44,11 @@ const outDir = resolve(out);
 const [width, height] = opts.size.split('x').map(Number);
 const cardIndex = Number(opts.card) - 1;
 
-// found the way require() finds it, so a Playwright installed globally (NODE_PATH) works too
 let chromium;
 try {
-  ({ chromium } = createRequire(import.meta.url)('playwright'));
-} catch {
-  console.error('snapshot.mjs needs Playwright: npm i playwright && npx playwright install chromium');
+  chromium = await loadChromium();
+} catch (e) {
+  console.error(`snapshot.mjs needs Playwright: ${e.message}, then: node "${SKILL}/node_modules/playwright-core/cli.js" install chromium`);
   process.exit(3);
 }
 

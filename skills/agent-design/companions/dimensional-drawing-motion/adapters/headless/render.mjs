@@ -12,13 +12,13 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
+// Changed by mylo-2001 (2026-12-31): playwright and all it asks for load from this folder's own node_modules only.
+import { loadChromium } from './load-chromium.mjs';
 
 // Added by mylo-2001 (2026-12-17): Windows would otherwise run a program of this name from the current folder, which may be untrusted.
 process.env.NoDefaultCurrentDirectoryInExePath = '1';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const require = createRequire(import.meta.url);
 
 function args() {
   const a = process.argv.slice(2), o = {};
@@ -50,8 +50,8 @@ html = html
     `<script>window.__CFG__=${JSON.stringify({ w: W, h: H, bg: BG, scene: o.id || null })};</script>\n<script>\n  const cfg`);
 
 let chromium;
-try { ({ chromium } = require('playwright')); }
-catch { console.error('playwright not found: run `npm install` in this folder'); process.exit(1); }
+try { chromium = await loadChromium(); }
+catch (e) { console.error(e.message); process.exit(1); }
 
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;

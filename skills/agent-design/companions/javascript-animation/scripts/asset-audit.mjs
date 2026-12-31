@@ -4,21 +4,11 @@
 // then a live check: load the page and record every network request it makes.
 //
 // usage: node asset-audit.mjs page.html     exit 0 = clean, 1 = something is loaded or embedded, 2 = live check did not run
-import { createRequire } from 'node:module';
-import { readFileSync, existsSync } from 'node:fs';
-import { resolve, join } from 'node:path';
-import { pathToFileURL, fileURLToPath } from 'node:url';
-// changed by mylo-2001, 2026-12-31: playwright is loaded from this skill's own node_modules only. import('playwright-core')
-// would also search every folder above, which is the visited project when the skill is installed inside it.
-const SKILL = resolve(fileURLToPath(new URL('..', import.meta.url)));
-async function loadChromium() {
-  const need = createRequire(import.meta.url);
-  for (const name of ['playwright-core', 'playwright']) {
-    const dir = join(SKILL, 'node_modules', name);
-    if (existsSync(join(dir, 'package.json'))) return need(dir).chromium;
-  }
-  throw new Error(`playwright-core not found. After asking the user, run: npm i --prefix "${SKILL}" playwright-core`);
-}
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+// changed by mylo-2001, 2026-12-31: playwright and all it asks for load from this skill's own node_modules only
+import { loadChromium } from './load-chromium.mjs';
 
 const file = process.argv[2];
 if (!file) { console.error('usage: node asset-audit.mjs page.html'); process.exit(1); }
