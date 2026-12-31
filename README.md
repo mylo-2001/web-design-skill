@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 66 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 73 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -117,6 +117,14 @@ Click a picture to open the page and play with it. Our own code, no library, one
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/controls-from-objects-twelve.html#claw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1342-poster.png"><img src="media/m-1342.webp" width="100%" alt="Claw picker"></picture></a><br>Claw picker</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-pages-six.html#cat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1392-poster.png"><img src="media/m-1392.webp" width="100%" alt="It was the cat"></picture></a><br>It was the cat</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/charts-that-answer-ten.html#race"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1329-poster.png"><img src="media/m-1329.webp" width="100%" alt="Race through the years"></picture></a><br>Race through the years</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/galleries-and-scroll-ten.html#rail"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1368-poster.png"><img src="media/m-1368.webp" width="100%" alt="The clothes rail"></picture></a><br>The clothes rail</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#quarry"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1309-poster.png"><img src="media/m-1309.webp" width="100%" alt="The quarry comes alive"></picture></a><br>The quarry comes alive</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#shoe"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1311-poster.png"><img src="media/m-1311.webp" width="100%" alt="Build a shoe in midair"></picture></a><br>Build a shoe in midair</td>
 </tr>
@@ -170,7 +178,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 66 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 73 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 

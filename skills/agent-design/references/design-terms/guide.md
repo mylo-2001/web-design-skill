@@ -711,6 +711,22 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LVII (#1371–#1380): ten parts for AI products
+
+**Load `references/design-terms/effects-catalogue-lvii.md` when** a product has an **assistant or agents inside** and people must see and steer it: uncertain words with alternatives, a tree of answers, agents with a budget, names hidden before sending, a receipt read into fields, a threshold for asking a person, effort, memory, cost before the run, a prompt with gaps. Demo: `references/design-terms/demos/ai-parts-ten.html`.
+
+## Effects catalogue LVI (#1351–#1360, #1361–#1370): ten headlines to play with and ten ways through pictures
+
+**Load `references/design-terms/effects-catalogue-lvi.md` when** a **headline should be touched** (strings, dust, a typist, iron filings, a word wheel, depth, moving frame, ribbon, crossword, cut-out letters), or **pictures and sections need a crossing** (edge streaks, torn paper, year dial, fog, planet horizon, number pill, title wheel, clothes rail, sticky cards, contact sheet). Demo: `references/design-terms/demos/words-that-play-ten.html`, `references/design-terms/demos/galleries-and-scroll-ten.html`.
+
+## Effects catalogue LV (#1339–#1350, #1391–#1396): twelve controls from real objects and six lost pages
+
+**Load `references/design-terms/effects-catalogue-lv.md` when** a plain control should **feel like a thing people know** (blinds, sling, patch cable, claw machine, golf putt, darts, eraser, growing dog, key, emergency glass, balloon pump, pinball plunger), or you build a **404 page** worth finding (snow globe, cat, baggage belt, television, vending machine, fishing). Demo: `references/design-terms/demos/controls-from-objects-twelve.html`, `references/design-terms/demos/lost-pages-six.html`.
+
+## Effects catalogue LIV (#1329–#1338, #1381–#1390): ten charts that answer back and ten little tools
+
+**Load `references/design-terms/effects-catalogue-liv.md` when** data should be **questioned, not only shown** (bar race, treemap to ring, river, chord, fisheye days, draggable forecast, broken axis, dots per person, parallel axes, 24-hour clock), or a page needs a **small calculator or planner** (shady seat, sleep, changed gate, walking distance, price in hours, budget faders, recipe, trail, room, aperture). Demo: `references/design-terms/demos/charts-that-answer-ten.html`, `references/design-terms/demos/little-tools-ten.html`.
+
 ## Effects catalogue LIII (#1309–#1328): ten 3D scenes to touch and ten worlds for a team of agents
 
 **Load `references/design-terms/effects-catalogue-liii.md` when** a hero, product story or playful page needs a **small 3D scene that answers to swipe, steer or tap**, or AI agents, a team or tasks should become a place: quarry bridge, rainbow race, shoe in midair, orbit, crowd, towers, capsule, storm, inbox cards, lanterns, galaxy, watch, wave, bot city, robot, code city, desks, floor plan, pencil race, bike ride. Demo: `references/design-terms/demos/interactive-3d-ten.html`, `references/design-terms/demos/agent-worlds-ten.html`.

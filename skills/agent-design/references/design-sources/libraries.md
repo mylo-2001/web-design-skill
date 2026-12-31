@@ -38,6 +38,29 @@ Re-check before adoption — licences and maintenance status change.
   brand palette; pause it off-screen and give it a static poster under reduced motion. Empty with three 0.187: pin 0.186.0
   (`references/design-sources/glass-metal-gradient.md`).
 
+## Galleries read for ideas on 2026-12-31
+
+Read once, for effects #1329 to #1396. Ideas only: no code, picture or text was taken. Licences were not checked unless named.
+
+| Site | What it holds | Read how |
+|---|---|---|
+| uberdesigner.ai/library | templates, sections and components made with AI; about 700 entries in the list | full list of titles, some previews |
+| annnimate.com | 187 GSAP components | full list with descriptions. Paid |
+| recent.design | about 300 showcases of animation and design | full list. Says "reference only" |
+| reactbits.dev, kokonutui.com, ui.watermelon.sh | React components | full lists. React Bits is MIT with Commons Clause |
+| animejs.com, echarts.apache.org | engines with example pages | example pages |
+| motionsites.ai, prompt-motion.com, getlayers.ai/templates | page templates and prompts | lists; Prompt Motion says "reference only" |
+| 21st.dev/community/components | React components by many authors | front lists only |
+| forthemakers.design, boringweb.gallery/studios, details.so/inspo | small libraries of details and studio sites | lists |
+| viewportui.com | short films of interface ideas | titles. Says "reference only" |
+| inspora.design | websites and logos | partly; it limits fast reading, go slowly |
+| regards.design | websites and website animations | public pages only. Search and Discover are for people; agents are sent to its own connector |
+| memorabl.es | memorable sites | front page; inner pages refused |
+| maxibestof.one, landing.love, eyecannndy.com | site and video-technique galleries | **not read**: they ask for a check that you are a person. Open them yourself |
+| galleree.com | gallery | **not read**: the address answered "Site not found" |
+
+A gallery that refuses agents is left alone. Ask the user for a screenshot instead.
+
 ## Not verified
 
 - Live browser support of the HTML-in-canvas API on the day of adoption (it was described by Canvas UI's README as
