@@ -37,6 +37,15 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Seven footers that go on', [
+    ('footers-endings-seven#inside', 'm-1397', 'Scroll into the product'),
+    ('footers-endings-seven#world', 'm-1398', 'A small drawn world'),
+    ('footers-endings-seven#dots', 'm-1399', 'A logo made of dots'),
+    ('footers-endings-seven#lift', 'm-1400', 'The page lifts off its logo'),
+    ('footers-endings-seven#back', 'm-1401', 'The photo steps back'),
+    ('footers-endings-seven#beans', 'm-1402', 'Your cursor is a lamp'),
+    ('footers-endings-seven#menu', 'm-1403', 'The menu opens by itself'),
+ ]),
  ('Twelve controls from real objects', [
     ('controls-from-objects-twelve#blinds', 'm-1339', 'Blinds for brightness'),
     ('controls-from-objects-twelve#sling', 'm-1340', 'Sling to send'),

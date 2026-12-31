@@ -3,6 +3,29 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Seven footers that go on
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lviii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#inside"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1397-poster.png"><img src="media/m-1397.webp" width="100%" alt="Scroll into the product"></picture></a><br>Scroll into the product</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1398-poster.png"><img src="media/m-1398.webp" width="100%" alt="A small drawn world"></picture></a><br>A small drawn world</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#dots"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1399-poster.png"><img src="media/m-1399.webp" width="100%" alt="A logo made of dots"></picture></a><br>A logo made of dots</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#lift"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1400-poster.png"><img src="media/m-1400.webp" width="100%" alt="The page lifts off its logo"></picture></a><br>The page lifts off its logo</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#back"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1401-poster.png"><img src="media/m-1401.webp" width="100%" alt="The photo steps back"></picture></a><br>The photo steps back</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#beans"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1402-poster.png"><img src="media/m-1402.webp" width="100%" alt="Your cursor is a lamp"></picture></a><br>Your cursor is a lamp</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#menu"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1403-poster.png"><img src="media/m-1403.webp" width="100%" alt="The menu opens by itself"></picture></a><br>The menu opens by itself</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Twelve controls from real objects
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lv.md). Click a picture to try it.

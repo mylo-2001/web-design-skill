@@ -711,6 +711,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LVIII (#1397–#1403): seven footers that go on
+
+**Load `references/design-terms/effects-catalogue-lviii.md` when** the **end of a page** should be remembered: scroll past the footer into the working product, a drawn scene to press, a logo of dots, the page lifting off a huge logo, a photo that shrinks for the name, a cursor that lights WebGL beans, a menu that opens by itself. Demo: `references/design-terms/demos/footers-endings-seven.html`.
+
 ## Effects catalogue LVII (#1371–#1380): ten parts for AI products
 
 **Load `references/design-terms/effects-catalogue-lvii.md` when** a product has an **assistant or agents inside** and people must see and steer it: uncertain words with alternatives, a tree of answers, agents with a budget, names hidden before sending, a receipt read into fields, a threshold for asking a person, effort, memory, cost before the run, a prompt with gaps. Demo: `references/design-terms/demos/ai-parts-ten.html`.
