@@ -23,7 +23,9 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/cartoon-3d-short/`: `templates/audio/mix.py`, `templates/scripts/beat_sheet.py`, `templates/scripts/captions.py`, `templates/scripts/dump_shots.mjs`, `templates/scripts/eleven_voice.py`, `templates/scripts/fx_gate.mjs`, `templates/scripts/render_draft.mjs`, `templates/scripts/render_final.mjs`, `templates/scripts/short_qa.py`, `templates/scripts/trim_voice.py`
 - `companions/design-system/`: `scripts/embed-tokens.cjs`
 - `companions/design/`: `scripts/cip/render-html.py`, `scripts/icon/generate.py`, `scripts/logo/generate.py`
-- `companions/dimensional-drawing-motion/`: `adapters/headless/render.mjs`
+- `companions/accessible-animation/`: `SKILL.md`
+- `companions/ascii-animation/`: `SKILL.md`
+- `companions/dimensional-drawing-motion/`: `adapters/headless/render.mjs`, `adapters/headless/load-chromium.mjs` (added)
 - `companions/hyperframes-cli/`: `SKILL.md`, `references/feedback.md`
 - `companions/hyperframes-registry/`: `SKILL.md`, `references/search.md`
 - `companions/hyperframes/`: `SKILL.md`
@@ -40,13 +42,13 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/scrolltide-components/`: `scripts/componentcheck.mjs`
 - `companions/scrolltide-shaders/`: `scripts/shadercheck.mjs`
 - `companions/scrolltide-sections/`: `scripts/sectioncheck.mjs`
-- `companions/interactive-greeting-card/`: `scripts/make_card.py`
+- `companions/interactive-greeting-card/`: `scripts/make_card.py`, `scripts/snapshot.mjs`, `scripts/load-chromium.mjs` (added)
 - `companions/ascii-diorama/`: `scripts/serve.mjs`, `SKILL.md`
 - `companions/cool-particles/`: `bin/cp.mjs`, `bin/empty.toml` (added), `SKILL.md`
 - `companions/fun-isometric/`: `bin/fi.mjs`, `bin/empty.toml` (added), `SKILL.md`
-- `companions/javascript-animation/`: `scripts/asset-audit.mjs`, `scripts/layout-check.mjs`, `scripts/render.mjs`, `SKILL.md`
+- `companions/javascript-animation/`: `scripts/asset-audit.mjs`, `scripts/layout-check.mjs`, `scripts/render.mjs`, `SKILL.md`, `scripts/load-chromium.mjs` (added)
 - `companions/line-art-animation/`: `scripts/clip.ts`
-- `companions/lower-thirds/`: `scripts/render.mjs`, `SKILL.md`
+- `companions/lower-thirds/`: `scripts/render.mjs`, `SKILL.md`, `scripts/load-chromium.mjs` (added)
 - `companions/soundtrack/`: `scripts/sync-check.mjs`, `references/ai-music.md`
 - `companions/sketch-to-3d/`: `SKILL.md`, `scripts/lib.mjs`, `scripts/render.mjs`, `scripts/web.mjs`
 - `companions/shadcn-ui/`: `scripts/verify-setup.sh`
