@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six interactive website sections · 1429–1434</title>
+<style>
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{font:500 clamp(15px,1.35vw,25px)/1.2 Arial,sans-serif;letter-spacing:-.03em}
+section{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:3vw 4vw;overflow:hidden}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header,footer{z-index:2}
+header b{font-size:1.35em;letter-spacing:-.06em}
+button,a{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}
+button,a{min-height:44px;display:inline-grid;place-items:center}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button:hover,a:hover,[aria-pressed=true]{text-decoration:underline;text-underline-offset:.24em}
+h1,h2{font-weight:500;line-height:.91;letter-spacing:-.08em}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.center{display:grid;place-items:center}
+#reels{background:#181615;color:white}
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;z-index:-1;mask-image:linear-gradient(#0003,black 25% 75%,#0003)}
+.reel{height:100svh;transition:transform 1s cubic-bezier(.76,0,.2,1)}
+.reel img{height:64%;padding-block:.5vw}
+.reel:nth-child(2){transition-duration:1.22s}
+.reel:last-child{transition-duration:1.4s}
+#reels h1{font-size:15vw;font-weight:700;letter-spacing:-.085em;text-shadow:0 2px 40px #0005}
+#reels footer button,.pill{border:1px solid;border-radius:4em;padding:.6em 1.2em}
+#directory{background:#101914;color:#fff9e7}
+#directory:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090f0ad9,#0d161052),var(--scene) center/cover;z-index:-1}
+#directory nav{align-self:center;display:grid;justify-items:start;padding-block:4vh}
+#directory nav a{font:normal clamp(46px,8.4vw,16vh)/1 Georgia;letter-spacing:-.07em;display:flex;align-items:center;text-decoration:none}
+#directory nav span{display:inline-block;width:0;margin:0 .12em;height:.72em;overflow:hidden;transition:.52s cubic-bezier(.2,.8,.2,1);border-radius:1em}
+#directory nav [data-active] span{width:1.65em;margin:0 .2em}
+#directory nav a:after{content:"↗";font:400 .4em Arial;opacity:0}
+#directory nav [data-active]:after{opacity:1;margin-left:.5em}
+#format{background:#d9e3ed;color:#0c1a38}
+.stage{position:relative;width:min(86vw,111vh);aspect-ratio:16/9;background:#123096;transition:width .6s,aspect-ratio .6s;overflow:hidden;color:white}
+.stage img{position:absolute;right:0;width:58%;object-position:center 42%;transition:.6s}
+.stage strong,.stage small{position:absolute;left:5%;top:6%;font-size:min(12vw,15vh);line-height:.8;letter-spacing:-.11em;transition:.6s}
+.stage small{top:auto;bottom:7%;font-size:1em;letter-spacing:-.04em}
+.stage[data-mode="1"]{width:min(78vw,62vh);aspect-ratio:1}
+.stage[data-mode="2"]{width:min(72vw,38vh);aspect-ratio:9/16}
+.stage:not([data-mode="0"]) img{width:100%}
+.stage:not([data-mode="0"]) strong{font-size:min(16vw,12vh);top:64%}
+.stage[data-mode="2"] strong{font-size:min(18vw,10vh);top:6%}
+.stage:not([data-mode="0"]) small{text-shadow:0 1px 5px #000}
+#report{background:#fffaf6;color:#242136}
+#report h2{font-size:clamp(42px,6.6vw,11vh);max-width:16em}
+#report article{align-self:center;padding:5vh 0}
+#report button{font:inherit;display:inline;color:#593bd7;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}
+.bars{display:flex;gap:.45vw;height:30vh;align-items:end;margin-top:5vh}
+.bar{flex:1;background:#563acd;height:var(--total);position:relative;transition:height .55s;transition-delay:calc(var(--i)*18ms)}
+.bar i{position:absolute;bottom:0;width:100%;background:#ff9974;height:0;transition:height .55s;transition-delay:inherit}
+[data-detail] i{height:var(--part)}
+#notes{background:#39020c;color:#ffe4ce}
+#notes img{position:absolute;width:min(90vw,95vh);height:100%;left:50%;transform:translateX(-50%);z-index:-2;mask-image:linear-gradient(90deg,transparent,black 23% 77%,transparent)}
+#notes:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#260006bf,transparent 36%),linear-gradient(90deg,#27000799,transparent 55%)}
+#notes h2{align-self:center;font:normal min(11vw,18vh)/.94 Georgia;letter-spacing:-.08em}
+#notes h2 em{display:block;font-size:.23em;letter-spacing:-.03em;margin-bottom:.6em}
+#notes svg{width:100%;height:15vh;display:block}
+#notes path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.38;transition:.45s}
+#notes path.active{opacity:1;stroke-width:5}
+#identity{background:#fa5529;color:#20162a}
+.lockup{width:min(90vw,135vh);height:min(32vw,44vh);display:flex;align-items:center;justify-content:center;container-type:inline-size;transition:width .65s;border-inline:1px dashed}
+.lockup svg{width:min(28vw,35vh);flex:none;transition:width .65s;fill:currentColor}
+.lockup strong{font-size:min(15vw,22vh);letter-spacing:-.1em;overflow:hidden;width:auto;display:flex;transition:width .65s}
+.lockup[data-mode="1"]{width:min(63vw,96vh)}
+.lockup strong span{display:block;overflow:hidden;padding-right:.12em;max-width:2.5em;transition:max-width .65s,padding .65s}
+.lockup strong span+span{margin-left:-.12em}
+.lockup strong{font-size:min(14vw,20vh);flex:none}
+.lockup svg{width:min(26vw,34vh)}
+.lockup[data-mode="1"] strong span+span,.lockup[data-mode="2"] strong span{max-width:0;padding:0;margin:0}
+.lockup[data-mode="2"]{width:min(24vw,33vh)}
+.lockup[data-mode="2"] strong{width:0}
+.lockup[data-mode="2"] svg{width:min(18vw,26vh)}
+@media(max-width:680px){
+section{padding:6vw 5vw}
+footer{flex-wrap:wrap;gap:.5em}
+#directory nav a{font-size:10vw;line-height:1.5}
+#reels footer,#format footer,#report footer,#identity footer{flex-direction:column;align-items:start}
+#reels footer{background:#181615aa;padding:.5em}
+.reel img{height:64svh}
+#notes h2{font-size:19vw;align-self:start;margin-top:13vh}
+#notes img{width:100%;object-fit:contain;mask-image:linear-gradient(transparent,black 35% 65%,transparent)}
+#notes h2 em{font-size:21px}
+.stage small{font-size:12px}
+#report h2{font-size:11vw}
+.row{gap:.85em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<section id="reels">
+<header><b>Offset®</b><a href="#directory">Index ↘</a></header>
+<div class="wall" aria-hidden="true"></div>
+<div class="center"><h1>Offset Studio</h1></div>
+<footer><span aria-live="polite"></span><button>Next series ↗</button></footer>
+</section>
+<section id="directory">
+<header><b>Work index</b><a href="#reels">Close ×</a></header>
+<nav aria-label="Selected work">
+<a href="#format">Art<span><img src="physical/left.webp" alt=""></span>direction</a>
+<a href="#report">Digital<span><img src="physical/salt.webp" alt=""></span>products</a>
+<a href="#notes">Still<span><img src="physical/perfume.webp" alt=""></span>life</a>
+<a href="#identity">Brand<span><img src="physical/flower.webp" alt=""></span>identity</a>
+</nav>
+<footer><p>Selected projects</p><p></p></footer>
+</section>
+<section id="format">
+<header><b>Vista / Eyewear</b><a href="#directory">Index ↖</a></header>
+<div class="center"><div class="stage" data-mode="0"><img src="physical/right.webp" alt="Ivory wraparound sunglasses with an orange jacket"><strong>V.02</strong><small>Bone white / Smoke</small></div></div>
+<footer><p>Campaign formats</p><div class="row"><button>Billboard</button><button>Feed</button><button>Story</button></div></footer>
+</section>
+<section id="report">
+<header><b>Fold Analytics</b><a href="#directory">Index ↖</a></header>
+<article><h2>Of <span></span> orders,<br><button aria-pressed="false"></button> came from returning shoppers.</h2>
+<div class="bars" aria-hidden="true"></div></article>
+<footer><p>June 1–30 · Sample store</p><p aria-live="polite"></p></footer>
+</section>
+<section id="notes">
+<header><b>Étage Parfums</b><a href="#directory">Index ↖</a></header>
+<img src="physical/perfume.webp" alt="Dark glass perfume bottle with a round cap">
+<h2 aria-live="polite"></h2>
+<div><svg viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 5 Q110 123 520 126 T1000 129"/>
+<path d="M0 122 C180 120 175 6 355 6 S670 125 1000 126"/>
+<path d="M0 129 C460 126 470 103 750 39 S910 16 1000 22"/>
+</svg><footer><button>First spray</button><button>After 1 hour</button><button>After 6 hours</button></footer></div>
+</section>
+<section id="identity">
+<header><b>LOOP / Visual identity</b><a href="#directory">Index ↖</a></header>
+<div class="center"><h2 class="lockup" aria-label="Loop Lab"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><strong aria-hidden="true"><span>Loop</span><span>Lab</span></strong></h2></div>
+<footer><p>One mark, three sizes</p><div class="row"><button>Sign</button><button>Label</button><button>Icon</button></div></footer>
+</section>
+<script>
+const $ = selector => document.querySelector(selector);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function options(id, update) {
+  const buttons = [...document.querySelectorAll('#'+id+' button')];
+  function choose(i) {
+    buttons.forEach((b,j) => b.setAttribute('aria-pressed',j===i));
+    update(i);
+  }
+  buttons.forEach((b,i) => b.onclick = () => choose(i));
+  choose(0);
+}
+
+// A reversed middle column keeps each series aligned at rest.
+const series = [
+  ['Material studies','knit','flower','perfume'],
+  ['Open air','salt','hotel','tower'],
+  ['White frames','left','still','right']
+];
+const tracks = [0,1,2].map(col => {
+  const track = document.createElement('div');
+  track.className='reel';
+  for(const n of (col===1 ? [0,2,1,0,2] : [2,0,1,2,0])){
+    const img = new Image();
+    img.alt='';
+    img.src='physical/'+series[n][col+1]+'.webp';
+    track.append(img);
+  }
+  $('.wall').append(track);
+  return track;
+});
+let selection=0;
+function align(i){
+  tracks.forEach((t,j)=>t.style.transform='translateY('+(18-64*(j===1?3-i:i+1))+'%)');
+  $('#reels footer span').textContent='0'+(i+1)+' / 03　'+series[i][0];
+}
+align(0);
+$('#reels button').onclick=()=>align(selection=(selection+1)%3);
+
+const links=[...document.querySelectorAll('#directory nav a')];
+function preview(a,i){
+  links.forEach(l=>l.toggleAttribute('data-active',l===a));
+  $('#directory').style.setProperty('--scene','url("'+a.querySelector('img').src+'")');
+  $('#directory footer p:last-child').textContent=['Vista','Fold','Étage','Loop Lab'][i];
+}
+links.forEach((a,i)=>a.onpointerenter=a.onfocus=()=>preview(a,i));
+preview(links[0],0);
+
+options('format',i=>{
+  $('.stage').dataset.mode=i;
+  $('.stage img').src='physical/'+['right','center','left'][i]+'.webp';
+});
+
+let total=0, repeat=0;
+for(let i=0;i<30;i++){
+  const orders=34+Math.round(1.7*i+16*Math.sin(i*1.14)+8*Math.cos(i*.52));
+  const returning=Math.round(orders*(.26+.009*i+.1*Math.sin(i*.65)));
+  total+=orders;
+  repeat+=returning;
+  const bar=document.createElement('div');
+  bar.className='bar';
+  bar.style.cssText='--i:'+i+';--total:'+orders+'%;--part:'+100*returning/orders+'%';
+  bar.append(document.createElement('i'));
+  $('.bars').append(bar);
+}
+$('#report h2 span').textContent=total.toLocaleString('en-US');
+const split=$('#report button');
+split.textContent=repeat;
+split.setAttribute('aria-label',repeat+' returning orders, toggle chart breakdown');
+function breakdown(open){
+  split.setAttribute('aria-pressed',open);
+  $('.bars').toggleAttribute('data-detail',open);
+  $('#report footer p:last-child').textContent=open?
+    'Peach · '+repeat+' returning　Purple · '+(total-repeat)+' new':'Select '+repeat+' for the daily split';
+}
+breakdown(false);
+split.onclick=()=>breakdown(!$('.bars').hasAttribute('data-detail'));
+
+options('notes',i=>{
+  const heading=$('#notes h2');
+  heading.innerHTML='<em>'+['Opening','Heart','Dry down'][i]+'</em>'+['Blood orange','Red rose','Cedarwood'][i];
+  document.querySelectorAll('#notes path').forEach((p,j)=>p.classList.toggle('active',i===j));
+  if(!still.matches) heading.animate([{opacity:.3,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420});
+});
+
+for(let i=0;i<12;i++){
+  const petal=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  for(const [key,value] of Object.entries({cx:100,cy:48,rx:14,ry:45,transform:'rotate('+30*i+' 100 100)'}))
+    petal.setAttribute(key,value);
+  $('.lockup svg').append(petal);
+}
+options('identity',i=>{
+  $('.lockup').dataset.mode=i;
+  if(!still.matches) $('.lockup svg').animate([{transform:'rotate(-60deg)'},{transform:'none'}],{duration:650,easing:'ease-in-out'});
+});
+</script>
+</body></html>

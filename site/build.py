@@ -37,6 +37,26 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('A landing page in ten sections', [
+    ('slow-post-ten#carriers', 'm-1419', 'Headline brought by carriers'),
+    ('slow-post-ten#train', 'm-1420', 'Steps as a train'),
+    ('slow-post-ten#drum', 'm-1421', 'Facts on a drum'),
+    ('slow-post-ten#cards', 'm-1422', 'Prices as a hand of cards'),
+    ('slow-post-ten#quotes', 'm-1423', 'Quotation mark from dots'),
+    ('slow-post-ten#clocks', 'm-1424', 'Desk clocks'),
+    ('slow-post-ten#chat', 'm-1425', 'Questions as a chat'),
+    ('slow-post-ten#box', 'm-1426', 'Mailbox that watches the form'),
+    ('slow-post-ten#bands', 'm-1427', 'Menu of bands'),
+    ('slow-post-ten#basket', 'm-1428', 'Waste basket footer'),
+ ]),
+ ('Six interactive website sections', [
+    ('studio-sections-six#reels', 'm-1429', 'Portfolio reels that align'),
+    ('studio-sections-six#directory', 'm-1430', 'A picture between menu words'),
+    ('studio-sections-six#format', 'm-1431', 'One campaign in three formats'),
+    ('studio-sections-six#report', 'm-1432', 'A number that splits the chart'),
+    ('studio-sections-six#notes', 'm-1433', 'How a scent changes'),
+    ('studio-sections-six#identity', 'm-1434', 'A logo that sheds words'),
+ ]),
  ('One soap, five minimal looks', [
     ('minimal-looks-five#bauhaus', 'm-1414', 'Bauhaus'),
     ('minimal-looks-five#japandi', 'm-1415', 'Japandi'),

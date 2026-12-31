@@ -711,6 +711,14 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LXII (#1429–#1434): six interactive website sections
+
+**Load [effects-catalogue-lxii.md](effects-catalogue-lxii.md)** for studio portfolio reels that align by project, a full-screen menu with inline previews, campaign art direction across aspect ratios, a SaaS headline that splits a chart, fragrance notes over time or a responsive logo system. [Try the six sections](demos/studio-sections-six.html).
+
+## Effects catalogue LXI (#1419–#1428): a landing page in ten sections
+
+**Load `references/design-terms/effects-catalogue-lxi.md` when** a landing page needs a **section with its own idea** instead of another card row: headline carried in, steps as a train, facts on a drum, prices as cards in a hand, quotes from dots, desk clocks, FAQ as a chat, a mailbox that watches the form, a menu of bands, a waste basket footer. Demo: `references/design-terms/demos/slow-post-ten.html`.
+
 ## Effects catalogue LX (#1414–#1418): five minimal looks
 
 **Load `references/design-terms/effects-catalogue-lx.md` when** a page should be **minimal but not anonymous**, or the user names Bauhaus, Japandi, bento, utilitarian (shipping label, barcode, typewriter) or biomorphic (blobs, no corners). The same product in all five, with the rules of each. Demo: `references/design-terms/demos/minimal-looks-five.html`.

@@ -3,6 +3,52 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## A landing page in ten sections
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#carriers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1419-poster.png"><img src="media/m-1419.webp" width="100%" alt="Headline brought by carriers"></picture></a><br>Headline brought by carriers</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#train"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1420-poster.png"><img src="media/m-1420.webp" width="100%" alt="Steps as a train"></picture></a><br>Steps as a train</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#drum"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1421-poster.png"><img src="media/m-1421.webp" width="100%" alt="Facts on a drum"></picture></a><br>Facts on a drum</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#cards"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1422-poster.png"><img src="media/m-1422.webp" width="100%" alt="Prices as a hand of cards"></picture></a><br>Prices as a hand of cards</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#quotes"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1423-poster.png"><img src="media/m-1423.webp" width="100%" alt="Quotation mark from dots"></picture></a><br>Quotation mark from dots</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#clocks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1424-poster.png"><img src="media/m-1424.webp" width="100%" alt="Desk clocks"></picture></a><br>Desk clocks</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#chat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1425-poster.png"><img src="media/m-1425.webp" width="100%" alt="Questions as a chat"></picture></a><br>Questions as a chat</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#box"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1426-poster.png"><img src="media/m-1426.webp" width="100%" alt="Mailbox that watches the form"></picture></a><br>Mailbox that watches the form</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#bands"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1427-poster.png"><img src="media/m-1427.webp" width="100%" alt="Menu of bands"></picture></a><br>Menu of bands</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#basket"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1428-poster.png"><img src="media/m-1428.webp" width="100%" alt="Waste basket footer"></picture></a><br>Waste basket footer</td>
+</tr>
+</table>
+
+## Six interactive website sections
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#reels"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1429-poster.png"><img src="media/m-1429.webp" width="100%" alt="Portfolio reels that align"></picture></a><br>Portfolio reels that align</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#directory"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1430-poster.png"><img src="media/m-1430.webp" width="100%" alt="A picture between menu words"></picture></a><br>A picture between menu words</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#format"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1431-poster.png"><img src="media/m-1431.webp" width="100%" alt="One campaign in three formats"></picture></a><br>One campaign in three formats</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#report"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1432-poster.png"><img src="media/m-1432.webp" width="100%" alt="A number that splits the chart"></picture></a><br>A number that splits the chart</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#notes"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1433-poster.png"><img src="media/m-1433.webp" width="100%" alt="How a scent changes"></picture></a><br>How a scent changes</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#identity"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1434-poster.png"><img src="media/m-1434.webp" width="100%" alt="A logo that sheds words"></picture></a><br>A logo that sheds words</td>
+</tr>
+</table>
+
 ## One soap, five minimal looks
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lx.md). Click a picture to try it.

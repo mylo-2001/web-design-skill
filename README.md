@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 76 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 78 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -113,9 +113,19 @@ In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 
 ## Effects you can try
 
-Click a picture to open the page and play with it. Our own code, no library, one file each.
+Click a picture to open the page and play with it. Our own code, no library.
+
+[Six interactive website sections](skills/agent-design/references/design-terms/effects-catalogue-lxii.md) — Portfolio, navigation, campaign formats, analytics, fragrance and responsive branding.
 
 <table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#carriers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1419-poster.png"><img src="media/m-1419.webp" width="100%" alt="Headline brought by carriers"></picture></a><br>Headline brought by carriers</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#train"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1420-poster.png"><img src="media/m-1420.webp" width="100%" alt="Steps as a train"></picture></a><br>Steps as a train</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#reels"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1429-poster.png"><img src="media/m-1429.webp" width="100%" alt="Portfolio reels that align"></picture></a><br>Portfolio reels that align</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#directory"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1430-poster.png"><img src="media/m-1430.webp" width="100%" alt="A picture between menu words"></picture></a><br>A picture between menu words</td>
+</tr>
 <tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#japandi"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1415-poster.png"><img src="media/m-1415.webp" width="100%" alt="Japandi"></picture></a><br>Japandi</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#label"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1417-poster.png"><img src="media/m-1417.webp" width="100%" alt="Utilitarian label"></picture></a><br>Utilitarian label</td>
@@ -190,7 +200,7 @@ Click a picture to open the page and play with it. Our own code, no library, one
 </tr>
 </table>
 
-[All 76 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 78 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 

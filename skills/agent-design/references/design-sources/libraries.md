@@ -56,7 +56,8 @@ Read once, for effects #1329 to #1396. Ideas only: no code, picture or text was 
 | inspora.design | websites and logos | partly; it limits fast reading, go slowly |
 | regards.design | websites and website animations | public pages only. Search and Discover are for people; agents are sent to its own connector |
 | memorabl.es | memorable sites | front page; inner pages refused |
-| maxibestof.one, landing.love, eyecannndy.com | site and video-technique galleries | **not read**: they ask for a check that you are a person. Open them yourself |
+| landing.love | 12,242 filmed website sections in 18 kinds (hero, menu, pricing, FAQ, footer…), each with the effect it uses | the first page of all 18 kinds, about 290 clips, two moments of each, in an ordinary browser. Scripts are stopped at the door. Its connector for agents is paid |
+| maxibestof.one, eyecannndy.com | site and video-technique galleries | **not read**: the first asks you to fill in a form about yourself. Open them yourself |
 | galleree.com | gallery | **not read**: the address answered "Site not found" |
 
 A gallery that refuses agents is left alone. Ask the user for a screenshot instead.
