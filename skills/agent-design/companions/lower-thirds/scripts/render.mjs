@@ -17,19 +17,24 @@
 // Options: --card N (which entry of CARDS), --scale 2 (3840x2160 from a 1920x1080 page).
 // Moments are frames (90) or seconds (1.5s).
 //
-// Needs: node >= 18, `npm i playwright-core`, ffmpeg, and Chrome installed (or `npx playwright install chromium` once).
+// Needs: node >= 18, `npm i --prefix <skill> playwright-core`, ffmpeg, and Chrome installed (or `npx playwright install chromium` once).
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
-import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { resolve, join, parse } from 'node:path';
 import { tmpdir } from 'node:os';
 
+// changed by mylo-2001, 2026-12-31: playwright is loaded from this skill's own node_modules only. import('playwright-core')
+// would also search every folder above, which is the visited project when the skill is installed inside it.
+const SKILL = resolve(fileURLToPath(new URL('..', import.meta.url)));
 async function loadChromium() {
+  const need = createRequire(import.meta.url);
   for (const name of ['playwright-core', 'playwright']) {
-    try { return (await import(name)).chromium; } catch {}
-    try { return createRequire(process.cwd() + '/')(name).chromium; } catch {}
+    const dir = join(SKILL, 'node_modules', name);
+    if (existsSync(join(dir, 'package.json'))) return need(dir).chromium;
   }
-  throw new Error('playwright-core not found: run `npm i playwright-core` in this folder');
+  throw new Error(`playwright-core not found. After asking the user, run: npm i --prefix "${SKILL}" playwright-core`);
 }
 
 const args = process.argv.slice(2);
@@ -38,6 +43,7 @@ const pagePath = args[0], outArg = args[1] && !args[1].startsWith('--') ? args[1
 const mode = opt('--check') ? 'check' : opt('--stills') ? 'stills' : opt('--sheet') ? 'sheet' : 'video';
 if (!pagePath || (mode !== 'check' && !outArg)) { console.error('usage: node render.mjs page.html <out.webm|out.mov|out.mp4|name> [--check] [--stills 0.6s,3s] [--sheet [s] --in|--out|--from s --to s] [--card N] [--scale N] [--ground #hex|checker|dark|light]'); process.exit(1); }
 
+process.env.NoDefaultCurrentDirectoryInExePath = '1'; // Windows: never start an ffmpeg.exe lying in the current folder
 const chromium = await loadChromium();
 let browser;
 try { browser = await chromium.launch({ channel: 'chrome' }); } catch { browser = await chromium.launch(); }
@@ -49,7 +55,7 @@ page.on('console', m => { if (/^font not loaded/.test(m.text())) fonts.push(m.te
 const q = new URLSearchParams({ render: '1' });
 if (opt('--card') !== undefined) q.set('card', opt('--card'));
 if (opt('--scale') !== undefined) q.set('scale', opt('--scale'));
-await page.goto('file://' + resolve(pagePath) + '?' + q);
+await page.goto(pathToFileURL(resolve(pagePath)).href + '?' + q);
 await page.evaluate(() => Promise.resolve(window.ready));
 const info = await page.evaluate(() => {
   const c = document.querySelector('canvas');

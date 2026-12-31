@@ -16,17 +16,23 @@
 //
 // Needs: node >= 18, `npm i playwright-core`, ffmpeg, and Chrome installed
 // (or run `npx playwright install chromium` once).
-import { pathToFileURL } from 'node:url'; // changed by mylo-2001, 2026-12-31: playwright is taken from the skill folder only, never from the visited project
+import { createRequire } from 'node:module';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
-import { writeFileSync, mkdtempSync, rmSync, renameSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync, renameSync, existsSync } from 'node:fs';
 import { resolve, join, parse, format } from 'node:path';
 import { tmpdir } from 'node:os';
 
+// changed by mylo-2001, 2026-12-31: playwright is loaded from this skill's own node_modules only. import('playwright-core')
+// would also search every folder above, which is the visited project when the skill is installed inside it.
+const SKILL = resolve(fileURLToPath(new URL('..', import.meta.url)));
 async function loadChromium() {
+  const need = createRequire(import.meta.url);
   for (const name of ['playwright-core', 'playwright']) {
-    try { return (await import(name)).chromium; } catch {}
+    const dir = join(SKILL, 'node_modules', name);
+    if (existsSync(join(dir, 'package.json'))) return need(dir).chromium;
   }
-  throw new Error('playwright-core not found: run `npm i playwright-core` in the skill folder');
+  throw new Error(`playwright-core not found. After asking the user, run: npm i --prefix "${SKILL}" playwright-core`);
 }
 process.env.NoDefaultCurrentDirectoryInExePath = '1'; // Windows: never start an ffmpeg.exe lying in the current folder
 const chromium = await loadChromium();

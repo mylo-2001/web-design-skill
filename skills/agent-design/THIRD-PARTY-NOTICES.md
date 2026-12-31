@@ -46,6 +46,7 @@ Modified by mylo-2001 to close security problems; each file carries a note:
 - `companions/fun-isometric/`: `bin/fi.mjs`, `bin/empty.toml` (added), `SKILL.md`
 - `companions/javascript-animation/`: `scripts/asset-audit.mjs`, `scripts/layout-check.mjs`, `scripts/render.mjs`, `SKILL.md`
 - `companions/line-art-animation/`: `scripts/clip.ts`
+- `companions/lower-thirds/`: `scripts/render.mjs`, `SKILL.md`
 - `companions/soundtrack/`: `scripts/sync-check.mjs`, `references/ai-music.md`
 - `companions/sketch-to-3d/`: `SKILL.md`, `scripts/lib.mjs`, `scripts/render.mjs`, `scripts/web.mjs`
 - `companions/shadcn-ui/`: `scripts/verify-setup.sh`

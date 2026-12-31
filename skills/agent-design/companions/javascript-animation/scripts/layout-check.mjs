@@ -8,13 +8,20 @@
 //   text vs text overlapping at all
 //   text vs keep overlapping partially (text fully inside a keep, e.g. a caption on a screen, is fine)
 // usage: node layout-check.mjs page.html [--every 0.1] [--min 4]      exit 1 if anything collides
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url'; // changed by mylo-2001, 2026-12-31: playwright is taken from the skill folder only, never from the visited project
+import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve, join } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+// changed by mylo-2001, 2026-12-31: playwright is loaded from this skill's own node_modules only. import('playwright-core')
+// would also search every folder above, which is the visited project when the skill is installed inside it.
+const SKILL = resolve(fileURLToPath(new URL('..', import.meta.url)));
 async function loadChromium() {
+  const need = createRequire(import.meta.url);
   for (const name of ['playwright-core', 'playwright']) {
-    try { return (await import(name)).chromium; } catch {}
+    const dir = join(SKILL, 'node_modules', name);
+    if (existsSync(join(dir, 'package.json'))) return need(dir).chromium;
   }
-  throw new Error('playwright-core not found: run `npm i playwright-core` in the skill folder');
+  throw new Error(`playwright-core not found. After asking the user, run: npm i --prefix "${SKILL}" playwright-core`);
 }
 const args = process.argv.slice(2), file = args[0];
 const opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : Number(args[i + 1]); };
