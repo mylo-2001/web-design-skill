@@ -711,6 +711,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LX (#1414–#1418): five minimal looks
+
+**Load `references/design-terms/effects-catalogue-lx.md` when** a page should be **minimal but not anonymous**, or the user names Bauhaus, Japandi, bento, utilitarian (shipping label, barcode, typewriter) or biomorphic (blobs, no corners). The same product in all five, with the rules of each. Demo: `references/design-terms/demos/minimal-looks-five.html`.
+
 ## Effects catalogue LIX (#1404–#1413): ten scenes for one small shop
 
 **Load `references/design-terms/effects-catalogue-lix.md` when** a landing page of a **shop, studio or small brand** needs a scene of its own: tiles that turn into pictures, a year as a colour fan, photos that form a number, thick lines that slide to make room, a winding road of steps, a turning figure of dots, a headline on the wind, a signpost, a ring of products, cables to connect. Demo: `references/design-terms/demos/kite-shop-ten.html`.

@@ -37,6 +37,13 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('One soap, five minimal looks', [
+    ('minimal-looks-five#bauhaus', 'm-1414', 'Bauhaus'),
+    ('minimal-looks-five#japandi', 'm-1415', 'Japandi'),
+    ('minimal-looks-five#bento', 'm-1416', 'Minimal bento'),
+    ('minimal-looks-five#label', 'm-1417', 'Utilitarian label'),
+    ('minimal-looks-five#bio', 'm-1418', 'Biomorphic'),
+ ]),
  ('Ten scenes for one small shop', [
     ('kite-shop-ten#tiles', 'm-1404', 'Tiles that make pictures'),
     ('kite-shop-ten#fan', 'm-1405', 'A year as a colour fan'),

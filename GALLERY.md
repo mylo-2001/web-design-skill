@@ -3,6 +3,25 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## One soap, five minimal looks
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lx.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#bauhaus"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1414-poster.png"><img src="media/m-1414.webp" width="100%" alt="Bauhaus"></picture></a><br>Bauhaus</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#japandi"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1415-poster.png"><img src="media/m-1415.webp" width="100%" alt="Japandi"></picture></a><br>Japandi</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#bento"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1416-poster.png"><img src="media/m-1416.webp" width="100%" alt="Minimal bento"></picture></a><br>Minimal bento</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#label"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1417-poster.png"><img src="media/m-1417.webp" width="100%" alt="Utilitarian label"></picture></a><br>Utilitarian label</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#bio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1418-poster.png"><img src="media/m-1418.webp" width="100%" alt="Biomorphic"></picture></a><br>Biomorphic</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Ten scenes for one small shop
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lix.md). Click a picture to try it.

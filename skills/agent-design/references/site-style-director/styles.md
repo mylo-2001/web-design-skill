@@ -36,6 +36,8 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | **Material design** | elevation, clear states, components with ripple | apps, admin panels, forms | luxury/editorial brands | follow a component library; elevation via shadow tokens |
 | **Swiss editorial** | Swiss grid discipline + magazine reading: strict columns, flush-left grotesk, hairline rules, captions, lots of white | reports, case studies, engineering/architecture firms, annual reports | playful consumer brands | recipe: `references/design-terms/ui-styles.md` #353 |
 | **Utilitarian** | dense clean rows, filters, units | SaaS, catalogues, B2B parts | everything looks equally urgent | one clear primary per view; tabular numbers |
+| **Utilitarian label** | ruled lines, typewriter capitals, barcode, one loud orange | tools, coffee, streetwear, limited runs | luxury, health, long reading | 3 px rules, true numbers only; `references/design-terms/effects-catalogue-lx.md` #1417 |
+| **Japandi** | one warm beige, tiny serif text, most of the page empty, soft light | care products, ceramics, tea, small hotels | many products, urgent offers | 15 px and 4.5:1 at least; search "japandi branding"; `references/design-terms/effects-catalogue-lx.md` #1415 |
 | **Playful modular** | clean shapes, few tones, visual examples | education, creative tools | the cards turn into even noise | vary size and role of the modules (`design-terms` #312, #313) |
 | **Flat** | no depth, solid colours, simple icons | infographics, onboarding, illustrations | premium positioning | strong colour system carries hierarchy |
 
@@ -96,6 +98,7 @@ Always include one "safe" option (clarity family) in the shortlist so the user c
 | **Collage art** | cut-out photos, paper textures, mixed media | layered absolutely-positioned images; mind LCP image size |
 | **Pixel art** | 8/16-bit sprites, pixel fonts | `image-rendering: pixelated`; pair with pixel-beam effect |
 | **Hand-written** | handwriting fonts, sketchy lines, notes | handwriting only for accents, never body text |
+| **Biomorphic** | blobs, no corners anywhere, few flat colours | skin care, food, children; keep text off moving colours; `references/design-terms/effects-catalogue-lx.md` #1418 |
 | **Bohemian** | earthy tones, organic shapes, natural textures, patterns | lifestyle, crafts, hospitality; recipe #1082 |
 | **Victorian style** | ornate frames, serif display, engraving textures, deep colours | heritage brands, wine, editorial accents; recipe #1079 |
 | **Heritage** | historical documents, engraving, small captions | wineries, handmade goods; fails when the history is invented |
