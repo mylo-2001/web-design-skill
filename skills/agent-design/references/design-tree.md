@@ -6,6 +6,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 ## 1 Direction and references
 
+- `creative-engine` - an original direction from an empty file: idea, skeletons that differ, invented motion, page direction, verdict, memory against repeats. **Module:** `references/creative-engine/guide.md`
 - `site-style-director` - the style choice: directions scored, palette, fonts, sections, build plan; sector briefs. **Module:** `references/site-style-director/guide.md`
 - `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. **Bundled:** `companions/clarify/SKILL.md`
 - `grilling` - a round-by-round interview that settles every open decision of a plan before work starts. **Bundled:** `companions/grilling/SKILL.md`

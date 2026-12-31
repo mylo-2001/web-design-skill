@@ -1,10 +1,10 @@
 ---
 name: agent-design
-description: "One coordinator and library for web design work: websites, landing pages, redesigns, dashboards, sections, components, motion and design reviews. Reads the business, audience and brand first, scores several directions, builds the strongest in the project's own stack, then inspects the rendered page for AI-looking design and runs a quality check. Includes 100 page layouts, 320+ colour palettes, 44 fonts with Greek check, heroes, navigation, footers and loading states by sector, scroll scenes, backgrounds, motion effects, e-shop product scenes, 300 scene ideas by trade, film techniques, UI styles and UX laws, each with rules and values, plus 186 bundled companion skills (GSAP, Three.js, shadcn, Google Stitch, brand, motion graphics). Use when building, redesigning, restyling or reviewing any web page or UI, when choosing a style, palette, font, hero, layout or animation, or when a site looks generic or AI-made. Greek: σχεδιασμός ιστοσελίδας, ανασχεδιασμός, παλέτα, animation, έλεγχος design."
+description: "One coordinator and library for web design work: websites, landing pages, redesigns, dashboards, sections, components, motion and design reviews. Reads the business, audience and brand first, finds an original idea, checks it against earlier designs, scores several directions, builds the strongest in the project's own stack, then inspects the rendered page for AI-looking design and quality. Includes 100 page layouts, 320+ colour palettes, 44 fonts with Greek check, heroes, navigation and footers by sector, scroll scenes, backgrounds, motion effects, e-shop scenes, 300 ideas by trade, film techniques, UI styles and UX laws, each with rules and values, plus 186 bundled companion skills (GSAP, Three.js, shadcn, Google Stitch, brand, motion graphics). Use when building, redesigning, restyling or reviewing any web page or UI, when choosing a style, palette, font, hero, layout or animation, or when a site looks generic or AI-made. Greek: σχεδιασμός ιστοσελίδας, ανασχεδιασμός, παλέτα, animation, έλεγχος design."
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.40.0"
+  version: "1.41.0"
 ---
 
 # Agent Design
@@ -31,6 +31,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 
 | Module | Open its `references/<module>/guide.md` when |
 |---|---|
+| `creative-engine` | a new page or site needs its own idea, several directions must really differ, a motion should be invented, or a design may repeat an earlier one; before delivery. Script with memory: `scripts/creative-engine/engine.py` |
 | `site-style-director` | choosing the visual direction, style and motion level; briefs for 20 sectors |
 | `design-terms` | any craft rule, palette, font, navigation, footer, loading state, animated charts, creative effects, AI and UI motion, animated hero, testimonials, portfolio, "how it works" section, button, transition, UI style recipe, or a scene idea by trade |
 | `hero-and-scroll-scenes` | building a hero, page intro or pinned scroll scene |
@@ -115,14 +116,17 @@ job: one scroll engine, one animation library, one icon set, one component libra
 4. **Run R11 once before designing**, on the idea itself.
 5. **Decide the direction (R02):** at least two compositions that differ in their first step, scored as in
    `references/site-style-director/brief-and-delivery.md` section 2. Build the winner and give one short reason. Show
-   options side by side only when the user asked to compare or choose.
+   options side by side only when the user asked to compare or choose. For a new page or site open
+   `references/creative-engine/guide.md` first: five facts, an idea, then `python -X utf8 scripts/creative-engine/engine.py propose`
+   and `check` on the chosen plan. A plan that ends in REPEAT gets another structure, not another palette.
 6. **Pick the parts:** sector first (`references/site-style-director/sectors.md` for the set, evidence and KPI, then
    `references/core/sector-dna.md` for the composition), then one layout per route, the sections that answer a real question,
    and few motions. Content before effects. No loader (P000) unless a real wait exists, no 3D without a reason.
 7. **Build in the project's stack** with real states, routes, mobile, keyboard, reduced motion and media fallbacks. Load
    `references/core/operations.md` when the work touches CMS content, languages, payments, bookings, forms, uploads,
    analytics or a release.
-8. **Inspect and retest:** R11 on the rendered page, then R12. Fix what they find and run the affected checks again.
+8. **Inspect and retest:** R11 on the rendered page, then R12, and for a new site the verdict in
+   `references/creative-engine/judge.md`. Fix what they find and run the affected checks again.
 9. **Report:** what was delivered, the main decision, what was tested and how, assumptions, what is still open. Mark
    anything not run as UNTESTED.
 
@@ -176,6 +180,8 @@ running the task, return only the part that was asked for. The roles are work to
 - [ ] WebGL or canvas pages: the renderer string was read (`WEBGL_debug_renderer_info`) and the test ran on the real GPU.
       Headless Chromium uses SwiftShader unless asked; on Windows launch it with `--use-angle=d3d11 --enable-gpu`. Run
       SwiftShader apart as the low-end check. Every fps figure names its renderer.
+- [ ] New site: `engine.py check` ran with a screenshot and is not REPEAT; the design was added to the memory, and what the
+      user liked or rejected was kept with `learn`.
 - [ ] Every "works" or "tested" in the report has a check from this session behind it.
 - [ ] Nothing approved was replaced; one palette, one navigation system, one scroll engine.
 - [ ] No invented facts; demo data is labelled.

@@ -1,10 +1,10 @@
 # Web Design Skill
 
 `agent-design` is one skill that takes a coding agent through a whole web design job: understand the business, choose a
-direction, build it, then inspect the rendered page before calling it done. It connects 28 original parts and 209
+direction, build it, then inspect the rendered page before calling it done. It connects 29 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 79 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 80 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -48,6 +48,25 @@ HTML file built from code: no templates, no stock images, no web fonts. Four are
 [Watch the full 100-second video with the scroll into each second section](media/showcase-20.mp4).*
 
 Open any of them: [E-shop](https://mylo-2001.github.io/web-design-skill/media/source/showcase/01-eshop.html) · [SaaS](https://mylo-2001.github.io/web-design-skill/media/source/showcase/02-saas.html) · [Barbershop](https://mylo-2001.github.io/web-design-skill/media/source/showcase/03-barbershop.html) · [AI assistant](https://mylo-2001.github.io/web-design-skill/media/source/showcase/04-ai.html) · [Taverna (Greek)](https://mylo-2001.github.io/web-design-skill/media/source/showcase/05-restaurant.html) · [Architecture](https://mylo-2001.github.io/web-design-skill/media/source/showcase/06-architecture.html) · [Boxing gym](https://mylo-2001.github.io/web-design-skill/media/source/showcase/07-gym.html) · [Real estate](https://mylo-2001.github.io/web-design-skill/media/source/showcase/08-realestate.html) · [Law firm](https://mylo-2001.github.io/web-design-skill/media/source/showcase/09-lawfirm.html) · [Dental (Greek)](https://mylo-2001.github.io/web-design-skill/media/source/showcase/10-dental.html) · [Streetwear](https://mylo-2001.github.io/web-design-skill/media/source/showcase/11-fashion.html) · [Coffee roaster](https://mylo-2001.github.io/web-design-skill/media/source/showcase/12-coffee.html) · [Music festival](https://mylo-2001.github.io/web-design-skill/media/source/showcase/13-festival.html) · [Finance app](https://mylo-2001.github.io/web-design-skill/media/source/showcase/14-fintech.html) · [Island travel (Greek)](https://mylo-2001.github.io/web-design-skill/media/source/showcase/15-travel.html) · [Photographer](https://mylo-2001.github.io/web-design-skill/media/source/showcase/16-photographer.html) · [Hotel](https://mylo-2001.github.io/web-design-skill/media/source/showcase/17-hotel.html) · [Electric car](https://mylo-2001.github.io/web-design-skill/media/source/showcase/18-ev.html) · [Patisserie](https://mylo-2001.github.io/web-design-skill/media/source/showcase/19-bakery.html) · [Non-profit](https://mylo-2001.github.io/web-design-skill/media/source/showcase/20-nonprofit.html).
+
+## One trade, five sites
+
+The part `creative-engine` looks for an idea in the business, proposes plans that differ in structure, and compares each
+plan and first screen with earlier designs. A repeat in new colours is still a repeat, and it says so. It keeps your
+corrections in a file on your computer and uses them next time. These five invented hotels were planned with it:
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#film"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1445-poster.png"><img src="media/m-1445.webp" width="100%" alt="The Last Ferry: fullscreen film, camera from the ferry into one lit window"></picture></a><br>The Last Ferry: fullscreen film, camera from the ferry into one lit window</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#cover"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1446-poster.png"><img src="media/m-1446.webp" width="100%" alt="Kolumne: magazine cover, vertical index, rooms as articles that run sideways"></picture></a><br>Kolumne: magazine cover, vertical index, rooms as articles that run sideways</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#quiet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1447-poster.png"><img src="media/m-1447.webp" width="100%" alt="Four Rooms: one sentence, then a paper screen that slides open"></picture></a><br>Four Rooms: one sentence, then a paper screen that slides open</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#stack"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1448-poster.png"><img src="media/m-1448.webp" width="100%" alt="Stack: a house of blocks that comes apart, round menu, windows to switch off"></picture></a><br>Stack: a house of blocks that comes apart, round menu, windows to switch off</td>
+</tr>
+</table>
+
+[See all five, live](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html) · [How the engine works](skills/agent-design/references/creative-engine/guide.md)
 
 ## The same request, without and with the skill
 
@@ -204,13 +223,14 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 79 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 80 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
 | Module | Covers |
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
+| `creative-engine` | An original idea, plans that really differ, invented motion, a verdict on the finished page, and a memory that notices repeats |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
 | `design-terms` | Craft rules, 220 palettes with measured contrast, 44 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |
 | `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |

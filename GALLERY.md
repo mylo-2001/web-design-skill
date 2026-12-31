@@ -3,6 +3,24 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Five hotels that share nothing
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxiv.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#film"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1445-poster.png"><img src="media/m-1445.webp" width="100%" alt="The Last Ferry: fullscreen film, camera from the ferry into one lit window"></picture></a><br>The Last Ferry: fullscreen film, camera from the ferry into one lit window</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#cover"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1446-poster.png"><img src="media/m-1446.webp" width="100%" alt="Kolumne: magazine cover, vertical index, rooms as articles that run sideways"></picture></a><br>Kolumne: magazine cover, vertical index, rooms as articles that run sideways</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#quiet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1447-poster.png"><img src="media/m-1447.webp" width="100%" alt="Four Rooms: one sentence, then a paper screen that slides open"></picture></a><br>Four Rooms: one sentence, then a paper screen that slides open</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#stack"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1448-poster.png"><img src="media/m-1448.webp" width="100%" alt="Stack: a house of blocks that comes apart, round menu, windows to switch off"></picture></a><br>Stack: a house of blocks that comes apart, round menu, windows to switch off</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html#island"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1449-poster.png"><img src="media/m-1449.webp" width="100%" alt="Casa Levante: a walking-time map instead of a picture, a dock, layered hills"></picture></a><br>Casa Levante: a walking-time map instead of a picture, a dock, layered hills</td>
+</tr>
+</table>
+
 ## Ten things in a small hotel
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxiii.md). Click a picture to try it.

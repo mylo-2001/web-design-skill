@@ -37,6 +37,13 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Five hotels that share nothing', [
+    ('five-hotels#film', 'm-1445', 'The Last Ferry: fullscreen film, camera from the ferry into one lit window'),
+    ('five-hotels#cover', 'm-1446', 'Kolumne: magazine cover, vertical index, rooms as articles that run sideways'),
+    ('five-hotels#quiet', 'm-1447', 'Four Rooms: one sentence, then a paper screen that slides open'),
+    ('five-hotels#stack', 'm-1448', 'Stack: a house of blocks that comes apart, round menu, windows to switch off'),
+    ('five-hotels#island', 'm-1449', 'Casa Levante: a walking-time map instead of a picture, a dock, layered hills'),
+ ]),
  ('Ten things in a small hotel', [
     ('small-hotel-ten#pool', 'm-1435', 'Headline on the pool floor'),
     ('small-hotel-ten#fog', 'm-1436', 'Fogged window'),

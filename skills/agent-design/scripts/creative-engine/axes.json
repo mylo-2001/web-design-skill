@@ -1,0 +1,1028 @@
+{
+ "about": "Independent choices for one website. t = tones it suits, c = build cost 0-3, no = options it does not go with. Weight s = structure (what stays when colours and photos change), k = skin.",
+ "tones": [
+  "quiet",
+  "warm",
+  "luxury",
+  "playful",
+  "technical",
+  "bold",
+  "editorial",
+  "cinematic",
+  "trust",
+  "craft",
+  "nature",
+  "youth"
+ ],
+ "axes": {
+  "hero": {
+   "w": 3,
+   "kind": "s",
+   "options": {
+    "split": {
+     "t": [
+      "trust",
+      "warm"
+     ],
+     "c": 0
+    },
+    "full-bleed-media": {
+     "t": [
+      "cinematic",
+      "luxury",
+      "nature"
+     ],
+     "c": 1
+    },
+    "type-only": {
+     "t": [
+      "bold",
+      "editorial",
+      "quiet"
+     ],
+     "c": 0,
+     "no": [
+      "media:photo-single",
+      "media:video-loop"
+     ]
+    },
+    "magazine-cover": {
+     "t": [
+      "editorial",
+      "luxury",
+      "craft"
+     ],
+     "c": 1
+    },
+    "object-centre": {
+     "t": [
+      "luxury",
+      "craft",
+      "technical"
+     ],
+     "c": 1
+    },
+    "working-tool": {
+     "t": [
+      "technical",
+      "trust"
+     ],
+     "c": 2,
+     "no": [
+      "scroll:horizontal",
+      "scroll:camera-path"
+     ]
+    },
+    "map-or-plan": {
+     "t": [
+      "nature",
+      "trust",
+      "craft"
+     ],
+     "c": 2
+    },
+    "scene-to-explore": {
+     "t": [
+      "playful",
+      "cinematic",
+      "youth"
+     ],
+     "c": 3,
+     "no": [
+      "scroll:horizontal"
+     ]
+    },
+    "index-list": {
+     "t": [
+      "editorial",
+      "quiet",
+      "bold"
+     ],
+     "c": 0
+    },
+    "collage": {
+     "t": [
+      "playful",
+      "youth",
+      "craft"
+     ],
+     "c": 1
+    },
+    "single-sentence": {
+     "t": [
+      "quiet",
+      "trust",
+      "warm"
+     ],
+     "c": 0
+    },
+    "day-timeline": {
+     "t": [
+      "warm",
+      "nature",
+      "craft"
+     ],
+     "c": 1
+    }
+   }
+  },
+  "grid": {
+   "w": 2,
+   "kind": "s",
+   "options": {
+    "one-column": {
+     "t": [
+      "quiet",
+      "warm",
+      "luxury"
+     ],
+     "c": 0
+    },
+    "modular": {
+     "t": [
+      "technical",
+      "trust"
+     ],
+     "c": 0
+    },
+    "asymmetric": {
+     "t": [
+      "editorial",
+      "bold",
+      "luxury"
+     ],
+     "c": 1
+    },
+    "broken-overlap": {
+     "t": [
+      "playful",
+      "youth",
+      "editorial"
+     ],
+     "c": 1
+    },
+    "newspaper-columns": {
+     "t": [
+      "editorial",
+      "craft"
+     ],
+     "c": 1
+    },
+    "ruled-table": {
+     "t": [
+      "technical",
+      "quiet",
+      "craft"
+     ],
+     "c": 0
+    },
+    "free-canvas": {
+     "t": [
+      "playful",
+      "cinematic"
+     ],
+     "c": 2,
+     "no": [
+      "nav:side-index"
+     ]
+    }
+   }
+  },
+  "nav": {
+   "w": 2,
+   "kind": "s",
+   "options": {
+    "bar-plain": {
+     "t": [
+      "trust",
+      "technical",
+      "quiet"
+     ],
+     "c": 0
+    },
+    "transparent-over-hero": {
+     "t": [
+      "cinematic",
+      "luxury"
+     ],
+     "c": 0,
+     "no": [
+      "hero:type-only"
+     ]
+    },
+    "side-index": {
+     "t": [
+      "editorial",
+      "craft"
+     ],
+     "c": 1
+    },
+    "bottom-dock": {
+     "t": [
+      "warm",
+      "youth",
+      "technical"
+     ],
+     "c": 1
+    },
+    "full-screen-overlay": {
+     "t": [
+      "bold",
+      "luxury"
+     ],
+     "c": 1
+    },
+    "words-in-sentence": {
+     "t": [
+      "quiet",
+      "warm",
+      "editorial"
+     ],
+     "c": 1
+    },
+    "radial": {
+     "t": [
+      "playful",
+      "youth"
+     ],
+     "c": 2
+    },
+    "map-as-menu": {
+     "t": [
+      "nature",
+      "craft"
+     ],
+     "c": 2
+    },
+    "tabs-like-folders": {
+     "t": [
+      "craft",
+      "playful"
+     ],
+     "c": 1
+    }
+   }
+  },
+  "scroll": {
+   "w": 2,
+   "kind": "s",
+   "options": {
+    "plain": {
+     "t": [
+      "trust",
+      "quiet",
+      "technical"
+     ],
+     "c": 0
+    },
+    "sticky-chapters": {
+     "t": [
+      "editorial",
+      "trust",
+      "craft"
+     ],
+     "c": 1
+    },
+    "horizontal": {
+     "t": [
+      "editorial",
+      "bold"
+     ],
+     "c": 2
+    },
+    "camera-path": {
+     "t": [
+      "cinematic",
+      "luxury"
+     ],
+     "c": 3
+    },
+    "stacked-panels": {
+     "t": [
+      "bold",
+      "youth"
+     ],
+     "c": 1
+    },
+    "layered-depth": {
+     "t": [
+      "nature",
+      "warm",
+      "cinematic"
+     ],
+     "c": 2
+    },
+    "snap-scenes": {
+     "t": [
+      "cinematic",
+      "playful"
+     ],
+     "c": 1
+    },
+    "one-thing-transforms": {
+     "t": [
+      "craft",
+      "technical",
+      "luxury"
+     ],
+     "c": 2
+    }
+   }
+  },
+  "footer": {
+   "w": 1.5,
+   "kind": "s",
+   "options": {
+    "quiet-contact": {
+     "t": [
+      "quiet",
+      "trust",
+      "luxury"
+     ],
+     "c": 0
+    },
+    "giant-name": {
+     "t": [
+      "bold",
+      "editorial"
+     ],
+     "c": 0
+    },
+    "scene-ending": {
+     "t": [
+      "cinematic",
+      "nature",
+      "warm"
+     ],
+     "c": 2
+    },
+    "drawn-map": {
+     "t": [
+      "craft",
+      "nature"
+     ],
+     "c": 1
+    },
+    "sitemap-table": {
+     "t": [
+      "technical",
+      "trust"
+     ],
+     "c": 0
+    },
+    "one-last-question": {
+     "t": [
+      "warm",
+      "quiet"
+     ],
+     "c": 0
+    },
+    "playground": {
+     "t": [
+      "playful",
+      "youth"
+     ],
+     "c": 2
+    },
+    "colophon": {
+     "t": [
+      "editorial",
+      "craft"
+     ],
+     "c": 0
+    }
+   }
+  },
+  "media": {
+   "w": 1.5,
+   "kind": "k",
+   "options": {
+    "photo-single": {
+     "t": [
+      "quiet",
+      "luxury",
+      "warm"
+     ],
+     "c": 0
+    },
+    "photo-series": {
+     "t": [
+      "editorial",
+      "trust"
+     ],
+     "c": 1
+    },
+    "video-loop": {
+     "t": [
+      "cinematic"
+     ],
+     "c": 1
+    },
+    "drawn-svg": {
+     "t": [
+      "craft",
+      "warm",
+      "playful"
+     ],
+     "c": 1
+    },
+    "3d-object": {
+     "t": [
+      "technical",
+      "luxury"
+     ],
+     "c": 3
+    },
+    "canvas-generated": {
+     "t": [
+      "technical",
+      "bold",
+      "nature"
+     ],
+     "c": 2
+    },
+    "real-data": {
+     "t": [
+      "technical",
+      "trust"
+     ],
+     "c": 1
+    },
+    "none-only-type": {
+     "t": [
+      "editorial",
+      "quiet",
+      "bold"
+     ],
+     "c": 0,
+     "no": [
+      "hero:full-bleed-media",
+      "hero:object-centre",
+      "hero:collage"
+     ]
+    }
+   }
+  },
+  "type": {
+   "w": 1.5,
+   "kind": "k",
+   "options": {
+    "giant-grotesk": {
+     "t": [
+      "bold",
+      "youth"
+     ],
+     "c": 0
+    },
+    "condensed": {
+     "t": [
+      "bold",
+      "editorial"
+     ],
+     "c": 0
+    },
+    "book-serif": {
+     "t": [
+      "editorial",
+      "craft",
+      "warm"
+     ],
+     "c": 0
+    },
+    "high-contrast-serif": {
+     "t": [
+      "luxury",
+      "cinematic"
+     ],
+     "c": 0
+    },
+    "light-sans": {
+     "t": [
+      "quiet",
+      "technical"
+     ],
+     "c": 0
+    },
+    "slab": {
+     "t": [
+      "craft",
+      "trust"
+     ],
+     "c": 0
+    },
+    "rounded": {
+     "t": [
+      "warm",
+      "playful"
+     ],
+     "c": 0
+    },
+    "mono-accent": {
+     "t": [
+      "technical"
+     ],
+     "c": 0
+    },
+    "lettering": {
+     "t": [
+      "playful",
+      "craft"
+     ],
+     "c": 1
+    },
+    "humanist-sans": {
+     "t": [
+      "trust",
+      "warm",
+      "nature"
+     ],
+     "c": 0
+    },
+    "experimental": {
+     "t": [
+      "playful",
+      "bold",
+      "youth"
+     ],
+     "c": 1
+    }
+   }
+  },
+  "palette": {
+   "w": 1,
+   "kind": "k",
+   "options": {
+    "one-loud-colour": {
+     "t": [
+      "bold",
+      "youth"
+     ],
+     "c": 0
+    },
+    "two-flat-colours": {
+     "t": [
+      "editorial",
+      "playful"
+     ],
+     "c": 0
+    },
+    "white-and-ink": {
+     "t": [
+      "quiet",
+      "technical",
+      "editorial"
+     ],
+     "c": 0
+    },
+    "dark-room": {
+     "t": [
+      "cinematic",
+      "luxury"
+     ],
+     "c": 0
+    },
+    "taken-from-photo": {
+     "t": [
+      "nature",
+      "warm"
+     ],
+     "c": 0
+    },
+    "earth-and-one-accent": {
+     "t": [
+      "craft",
+      "nature"
+     ],
+     "c": 0
+    },
+    "pale-tints": {
+     "t": [
+      "quiet",
+      "warm"
+     ],
+     "c": 0
+    },
+    "changes-by-section": {
+     "t": [
+      "playful",
+      "youth",
+      "bold"
+     ],
+     "c": 0
+    },
+    "changes-by-hour": {
+     "t": [
+      "nature",
+      "warm",
+      "cinematic"
+     ],
+     "c": 1
+    }
+   }
+  },
+  "entrance": {
+   "w": 1,
+   "kind": "k",
+   "options": {
+    "none": {
+     "t": [
+      "quiet",
+      "trust",
+      "technical"
+     ],
+     "c": 0
+    },
+    "mask-wipe": {
+     "t": [
+      "editorial",
+      "luxury"
+     ],
+     "c": 0
+    },
+    "unfold": {
+     "t": [
+      "craft",
+      "playful"
+     ],
+     "c": 1
+    },
+    "focus-pull": {
+     "t": [
+      "cinematic",
+      "luxury"
+     ],
+     "c": 0
+    },
+    "assemble": {
+     "t": [
+      "technical",
+      "craft"
+     ],
+     "c": 1
+    },
+    "drawn-line": {
+     "t": [
+      "craft",
+      "warm"
+     ],
+     "c": 1
+    },
+    "light-comes-on": {
+     "t": [
+      "cinematic",
+      "warm"
+     ],
+     "c": 1
+    },
+    "drop-with-weight": {
+     "t": [
+      "playful",
+      "bold",
+      "youth"
+     ],
+     "c": 1
+    }
+   }
+  },
+  "touch": {
+   "w": 1.5,
+   "kind": "k",
+   "options": {
+    "plain-links": {
+     "t": [
+      "quiet",
+      "trust",
+      "editorial"
+     ],
+     "c": 0
+    },
+    "drag-an-object": {
+     "t": [
+      "playful",
+      "craft",
+      "youth"
+     ],
+     "c": 2
+    },
+    "pointer-is-light": {
+     "t": [
+      "cinematic",
+      "luxury"
+     ],
+     "c": 1
+    },
+    "slider-changes-world": {
+     "t": [
+      "nature",
+      "technical",
+      "warm"
+     ],
+     "c": 1
+    },
+    "type-to-reshape": {
+     "t": [
+      "playful",
+      "bold"
+     ],
+     "c": 2
+    },
+    "turn-pages": {
+     "t": [
+      "editorial",
+      "craft"
+     ],
+     "c": 2
+    },
+    "hover-preview": {
+     "t": [
+      "editorial",
+      "luxury"
+     ],
+     "c": 0
+    },
+    "build-your-own": {
+     "t": [
+      "trust",
+      "technical",
+      "youth"
+     ],
+     "c": 2
+    }
+   }
+  },
+  "button": {
+   "w": 0.5,
+   "kind": "k",
+   "options": {
+    "underlined-text": {
+     "t": [
+      "quiet",
+      "editorial"
+     ],
+     "c": 0
+    },
+    "solid-square": {
+     "t": [
+      "trust",
+      "technical",
+      "bold"
+     ],
+     "c": 0
+    },
+    "pill": {
+     "t": [
+      "warm",
+      "youth"
+     ],
+     "c": 0
+    },
+    "object-shaped": {
+     "t": [
+      "playful",
+      "craft"
+     ],
+     "c": 1
+    },
+    "full-width-row": {
+     "t": [
+      "editorial",
+      "bold"
+     ],
+     "c": 0
+    },
+    "thin-outline": {
+     "t": [
+      "luxury"
+     ],
+     "c": 0
+    }
+   }
+  },
+  "depth": {
+   "w": 1,
+   "kind": "s",
+   "options": {
+    "flat": {
+     "t": [
+      "editorial",
+      "quiet",
+      "trust",
+      "bold"
+     ],
+     "c": 0
+    },
+    "layered": {
+     "t": [
+      "warm",
+      "nature",
+      "craft",
+      "youth"
+     ],
+     "c": 1
+    },
+    "perspective": {
+     "t": [
+      "technical",
+      "playful",
+      "cinematic"
+     ],
+     "c": 1
+    },
+    "walk-in-space": {
+     "t": [
+      "cinematic",
+      "luxury"
+     ],
+     "c": 3,
+     "no": [
+      "scroll:horizontal"
+     ]
+    }
+   }
+  },
+  "transition": {
+   "w": 1,
+   "kind": "s",
+   "options": {
+    "plain-cut": {
+     "t": [
+      "quiet",
+      "trust",
+      "technical",
+      "editorial"
+     ],
+     "c": 0
+    },
+    "same-object-travels": {
+     "t": [
+      "craft",
+      "luxury",
+      "technical"
+     ],
+     "c": 2
+    },
+    "next-covers": {
+     "t": [
+      "bold",
+      "youth"
+     ],
+     "c": 0
+    },
+    "through-an-opening": {
+     "t": [
+      "cinematic",
+      "warm",
+      "nature"
+     ],
+     "c": 2
+    },
+    "folds-away": {
+     "t": [
+      "craft",
+      "playful"
+     ],
+     "c": 2
+    },
+    "colour-turns": {
+     "t": [
+      "nature",
+      "youth",
+      "warm"
+     ],
+     "c": 0
+    }
+   }
+  }
+ },
+ "generic": [
+  {
+   "name": "generic: AI product page",
+   "hero": "split",
+   "grid": "modular",
+   "nav": "bar-plain",
+   "scroll": "plain",
+   "footer": "sitemap-table",
+   "media": "canvas-generated",
+   "type": "giant-grotesk",
+   "palette": "dark-room",
+   "entrance": "focus-pull",
+   "touch": "plain-links",
+   "button": "pill",
+   "sections": [
+    "hero",
+    "logos",
+    "three-cards",
+    "steps",
+    "stats",
+    "quotes",
+    "prices",
+    "faq",
+    "banner",
+    "footer"
+   ]
+  },
+  {
+   "name": "generic: cream editorial page",
+   "hero": "split",
+   "grid": "one-column",
+   "nav": "bar-plain",
+   "scroll": "plain",
+   "footer": "sitemap-table",
+   "media": "photo-single",
+   "type": "high-contrast-serif",
+   "palette": "earth-and-one-accent",
+   "entrance": "mask-wipe",
+   "touch": "plain-links",
+   "button": "pill",
+   "sections": [
+    "hero",
+    "about",
+    "three-cards",
+    "gallery",
+    "quotes",
+    "banner",
+    "footer"
+   ]
+  },
+  {
+   "name": "generic: centred headline with bento",
+   "hero": "single-sentence",
+   "grid": "modular",
+   "nav": "bar-plain",
+   "scroll": "plain",
+   "footer": "sitemap-table",
+   "media": "real-data",
+   "type": "giant-grotesk",
+   "palette": "white-and-ink",
+   "entrance": "focus-pull",
+   "touch": "hover-preview",
+   "button": "pill",
+   "sections": [
+    "hero",
+    "logos",
+    "bento",
+    "quotes",
+    "prices",
+    "faq",
+    "banner",
+    "footer"
+   ]
+  }
+ ],
+ "borrow": [
+  "a seed packet",
+  "a railway timetable",
+  "a theatre programme",
+  "a museum label",
+  "a sewing pattern",
+  "a ship's log",
+  "a weather map",
+  "a recipe card",
+  "a boarding pass",
+  "a chessboard",
+  "a music score",
+  "a herbarium sheet",
+  "a contact sheet",
+  "a pharmacy cabinet",
+  "a type specimen",
+  "an auction catalogue",
+  "a field guide",
+  "a building section",
+  "a tide table",
+  "a card index",
+  "a stamp album",
+  "a game board",
+  "a star chart",
+  "a menu board",
+  "a tool wall",
+  "a receipt",
+  "a comic strip",
+  "a street sign",
+  "a lab notebook",
+  "an exploded drawing",
+  "a school exercise book",
+  "a market stall",
+  "a puppet stage",
+  "a telephone book",
+  "a knitting chart",
+  "an advent calendar",
+  "a control desk",
+  "a jukebox",
+  "a dictionary page",
+  "a lost and found shelf"
+ ],
+ "drivers": [
+  "how fast the visitor scrolls",
+  "how long a press is held",
+  "the value of a form field",
+  "the hour at the visitor's place",
+  "the direction of the pointer",
+  "what was pressed before",
+  "the size of the window",
+  "typing",
+  "dragging one object",
+  "live data",
+  "the distance to the page end",
+  "letting go"
+ ]
+}
