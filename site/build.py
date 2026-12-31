@@ -37,6 +37,18 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Ten scenes for one small shop', [
+    ('kite-shop-ten#tiles', 'm-1404', 'Tiles that make pictures'),
+    ('kite-shop-ten#fan', 'm-1405', 'A year as a colour fan'),
+    ('kite-shop-ten#number', 'm-1406', 'Photos form a number'),
+    ('kite-shop-ten#rules', 'm-1407', 'Lines that make room'),
+    ('kite-shop-ten#road', 'm-1408', 'A winding road of steps'),
+    ('kite-shop-ten#figure', 'm-1409', 'A figure of round dots'),
+    ('kite-shop-ten#wave', 'm-1410', 'A headline on the wind'),
+    ('kite-shop-ten#post', 'm-1411', 'A signpost'),
+    ('kite-shop-ten#ring', 'm-1412', 'A ring of products'),
+    ('kite-shop-ten#cables', 'm-1413', 'Cables you connect'),
+ ]),
  ('Seven footers that go on', [
     ('footers-endings-seven#inside', 'm-1397', 'Scroll into the product'),
     ('footers-endings-seven#world', 'm-1398', 'A small drawn world'),

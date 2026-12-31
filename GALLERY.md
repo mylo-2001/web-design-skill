@@ -3,6 +3,33 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten scenes for one small shop
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lix.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#tiles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1404-poster.png"><img src="media/m-1404.webp" width="100%" alt="Tiles that make pictures"></picture></a><br>Tiles that make pictures</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#fan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1405-poster.png"><img src="media/m-1405.webp" width="100%" alt="A year as a colour fan"></picture></a><br>A year as a colour fan</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#number"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1406-poster.png"><img src="media/m-1406.webp" width="100%" alt="Photos form a number"></picture></a><br>Photos form a number</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#rules"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1407-poster.png"><img src="media/m-1407.webp" width="100%" alt="Lines that make room"></picture></a><br>Lines that make room</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#road"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1408-poster.png"><img src="media/m-1408.webp" width="100%" alt="A winding road of steps"></picture></a><br>A winding road of steps</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#figure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1409-poster.png"><img src="media/m-1409.webp" width="100%" alt="A figure of round dots"></picture></a><br>A figure of round dots</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#wave"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1410-poster.png"><img src="media/m-1410.webp" width="100%" alt="A headline on the wind"></picture></a><br>A headline on the wind</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#post"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1411-poster.png"><img src="media/m-1411.webp" width="100%" alt="A signpost"></picture></a><br>A signpost</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#ring"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1412-poster.png"><img src="media/m-1412.webp" width="100%" alt="A ring of products"></picture></a><br>A ring of products</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#cables"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1413-poster.png"><img src="media/m-1413.webp" width="100%" alt="Cables you connect"></picture></a><br>Cables you connect</td>
+</tr>
+</table>
+
 ## Seven footers that go on
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lviii.md). Click a picture to try it.
