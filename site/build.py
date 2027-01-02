@@ -37,6 +37,16 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Sections for serious companies', [
+    ('company-sections-eight#hours', 'm-1725', 'One photo at four hours'),
+    ('company-sections-eight#inside', 'm-1726', 'Open the product'),
+    ('company-sections-eight#colour', 'm-1727', 'One photo, every colour'),
+    ('company-sections-eight#floors', 'm-1728', 'The building at week 30'),
+    ('company-sections-eight#words', 'm-1729', 'The contract in plain words'),
+    ('company-sections-eight#wrap', 'm-1730', 'The text makes room'),
+    ('company-sections-eight#index', 'm-1731', 'Project list with one window'),
+    ('company-sections-eight#open', 'm-1732', 'Open now, and who is there'),
+ ]),
  ('Cookie banners that look like the brand', [
     ('cookie-banners-professional#welcome', 'm-1697', 'Welcome panel'),
     ('cookie-banners-professional#inline', 'm-1698', 'Bar with switches'),

@@ -711,6 +711,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LXXIV (#1725–#1732): sections for serious companies
+
+**Load `references/design-terms/effects-catalogue-lxxiv.md` when** a **hotel, watchmaker, fashion house, builder, law firm, magazine, architect or clinic** needs a calm section: **photo at different hours**, **product that opens**, **recolour a photo**, **construction progress by week**, **contract explained**, **text around a moving picture**, **project list**, **open now**. Ready code: [company-sections-eight.html](demos/company-sections-eight.html). Greek: επαγγελματικές ενότητες, ώρες λειτουργίας, πρόοδος έργου, αλλαγή χρώματος προϊόντος, λίστα έργων.
+
 ## Effects catalogue LXXIII (#1697–#1724): cookie banners
 
 **Load `references/design-terms/effects-catalogue-lxxiii.md` when** a site needs a **cookie banner**, **consent panel**, **cookie settings** or **privacy choices**. Ready code: [cookie-banners-professional.html](demos/cookie-banners-professional.html), [cookie-banners-by-trade.html](demos/cookie-banners-by-trade.html). Greek: cookies, banner cookies, συγκατάθεση, απόρρητο, ρυθμίσεις cookies.

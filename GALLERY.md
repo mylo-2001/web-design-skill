@@ -3,6 +3,29 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Sections for serious companies
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxiv.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#hours"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1725-poster.png"><img src="media/m-1725.webp" width="100%" alt="One photo at four hours"></picture></a><br>One photo at four hours</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#inside"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1726-poster.png"><img src="media/m-1726.webp" width="100%" alt="Open the product"></picture></a><br>Open the product</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#colour"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1727-poster.png"><img src="media/m-1727.webp" width="100%" alt="One photo, every colour"></picture></a><br>One photo, every colour</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#floors"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1728-poster.png"><img src="media/m-1728.webp" width="100%" alt="The building at week 30"></picture></a><br>The building at week 30</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#words"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1729-poster.png"><img src="media/m-1729.webp" width="100%" alt="The contract in plain words"></picture></a><br>The contract in plain words</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#wrap"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1730-poster.png"><img src="media/m-1730.webp" width="100%" alt="The text makes room"></picture></a><br>The text makes room</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#index"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1731-poster.png"><img src="media/m-1731.webp" width="100%" alt="Project list with one window"></picture></a><br>Project list with one window</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/company-sections-eight.html#open"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1732-poster.png"><img src="media/m-1732.webp" width="100%" alt="Open now, and who is there"></picture></a><br>Open now, and who is there</td>
+</tr>
+</table>
+
 ## Cookie banners that look like the brand
 
 [How to use it](skills/agent-design/references/cookie-consent/guide.md). Click a picture to try it.
