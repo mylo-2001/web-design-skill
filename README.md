@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 29 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 81 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 84 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -138,6 +138,10 @@ Click a picture to open the page and play with it. Our own code, no library.
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#melt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1460-poster.png"><img src="media/m-1460.webp" width="100%" alt="Two photos that melt together"></picture></a><br>Two photos that melt together</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#rainbow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1470-poster.png"><img src="media/m-1470.webp" width="100%" alt="Rainbow wipe"></picture></a><br>Rainbow wipe</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#warm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1458-poster.png"><img src="media/m-1458.webp" width="100%" alt="A planet with lines of equal warmth"></picture></a><br>A planet with lines of equal warmth</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#knot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1453-poster.png"><img src="media/m-1453.webp" width="100%" alt="A knot that ties itself"></picture></a><br>A knot that ties itself</td>
 </tr>
@@ -227,7 +231,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 81 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 84 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
@@ -236,7 +240,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
 | `creative-engine` | An original idea, plans that really differ, invented motion, a verdict on the finished page, and a memory that notices repeats |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
-| `design-terms` | Craft rules, 220 palettes with measured contrast, 44 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |
+| `design-terms` | Craft rules, 248 palettes with measured contrast, 44 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |
 | `hero-and-scroll-scenes` | Heroes, page intros and pinned scroll scenes |
 | `product-stages` | E-shop first screens for any shop's products: four ready, 14 more described |
 | `scroll-effects` | Ten scroll effects, CSS first |

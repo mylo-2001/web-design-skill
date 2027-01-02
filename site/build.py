@@ -37,6 +37,30 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('A photo lab that listens', [
+    ('photo-lab-ten#melt', 'm-1460', 'Two photos that melt together'),
+    ('photo-lab-ten#voice', 'm-1461', 'A glow that follows your voice'),
+    ('photo-lab-ten#acc', 'm-1462', 'Picture accordion'),
+    ('photo-lab-ten#beam', 'm-1463', 'Light around the prompt while it works'),
+    ('photo-lab-ten#make', 'm-1464', 'Create button that becomes the menu'),
+    ('photo-lab-ten#metal', 'm-1465', 'Liquid metal button'),
+    ('photo-lab-ten#ring', 'm-1466', 'A ring that speaks'),
+    ('photo-lab-ten#bend', 'm-1467', 'Divider whose ends come later'),
+    ('photo-lab-ten#orbs', 'm-1468', 'Dots that show what is happening'),
+    ('photo-lab-ten#wave', 'm-1469', 'A wave of colour to the next view'),
+ ]),
+ ('Seven ways from page to page', [
+    ('ice-cream-transitions-seven#rainbow', 'm-1470', 'Rainbow wipe'),
+    ('ice-cream-transitions-seven#layers', 'm-1471', 'Layered slide'),
+    ('ice-cream-transitions-seven#swap', 'm-1472', 'Content swap'),
+    ('ice-cream-transitions-seven#down', 'm-1473', 'Vertical wipe'),
+    ('ice-cream-transitions-seven#letters', 'm-1474', 'Letters between two pages'),
+    ('ice-cream-transitions-seven#shrink', 'm-1475', 'Shrinking page'),
+    ('ice-cream-transitions-seven#up', 'm-1476', 'Upward wipe'),
+ ]),
+ ('Fourteen colour worlds', [
+    ('colour-worlds-fourteen#warm', 'm-1477', 'One page, repainted'),
+ ]),
  ('Ten lessons at a sailing school', [
     ('sailing-school-ten#wind', 'm-1450', 'A wind you can turn'),
     ('sailing-school-ten#seats', 'm-1451', 'Seat plan with "sit us together"'),

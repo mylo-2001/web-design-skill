@@ -1,4 +1,4 @@
-# Colour palettes: 220 three-colour sets plus named trios
+# Colour palettes: 248 three-colour sets plus named trios
 
 From the author's own notes. Every palette has exactly three colours:
 **background**, **text or secondary surface**, **accent**. Hex values are as the user wrote them; the contrast
@@ -397,6 +397,62 @@ its worst part. The sector briefs are in `references/site-style-director/sectors
 | P-C18 | Εφαρμογές AI & εργαλεία dev | `#0B1020` | `#19253D` | `#5DE6DC` | `#FFFFFF` / `#FFFFFF` / `#101010` | 18.9 / 15.3 / 12.5 | 12.5 |
 | P-C19 | Ομορφιά & skincare | `#FFF8F5` | `#F0DFDA` | `#893755` | `#101010` / `#101010` / `#FFFFFF` | 18.1 / 14.7 / 7.7 | 7.3 |
 | P-C20 | Marketplace | `#FAFAFF` | `#E5E6F3` | `#4936A1` | `#101010` / `#101010` / `#FFFFFF` | 18.3 / 15.4 / 9.0 | 8.7 |
+
+## Set D: 14 colour worlds, each light and dark (P-D01–P-D14)
+
+Four moods and ten named colours or pairs chosen by the author; the missing roles were filled in here. Live: `demos/colour-worlds-fourteen.html`.
+
+| Starting colours | What people often read in it | Good for |
+|---|---|---|
+| **P-D01 Peach, coral, rust** `#FFD3B8` `#FF6F57` `#9A3412` | Warm. All of it lies between red and orange. | food, bakery, ceramics, family |
+| **P-D02 Turquoise, teal, navy** `#4CC9C0` `#0F6B70` `#0E2340` | Steady. Blues are often read as reliable. | health, insurance, public service |
+| **P-D03 Oatmeal, taupe, charcoal** `#E6DDCF` `#8C7B6B` `#2B2A2B` | Quiet. Muted colours often look more expensive. | hotel, furniture, tailoring |
+| **P-D04 Sky, lilac, electric blue** `#BFE3FF` `#C9B3FF` `#1F3DFF` | New. Strong colour for something that did not exist yesterday. | app launch, science, mobility |
+| **P-D05 Obsidian black** `#0C0C0C` | Hard and clear. Everything else has to earn its place. | architecture, audio, watches |
+| **P-D06 Crimson red** `#8B1221` | Serious heat. Use it for one thing at a time. | theatre, wine, sport |
+| **P-D07 Midnight blue** `#102552` | Calm and deep, without the coldness of black. | finance, observatory, law |
+| **P-D08 Sunlit yellow** `#FFC72C` | Loud from across the street. The text on it is always dark. | delivery, children, construction |
+| **P-D09 Turquoise** `#99E1D9` | Fresh, with enough air for long texts. | swimming, dentist, travel |
+| **P-D10 Wine ash** `#32292F` | Almost black, but the room has a colour. | perfume, restaurant, jewellery |
+| **P-D11 Orchid** `#E5BDDF` | Soft without being sweet, as long as the text is dark. | flowers, beauty, music |
+| **P-D12 Jet black with orchid** `#1D1D1D` `#E5BDDF` | A softer black. One pink light is enough. | club, fashion, portfolio |
+| **P-D13 Black and candy pink** `#0D0D0D` `#F7A6C1` | Two colours and no third. The contrast does the work. | label, hair salon, event |
+| **P-D14 Plum and steel** `#2B0D1E` `#8A8FA3` | Dark fruit next to cool metal. | studio, cinema, electronics |
+
+The moods are habits of the eye, not laws: blue alone makes nobody trust a company, and grey-brown alone makes nothing expensive. The four moods came as names; their hex values are our reading of them.
+
+| Code | World | Background | Surface | Text | Accent | Label on accent | Text on bg | Text on surface | Accent on bg | Label ratio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P-D01 light | Peach, coral, rust | `#FFD3B8` | `#FFB59A` | `#4A1708` | `#9A3412` | `#FFFFFF` | 10.8 | 8.7 | 5.3 | 7.3 |
+| P-D01 dark | Peach, coral, rust | `#35100A` | `#5A1D0F` | `#FFE6D8` | `#FF8A72` | `#35100A` | 14.3 | 10.9 | 7.4 | 7.4 |
+| P-D02 light | Turquoise, teal, navy | `#DDF5F2` | `#9FE3DD` | `#0E2340` | `#0B5F64` | `#FFFFFF` | 13.8 | 10.9 | 6.5 | 7.4 |
+| P-D02 dark | Turquoise, teal, navy | `#0E2340` | `#0F4A5C` | `#E3F6F4` | `#4CC9C0` | `#0E2340` | 14.1 | 8.7 | 7.8 | 7.8 |
+| P-D03 light | Oatmeal, taupe, charcoal | `#E6DDCF` | `#D2C5B3` | `#2B2A2B` | `#65564A` | `#FFFFFF` | 10.6 | 8.4 | 5.2 | 7.0 |
+| P-D03 dark | Oatmeal, taupe, charcoal | `#2B2A2B` | `#3D3937` | `#EDE5D9` | `#C2AE97` | `#2B2A2B` | 11.4 | 9.1 | 6.7 | 6.7 |
+| P-D04 light | Sky, lilac, electric blue | `#BFE3FF` | `#D6C6FF` | `#0B1450` | `#1F3DFF` | `#FFFFFF` | 12.7 | 10.9 | 4.9 | 6.6 |
+| P-D04 dark | Sky, lilac, electric blue | `#0A0F3A` | `#1B2A8F` | `#DCEEFF` | `#C9B3FF` | `#0A0F3A` | 15.5 | 10.0 | 10.0 | 10.0 |
+| P-D05 light | Obsidian black | `#F0F0EC` | `#DADAD4` | `#0C0C0C` | `#0C0C0C` | `#FFFFFF` | 17.1 | 13.9 | 17.1 | 19.6 |
+| P-D05 dark | Obsidian black | `#0C0C0C` | `#1E1E1E` | `#F0F0EC` | `#F0F0EC` | `#0C0C0C` | 17.1 | 14.6 | 17.1 | 17.1 |
+| P-D06 light | Crimson red | `#F9E3E0` | `#EFC4C0` | `#3A0710` | `#8B1221` | `#FFFFFF` | 14.0 | 10.9 | 7.7 | 9.5 |
+| P-D06 dark | Crimson red | `#250509` | `#8B1221` | `#FDECEA` | `#FF9EA0` | `#250509` | 16.6 | 8.3 | 9.6 | 9.6 |
+| P-D07 light | Midnight blue | `#E6EEFB` | `#C5D6F4` | `#102552` | `#1F4FBF` | `#FFFFFF` | 12.8 | 10.2 | 6.1 | 7.2 |
+| P-D07 dark | Midnight blue | `#102552` | `#1C3B7C` | `#EAF1FF` | `#8DB8FF` | `#102552` | 13.2 | 9.4 | 7.4 | 7.4 |
+| P-D08 light | Sunlit yellow | `#FFC72C` | `#FFE08A` | `#1F1700` | `#1F1700` | `#FFFFFF` | 11.4 | 13.8 | 11.4 | 17.8 |
+| P-D08 dark | Sunlit yellow | `#1C1606` | `#3A2D0A` | `#FFF3CF` | `#FFC72C` | `#1C1606` | 16.3 | 12.2 | 11.5 | 11.5 |
+| P-D09 light | Turquoise | `#99E1D9` | `#C9F0EB` | `#06302D` | `#0A534D` | `#FFFFFF` | 9.6 | 11.7 | 6.0 | 8.9 |
+| P-D09 dark | Turquoise | `#07211F` | `#0F3F3B` | `#DDF7F4` | `#99E1D9` | `#07211F` | 15.0 | 10.4 | 11.3 | 11.3 |
+| P-D10 light | Wine ash | `#F3E9EE` | `#DEC9D4` | `#32292F` | `#74405A` | `#FFFFFF` | 11.8 | 9.0 | 6.7 | 8.0 |
+| P-D10 dark | Wine ash | `#32292F` | `#483A43` | `#F7EDF2` | `#D9A3BA` | `#32292F` | 12.3 | 9.4 | 6.6 | 6.6 |
+| P-D11 light | Orchid | `#E5BDDF` | `#F3DDF0` | `#2E1030` | `#6E2470` | `#FFFFFF` | 10.3 | 13.3 | 5.9 | 9.8 |
+| P-D11 dark | Orchid | `#241226` | `#432447` | `#F9E9F7` | `#E5BDDF` | `#241226` | 15.2 | 11.4 | 10.7 | 10.7 |
+| P-D12 light | Jet black with orchid | `#F4F0F4` | `#E2D6E1` | `#1D1D1D` | `#7E4079` | `#FFFFFF` | 14.9 | 12.0 | 6.4 | 7.2 |
+| P-D12 dark | Jet black with orchid | `#1D1D1D` | `#2F2D2F` | `#F5F5F5` | `#E5BDDF` | `#1D1D1D` | 15.5 | 12.5 | 10.2 | 10.2 |
+| P-D13 light | Black and candy pink | `#F7A6C1` | `#FBCFDD` | `#0D0D0D` | `#0D0D0D` | `#FFFFFF` | 10.3 | 13.9 | 10.3 | 19.4 |
+| P-D13 dark | Black and candy pink | `#0D0D0D` | `#241A1E` | `#FFE9F0` | `#F7A6C1` | `#0D0D0D` | 16.8 | 14.6 | 10.3 | 10.3 |
+| P-D14 light | Plum and steel | `#E4E6EC` | `#BFC3D0` | `#2B0D1E` | `#6A2148` | `#FFFFFF` | 14.3 | 10.1 | 8.7 | 10.9 |
+| P-D14 dark | Plum and steel | `#2B0D1E` | `#48203A` | `#ECEDF2` | `#9EA3B6` | `#2B0D1E` | 15.2 | 11.6 | 7.1 | 7.1 |
+
+All text pairs reach 4.5 : 1. In the dark versions the source colour often moves from the ground to the accent (yellow, turquoise, orchid, pink), because a large saturated area glares on a dark screen.
 
 ## Roles, states and dark mode
 

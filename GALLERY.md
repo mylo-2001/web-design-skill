@@ -3,6 +3,65 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## A photo lab that listens
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#melt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1460-poster.png"><img src="media/m-1460.webp" width="100%" alt="Two photos that melt together"></picture></a><br>Two photos that melt together</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#voice"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1461-poster.png"><img src="media/m-1461.webp" width="100%" alt="A glow that follows your voice"></picture></a><br>A glow that follows your voice</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#acc"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1462-poster.png"><img src="media/m-1462.webp" width="100%" alt="Picture accordion"></picture></a><br>Picture accordion</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#beam"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1463-poster.png"><img src="media/m-1463.webp" width="100%" alt="Light around the prompt while it works"></picture></a><br>Light around the prompt while it works</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#make"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1464-poster.png"><img src="media/m-1464.webp" width="100%" alt="Create button that becomes the menu"></picture></a><br>Create button that becomes the menu</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#metal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1465-poster.png"><img src="media/m-1465.webp" width="100%" alt="Liquid metal button"></picture></a><br>Liquid metal button</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#ring"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1466-poster.png"><img src="media/m-1466.webp" width="100%" alt="A ring that speaks"></picture></a><br>A ring that speaks</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#bend"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1467-poster.png"><img src="media/m-1467.webp" width="100%" alt="Divider whose ends come later"></picture></a><br>Divider whose ends come later</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#orbs"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1468-poster.png"><img src="media/m-1468.webp" width="100%" alt="Dots that show what is happening"></picture></a><br>Dots that show what is happening</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#wave"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1469-poster.png"><img src="media/m-1469.webp" width="100%" alt="A wave of colour to the next view"></picture></a><br>A wave of colour to the next view</td>
+</tr>
+</table>
+
+## Seven ways from page to page
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#rainbow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1470-poster.png"><img src="media/m-1470.webp" width="100%" alt="Rainbow wipe"></picture></a><br>Rainbow wipe</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#layers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1471-poster.png"><img src="media/m-1471.webp" width="100%" alt="Layered slide"></picture></a><br>Layered slide</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#swap"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1472-poster.png"><img src="media/m-1472.webp" width="100%" alt="Content swap"></picture></a><br>Content swap</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#down"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1473-poster.png"><img src="media/m-1473.webp" width="100%" alt="Vertical wipe"></picture></a><br>Vertical wipe</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#letters"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1474-poster.png"><img src="media/m-1474.webp" width="100%" alt="Letters between two pages"></picture></a><br>Letters between two pages</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#shrink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1475-poster.png"><img src="media/m-1475.webp" width="100%" alt="Shrinking page"></picture></a><br>Shrinking page</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#up"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1476-poster.png"><img src="media/m-1476.webp" width="100%" alt="Upward wipe"></picture></a><br>Upward wipe</td>
+</tr>
+</table>
+
+## Fourteen colour worlds
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/colour-worlds-fourteen.html#warm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1477-poster.png"><img src="media/m-1477.webp" width="100%" alt="One page, repainted"></picture></a><br>One page, repainted</td>
+</tr>
+</table>
+
 ## Ten lessons at a sailing school
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxv.md). Click a picture to try it.
