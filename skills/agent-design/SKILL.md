@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.56.0"
+  version: "1.57.0"
 ---
 
 # Agent Design
@@ -79,6 +79,11 @@ user to choose tokens, plugins or effects that the project itself can settle.
   wobble, bounce, jokes in headlines, tilted cards and toy metaphors only when the brand itself is playful (children, games, sweets)
   or the user asks. Professional is not pale or generic: the character comes from the business, its material and its proof.
   Model: `references/design-terms/demos/company-sections-eight.html`.
+- **Professional is not still.** A complete site that only has hover effects reads as a template. Give it one scene that
+  belongs to this business and carries the scroll (drawn by code or filmed, never a stock pattern), then three to five
+  ready pieces of the library that answer real questions, a transition between pages and an ending. Look the pieces up
+  before writing new sections, and say in the report which ones were used. Model: `media/source/showcase/31-pell-arden.html`
+  in the repository (a building year drawn by code from week and hour).
 - **The substitute is a default too.** Measured on ten requests (January 2027): told to avoid cream, this skill gave nine
   of ten businesses a washed-out grey-green ground (every channel between 220 and 246) and half of them Bahnschrift.
   So before writing CSS, choose the three colours with `brand-colours-and-logo` and name the ground colour and the headline face with a reason found in this business: its material,

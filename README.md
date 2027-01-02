@@ -107,7 +107,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 - [Motion Archive](https://mylo-2001.github.io/web-design-skill/media/source/showcase/28-motion-archive.html) · Animation studio
 - [Dune Retreat](https://mylo-2001.github.io/web-design-skill/media/source/showcase/29-dune-retreat.html) · Desert hotel
 - [Second Sight](https://mylo-2001.github.io/web-design-skill/media/source/showcase/30-second-sight.html) · Creative direction
-- [Pell & Arden](https://mylo-2001.github.io/web-design-skill/media/source/showcase/31-pell-arden.html) · Builders, complete with projects, weekly progress, contact and cookies
+- [Pell & Arden](https://mylo-2001.github.io/web-design-skill/media/source/showcase/31-pell-arden.html) · Builders: a year from bare ground to lit windows, with projects, weekly progress, contact and cookies
 
 Each of these ten is built around an object from its own trade: a year of salt pans, a ticket printer, a plan with moving
 shade. The pictures are AI-generated. The first twenty appear in the film below.
