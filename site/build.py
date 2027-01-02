@@ -34,9 +34,19 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 27-midnight-diner|Midnight Diner|Late-night kitchen|#171041|#ffe9a8|#ffe9a8|#171041
 28-motion-archive|Motion Archive|Animation studio|#c9c4ce|#201c24|#201c24|#c9c4ce
 29-dune-retreat|Dune Retreat|Desert hotel|#eab98a|#40190c|#40190c|#eab98a
-30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560'''.split('\n')]
+30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560
+31-pell-arden|Pell & Arden|Builders, five pages|#e9ecea|#12261f|#16332b|#ffffff'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Seven ways to open a site', [
+    ('heroes-seven-openings#line', 'm-1741', 'One line is the whole loader'),
+    ('heroes-seven-openings#notch', 'm-1742', 'A cut-out that changes shape'),
+    ('heroes-seven-openings#orbit', 'm-1743', 'Pictures in orbit, a word that moves'),
+    ('heroes-seven-openings#grow', 'm-1744', 'A film between the letters'),
+    ('heroes-seven-openings#deck', 'm-1745', 'Cards that travel'),
+    ('heroes-seven-openings#first', 'm-1746', 'The headline loads first'),
+    ('heroes-seven-openings#paint', 'm-1747', 'Paint the colour back'),
+ ]),
  ('Sections that answer the client', [
     ('trade-sections-eight#invoice', 'm-1733', 'What stays from one invoice'),
     ('trade-sections-eight#sun', 'm-1734', 'Where the sun reaches'),

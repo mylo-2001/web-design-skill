@@ -133,3 +133,7 @@ For a normal company site with statistics and a map, `consent.js` is enough and 
 - [ ] Keyboard alone, 320 px wide, 200 % text, reduced motion, the page's dark version, every language.
 - [ ] The cookie policy names each cookie that was found, who sets it and for how long. It matches the banner.
 - [ ] Say what was not checked. This is design and code, not legal advice: rules differ by country and change, so the owner has the texts checked.
+
+## Sites that change pages without loading
+
+After new content is placed, call `window.Consent?.refresh()`. It fills or blocks every `data-consent-frame` and waiting script that came with it. Example: `media/source/showcase/31-pell-arden.html`.

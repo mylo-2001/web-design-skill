@@ -135,7 +135,7 @@
     if (!dialog.open) dialog.showModal();
   };
 
-  window.Consent = { allowed, open, get: () => read() && Object.assign({}, read().choice), set: c => set(c, 'page') };
+  window.Consent = { allowed, open, refresh: release, get: () => read() && Object.assign({}, read().choice), set: c => set(c, 'page') };
   const start = () => {
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-consent-open]'); if (b) { e.preventDefault(); open(); } });
     if (C.badge) { const b = btn('', null, 'cc-badge'); b.innerHTML = COOKIE; b.setAttribute('aria-label', t.settings); b.title = t.settings; b.setAttribute('data-consent-open', ''); document.body.append(b); }

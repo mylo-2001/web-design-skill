@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 29 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 100 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty-one websites and 101 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 ## Start in one minute
 
@@ -91,9 +91,9 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 100 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 101 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
-## 30 websites, one skill
+## 31 websites, one skill
 
 [Explore fifteen interactive studies](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/physical-phenomena.html) · [How to build them](skills/agent-design/references/design-terms/effects-catalogue-xliii.md)
 
@@ -107,6 +107,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 - [Motion Archive](https://mylo-2001.github.io/web-design-skill/media/source/showcase/28-motion-archive.html) · Animation studio
 - [Dune Retreat](https://mylo-2001.github.io/web-design-skill/media/source/showcase/29-dune-retreat.html) · Desert hotel
 - [Second Sight](https://mylo-2001.github.io/web-design-skill/media/source/showcase/30-second-sight.html) · Creative direction
+- [Pell & Arden](https://mylo-2001.github.io/web-design-skill/media/source/showcase/31-pell-arden.html) · Builders, complete with projects, weekly progress, contact and cookies
 
 Each of these ten is built around an object from its own trade: a year of salt pans, a ticket printer, a plan with moving
 shade. The pictures are AI-generated. The first twenty appear in the film below.

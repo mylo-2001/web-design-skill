@@ -3,6 +3,28 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Seven ways to open a site
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxvi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#line"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1741-poster.png"><img src="media/m-1741.webp" width="100%" alt="One line is the whole loader"></picture></a><br>One line is the whole loader</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#notch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1742-poster.png"><img src="media/m-1742.webp" width="100%" alt="A cut-out that changes shape"></picture></a><br>A cut-out that changes shape</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#orbit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1743-poster.png"><img src="media/m-1743.webp" width="100%" alt="Pictures in orbit, a word that moves"></picture></a><br>Pictures in orbit, a word that moves</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#grow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1744-poster.png"><img src="media/m-1744.webp" width="100%" alt="A film between the letters"></picture></a><br>A film between the letters</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#deck"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1745-poster.png"><img src="media/m-1745.webp" width="100%" alt="Cards that travel"></picture></a><br>Cards that travel</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#first"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1746-poster.png"><img src="media/m-1746.webp" width="100%" alt="The headline loads first"></picture></a><br>The headline loads first</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/heroes-seven-openings.html#paint"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1747-poster.png"><img src="media/m-1747.webp" width="100%" alt="Paint the colour back"></picture></a><br>Paint the colour back</td>
+</tr>
+</table>
+
 ## Sections that answer the client
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxv.md). Click a picture to try it.
