@@ -37,6 +37,20 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Twelve scenes for a science club', [
+    ('science-club-twelve#ink', 'm-1673', 'Ink in water'),
+    ('science-club-twelve#fly', 'm-1674', 'A cockpit as a menu'),
+    ('science-club-twelve#wire', 'm-1675', 'A circuit that lights up'),
+    ('science-club-twelve#files', 'm-1676', 'Folders with tabs'),
+    ('science-club-twelve#kids', 'm-1677', 'A hundred little figures'),
+    ('science-club-twelve#film', 'm-1678', 'Answers on a film strip'),
+    ('science-club-twelve#tv', 'm-1679', 'A television with channels'),
+    ('science-club-twelve#tunnel', 'm-1680', 'A tunnel of pictures'),
+    ('science-club-twelve#mix', 'm-1681', 'An animal in three parts'),
+    ('science-club-twelve#dots', 'm-1682', 'Animals made of dots'),
+    ('science-club-twelve#town', 'm-1683', 'A town that builds itself'),
+    ('science-club-twelve#burst', 'm-1684', 'Things that burst out of a word'),
+ ]),
  ('Ten scenes for a lost property office', [
     ('lost-things-ten#eyes', 'm-1663', 'Eyes in the letters'),
     ('lost-things-ten#holes', 'm-1664', 'Round windows that open'),

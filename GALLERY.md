@@ -3,6 +3,37 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Twelve scenes for a science club
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxi.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#ink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1673-poster.png"><img src="media/m-1673.webp" width="100%" alt="Ink in water"></picture></a><br>Ink in water</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#fly"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1674-poster.png"><img src="media/m-1674.webp" width="100%" alt="A cockpit as a menu"></picture></a><br>A cockpit as a menu</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#wire"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1675-poster.png"><img src="media/m-1675.webp" width="100%" alt="A circuit that lights up"></picture></a><br>A circuit that lights up</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#files"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1676-poster.png"><img src="media/m-1676.webp" width="100%" alt="Folders with tabs"></picture></a><br>Folders with tabs</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#kids"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1677-poster.png"><img src="media/m-1677.webp" width="100%" alt="A hundred little figures"></picture></a><br>A hundred little figures</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#film"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1678-poster.png"><img src="media/m-1678.webp" width="100%" alt="Answers on a film strip"></picture></a><br>Answers on a film strip</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#tv"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1679-poster.png"><img src="media/m-1679.webp" width="100%" alt="A television with channels"></picture></a><br>A television with channels</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#tunnel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1680-poster.png"><img src="media/m-1680.webp" width="100%" alt="A tunnel of pictures"></picture></a><br>A tunnel of pictures</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#mix"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1681-poster.png"><img src="media/m-1681.webp" width="100%" alt="An animal in three parts"></picture></a><br>An animal in three parts</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#dots"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1682-poster.png"><img src="media/m-1682.webp" width="100%" alt="Animals made of dots"></picture></a><br>Animals made of dots</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#town"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1683-poster.png"><img src="media/m-1683.webp" width="100%" alt="A town that builds itself"></picture></a><br>A town that builds itself</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#burst"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1684-poster.png"><img src="media/m-1684.webp" width="100%" alt="Things that burst out of a word"></picture></a><br>Things that burst out of a word</td>
+</tr>
+</table>
+
 ## Ten scenes for a lost property office
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxx.md). Click a picture to try it.
