@@ -63,6 +63,7 @@ check it. **Skills** names the installed skills that carry the work; load one on
 
 ## R05 · Color & Typography Master
 
+**Three colours:** `brand-colours-and-logo` (`match`, `new`, `judge`, `measure`) before any palette by hand.
 **Scope:** Palette selection, contrast, typography, Greek typesetting and tokens
 **Skills:** `design-terms`, `ui-ux-pro-max`. Contrast numbers and fonts with checked Greek support come from `design-terms`; test any pair below there before using it.
 

@@ -37,6 +37,20 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Three colours and a logo from the brand', [
+    ('three-colours-that-fit#pick', 'm-1685', 'A page in three colours'),
+    ('three-colours-that-fit#wheel', 'm-1686', 'Why they hold'),
+    ('three-colours-that-fit#share', 'm-1687', 'From equal parts to 60/30/10'),
+    ('three-colours-that-fit#trade', 'm-1688', 'A trio for each trade'),
+    ('three-colours-that-fit#clash', 'm-1689', 'Press to repair'),
+    ('three-colours-that-fit#logo', 'm-1690', 'Colours from a logo'),
+    ('logos-from-the-brand#wall', 'm-1691', 'Six businesses, six marks'),
+    ('logos-from-the-brand#idea', 'm-1692', 'Two facts become one shape'),
+    ('logos-from-the-brand#size', 'm-1693', 'Still itself at sixteen pixels'),
+    ('logos-from-the-brand#test', 'm-1694', 'Try to break it'),
+    ('logos-from-the-brand#use', 'm-1695', 'Then let it work'),
+    ('logos-from-the-brand#make', 'm-1696', 'A first mark from one letter'),
+ ]),
  ('Twelve scenes for a science club', [
     ('science-club-twelve#ink', 'm-1673', 'Ink in water'),
     ('science-club-twelve#fly', 'm-1674', 'A cockpit as a menu'),

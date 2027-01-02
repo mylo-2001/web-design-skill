@@ -3,6 +3,37 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Three colours and a logo from the brand
+
+[How to use it](skills/agent-design/references/brand-colours-and-logo/guide.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html#pick"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1685-poster.png"><img src="media/m-1685.webp" width="100%" alt="A page in three colours"></picture></a><br>A page in three colours</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html#wheel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1686-poster.png"><img src="media/m-1686.webp" width="100%" alt="Why they hold"></picture></a><br>Why they hold</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html#share"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1687-poster.png"><img src="media/m-1687.webp" width="100%" alt="From equal parts to 60/30/10"></picture></a><br>From equal parts to 60/30/10</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html#trade"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1688-poster.png"><img src="media/m-1688.webp" width="100%" alt="A trio for each trade"></picture></a><br>A trio for each trade</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html#clash"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1689-poster.png"><img src="media/m-1689.webp" width="100%" alt="Press to repair"></picture></a><br>Press to repair</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html#logo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1690-poster.png"><img src="media/m-1690.webp" width="100%" alt="Colours from a logo"></picture></a><br>Colours from a logo</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/logos-from-the-brand.html#wall"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1691-poster.png"><img src="media/m-1691.webp" width="100%" alt="Six businesses, six marks"></picture></a><br>Six businesses, six marks</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/logos-from-the-brand.html#idea"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1692-poster.png"><img src="media/m-1692.webp" width="100%" alt="Two facts become one shape"></picture></a><br>Two facts become one shape</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/logos-from-the-brand.html#size"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1693-poster.png"><img src="media/m-1693.webp" width="100%" alt="Still itself at sixteen pixels"></picture></a><br>Still itself at sixteen pixels</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/logos-from-the-brand.html#test"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1694-poster.png"><img src="media/m-1694.webp" width="100%" alt="Try to break it"></picture></a><br>Try to break it</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/logos-from-the-brand.html#use"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1695-poster.png"><img src="media/m-1695.webp" width="100%" alt="Then let it work"></picture></a><br>Then let it work</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/logos-from-the-brand.html#make"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1696-poster.png"><img src="media/m-1696.webp" width="100%" alt="A first mark from one letter"></picture></a><br>A first mark from one letter</td>
+</tr>
+</table>
+
 ## Twelve scenes for a science club
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxi.md). Click a picture to try it.

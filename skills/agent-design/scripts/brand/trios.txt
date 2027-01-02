@@ -1,0 +1,43 @@
+# name | 60 ground | 30 second | 10 accent | character | fits
+White, navy, orange | #ffffff | #12355b | #f26b1d | clear, active, reliable | builders, transport, sport, tools
+Sky, navy, orange | #cfe6f5 | #123a63 | #ef6a1a | fresh, friendly, active | travel, children, cleaning, boats
+Cobalt, white, orange | #1746c7 | #ffffff | #ff8a1f | loud, technical, sure | software, delivery, energy
+White, forest, yellow | #ffffff | #14532d | #f5b700 | natural, sunny, honest | farms, food, gardens, schools
+Forest, sage, yellow | #17402a | #a9c6a2 | #f7c531 | calm, natural, rich | hotels, oil, gardens, outdoor
+White, ink, red | #ffffff | #161616 | #d7261e | sharp, strict, classic | press, fashion, museum, architecture
+Red, white, ink | #c8201a | #ffffff | #141414 | loud, proud, direct | food, sport, music, events
+Navy, white, red | #0f2747 | #ffffff | #e03a2e | official, strong, classic | sailing, law, sport, barber
+White, teal, coral | #ffffff | #0f5f66 | #f0593e | clean, human, calm | clinics, dentists, care, pharmacies
+Mint, teal, coral | #c9ece2 | #0d5358 | #ea4f38 | fresh, light, friendly | dentists, children, drinks
+Petrol, sand, orange | #0e4a55 | #e2cfa8 | #f58634 | warm, deep, coastal | fish, hotels, travel, boats
+Pink, burgundy, red | #f6c5cf | #5a1024 | #c9123a | warm, sweet, bold | pastry, beauty, flowers, wine
+Burgundy, pink, gold | #571226 | #f2c4cb | #e8b23a | rich, evening, warm | wine, theatre, beauty, jewellery
+Lilac, aubergine, yellow | #dccbf2 | #38184f | #f4c20d | playful, bright, young | events, music, children, apps
+Aubergine, lilac, lime | #2e1740 | #c9b3ea | #c8ee3a | night, young, electric | music, games, software
+Yellow, ink, white | #ffcf1f | #151515 | #ffffff | loud, simple, working | taxi, tools, builders, parking
+Yellow, navy, red | #ffd033 | #14295a | #d62b1f | happy, primary, loud | toys, schools, food, circus
+Graphite, steel, orange | #24282c | #8f9aa3 | #ff7a1a | industrial, tough, exact | garages, metal, gym, tools
+Graphite, white, lime | #1d2022 | #f4f6f5 | #b9f227 | sporty, technical, sharp | gym, software, bikes
+Black, grey, gold | #121212 | #4a463f | #d9a441 | formal, evening, rare | jewellery, hotels, barber, whisky
+Terracotta, blush, green | #b4502f | #f3d3c4 | #143d2c | warm, earthy, made by hand | ceramics, food, interiors
+Blush, terracotta, teal | #f5d6c8 | #a8482a | #0b4f54 | warm, soft, southern | ceramics, hotels, interiors
+Olive, wheat, tomato | #4d5527 | #ead9a0 | #d8401f | rural, sunny, honest | oil, taverna, farms, cheese
+Tomato, pale pink, green | #d43a22 | #fbd9d2 | #0f3d2a | fresh, hungry, bold | pizza, food, markets
+Leaf, white, aubergine | #2f8f4e | #ffffff | #2b1235 | fresh, clear, bold | markets, health, energy
+Ice, steel blue, red | #dcebf2 | #2b5673 | #d3281f | cool, precise, safe | clinics, winter, machines
+Midnight, blue, amber | #0b1533 | #2f5fd0 | #ffb020 | night, calm, technical | software, finance, radio
+Midnight, ice, pink | #10163a | #cfdcf7 | #ff5c8a | night, young, sweet | music, apps, events
+Coffee, latte, orange | #3a2318 | #d9b998 | #f0701c | warm, roasted, slow | coffee, chocolate, bakery
+Caramel, coffee, white | #d39a57 | #35200f | #ffffff | warm, sweet, simple | bakery, coffee, leather
+Turquoise, navy, yellow | #6fd3cf | #12305c | #ffd32a | summer, water, happy | pools, travel, children, drinks
+Sea, white, yellow | #0b6e99 | #ffffff | #ffc91f | open, summer, clear | boats, travel, swimming
+Concrete, ink, yellow | #c3c6c8 | #1c1f22 | #ffc800 | raw, working, exact | architecture, builders, parking
+Concrete, ink, blue | #cfd2d4 | #17191c | #1c4fe0 | raw, modern, quiet | architecture, software, museum
+Peach, plum, orange | #ffcfae | #4b1838 | #e4501a | sweet, evening, warm | pastry, beauty, drinks
+Apricot, navy, red | #ffbd7a | #16264f | #c6231c | sunny, graphic, old poster | travel, music, drinks
+Lavender, ink blue, orange | #cdd0f5 | #1d2059 | #f2681c | bright, clever, young | schools, apps, software
+Moss, charcoal, orange | #8a9a5b | #1f2320 | #ff7d26 | outdoor, tough, natural | outdoor, garden, gym
+Wine, white, rose | #6b1230 | #ffffff | #ff8fa6 | rich, clean, warm | wine, beauty, restaurant
+Lemon, green, pink | #f7ea5a | #0f4a36 | #e8336d | sour, fresh, loud | drinks, ice cream, events
+Blue, pale blue, yellow | #2456c9 | #cfe0ff | #ffd21f | open, friendly, clear | finance, schools, children
+Denim, white, copper | #2e4a6b | #ffffff | #e08a4f | worn, honest, made by hand | clothes, leather, barber

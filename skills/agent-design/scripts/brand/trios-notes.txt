@@ -1,0 +1,180 @@
+# The author's own palettes from references/design-terms/palettes.md that hold together as 60/30/10. Same columns as trios.txt.
+Emerald · White · Tangerine | #0f5c45 | #ffffff | #f28c28 | from the notes | Emerald · White · Tangerine
+Ink Navy · Pearl White · Electric Coral | #141b2d | #f4f1ea | #ff5a4e | from the notes | Ink Navy · Pearl White · Electric Coral
+Jet Black · Smoke Grey · Cherry Red | #0b0b0c | #8a8d93 | #c8102e | from the notes | Jet Black · Smoke Grey · Cherry Red
+Forest Green · Warm Sand · Clay | #1f3b2c | #ece2cf | #c2643f | from the notes | Forest Green · Warm Sand · Clay
+Deep Navy · White · Clay | #13213f | #ffffff | #c2643f | from the notes | Deep Navy · White · Clay
+Slate Charcoal · Off-White · Safety Orange | #2a2e35 | #f4f1ea | #ff6b1a | from the notes | Slate Charcoal · Off-White · Safety Orange
+Polar Night · Frost White · Aurora Green | #0b1426 | #eef2f6 | #3df5a6 | from the notes | Polar Night · Frost White · Aurora Green
+Midnight Luxury P-A01 | #08090d | #e8e8ec | #c9a96e | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Obsidian Red P-A02 | #0b0b0d | #e6e3e1 | #c8102e | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Royal Emerald P-A03 | #071c18 | #e5f0e9 | #00a878 | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Deep Burgundy P-A04 | #260d18 | #f3e9ec | #c45a78 | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Champagne Noir P-A05 | #151311 | #f0e6d8 | #d6b77a | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Midnight Sapphire P-A06 | #091629 | #e7edf5 | #3976c5 | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Dark Copper P-A07 | #171310 | #e9ddd1 | #b87345 | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Plum Velvet P-A08 | #201226 | #f0e7f2 | #a66ac4 | Dark Luxury & Premium | luxury brands, architecture, premium services, watches, real estate high-end e-commerce
+Cyber Purple P-A11 | #100b20 | #eae4f5 | #9b5de5 | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Neon Terminal P-A12 | #07130f | #d9fbe8 | #39ff88 | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Electric Blue P-A13 | #080f25 | #e5eeff | #2563eb | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Digital Cyan P-A14 | #071a22 | #ddf8fc | #00d9ff | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Hacker Magenta P-A15 | #170a19 | #f4e3f4 | #f72585 | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Quantum Orange P-A16 | #19100b | #f5e9de | #ff7a30 | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Cyber Lime P-A17 | #10170a | #ecf4d9 | #b6f23a | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+AI Lavender P-A18 | #17142b | #eae7ff | #8b7cff | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Dark Matrix P-A19 | #050d0a | #b7d7c2 | #00a86b | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Plasma Red P-A20 | #190b10 | #f8e6ea | #ff334f | Technology, AI & Cybersecurity | SaaS, AI platforms, developer tools, cybersecurity dashboards, IT companies futuristic websites
+Forest Essence P-A21 | #10251a | #edf3e9 | #6b9b50 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Olive Garden P-A22 | #f4f0e5 | #343b27 | #858d45 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Desert Sand P-A23 | #e8d5b7 | #443629 | #c17a46 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Ocean Depth P-A24 | #092b35 | #e1f0ee | #38a6a6 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Sage & Clay P-A25 | #e6e8dc | #343d35 | #b97860 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Tropical Jungle P-A26 | #0d382b | #e7f2d8 | #c5e85b | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Terracotta Earth P-A27 | #f1e5d8 | #49332c | #c76b4a | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Arctic Nature P-A28 | #eaf4f5 | #263d49 | #70b9c4 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Moss & Stone P-A29 | #d9d8c8 | #343b32 | #71845a | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Wildflower P-A30 | #f4ede2 | #423b45 | #c66b91 | Nature, Earth & Organic | agriculture, sustainability, construction, organic products, wellness environmental brands
+Burnt Cinnamon P-A31 | #f3e7d8 | #493027 | #b95e36 | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Golden Hour P-A32 | #f8ebd2 | #49391f | #e2a52e | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Espresso Cream P-A33 | #241913 | #f1e2ce | #b88a60 | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Rosewood P-A34 | #351b25 | #f2e5e8 | #c47a8b | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Clay & Coral P-A36 | #f4ded4 | #46312d | #e47765 | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Vintage Mustard P-A37 | #e9ddb8 | #383222 | #b58b25 | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Cocoa & Peach P-A38 | #f4e3d8 | #48352f | #e9a58b | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Wine & Blush P-A39 | #f4e8eb | #44202c | #9c3f59 | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Mocha Gold P-A40 | #2c211b | #e9d8c5 | #c49a65 | Warm Colors & Earthy Luxury | restaurants, hotels, candle brands, coffee shops, lifestyle handmade products
+Acid Pop P-A41 | #111111 | #f5f5f5 | #d4ff00 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Cyberpunk Pink P-A42 | #160d22 | #f5e8f7 | #ff3cac | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Electric Sunset P-A43 | #21102b | #fce9e1 | #ff7043 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Blue Flame P-A44 | #081b36 | #e5f2ff | #00a6ff | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Toxic Green P-A45 | #101910 | #e5f5e5 | #a4ff00 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Purple Explosion P-A46 | #24103b | #f4e8ff | #c77dff | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Hyper Orange P-A47 | #20120b | #fff0e3 | #ff5e00 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Pop Art P-A48 | #fff4e8 | #171717 | #e63946 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Digital Candy P-A49 | #24132e | #f9eaf8 | #ff69b4 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Electric Turquoise P-A50 | #092629 | #e2fcf7 | #00e5c0 | Bold, Neon & Creative | creative studios, portfolios, music, gaming, streetwear digital agencies
+Lavender Mist P-A51 | #f0ebf8 | #353044 | #b7a1e5 | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Baby Blue P-A53 | #e8f2fa | #26394a | #80b8de | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Mint Breeze P-A54 | #e5f3ec | #2b4539 | #79c9a5 | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Powder Rose P-A56 | #f8e8ed | #49313b | #d994aa | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Lilac & Sage P-A57 | #ecebe1 | #343c38 | #a49acf | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Sky & Coral P-A58 | #e8f4f7 | #34434a | #ed8b7b | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Vanilla & Plum P-A59 | #f7f0e5 | #443044 | #a56a91 | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Pistachio Cream P-A60 | #f1f4df | #3b4430 | #9ebb67 | Pastel, Soft & Modern | beauty, fashion, skincare, personal brands, wedding websites modern lifestyle
+Executive Navy P-A61 | #101e33 | #edf1f7 | #b49a67 | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Corporate Teal P-A62 | #eaf3f2 | #193d3d | #218c82 | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Steel Blue P-A63 | #e8edf2 | #293c50 | #6088aa | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Deep Indigo P-A66 | #171b43 | #eceeff | #777de0 | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Emerald Finance P-A67 | #0c2c25 | #e5f1eb | #36a77a | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Graphite Gold P-A68 | #202124 | #f0ede7 | #c3a46b | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Arctic Corporate P-A69 | #e8f0f6 | #263c50 | #3d8cc9 | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Slate & Copper P-A70 | #30383d | #f1eae2 | #c77e55 | Corporate, Finance & Professional | consulting, app UI, finance, intelligence platforms, law firms, B2B enterprise software
+Concrete & Rust P-A71 | #e4e1dc | #303030 | #b65f43 | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Monochrome Blue P-A72 | #f1f2f4 | #242b38 | #6b7e9b | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Sandstone P-A73 | #e8dfd1 | #38332d | #9a8268 | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Brutalist Lime P-A75 | #e6e6e0 | #242424 | #c7df35 | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Architectural Olive P-A76 | #e9e7db | #353b30 | #89916a | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Stone & Burgundy P-A77 | #e5dfdd | #34272a | #9b5361 | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Gallery Beige P-A79 | #f2ede4 | #39342f | #b8a18a | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Modern Charcoal P-A80 | #25282a | #f1f0eb | #d16a4d | Editorial, Minimal & Architecture | architects, construction companies, interior design, portfolios, editorial sophisticated landing pages
+Rose Gold P-A82 | #f4e9e3 | #48342f | #bd8975 | Fashion, Beauty & Lifestyle | fashion labels, cosmetics, perfume, jewellery, premium stores lifestyle brands
+Midnight Lavender P-A83 | #211a35 | #f0eaf8 | #9d83c8 | Fashion, Beauty & Lifestyle | fashion labels, cosmetics, perfume, jewellery, premium stores lifestyle brands
+Fashion Olive P-A84 | #25271c | #f1eee1 | #a6a16b | Fashion, Beauty & Lifestyle | fashion labels, cosmetics, perfume, jewellery, premium stores lifestyle brands
+Scarlet & Cream P-A85 | #fff0e9 | #351a1a | #d92736 | Fashion, Beauty & Lifestyle | fashion labels, cosmetics, perfume, jewellery, premium stores lifestyle brands
+Dusty Mauve P-A87 | #e9dde3 | #45343e | #a87991 | Fashion, Beauty & Lifestyle | fashion labels, cosmetics, perfume, jewellery, premium stores lifestyle brands
+Sapphire Blush P-A90 | #17213b | #f4e8ea | #d98ba0 | Fashion, Beauty & Lifestyle | fashion labels, cosmetics, perfume, jewellery, premium stores lifestyle brands
+Ultraviolet & Acid P-A91 | #160d2b | #f0ebff | #d0ff14 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Blood Moon P-A92 | #1a0b13 | #f5e5e8 | #e53950 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Deep Petrol P-A93 | #092a2b | #e3f0e9 | #b4c65a | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Neon Peach P-A94 | #211522 | #f9e8df | #ff9478 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Cobalt & Tangerine P-A95 | #111e45 | #f2ebdd | #f18b35 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Aubergine & Lime P-A96 | #271629 | #f0e9d9 | #b6d34b | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Glacier & Crimson P-A97 | #e8f1f5 | #283846 | #d93c51 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Dark Teal & Lavender P-A98 | #10252b | #ede6f4 | #b19ad8 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Cosmic Bronze P-A99 | #171521 | #e8e1d9 | #b98755 | Unusual, Experimental & Futuristic | websites που θέλουν να ξεχωρίζουν, experimental UI, innovative startups, digital products unconventional brands
+Brutalist Pop P-B11 | #fffbeb | #18181b | #ff5d8f | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Electric Cobalt & Peach P-B13 | #fde8e9 | #1d4ed8 | #f97316 | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Bauhaus Bold P-B14 | #faf8f5 | #1e293b | #e11d48 | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Tangerine Zest P-B15 | #fef3c7 | #0f172a | #ea580c | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Magenta Shock P-B16 | #f3e8ff | #1e1b4b | #e879f9 | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Hyper Yellow P-B17 | #fef08a | #09090b | #3b82f6 | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Retro Arcade P-B18 | #f8fafc | #0f172a | #22c55e | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Punk Lavender P-B19 | #ede9fe | #18181b | #facc15 | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Raw Concrete & Coral P-B20 | #e5e7eb | #111827 | #ff4d4d | Neo-Brutalism & High-Energy | Απροσδόκητοι, «θορυβώδεις» συνδυασμοί για creative agencies, portfolios νεανικά brands
+Blush & Charcoal P-B26 | #fff1f2 | #334155 | #e11d48 | Παστέλ & Soft Minimal | Ξεκούραστα χρώματα για lifestyle blogs, wellness apps, παιδικά είδη δημιουργικά studios
+Espresso & Oat P-B33 | #f8f4e1 | #af8f6f | #543310 | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Moss & Clay P-B34 | #f2f4f0 | #a3b18a | #bc6c25 | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Sienna & Sage P-B35 | #fdf8f5 | #ccd5ae | #d4a373 | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Canyon Rust P-B36 | #f9f5f0 | #3d405b | #e07a5f | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Raw Linen & Forest P-B37 | #f4f1ea | #283618 | #dda15e | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Warm Limestone P-B38 | #efece6 | #8d877e | #b5651d | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Ochre & Charcoal P-B39 | #f7f5f0 | #2b2d42 | #d9822b | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Eucalyptus & Sand P-B40 | #f6f7f4 | #cad2c5 | #52796f | Γήινα & Οργανικά | Ιδανικά για αρχιτεκτονικά γραφεία, οικολογικά brands, καφέ, κεραμικά χειροποίητα προϊόντα
+Burgundy & Champagne P-B42 | #fbf9f5 | #4a0e1c | #c5a059 | Υψηλή Πολυτέλεια & Editorial | Βαθιά, αριστοκρατικά χρώματα για κοσμήματα, real estate, ξενοδοχεία fashion brands
+Velvet Plum & Cream P-B44 | #faf7f2 | #2e1065 | #d97706 | Υψηλή Πολυτέλεια & Editorial | Βαθιά, αριστοκρατικά χρώματα για κοσμήματα, real estate, ξενοδοχεία fashion brands
+Ivory & Espresso P-B45 | #fffff0 | #2c1e16 | #9a7b4f | Υψηλή Πολυτέλεια & Editorial | Βαθιά, αριστοκρατικά χρώματα για κοσμήματα, real estate, ξενοδοχεία fashion brands
+Alabaster & Onyx P-B47 | #f9f8f6 | #1a1a1a | #8c7853 | Υψηλή Πολυτέλεια & Editorial | Βαθιά, αριστοκρατικά χρώματα για κοσμήματα, real estate, ξενοδοχεία fashion brands
+Cashmere & Bronze P-B50 | #f5f0e6 | #4a4238 | #a97142 | Υψηλή Πολυτέλεια & Editorial | Βαθιά, αριστοκρατικά χρώματα για κοσμήματα, real estate, ξενοδοχεία fashion brands
+Sapphire & Amber P-B51 | #0f172a | #1e3a8a | #f59e0b | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Amethyst & Mint P-B52 | #1e1b4b | #4c1d95 | #34d399 | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Ruby & Blush P-B53 | #fff1f2 | #881337 | #fb7185 | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Turquoise & Coral P-B54 | #f0fdfa | #0f766e | #f43f5e | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Topaz & Deep Blue P-B55 | #f8fafc | #172554 | #eab308 | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Jade & Vermilion P-B56 | #ecfdf5 | #065f46 | #ef4444 | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Malachite & Cream P-B59 | #faf9f6 | #047857 | #d97706 | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+Tanzanite & Lime P-B60 | #1e1b4b | #3730a3 | #a3e635 | Κορεσμένα Jewel Tones | Έντονες αποχρώσεις πολύτιμων λίθων που τραβούν αμέσως το βλέμμα
+70s Mustard & Burnt Orange P-B61 | #fdf6e3 | #583101 | #d97706 | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Vinyl Avocado & Cream P-B62 | #f7f3e8 | #4f5d2f | #c85a32 | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Retro Diner Teal P-B63 | #fffdf7 | #2a9d8f | #e76f51 | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Groovy Plum & Ochre P-B66 | #f9f1f0 | #4a154b | #e09f3e | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Cassette Tape P-B67 | #eae4d7 | #333533 | #f77f00 | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Polaroid Fade P-B68 | #f8f9fa | #495057 | #0096c7 | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Disco Rust & Gold P-B69 | #2b1912 | #7f2915 | #f4a261 | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Mid-Century Modern P-B70 | #f5f3ee | #264653 | #e9c46a | Ρετρό & Vintage 70s/80s | Χρώματα με χαρακτήρα για μουσικά projects, εστιατόρια, podcasts streetwear brands
+Nordic Slate & Teal P-B71 | #f8fafc | #1e293b | #0d9488 | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Fintech Periwinkle P-B72 | #f5f7ff | #1e1b4b | #4f46e5 | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Clean Mint & Navy P-B73 | #f0fdf4 | #0f172a | #16a34a | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Warm Gray & Electric Blue P-B74 | #f3f4f6 | #111827 | #2563eb | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Graphite & Coral CTA P-B75 | #fafafa | #27272a | #f43f5e | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Deep Forest & Lime P-B76 | #f8fafc | #064e3b | #65a30d | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Steel Blue & Amber P-B77 | #f1f5f9 | #334155 | #d97706 | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Crisp White & Violet P-B78 | #ffffff | #18181b | #7c3aed | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Petrol & Gold P-B79 | #f4f7f8 | #134e4a | #ca8a04 | Σύγχρονο Εταιρικό & Fintech | Ξεφεύγουν από το βαρετό «μπλε-γκρι», διατηρώντας όμως αξιοπιστία καθαρότητα
+Aegean Breeze P-B81 | #f8fafc | #0369a1 | #f59e0b | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Tropical Lagoon P-B82 | #f0fdfa | #115e59 | #f97316 | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Glacier & Sun P-B84 | #f0f9ff | #0c4a6e | #eab308 | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Coral Reef P-B87 | #fff5f5 | #006d77 | #e29578 | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Alpine Pine P-B88 | #f4f6f5 | #2d3a3a | #248232 | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Oceanic Depth P-B89 | #ecfeff | #164e63 | #06b6d4 | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Lavender Field P-B90 | #f9f8fd | #3b3355 | #8b5cf6 | Φύση, Ταξίδια & Υγεία | Φωτεινοί συνδυασμοί για τουρισμό, e-shops τροφίμων, γυμναστήρια ιατρικές υπηρεσίες
+Acid Green & Royal Purple P-B91 | #f7fee7 | #4c1d95 | #84cc16 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Bubblegum & Forest P-B92 | #fdf2f8 | #064e3b | #ec4899 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Sulfur Yellow & Navy P-B93 | #fefce8 | #172554 | #ca8a04 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Tomato Red & Sky Blue P-B94 | #f0f9ff | #0369a1 | #ef4444 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Pistachio & Burgundy P-B95 | #f4f7f2 | #701a3c | #65a30d | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Electric Blue & Peach P-B96 | #fff7ed | #1d4ed8 | #fb923c | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Charcoal & Neon Pink P-B97 | #18181b | #f4f4f5 | #f472b6 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Mustard & Periwinkle P-B98 | #eef2ff | #3730a3 | #d97706 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Teal & Vermilion P-B99 | #f0fdfa | #134e4a | #dc2626 | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Lilac & Burnt Sienna P-B100 | #faf5ff | #7c2d12 | #9333ea | Απρόσμενα Duotones & Art-House | Αντισυμβατικοί συνδυασμοί με υψηλή αισθητική αντίθεση για εκθέσεις, περιοδικά ανεξάρτητα brands
+Peach, coral, rust P-D01 | #ffd3b8 | #4a1708 | #9a3412 | from the notes | Peach, coral, rust
+Peach, coral, rust dark P-D01 | #35100a | #ffe6d8 | #ff8a72 | from the notes | Peach, coral, rust dark
+Turquoise, teal, navy P-D02 | #ddf5f2 | #0e2340 | #0b5f64 | from the notes | Turquoise, teal, navy
+Turquoise, teal, navy dark P-D02 | #0e2340 | #e3f6f4 | #4cc9c0 | from the notes | Turquoise, teal, navy dark
+Sky, lilac, electric blue P-D04 | #bfe3ff | #0b1450 | #1f3dff | from the notes | Sky, lilac, electric blue
+Sky, lilac, electric blue dark P-D04 | #0a0f3a | #dceeff | #c9b3ff | from the notes | Sky, lilac, electric blue dark
+Crimson red P-D06 | #f9e3e0 | #3a0710 | #8b1221 | from the notes | Crimson red
+Crimson red dark P-D06 | #250509 | #fdecea | #ff9ea0 | from the notes | Crimson red dark
+Midnight blue P-D07 | #e6eefb | #102552 | #1f4fbf | from the notes | Midnight blue
+Midnight blue dark P-D07 | #102552 | #eaf1ff | #8db8ff | from the notes | Midnight blue dark
+Sunlit yellow P-D08 | #ffc72c | #1f1700 | #ffffff | from the notes | Sunlit yellow
+Sunlit yellow dark P-D08 | #1c1606 | #fff3cf | #ffc72c | from the notes | Sunlit yellow dark
+Turquoise P-D09 | #99e1d9 | #06302d | #0a534d | from the notes | Turquoise
+Wine ash P-D10 | #f3e9ee | #32292f | #74405a | from the notes | Wine ash
+Wine ash dark P-D10 | #32292f | #f7edf2 | #d9a3ba | from the notes | Wine ash dark
+Orchid P-D11 | #e5bddf | #2e1030 | #6e2470 | from the notes | Orchid
+Jet black with orchid P-D12 | #f4f0f4 | #1d1d1d | #7e4079 | from the notes | Jet black with orchid
+Jet black with orchid dark P-D12 | #1d1d1d | #f5f5f5 | #e5bddf | from the notes | Jet black with orchid dark
+Black and candy pink P-D13 | #f7a6c1 | #0d0d0d | #ffffff | from the notes | Black and candy pink
+Black and candy pink dark P-D13 | #0d0d0d | #ffe9f0 | #f7a6c1 | from the notes | Black and candy pink dark
+Plum and steel P-D14 | #e4e6ec | #2b0d1e | #6a2148 | from the notes | Plum and steel

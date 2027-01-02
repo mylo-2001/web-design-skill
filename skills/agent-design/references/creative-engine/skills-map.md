@@ -20,6 +20,7 @@ exists in the library. Load only the row you need.
 |---|---|
 | Layout, grids | `engine.py options grid`; layouts L001 to L100 of the coordinator |
 | Typography | `design-terms` (typography library), `typography-audit` |
+| Three site colours, logo | `brand-colours-and-logo` |
 | Colour | `design-terms` (palettes with contrast) |
 | Hierarchy | `ux-laws`, question 7 in `judge.md` |
 | Mixing styles | `design-terms` (style recipes): one leads, one gives a single feature |
