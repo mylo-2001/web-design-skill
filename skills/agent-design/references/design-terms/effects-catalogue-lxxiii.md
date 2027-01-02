@@ -1,6 +1,6 @@
-# Effects catalogue LXXIII (#1697–#1718): cookie banners
+# Effects catalogue LXXIII (#1697–#1724): cookie banners
 
-Ready code: `references/design-terms/demos/cookie-banners-professional.html` (Greek and English, on the real mechanism) and `references/design-terms/demos/cookie-banners-by-trade.html` (looks only). The businesses are invented. Mechanism to copy, rules and checks: `references/cookie-consent/guide.md`. Start with #1697–#1702 and #1713–#1718; use #1703–#1712 only for a relaxed brand.
+Ready code: `references/design-terms/demos/cookie-banners-professional.html` (Greek and English, on the real mechanism) and `references/design-terms/demos/cookie-banners-by-trade.html` (looks only). The businesses are invented. Mechanism to copy, rules and checks: `references/cookie-consent/guide.md`. Start with #1697–#1702 and #1713–#1724; use #1703–#1712 only for a relaxed brand.
 
 | # | Name | Address | Good for | How it is made |
 |---|---|---|---|---|
@@ -26,6 +26,12 @@ Ready code: `references/design-terms/demos/cookie-banners-professional.html` (Gr
 | 1716 | Tiles with switches | `cookie-banners-professional.html#grid` | products, apps, three or more purposes | Each category is a tile; all optional ones start off. |
 | 1717 | Side column | `cookie-banners-professional.html#side` | magazines, shops with large pictures | 400 px at the edge, the page stays readable next to it. |
 | 1718 | Card that grows | `cookie-banners-professional.html#steps` | travel, booking, services | Choose opens the switches in the same card. With the small mark that opens the settings again. |
+| 1719 | Strict black and white | `cookie-banners-professional.html#block` | fashion, galleries | No radius, one thin line, three equal columns. Its settings are tabs with the number of cookies per purpose. |
+| 1720 | Loud title, full-width answers | `cookie-banners-professional.html#bold` | sport, events, young brands | Heavy capitals, both answers over the full width with an arrow and an offset line. |
+| 1721 | Sheet with fixed answers | `cookie-banners-professional.html#sheet` | large shops, apps, longer explanations | The explanation scrolls inside, the answers stay visible below. |
+| 1722 | Small card | `cookie-banners-professional.html#mini` | apps, portfolios, restaurants | Two short lines, two answers, one icon with a name for the settings. |
+| 1723 | Two answers, two consequences | `cookie-banners-professional.html#choice` | newspapers, associations, public services | Each answer is a card that says what follows; the sentence is written from the real categories. |
+| 1724 | No banner: ask at the map | `cookie-banners-professional.html#place` | sites with one map or video and nothing else | `ask: "place"`: the question stands where the map will be, over an own pale drawing. |
 
 ## Checked and not checked
 

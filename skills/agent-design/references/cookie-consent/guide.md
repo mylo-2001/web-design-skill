@@ -4,7 +4,7 @@ Two parts: **the mechanism** (nothing optional runs before a yes) and **the look
 over trackers that already run is a decoration; an ugly correct one is thrown away by the owner. Do both.
 
 - Mechanism, ready to copy: [consent.js](consent.js), [consent.css](consent.css), [example.html](example.html). No library, Greek and English.
-- Twelve professional looks on this mechanism, live: `references/design-terms/demos/cookie-banners-professional.html`. Ten by trade: `references/design-terms/demos/cookie-banners-by-trade.html`.
+- Eighteen professional ways to ask on this mechanism, live: `references/design-terms/demos/cookie-banners-professional.html`. Ten by trade: `references/design-terms/demos/cookie-banners-by-trade.html`.
   Thirteen more styles with colours: #570–#582 in `references/design-terms/effects-catalogue-ix.md`.
 
 ## First: does the site need one?
@@ -64,6 +64,17 @@ and not like a joke. Choose with `look`, then give it the brand:
 | `grid` | products and apps with three or more purposes | short category names |
 | `side` | magazines, shops with large pictures | a page whose first screen still works with 400 px less |
 | `steps` | travel, booking, services | nothing; `choose` opens the switches in the same card |
+| `block` | fashion, galleries | black and white, `--cc-radius: 0px`; goes well with `settings: 'tabs'` |
+| `bold` | sport, events, young brands | a title of at most five words |
+| `sheet` | large shops, apps with a longer explanation | a `text` for every category; the answers stay visible while the text scrolls |
+| `mini` | apps, portfolios, restaurants | one or two very short lines |
+| `choice` | newspapers, associations, public services | clear category names: they are written into the "yes" card |
+
+**First try to do without a banner.** When a map or video is the only optional thing, use `ask: 'place'`: no banner at all, the question stands
+where the map will be and is asked only when somebody wants it. Put an own pale picture behind it with `--cc-frame`. It is the calmest
+answer for the visitor and the most beautiful for the page. Not for statistics or adverts: nobody would ever be asked about them.
+
+`settings: 'tabs'` shows the purposes at the side with the number of cookies in each; good from about four purposes or long lists.
 
 Options that work with every look: `badge: true` (a small mark that opens the settings again; the footer button stays as well),
 `saved: false` (no short "Your choice is saved."), `delay: 3000` (the page is seen first; nothing optional runs during the wait).
@@ -84,6 +95,12 @@ Colours and form: `--cc-ground`, `--cc-ink`, `--cc-accent`, `--cc-on-accent`, `-
 
 Read on 2027-01-02: the example collections of Didomi, iubenda, Axeptio, Usercentrics and Okito, and a page of Dribbble shots. Their
 numbers about higher consent are advertising for their own product; do not quote them to an owner as a promise.
+
+Also looked at on that day from Greece: the first screen of 32 large brands. A banner was visible on 13 (Airbnb, Bang & Olufsen, BBC, BMW,
+Figma, IKEA, Notion, Porsche, Samsung, Shopify, Spotify, Stripe, The Guardian); about fifteen sites refuse automatic visits and were left
+alone. **On 10 of the 13 no and yes had the same size and colour.** Equal answers are normal for large brands, not a sacrifice. What they
+share: one typeface (their own), one or two colours, no decoration, square or fully round buttons but never both. What most do badly is
+length: 60 to 150 words nobody reads. Ours stay under 30.
 
 Taken over as ideas, drawn our own way: brand head, side column, category tiles, a card that grows, the reopening mark, a short confirmation,
 a shadow in the brand's colour, the promise kept in the settings step (same tone, same type).

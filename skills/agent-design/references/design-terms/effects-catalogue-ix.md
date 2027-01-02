@@ -366,7 +366,7 @@ always-on, locked toggle** (`disabled` + "Πάντα ενεργά"), never as a 
 from the site's own palette and type; the colours below are the source's examples, with measured contrast.
 **Button labels:** use the label colour in the last column, not white by default.
 
-Working mechanism and twelve professional looks: `cookie-consent`, #1697–#1702 and #1713–#1718.
+Working mechanism and eighteen professional looks: `cookie-consent`, #1697–#1702 and #1713–#1724.
 
 | # | Style | Look | Example colours (bg · text · accent) | Fits | Cost | Button label on accent |
 |---|---|---|---|---|---|---|
