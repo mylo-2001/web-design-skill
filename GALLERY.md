@@ -3,6 +3,33 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten scenes for a night radio station
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxviii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#strings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1643-poster.png"><img src="media/m-1643.webp" width="100%" alt="A headline on strings"></picture></a><br>A headline on strings</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#dial"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1644-poster.png"><img src="media/m-1644.webp" width="100%" alt="A dial that finds the words"></picture></a><br>A dial that finds the words</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#board"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1645-poster.png"><img src="media/m-1645.webp" width="100%" alt="Lamp board for your message"></picture></a><br>Lamp board for your message</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#shelf"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1646-poster.png"><img src="media/m-1646.webp" width="100%" alt="A shelf of cassettes"></picture></a><br>A shelf of cassettes</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#words"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1647-poster.png"><img src="media/m-1647.webp" width="100%" alt="Transcript that follows"></picture></a><br>Transcript that follows</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#rings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1648-poster.png"><img src="media/m-1648.webp" width="100%" alt="Four rings that meet at the top"></picture></a><br>Four rings that meet at the top</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#sheet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1649-poster.png"><img src="media/m-1649.webp" width="100%" alt="Contact sheet with a loupe"></picture></a><br>Contact sheet with a loupe</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#level"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1650-poster.png"><img src="media/m-1650.webp" width="100%" alt="A photo that stands straight"></picture></a><br>A photo that stands straight</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#point"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1651-poster.png"><img src="media/m-1651.webp" width="100%" alt="One point, three formats"></picture></a><br>One point, three formats</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#jar"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1652-poster.png"><img src="media/m-1652.webp" width="100%" alt="Coins in a jar"></picture></a><br>Coins in a jar</td>
+</tr>
+</table>
+
 ## The ABC of controls
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.

@@ -37,6 +37,18 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Ten scenes for a night radio station', [
+    ('night-radio-ten#strings', 'm-1643', 'A headline on strings'),
+    ('night-radio-ten#dial', 'm-1644', 'A dial that finds the words'),
+    ('night-radio-ten#board', 'm-1645', 'Lamp board for your message'),
+    ('night-radio-ten#shelf', 'm-1646', 'A shelf of cassettes'),
+    ('night-radio-ten#words', 'm-1647', 'Transcript that follows'),
+    ('night-radio-ten#rings', 'm-1648', 'Four rings that meet at the top'),
+    ('night-radio-ten#sheet', 'm-1649', 'Contact sheet with a loupe'),
+    ('night-radio-ten#level', 'm-1650', 'A photo that stands straight'),
+    ('night-radio-ten#point', 'm-1651', 'One point, three formats'),
+    ('night-radio-ten#jar', 'm-1652', 'Coins in a jar'),
+ ]),
  ('The ABC of controls', [
     ('abc-forty-two#switch', 'm-1478', 'On and off'),
     ('abc-forty-two#wait', 'm-1485', 'Please wait'),
