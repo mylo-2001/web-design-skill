@@ -37,6 +37,18 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Ten scenes for a moving company', [
+    ('moving-day-ten#sign', 'm-1653', 'A signpost that points at you'),
+    ('moving-day-ten#key', 'm-1654', 'A menu shaped like a key'),
+    ('moving-day-ten#box', 'm-1655', 'A box that packs itself'),
+    ('moving-day-ten#cube', 'm-1656', 'Numbers on a cube'),
+    ('moving-day-ten#price', 'm-1657', 'Prices that lean when you hurry'),
+    ('moving-day-ten#form', 'm-1658', 'Pictures that form a house'),
+    ('moving-day-ten#letter', 'm-1659', 'A letter that rises and signs itself'),
+    ('moving-day-ten#towns', 'm-1660', 'A ball that hops from town to town'),
+    ('moving-day-ten#drip', 'm-1661', 'Answers that drip'),
+    ('moving-day-ten#plan', 'm-1662', 'A plan with slanted panels'),
+ ]),
  ('Ten scenes for a night radio station', [
     ('night-radio-ten#strings', 'm-1643', 'A headline on strings'),
     ('night-radio-ten#dial', 'm-1644', 'A dial that finds the words'),

@@ -3,6 +3,33 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten scenes for a moving company
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxix.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#sign"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1653-poster.png"><img src="media/m-1653.webp" width="100%" alt="A signpost that points at you"></picture></a><br>A signpost that points at you</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#key"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1654-poster.png"><img src="media/m-1654.webp" width="100%" alt="A menu shaped like a key"></picture></a><br>A menu shaped like a key</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#box"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1655-poster.png"><img src="media/m-1655.webp" width="100%" alt="A box that packs itself"></picture></a><br>A box that packs itself</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#cube"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1656-poster.png"><img src="media/m-1656.webp" width="100%" alt="Numbers on a cube"></picture></a><br>Numbers on a cube</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#price"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1657-poster.png"><img src="media/m-1657.webp" width="100%" alt="Prices that lean when you hurry"></picture></a><br>Prices that lean when you hurry</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#form"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1658-poster.png"><img src="media/m-1658.webp" width="100%" alt="Pictures that form a house"></picture></a><br>Pictures that form a house</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#letter"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1659-poster.png"><img src="media/m-1659.webp" width="100%" alt="A letter that rises and signs itself"></picture></a><br>A letter that rises and signs itself</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#towns"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1660-poster.png"><img src="media/m-1660.webp" width="100%" alt="A ball that hops from town to town"></picture></a><br>A ball that hops from town to town</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#drip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1661-poster.png"><img src="media/m-1661.webp" width="100%" alt="Answers that drip"></picture></a><br>Answers that drip</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#plan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1662-poster.png"><img src="media/m-1662.webp" width="100%" alt="A plan with slanted panels"></picture></a><br>A plan with slanted panels</td>
+</tr>
+</table>
+
 ## Ten scenes for a night radio station
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxviii.md). Click a picture to try it.
