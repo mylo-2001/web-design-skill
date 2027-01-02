@@ -37,6 +37,16 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Sections that answer the client', [
+    ('trade-sections-eight#invoice', 'm-1733', 'What stays from one invoice'),
+    ('trade-sections-eight#sun', 'm-1734', 'Where the sun reaches'),
+    ('trade-sections-eight#level', 'm-1735', 'The same letter, months apart'),
+    ('trade-sections-eight#plate', 'm-1736', 'Tell us what you avoid'),
+    ('trade-sections-eight#quiet', 'm-1737', 'Come when there is room'),
+    ('trade-sections-eight#service', 'm-1738', 'What it needs at this mileage'),
+    ('trade-sections-eight#duty', 'm-1739', 'Who is on duty now'),
+    ('trade-sections-eight#cover', 'm-1740', 'What we pay when it happens'),
+ ]),
  ('Sections for serious companies', [
     ('company-sections-eight#hours', 'm-1725', 'One photo at four hours'),
     ('company-sections-eight#inside', 'm-1726', 'Open the product'),

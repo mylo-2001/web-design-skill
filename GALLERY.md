@@ -3,6 +3,29 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Sections that answer the client
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxv.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#invoice"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1733-poster.png"><img src="media/m-1733.webp" width="100%" alt="What stays from one invoice"></picture></a><br>What stays from one invoice</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#sun"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1734-poster.png"><img src="media/m-1734.webp" width="100%" alt="Where the sun reaches"></picture></a><br>Where the sun reaches</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#level"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1735-poster.png"><img src="media/m-1735.webp" width="100%" alt="The same letter, months apart"></picture></a><br>The same letter, months apart</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#plate"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1736-poster.png"><img src="media/m-1736.webp" width="100%" alt="Tell us what you avoid"></picture></a><br>Tell us what you avoid</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#quiet"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1737-poster.png"><img src="media/m-1737.webp" width="100%" alt="Come when there is room"></picture></a><br>Come when there is room</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#service"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1738-poster.png"><img src="media/m-1738.webp" width="100%" alt="What it needs at this mileage"></picture></a><br>What it needs at this mileage</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#duty"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1739-poster.png"><img src="media/m-1739.webp" width="100%" alt="Who is on duty now"></picture></a><br>Who is on duty now</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/trade-sections-eight.html#cover"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1740-poster.png"><img src="media/m-1740.webp" width="100%" alt="What we pay when it happens"></picture></a><br>What we pay when it happens</td>
+</tr>
+</table>
+
 ## Sections for serious companies
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxxiv.md). Click a picture to try it.
