@@ -59,17 +59,18 @@ def main():
                 if q['why'] and not r['why']:r['why']=q['why'];r['origin']='generated?'
                 break
     U=[r for r in rows if not r['same_as']]
-    print(f"{len(rows)} photos, {len(U)} different, {len(bad)} could not be read");[print('  unreadable',b) for b in bad]
+    safe=lambda s:re.sub(r'[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2066-\u2069]',' ',str(s))[:160]  # file names and photo data are outside text
+    print(f"{len(rows)} photos, {len(U)} different, {len(bad)} could not be read");[print('  unreadable',safe(b)) for b in bad]
     for o_,t in(('camera','FROM A CAMERA (real)'),('unknown','UNKNOWN, ask the client'),('stock?','PERHAPS STOCK, ask for the licence'),('generated?','PERHAPS MADE BY AI, not proof of work done')):
         L=[r for r in U if r['origin']==o_]
         if L:
             print(f'\n{t}: {len(L)}')
-            for r in L:print(f"  {r['file']}  {r['width']}x{r['height']}  {r['use']}; calm side: {r['calm']}"+(f"; {', '.join(r['flags'])}" if r['flags'] else '')+(f"; {', '.join(r['why'])}" if r['why'] else ''))
+            for r in L:print(f"  {safe(r['file'])}  {r['width']}x{r['height']}  {r['use']}; calm side: {r['calm']}"+(f"; {safe(', '.join(r['flags']))}" if r['flags'] else '')+(f"; {safe(', '.join(r['why']))}" if r['why'] else ''))
     if not any(r['use']=='full screen' and r['origin'] in('camera','unknown') for r in U):print('\nNo real photo is large enough for a full desktop screen: draw the scene, use a tall photo on half the screen, or ask for a larger one.')
     if o.sheet and U:
         n=min(len(U),60);c=6;s=Image.new('RGB',(c*250,((n-1)//c+1)*220),'#1b1b1b');d=ImageDraw.Draw(s)
         for i,r in enumerate(U[:n]):
-            t=r['_t'];t.thumbnail((242,188));s.paste(t,(i%c*250+4,i//c*220+24));d.text((i%c*250+4,i//c*220+6),f"{i+1} {os.path.basename(r['file'])[:26]} {r['origin']}".encode('latin-1','replace').decode('latin-1'),fill='#ffd24a' if r['why'] else '#fff')
+            t=r['_t'];t.thumbnail((242,188));s.paste(t,(i%c*250+4,i//c*220+24));d.text((i%c*250+4,i//c*220+6),f"{i+1} {safe(os.path.basename(r['file']))[:26]} {r['origin']}".encode('latin-1','replace').decode('latin-1'),fill='#ffd24a' if r['why'] else '#fff')
         s.save(o.sheet,quality=86);print('\nSheet:',o.sheet,'(first',n,'photos)')
     if o.out:json.dump([{k:v for k,v in r.items() if k[0]!='_'} for r in rows],open(o.out,'w',encoding='utf8'),ensure_ascii=False,indent=1)
 if __name__=='__main__':main()

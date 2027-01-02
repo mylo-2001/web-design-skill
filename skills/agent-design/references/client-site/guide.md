@@ -13,7 +13,7 @@ node scripts/client-site/site-check.mjs compare <present page> <new page> [--all
 node scripts/client-site/site-check.mjs audit <new page> [more pages] --sizes 1280
 ```
 
-`site-check.mjs` needs the `playwright` package and Edge, Chrome or its own Chromium; `PLAYWRIGHT_DIR` may point to a folder that has it. Do not
+`site-check.mjs` needs the `playwright` package and Edge, Chrome or its own Chromium; set `PLAYWRIGHT_DIR` to a folder that has it unless it is installed globally (the current folder is not searched). Do not
 install it without asking. Run one size per command, side by side: a long page takes one to two minutes per size.
 
 ## 1. What to ask, once, in one message
