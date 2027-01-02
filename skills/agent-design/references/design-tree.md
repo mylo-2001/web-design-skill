@@ -6,6 +6,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 
 ## 1 Direction and references
 
+- `client-site` - from a wish and a folder of photos to a finished site: photo sorting, list of what the present site has, comparison, page check
 - `brand-colours-and-logo` - three site colours in 60/30/10 that belong together and suit the business, known or new, also read from a logo; and a logo drawn from facts about the business when there is none. **Module:** `references/brand-colours-and-logo/guide.md`
 - `cookie-consent` - cookie banner and settings in the style of the brand, with a mechanism that lets nothing optional run before a yes. **Module:** `references/cookie-consent/guide.md`
 - `creative-engine` - an original direction from an empty file: idea, skeletons that differ, invented motion, page direction, verdict, memory against repeats. **Module:** `references/creative-engine/guide.md`

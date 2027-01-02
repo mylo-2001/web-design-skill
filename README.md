@@ -193,6 +193,7 @@ In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 | Module | Covers |
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
+| `client-site` | For a real business: say what you want and give your photos. Sorts real photos from generated ones, lists everything the present site has so the new one loses nothing, and checks finished pages at several sizes. |
 | `brand-colours-and-logo` | Three colours that fit the brand (60/30/10), known or newly made, with a check for clashes; and a logo drawn from facts about the business. [Try the colours](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html) |
 | `cookie-consent` | A cookie banner in the style of the brand that really waits: nothing optional runs before a yes, and no is as easy as yes. Greek and English. [See eighteen](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html) |
 | `creative-engine` | An original idea, plans that really differ, invented motion, a verdict on the finished page, and a memory that notices repeats |

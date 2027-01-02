@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.57.0"
+  version: "1.58.0"
 ---
 
 # Agent Design
@@ -32,6 +32,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | Module | Open its `references/<module>/guide.md` when |
 |---|---|
 | `brand-colours-and-logo` | a site needs its three colours (60/30/10), a set of colours must be judged or repaired, colours must come from a logo, or a business has no logo. Tool: `scripts/brand/brand.py` |
+| `client-site` | a real business gives a wish and its photos, or an existing site is redone: sorts real from generated photos, lists what the present site has so nothing is lost, checks the finished pages. Tools: `scripts/client-site/` |
 | `cookie-consent` | the site loads statistics, maps, videos, chat or adverts, or the user asks for a cookie banner. Copy `references/cookie-consent/consent.js` and `consent.css` |
 | `creative-engine` | a new page or site needs its own idea, several directions must really differ, a motion should be invented, or a design may repeat an earlier one; before delivery. Script with memory: `scripts/creative-engine/engine.py` |
 | `site-style-director` | choosing the visual direction, style and motion level; briefs for 20 sectors |
@@ -126,7 +127,8 @@ job: one scroll engine, one animation library, one icon set, one component libra
 ## Process
 
 1. **Classify:** concept, audit, one component, full build or release check. A narrow request stays narrow: changing one
-   hover does not open a redesign. Look at the pages, repo, brand assets, languages and devices that exist.
+   hover does not open a redesign. Look at the pages, repo, brand assets, languages and devices that exist. A real business with
+   its own photos or a present site: open `references/client-site/guide.md` first and follow its order.
 2. **State the case:** visitor, task, obstacle, evidence, main action, measure of success, what happens on failure.
    Separate fact, assumption and sample. Never invent clients, prices, reviews, approvals or results. For a full page or
    site keep the decision record in `references/core/sync.md`; for a small change a few lines are enough.
@@ -201,6 +203,7 @@ running the task, return only the part that was asked for. The roles are work to
       SwiftShader apart as the low-end check. Every fps figure names its renderer.
 - [ ] New site: `engine.py check` ran with a screenshot and is not REPEAT; the design was added to the memory, and what the
       user liked or rejected was kept with `learn`.
+- [ ] Redesign: `site-check.mjs compare` lost nothing without a reason. Every new page: `site-check.mjs audit` has no MUST FIX.
 - [ ] Every "works" or "tested" in the report has a check from this session behind it.
 - [ ] Nothing approved was replaced; one palette, one navigation system, one scroll engine.
 - [ ] No invented facts; demo data is labelled.
