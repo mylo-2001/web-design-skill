@@ -3,6 +3,118 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## The ABC of controls
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#switch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1478-poster.png"><img src="media/m-1478.webp" width="100%" alt="On and off"></picture></a><br>On and off</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#wait"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1485-poster.png"><img src="media/m-1485.webp" width="100%" alt="Please wait"></picture></a><br>Please wait</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#files"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1492-poster.png"><img src="media/m-1492.webp" width="100%" alt="Files on the move"></picture></a><br>Files on the move</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#lists"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1499-poster.png"><img src="media/m-1499.webp" width="100%" alt="Lists and windows"></picture></a><br>Lists and windows</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#count"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1506-poster.png"><img src="media/m-1506.webp" width="100%" alt="How many"></picture></a><br>How many</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1513-poster.png"><img src="media/m-1513.webp" width="100%" alt="Seen and heard"></picture></a><br>Seen and heard</td>
+</tr>
+</table>
+
+## Fifty-six small loops
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#rings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1520-poster.png"><img src="media/m-1520.webp" width="100%" alt="Rings"></picture></a><br>Rings</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#dots"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1528-poster.png"><img src="media/m-1528.webp" width="100%" alt="Dots"></picture></a><br>Dots</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#pulses"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1536-poster.png"><img src="media/m-1536.webp" width="100%" alt="Pulses"></picture></a><br>Pulses</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#balls"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1544-poster.png"><img src="media/m-1544.webp" width="100%" alt="Balls"></picture></a><br>Balls</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#controls"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1552-poster.png"><img src="media/m-1552.webp" width="100%" alt="Controls"></picture></a><br>Controls</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#signals"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1560-poster.png"><img src="media/m-1560.webp" width="100%" alt="Signals"></picture></a><br>Signals</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-loops-fifty-six.html#icons"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1568-poster.png"><img src="media/m-1568.webp" width="100%" alt="Icons"></picture></a><br>Icons</td>
+</tr>
+</table>
+
+## Twenty small moments of an app
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-taps-twenty.html#start"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1576-poster.png"><img src="media/m-1576.webp" width="100%" alt="Start"></picture></a><br>Start</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-taps-twenty.html#touch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1581-poster.png"><img src="media/m-1581.webp" width="100%" alt="Touch"></picture></a><br>Touch</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-taps-twenty.html#answer"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1586-poster.png"><img src="media/m-1586.webp" width="100%" alt="Answer"></picture></a><br>Answer</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/tiny-taps-twenty.html#choose"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1591-poster.png"><img src="media/m-1591.webp" width="100%" alt="Choose"></picture></a><br>Choose</td>
+</tr>
+</table>
+
+## A poster for the greatest of all time
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/legend-poster.html#goat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1596-poster.png"><img src="media/m-1596.webp" width="100%" alt="Gustl, the greatest mountain goat"></picture></a><br>Gustl, the greatest mountain goat</td>
+</tr>
+</table>
+
+## Ten cuts between four films
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#curve"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1597-poster.png"><img src="media/m-1597.webp" width="100%" alt="Curved wipe"></picture></a><br>Curved wipe</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#torn"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1598-poster.png"><img src="media/m-1598.webp" width="100%" alt="Torn paper"></picture></a><br>Torn paper</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#blocks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1599-poster.png"><img src="media/m-1599.webp" width="100%" alt="Block wipe"></picture></a><br>Block wipe</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#melt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1600-poster.png"><img src="media/m-1600.webp" width="100%" alt="Gradient melt"></picture></a><br>Gradient melt</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#labels"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1601-poster.png"><img src="media/m-1601.webp" width="100%" alt="Label curtain"></picture></a><br>Label curtain</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#panels"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1602-poster.png"><img src="media/m-1602.webp" width="100%" alt="Panel slide"></picture></a><br>Panel slide</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#picture"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1603-poster.png"><img src="media/m-1603.webp" width="100%" alt="Picture first"></picture></a><br>Picture first</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#stretch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1604-poster.png"><img src="media/m-1604.webp" width="100%" alt="Stretched title"></picture></a><br>Stretched title</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#soft"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1605-poster.png"><img src="media/m-1605.webp" width="100%" alt="Soft wipe"></picture></a><br>Soft wipe</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#liquid"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1606-poster.png"><img src="media/m-1606.webp" width="100%" alt="Liquid title"></picture></a><br>Liquid title</td>
+</tr>
+</table>
+
+## Thirty-six words that move
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvii.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/text-on-stage-thirty-six.html#press"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1607-poster.png"><img src="media/m-1607.webp" width="100%" alt="Press"></picture></a><br>Press</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/text-on-stage-thirty-six.html#draw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1613-poster.png"><img src="media/m-1613.webp" width="100%" alt="Draw"></picture></a><br>Draw</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/text-on-stage-thirty-six.html#shape"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1619-poster.png"><img src="media/m-1619.webp" width="100%" alt="Shape"></picture></a><br>Shape</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/text-on-stage-thirty-six.html#change"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1625-poster.png"><img src="media/m-1625.webp" width="100%" alt="Change"></picture></a><br>Change</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/text-on-stage-thirty-six.html#mark"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1631-poster.png"><img src="media/m-1631.webp" width="100%" alt="Mark"></picture></a><br>Mark</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/text-on-stage-thirty-six.html#end"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1637-poster.png"><img src="media/m-1637.webp" width="100%" alt="End"></picture></a><br>End</td>
+</tr>
+</table>
+
 ## A photo lab that listens
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxvi.md). Click a picture to try it.

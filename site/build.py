@@ -37,6 +37,52 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('The ABC of controls', [
+    ('abc-forty-two#switch', 'm-1478', 'On and off'),
+    ('abc-forty-two#wait', 'm-1485', 'Please wait'),
+    ('abc-forty-two#files', 'm-1492', 'Files on the move'),
+    ('abc-forty-two#lists', 'm-1499', 'Lists and windows'),
+    ('abc-forty-two#count', 'm-1506', 'How many'),
+    ('abc-forty-two#media', 'm-1513', 'Seen and heard'),
+ ]),
+ ('Fifty-six small loops', [
+    ('tiny-loops-fifty-six#rings', 'm-1520', 'Rings'),
+    ('tiny-loops-fifty-six#dots', 'm-1528', 'Dots'),
+    ('tiny-loops-fifty-six#pulses', 'm-1536', 'Pulses'),
+    ('tiny-loops-fifty-six#balls', 'm-1544', 'Balls'),
+    ('tiny-loops-fifty-six#controls', 'm-1552', 'Controls'),
+    ('tiny-loops-fifty-six#signals', 'm-1560', 'Signals'),
+    ('tiny-loops-fifty-six#icons', 'm-1568', 'Icons'),
+ ]),
+ ('Twenty small moments of an app', [
+    ('tiny-taps-twenty#start', 'm-1576', 'Start'),
+    ('tiny-taps-twenty#touch', 'm-1581', 'Touch'),
+    ('tiny-taps-twenty#answer', 'm-1586', 'Answer'),
+    ('tiny-taps-twenty#choose', 'm-1591', 'Choose'),
+ ]),
+ ('A poster for the greatest of all time', [
+    ('legend-poster#goat', 'm-1596', 'Gustl, the greatest mountain goat'),
+ ]),
+ ('Ten cuts between four films', [
+    ('film-days-transitions-ten#curve', 'm-1597', 'Curved wipe'),
+    ('film-days-transitions-ten#torn', 'm-1598', 'Torn paper'),
+    ('film-days-transitions-ten#blocks', 'm-1599', 'Block wipe'),
+    ('film-days-transitions-ten#melt', 'm-1600', 'Gradient melt'),
+    ('film-days-transitions-ten#labels', 'm-1601', 'Label curtain'),
+    ('film-days-transitions-ten#panels', 'm-1602', 'Panel slide'),
+    ('film-days-transitions-ten#picture', 'm-1603', 'Picture first'),
+    ('film-days-transitions-ten#stretch', 'm-1604', 'Stretched title'),
+    ('film-days-transitions-ten#soft', 'm-1605', 'Soft wipe'),
+    ('film-days-transitions-ten#liquid', 'm-1606', 'Liquid title'),
+ ]),
+ ('Thirty-six words that move', [
+    ('text-on-stage-thirty-six#press', 'm-1607', 'Press'),
+    ('text-on-stage-thirty-six#draw', 'm-1613', 'Draw'),
+    ('text-on-stage-thirty-six#shape', 'm-1619', 'Shape'),
+    ('text-on-stage-thirty-six#change', 'm-1625', 'Change'),
+    ('text-on-stage-thirty-six#mark', 'm-1631', 'Mark'),
+    ('text-on-stage-thirty-six#end', 'm-1637', 'End'),
+ ]),
  ('A photo lab that listens', [
     ('photo-lab-ten#melt', 'm-1460', 'Two photos that melt together'),
     ('photo-lab-ten#voice', 'm-1461', 'A glow that follows your voice'),

@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 29 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 84 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 90 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 <p>
   <b>Works with</b><br>
@@ -138,6 +138,10 @@ Click a picture to open the page and play with it. Our own code, no library.
 
 <table>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#torn"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1598-poster.png"><img src="media/m-1598.webp" width="100%" alt="Torn paper"></picture></a><br>Torn paper</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#switch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1478-poster.png"><img src="media/m-1478.webp" width="100%" alt="On and off"></picture></a><br>On and off</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#melt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1460-poster.png"><img src="media/m-1460.webp" width="100%" alt="Two photos that melt together"></picture></a><br>Two photos that melt together</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#rainbow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1470-poster.png"><img src="media/m-1470.webp" width="100%" alt="Rainbow wipe"></picture></a><br>Rainbow wipe</td>
 </tr>
@@ -231,7 +235,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 84 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 90 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
