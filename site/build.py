@@ -37,6 +37,18 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Ten scenes for a lost property office', [
+    ('lost-things-ten#eyes', 'm-1663', 'Eyes in the letters'),
+    ('lost-things-ten#holes', 'm-1664', 'Round windows that open'),
+    ('lost-things-ten#wheel', 'm-1665', 'A wheel for the thumb'),
+    ('lost-things-ten#saw', 'm-1666', 'A jigsaw you can solve'),
+    ('lost-things-ten#fan', 'm-1667', 'A fan of colours'),
+    ('lost-things-ten#board', 'm-1668', 'A board with red thread'),
+    ('lost-things-ten#look', 'm-1669', 'Binoculars along a shelf'),
+    ('lost-things-ten#veil', 'm-1670', 'A curtain you push aside'),
+    ('lost-things-ten#float', 'm-1671', 'Letters on water'),
+    ('lost-things-ten#belt', 'm-1672', 'A belt with an X-ray'),
+ ]),
  ('Ten scenes for a moving company', [
     ('moving-day-ten#sign', 'm-1653', 'A signpost that points at you'),
     ('moving-day-ten#key', 'm-1654', 'A menu shaped like a key'),

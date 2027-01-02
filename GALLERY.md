@@ -3,6 +3,33 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Ten scenes for a lost property office
+
+[How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxx.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#eyes"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1663-poster.png"><img src="media/m-1663.webp" width="100%" alt="Eyes in the letters"></picture></a><br>Eyes in the letters</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#holes"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1664-poster.png"><img src="media/m-1664.webp" width="100%" alt="Round windows that open"></picture></a><br>Round windows that open</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#wheel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1665-poster.png"><img src="media/m-1665.webp" width="100%" alt="A wheel for the thumb"></picture></a><br>A wheel for the thumb</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#saw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1666-poster.png"><img src="media/m-1666.webp" width="100%" alt="A jigsaw you can solve"></picture></a><br>A jigsaw you can solve</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#fan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1667-poster.png"><img src="media/m-1667.webp" width="100%" alt="A fan of colours"></picture></a><br>A fan of colours</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#board"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1668-poster.png"><img src="media/m-1668.webp" width="100%" alt="A board with red thread"></picture></a><br>A board with red thread</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#look"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1669-poster.png"><img src="media/m-1669.webp" width="100%" alt="Binoculars along a shelf"></picture></a><br>Binoculars along a shelf</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#veil"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1670-poster.png"><img src="media/m-1670.webp" width="100%" alt="A curtain you push aside"></picture></a><br>A curtain you push aside</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#float"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1671-poster.png"><img src="media/m-1671.webp" width="100%" alt="Letters on water"></picture></a><br>Letters on water</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#belt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1672-poster.png"><img src="media/m-1672.webp" width="100%" alt="A belt with an X-ray"></picture></a><br>A belt with an X-ray</td>
+</tr>
+</table>
+
 ## Ten scenes for a moving company
 
 [How each one is built](skills/agent-design/references/design-terms/effects-catalogue-lxix.md). Click a picture to try it.
