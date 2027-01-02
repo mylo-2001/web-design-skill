@@ -4,7 +4,7 @@
 direction, build it, then inspect the rendered page before calling it done. It connects 29 original parts and 209
 open-source design skills in one tree.
 
-**[Try it live: thirty websites and 96 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
+**[Try it live: thirty websites and 98 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
 ## Start in one minute
 
@@ -91,7 +91,7 @@ Click a picture to open the page and play with it. Our own code, no library.
 </tr>
 </table>
 
-[All 96 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
+[All 98 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## 30 websites, one skill
 
@@ -193,6 +193,7 @@ In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
 |---|---|
 | Core | The process, 12 working roles, 100 page layouts, section and motion combinations, 120 palettes |
 | `brand-colours-and-logo` | Three colours that fit the brand (60/30/10), known or newly made, with a check for clashes; and a logo drawn from facts about the business. [Try the colours](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/three-colours-that-fit.html) |
+| `cookie-consent` | A cookie banner in the style of the brand that really waits: nothing optional runs before a yes, and no is as easy as yes. Greek and English. [See six](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html) |
 | `creative-engine` | An original idea, plans that really differ, invented motion, a verdict on the finished page, and a memory that notices repeats |
 | `site-style-director` | Choosing a visual direction, with briefs for 20 sectors |
 | `design-terms` | Craft rules, 248 palettes with measured contrast, 44 fonts, navigation, footers, loading states, "how it works" sections, text effects, portfolio ideas, micro-transitions, AI chat screens, UI styles, 300 scene ideas by trade |

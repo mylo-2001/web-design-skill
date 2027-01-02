@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Consent example</title>
+<style>:root{--ground:#cfe6f5;--second:#123a63;--accent:#ef6a1a;--on-ground:#10202e;--on-second:#fff;--on-accent:#10202e}body{margin:0;padding:6vw;font:18px/1.5 system-ui;background:var(--ground);color:var(--on-ground);min-height:140vh}</style>
+<link rel="stylesheet" href="consent.css">
+<script>window.CONSENT={version:'2027-01',policy:'#policy',privacy:'#privacy',categories:[
+ {id:'analytics',name:{en:'Statistics',el:'Στατιστικά'},text:{en:'Count visits, so we see which pages help.',el:'Μετρούν επισκέψεις, για να βλέπουμε ποιες σελίδες βοηθούν.'},cookies:[/^_ga/]},
+ {id:'maps',name:{en:'Maps',el:'Χάρτες'},text:{en:'Show the map of another company on the contact page.',el:'Δείχνουν τον χάρτη άλλης εταιρείας στη σελίδα επικοινωνίας.'}}]};</script>
+<script src="consent.js" defer></script>
+<script type="text/plain" data-consent="analytics">document.cookie='_ga_demo=1; path=/';window.STATS=(window.STATS||0)+1;document.getElementById('log').textContent='Statistics run.'</script>
+</head><body><h1>Boat school</h1><p id="log">Statistics do not run.</p><div data-consent-frame="maps" data-src="about:blank" data-title="Map of the harbour"></div><p><button type="button" data-consent-open class="cc-btn">Cookie settings</button></p></body></html>

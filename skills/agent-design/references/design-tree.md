@@ -7,6 +7,7 @@ they are installed. For a new site walk the steps in order; for a small change g
 ## 1 Direction and references
 
 - `brand-colours-and-logo` - three site colours in 60/30/10 that belong together and suit the business, known or new, also read from a logo; and a logo drawn from facts about the business when there is none. **Module:** `references/brand-colours-and-logo/guide.md`
+- `cookie-consent` - cookie banner and settings in the style of the brand, with a mechanism that lets nothing optional run before a yes. **Module:** `references/cookie-consent/guide.md`
 - `creative-engine` - an original direction from an empty file: idea, skeletons that differ, invented motion, page direction, verdict, memory against repeats. **Module:** `references/creative-engine/guide.md`
 - `site-style-director` - the style choice: directions scored, palette, fonts, sections, build plan; sector briefs. **Module:** `references/site-style-director/guide.md`
 - `clarify` - the request is vague or contradicts itself; ends in a confirmed brief. **Bundled:** `companions/clarify/SKILL.md`

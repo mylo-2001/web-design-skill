@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.50.0"
+  version: "1.51.0"
 ---
 
 # Agent Design
@@ -32,6 +32,7 @@ user to choose tokens, plugins or effects that the project itself can settle.
 | Module | Open its `references/<module>/guide.md` when |
 |---|---|
 | `brand-colours-and-logo` | a site needs its three colours (60/30/10), a set of colours must be judged or repaired, colours must come from a logo, or a business has no logo. Tool: `scripts/brand/brand.py` |
+| `cookie-consent` | the site loads statistics, maps, videos, chat or adverts, or the user asks for a cookie banner. Copy `references/cookie-consent/consent.js` and `consent.css` |
 | `creative-engine` | a new page or site needs its own idea, several directions must really differ, a motion should be invented, or a design may repeat an earlier one; before delivery. Script with memory: `scripts/creative-engine/engine.py` |
 | `site-style-director` | choosing the visual direction, style and motion level; briefs for 20 sectors |
 | `design-terms` | any craft rule, palette, font, navigation, footer, loading state, animated charts, creative effects, AI and UI motion, animated hero, testimonials, portfolio, "how it works" section, button, transition, UI style recipe, or a scene idea by trade |
@@ -73,6 +74,10 @@ user to choose tokens, plugins or effects that the project itself can settle.
   background, one italic headline word, numbered 01/02/03 section labels, pills above the headline, three icon cards
   in a row, sparkle icons, made-up stats, everything fading on scroll). When a first result shows another default,
   name it and replace it.
+- **Professional by default, for everything:** pages, sections, banners, motion, words and demos. Serious means real photography or
+  precise drawing, a clear grid, few colours with a job, calm motion that explains something, plain button words. Cartoon objects,
+  wobble, bounce, jokes in headlines, tilted cards and toy metaphors only when the brand itself is playful (children, games, sweets)
+  or the user asks. Professional is not pale or generic: the character comes from the business, its material and its proof.
 - **The substitute is a default too.** Measured on ten requests (January 2027): told to avoid cream, this skill gave nine
   of ten businesses a washed-out grey-green ground (every channel between 220 and 246) and half of them Bahnschrift.
   So before writing CSS, choose the three colours with `brand-colours-and-logo` and name the ground colour and the headline face with a reason found in this business: its material,

@@ -37,6 +37,24 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560'''.split('\n')]
 START = 2
 DEMOS = [
+ ('Cookie banners that look like the brand', [
+    ('cookie-banners-professional#welcome', 'm-1697', 'Welcome panel'),
+    ('cookie-banners-professional#inline', 'm-1698', 'Bar with switches'),
+    ('cookie-banners-professional#split', 'm-1699', 'Panel with picture'),
+    ('cookie-banners-professional#card', 'm-1700', 'Corner card'),
+    ('cookie-banners-professional#centre', 'm-1701', 'Centred panel'),
+    ('cookie-banners-professional#bar', 'm-1702', 'Quiet bar'),
+    ('cookie-banners-by-trade#bite', 'm-1703', 'Line cookie with switches'),
+    ('cookie-banners-by-trade#door', 'm-1704', 'Door hanger'),
+    ('cookie-banners-by-trade#film', 'm-1705', 'Two halves of a ticket'),
+    ('cookie-banners-by-trade#till', 'm-1706', 'Receipt'),
+    ('cookie-banners-by-trade#desk', 'm-1707', 'Faders'),
+    ('cookie-banners-by-trade#letter', 'm-1708', 'Letter'),
+    ('cookie-banners-by-trade#tape', 'm-1709', 'Measuring edge'),
+    ('cookie-banners-by-trade#pad', 'm-1710', 'Order pad'),
+    ('cookie-banners-by-trade#calm', 'm-1711', 'Plain card'),
+    ('cookie-banners-by-trade#pill', 'm-1712', 'Small bar'),
+ ]),
  ('Three colours and a logo from the brand', [
     ('three-colours-that-fit#pick', 'm-1685', 'A page in three colours'),
     ('three-colours-that-fit#wheel', 'm-1686', 'Why they hold'),

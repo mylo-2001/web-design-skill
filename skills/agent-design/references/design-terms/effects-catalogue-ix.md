@@ -366,6 +366,8 @@ always-on, locked toggle** (`disabled` + "Πάντα ενεργά"), never as a 
 from the site's own palette and type; the colours below are the source's examples, with measured contrast.
 **Button labels:** use the label colour in the last column, not white by default.
 
+Working mechanism and six professional looks: `cookie-consent` and #1697–#1702.
+
 | # | Style | Look | Example colours (bg · text · accent) | Fits | Cost | Button label on accent |
 |---|---|---|---|---|---|---|
 | 570 | Minimal floating card | small card bottom left or right, radius 16–20 px, soft shadow, small icon, 3 buttons | #FFFFFF · #202124 · #635BFF | SaaS, corporate, modern shops | low | white (4.7:1) |

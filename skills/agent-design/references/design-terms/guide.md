@@ -711,6 +711,10 @@ These say **what** a part contains for each of 20 sectors; the numbered entries 
 
 **Load `references/design-terms/effects-catalogue-xix.md` when** building a full-screen project reel, a footer that takes over the screen, a globe or character that turns with the scroll, colours that change by section, a picture that breaks up on hover, a sliced or 3D trail behind the pointer, a clip in every letter, elastic letters, a card wheel, an intro where a stack flies out, a pixel storm; **seven testimonial sections** with a table for choosing (clip reveal, masked panels, logo switcher, diagonal slider, stat cards, two in one, tilted stack); or **a portfolio** (one-sentence intro, something playable, real stats, guestbook, own face). **Ready tested code:** `references/design-terms/demos/effects-xix.html`, `references/design-terms/demos/testimonials-seven.html`, `references/design-terms/demos/portfolio-five.html`. They also hold code for #24, #27, #175 and #219.
 
+## Effects catalogue LXXIII (#1697–#1712): cookie banners
+
+**Load `references/design-terms/effects-catalogue-lxxiii.md` when** a site needs a **cookie banner**, **consent panel**, **cookie settings** or **privacy choices**. Ready code: [cookie-banners-professional.html](demos/cookie-banners-professional.html), [cookie-banners-by-trade.html](demos/cookie-banners-by-trade.html). Greek: cookies, banner cookies, συγκατάθεση, απόρρητο, ρυθμίσεις cookies.
+
 ## Effects catalogue LXXII (#1685–#1696): three colours and a logo
 
 **Load `references/design-terms/effects-catalogue-lxxii.md` when** a page should **change into three colours** live, show a **colour wheel**, **60/30/10 shares**, a **trio per trade**, **repair a clash**, take **colours from a logo picture**, show a **logo in tests and in use**, or offer a small **logo maker**. Ready code: [three-colours-that-fit.html](demos/three-colours-that-fit.html), [logos-from-the-brand.html](demos/logos-from-the-brand.html). Greek: τρία χρώματα, συνδυασμοί χρωμάτων, 60/30/10, χρώματα από λογότυπο, λογότυπο, σήμα.

@@ -3,6 +3,45 @@
 Everything the skill has shown so far, with a moving picture of each and a link to how it is built. To try the pages
 themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#effects). [Back to the README](README.md)
 
+## Cookie banners that look like the brand
+
+[How to use it](skills/agent-design/references/cookie-consent/guide.md). Click a picture to try it.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#welcome"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1697-poster.png"><img src="media/m-1697.webp" width="100%" alt="Welcome panel"></picture></a><br>Welcome panel</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#inline"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1698-poster.png"><img src="media/m-1698.webp" width="100%" alt="Bar with switches"></picture></a><br>Bar with switches</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#split"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1699-poster.png"><img src="media/m-1699.webp" width="100%" alt="Panel with picture"></picture></a><br>Panel with picture</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1700-poster.png"><img src="media/m-1700.webp" width="100%" alt="Corner card"></picture></a><br>Corner card</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#centre"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1701-poster.png"><img src="media/m-1701.webp" width="100%" alt="Centred panel"></picture></a><br>Centred panel</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#bar"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1702-poster.png"><img src="media/m-1702.webp" width="100%" alt="Quiet bar"></picture></a><br>Quiet bar</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#bite"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1703-poster.png"><img src="media/m-1703.webp" width="100%" alt="Line cookie with switches"></picture></a><br>Line cookie with switches</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#door"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1704-poster.png"><img src="media/m-1704.webp" width="100%" alt="Door hanger"></picture></a><br>Door hanger</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#film"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1705-poster.png"><img src="media/m-1705.webp" width="100%" alt="Two halves of a ticket"></picture></a><br>Two halves of a ticket</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#till"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1706-poster.png"><img src="media/m-1706.webp" width="100%" alt="Receipt"></picture></a><br>Receipt</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#desk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1707-poster.png"><img src="media/m-1707.webp" width="100%" alt="Faders"></picture></a><br>Faders</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#letter"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1708-poster.png"><img src="media/m-1708.webp" width="100%" alt="Letter"></picture></a><br>Letter</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#tape"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1709-poster.png"><img src="media/m-1709.webp" width="100%" alt="Measuring edge"></picture></a><br>Measuring edge</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#pad"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1710-poster.png"><img src="media/m-1710.webp" width="100%" alt="Order pad"></picture></a><br>Order pad</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#calm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1711-poster.png"><img src="media/m-1711.webp" width="100%" alt="Plain card"></picture></a><br>Plain card</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#pill"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1712-poster.png"><img src="media/m-1712.webp" width="100%" alt="Small bar"></picture></a><br>Small bar</td>
+</tr>
+</table>
+
 ## Three colours and a logo from the brand
 
 [How to use it](skills/agent-design/references/brand-colours-and-logo/guide.md). Click a picture to try it.
