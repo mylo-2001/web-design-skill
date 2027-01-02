@@ -1,6 +1,6 @@
-# Effects catalogue LXXIII (#1697–#1712): cookie banners
+# Effects catalogue LXXIII (#1697–#1718): cookie banners
 
-Ready code: `references/design-terms/demos/cookie-banners-professional.html` (Greek and English, on the real mechanism) and `references/design-terms/demos/cookie-banners-by-trade.html` (looks only). The businesses are invented. Mechanism to copy, rules and checks: `references/cookie-consent/guide.md`. Start with #1697–#1702; use #1703–#1712 only for a relaxed brand.
+Ready code: `references/design-terms/demos/cookie-banners-professional.html` (Greek and English, on the real mechanism) and `references/design-terms/demos/cookie-banners-by-trade.html` (looks only). The businesses are invented. Mechanism to copy, rules and checks: `references/cookie-consent/guide.md`. Start with #1697–#1702 and #1713–#1718; use #1703–#1712 only for a relaxed brand.
 
 | # | Name | Address | Good for | How it is made |
 |---|---|---|---|---|
@@ -20,6 +20,12 @@ Ready code: `references/design-terms/demos/cookie-banners-professional.html` (Gr
 | 1710 | Order pad | `cookie-banners-by-trade.html#pad` | restaurants | Ruled paper: only what is ordered is written down. |
 | 1711 | Plain card | `cookie-banners-by-trade.html#calm` | clinics, law, public offices | Says what is not connected with what, switches visible. |
 | 1712 | Small bar | `cookie-banners-by-trade.html#pill` | portfolios, studios | One line that grows into the settings. |
+| 1713 | Slim capsule | `cookie-banners-professional.html#capsule` | museums, portfolios, short messages | One rounded line in the middle; on a phone it becomes a normal card. |
+| 1714 | Dark glass | `cookie-banners-professional.html#glass` | pages where the picture is the product | `backdrop-filter` over a ground that is dark enough for white text even on a white picture; solid where blur is missing or unwanted. |
+| 1715 | Card with a brand band | `cookie-banners-professional.html#band` | finance, insurance, advisers | Head in `--cc-band` with logo and `brand` name, plain words below. |
+| 1716 | Tiles with switches | `cookie-banners-professional.html#grid` | products, apps, three or more purposes | Each category is a tile; all optional ones start off. |
+| 1717 | Side column | `cookie-banners-professional.html#side` | magazines, shops with large pictures | 400 px at the edge, the page stays readable next to it. |
+| 1718 | Card that grows | `cookie-banners-professional.html#steps` | travel, booking, services | Choose opens the switches in the same card. With the small mark that opens the settings again. |
 
 ## Checked and not checked
 

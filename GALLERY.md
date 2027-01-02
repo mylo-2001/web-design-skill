@@ -21,6 +21,18 @@ themselves, open the [live site](https://mylo-2001.github.io/web-design-skill/#e
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#bar"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1702-poster.png"><img src="media/m-1702.webp" width="100%" alt="Quiet bar"></picture></a><br>Quiet bar</td>
 </tr>
 <tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#capsule"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1713-poster.png"><img src="media/m-1713.webp" width="100%" alt="Slim capsule"></picture></a><br>Slim capsule</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#glass"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1714-poster.png"><img src="media/m-1714.webp" width="100%" alt="Dark glass"></picture></a><br>Dark glass</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#band"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1715-poster.png"><img src="media/m-1715.webp" width="100%" alt="Card with a brand band"></picture></a><br>Card with a brand band</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#grid"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1716-poster.png"><img src="media/m-1716.webp" width="100%" alt="Tiles with switches"></picture></a><br>Tiles with switches</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#side"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1717-poster.png"><img src="media/m-1717.webp" width="100%" alt="Side column"></picture></a><br>Side column</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-professional.html#steps"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1718-poster.png"><img src="media/m-1718.webp" width="100%" alt="Card that grows"></picture></a><br>Card that grows</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#bite"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1703-poster.png"><img src="media/m-1703.webp" width="100%" alt="Line cookie with switches"></picture></a><br>Line cookie with switches</td>
 <td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/cookie-banners-by-trade.html#door"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1704-poster.png"><img src="media/m-1704.webp" width="100%" alt="Door hanger"></picture></a><br>Door hanger</td>
 </tr>

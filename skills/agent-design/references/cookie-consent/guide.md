@@ -4,7 +4,7 @@ Two parts: **the mechanism** (nothing optional runs before a yes) and **the look
 over trackers that already run is a decoration; an ugly correct one is thrown away by the owner. Do both.
 
 - Mechanism, ready to copy: [consent.js](consent.js), [consent.css](consent.css), [example.html](example.html). No library, Greek and English.
-- Six professional looks on this mechanism, live: `references/design-terms/demos/cookie-banners-professional.html`. Ten by trade: `references/design-terms/demos/cookie-banners-by-trade.html`.
+- Twelve professional looks on this mechanism, live: `references/design-terms/demos/cookie-banners-professional.html`. Ten by trade: `references/design-terms/demos/cookie-banners-by-trade.html`.
   Thirteen more styles with colours: #570–#582 in `references/design-terms/effects-catalogue-ix.md`.
 
 ## First: does the site need one?
@@ -58,6 +58,15 @@ and not like a joke. Choose with `look`, then give it the brand:
 | `card` | online shops, software | nothing; the product stays visible |
 | `centre` | when a map or video on the first screen depends on the answer | a good reason: it stands in front of the page |
 | `bar` (default) | companies, banks, clinics, public services | nothing |
+| `capsule` | museums, portfolios | very short title and text, one line each |
+| `glass` | pages where the picture is the product | a dark `--cc-ground` and light ink; never light glass with dark text |
+| `band` | finance, insurance, advisers | `logo`, `brand`, `--cc-band`, `--cc-on-band` |
+| `grid` | products and apps with three or more purposes | short category names |
+| `side` | magazines, shops with large pictures | a page whose first screen still works with 400 px less |
+| `steps` | travel, booking, services | nothing; `choose` opens the switches in the same card |
+
+Options that work with every look: `badge: true` (a small mark that opens the settings again; the footer button stays as well),
+`saved: false` (no short "Your choice is saved."), `delay: 3000` (the page is seen first; nothing optional runs during the wait).
 
 Colours and form: `--cc-ground`, `--cc-ink`, `--cc-accent`, `--cc-on-accent`, `--cc-radius`, `--cc-track`, `--cc-display`, `--cc-picture`.
 
@@ -70,6 +79,34 @@ Colours and form: `--cc-ground`, `--cc-ink`, `--cc-accent`, `--cc-on-accent`, `-
 6. It is a region, not a modal: the page stays usable and the focus is not taken. The settings are a real dialog and give the focus back.
 7. A form from the trade (ticket, receipt, order pad) only when the brand itself is relaxed and the owner wants it; even then the button
    words stay plain. For clinics, law, money and public offices never.
+
+## What others do, and what we do not take over
+
+Read on 2027-01-02: the example collections of Didomi, iubenda, Axeptio, Usercentrics and Okito, and a page of Dribbble shots. Their
+numbers about higher consent are advertising for their own product; do not quote them to an owner as a promise.
+
+Taken over as ideas, drawn our own way: brand head, side column, category tiles, a card that grows, the reopening mark, a short confirmation,
+a shadow in the brand's colour, the promise kept in the settings step (same tone, same type).
+
+| Seen often | Why not |
+|---|---|
+| only "OK" or "Accept", no "no" on the first layer | there is no free choice |
+| coloured accept next to a grey or text-only reject | the weight decides, not the visitor |
+| switches already on | silence is not a yes |
+| "By continuing you agree" | scrolling is not an answer |
+| a wall before the content, or pay instead | disputed and different by country; only after legal advice |
+| a film inside the banner | heavy, and a film from another company loads its own trackers before the answer |
+| an X without a meaning | nobody knows if it means yes or no; write "Only necessary" |
+
+How long a choice is kept is not the same everywhere; 180 days is a careful start value. Ask sooner only when purposes change.
+
+## When a ready service is the better answer
+
+Say it openly instead of building. A service (for example CookieYes, iubenda, Cookiebot, Complianz, Osano, Termly, Borlabs, Usercentrics,
+Didomi, Axeptio; names only, not tested here) is worth its price when the site sells advertising through networks that demand the
+industry's consent signal (IAB TCF) or a certified provider, when many sites or apps share one consent, when a stored proof with
+reports is required, or when nobody will look after the list of cookies. On WordPress first check what the theme and plugins already load.
+For a normal company site with statistics and a map, `consent.js` is enough and sends nothing to anybody. Use one of them, never both.
 
 ## Before delivery
 

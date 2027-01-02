@@ -2,17 +2,19 @@
    Nothing optional runs before a yes. Set window.CONSENT before this file; see guide.md.
    Scripts that wait:  <script type="text/plain" data-consent="analytics" data-src="https://…"></script>
    Frames that wait:   <div data-consent-frame="maps" data-src="https://…" data-title="Map"></div>
+   Looks: bar, inline, welcome, card, split, centre, capsule, glass, band, grid, side, steps
    Reopen:             <button type="button" data-consent-open>Cookie settings</button> */
 (() => {
   const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in n && k !== 'list' ? n[k] = v : n.setAttribute(k, v); n.append(...kids.filter(Boolean)); return n; };
   const T = {
-    en: { title: 'Your choice about cookies', text: 'Necessary cookies keep the site working. The others run only if you say yes.', all: 'Accept all', none: 'Only necessary', choose: 'Choose', save: 'Save my choice', close: 'Close', settings: 'Cookie settings', on: 'Always on', policy: 'Cookie policy', privacy: 'Privacy policy', necessary: 'Necessary', necessaryText: 'Remember this choice and keep the site working.', frame: 'This part comes from another company and may set cookies.', load: 'Show it', details: 'Details', cookie: 'Cookie', by: 'From', time: 'Kept for', why: 'What it does' },
-    el: { title: 'Η επιλογή σας για τα cookies', text: 'Τα απαραίτητα cookies κρατούν το site σε λειτουργία. Τα υπόλοιπα τρέχουν μόνο αν πείτε ναι.', all: 'Αποδοχή όλων', none: 'Μόνο απαραίτητα', choose: 'Επιλογή', save: 'Αποθήκευση επιλογής', close: 'Κλείσιμο', settings: 'Ρυθμίσεις cookies', on: 'Πάντα ενεργά', policy: 'Πολιτική cookies', privacy: 'Πολιτική απορρήτου', necessary: 'Απαραίτητα', necessaryText: 'Θυμούνται αυτή την επιλογή και κρατούν το site σε λειτουργία.', frame: 'Αυτό το κομμάτι έρχεται από άλλη εταιρεία και μπορεί να βάλει cookies.', load: 'Εμφάνιση', details: 'Λεπτομέρειες', cookie: 'Cookie', by: 'Από', time: 'Διάρκεια', why: 'Τι κάνει' }
+    en: { title: 'Your choice about cookies', text: 'Necessary cookies keep the site working. The others run only if you say yes.', all: 'Accept all', none: 'Only necessary', choose: 'Choose', save: 'Save my choice', close: 'Close', settings: 'Cookie settings', on: 'Always on', policy: 'Cookie policy', privacy: 'Privacy policy', necessary: 'Necessary', necessaryText: 'Remember this choice and keep the site working.', frame: 'This part comes from another company and may set cookies.', load: 'Show it', details: 'Details', cookie: 'Cookie', by: 'From', time: 'Kept for', why: 'What it does', saved: 'Your choice is saved.' },
+    el: { title: 'Η επιλογή σας για τα cookies', text: 'Τα απαραίτητα cookies κρατούν το site σε λειτουργία. Τα υπόλοιπα τρέχουν μόνο αν πείτε ναι.', all: 'Αποδοχή όλων', none: 'Μόνο απαραίτητα', choose: 'Επιλογή', save: 'Αποθήκευση επιλογής', close: 'Κλείσιμο', settings: 'Ρυθμίσεις cookies', on: 'Πάντα ενεργά', policy: 'Πολιτική cookies', privacy: 'Πολιτική απορρήτου', necessary: 'Απαραίτητα', necessaryText: 'Θυμούνται αυτή την επιλογή και κρατούν το site σε λειτουργία.', frame: 'Αυτό το κομμάτι έρχεται από άλλη εταιρεία και μπορεί να βάλει cookies.', load: 'Εμφάνιση', details: 'Λεπτομέρειες', cookie: 'Cookie', by: 'Από', time: 'Διάρκεια', why: 'Τι κάνει', saved: 'Η επιλογή σας αποθηκεύτηκε.' }
   };
-  const C = Object.assign({ key: 'cookie-consent', version: '1', days: 180, look: 'bar', store: true, policy: '/cookie-policy', privacy: '/privacy', categories: [] }, window.CONSENT);
+  const C = Object.assign({ key: 'cookie-consent', version: '1', days: 180, look: 'bar', store: true, delay: 0, badge: false, saved: true, policy: '/cookie-policy', privacy: '/privacy', categories: [] }, window.CONSENT);
   const lang = (C.lang || document.documentElement.lang || 'en').slice(0, 2), t = Object.assign({}, T[lang] || T.en, C.texts && C.texts[lang]);
   const ids = C.categories.map(c => c.id), word = v => v && typeof v === 'object' ? v[lang] || v.en || Object.values(v)[0] : v || '';
-  let memory = null, banner, dialog, back;
+  let memory = null, banner, dialog, back, note, timer;
+  const switches = ['inline', 'grid', 'steps'].includes(C.look);
 
   const read = () => {
     let s = memory;
@@ -56,6 +58,7 @@
     hide();
     if (gone.length && C.store) return setTimeout(() => location.reload(), 60);   // a script that already runs cannot be stopped in any other way
     release();
+    if (note && source !== 'frame') { note.textContent = t.saved; clearTimeout(timer); timer = setTimeout(() => { note.textContent = ''; }, 3200); }
   };
   const every = v => Object.fromEntries(ids.map(i => [i, v]));
   const btn = (text, run, kind = '') => el('button', { type: 'button', className: 'cc-btn ' + kind, onclick: run }, text);
@@ -72,15 +75,21 @@
 
   const show = () => {
     if (!banner) {
-      const inline = C.look === 'inline', art = el('div', { className: 'cc-art' });
+      const inline = C.look === 'inline', steps = C.look === 'steps', art = el('div', { className: 'cc-art' });
       const picture = C.look === 'split' && getComputedStyle(document.documentElement).getPropertyValue('--cc-picture').trim();
-      if (C.logo) art.append(el('img', { src: C.logo.src, alt: C.logo.alt || '', width: C.logo.width || 56, height: C.logo.height || 56 }));
-      else if (inline || (C.look === 'split' && !picture)) art.innerHTML = COOKIE;
+      if (C.look === 'band' && C.brand) art.append(el('span', {}, C.brand));
+      if (C.logo) art.prepend(el('img', { src: C.logo.src, alt: C.logo.alt || '', width: C.logo.width || 56, height: C.logo.height || 56 }));
+      else if (inline || C.look === 'capsule' || (C.look === 'split' && !picture)) art.innerHTML = COOKIE;
+      const save = btn(t.save, () => set(picked('cc-b-'), 'banner'), 'cc-quiet');
+      const choose = btn(t.choose, () => {
+        if (!steps) return open();
+        banner.classList.add('cc-more'); choose.replaceWith(save); document.getElementById('cc-b-' + ids[0]).focus();   // the same card grows, nothing new opens
+      }, 'cc-quiet');
       banner = el('section', { className: 'cc-banner cc-' + C.look, 'aria-labelledby': 'cc-title' }, art.childNodes.length || picture ? art : null,
         el('div', { className: 'cc-words' }, el('h2', { id: 'cc-title' }, t.title), el('p', {}, t.text), links(),
-          inline ? el('div', { className: 'cc-inline' }, toggle('cc-b-', 'necessary', t.necessary, true), ...C.categories.map(c => toggle('cc-b-', c.id, word(c.name))), btn(t.details, () => open(), 'cc-link')) : null),
+          switches ? el('div', { className: 'cc-inline' }, toggle('cc-b-', 'necessary', t.necessary, true), ...C.categories.map(c => toggle('cc-b-', c.id, word(c.name))), btn(t.details, () => open(), 'cc-link')) : null),
         el('div', { className: 'cc-row' }, btn(t.none, () => set(every(false), 'banner')), btn(t.all, () => set(every(true), 'banner')),
-          inline ? btn(t.save, () => set(picked('cc-b-'), 'banner'), 'cc-quiet') : btn(t.choose, () => open(), 'cc-quiet')));
+          switches && !steps ? save : choose));
       banner.addEventListener('keydown', e => { if (e.key === 'Escape') set(every(false), 'banner'); });   // only when the focus is inside, so Esc still closes other things
       document.body.prepend(banner);                                                                     // first in the keyboard order, wherever it is drawn
     }
@@ -101,7 +110,7 @@
       document.body.append(dialog);
     }
     back = document.activeElement;
-    const draft = !read() && C.look === 'inline' && banner ? picked('cc-b-') : null;   // keep what was switched in the banner
+    const draft = !read() && switches && banner ? picked('cc-b-') : null;   // keep what was switched in the banner
     ids.forEach(i => { document.getElementById('cc-' + i).checked = draft ? draft[i] : allowed(i); });
     if (!dialog.open) dialog.showModal();
   };
@@ -109,8 +118,10 @@
   window.Consent = { allowed, open, get: () => read() && Object.assign({}, read().choice), set: c => set(c, 'page') };
   const start = () => {
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-consent-open]'); if (b) { e.preventDefault(); open(); } });
+    if (C.badge) { const b = btn('', null, 'cc-badge'); b.innerHTML = COOKIE; b.setAttribute('aria-label', t.settings); b.title = t.settings; b.setAttribute('data-consent-open', ''); document.body.append(b); }
+    if (C.saved) document.body.append(note = el('p', { className: 'cc-note', role: 'status' }));
     release();
-    if (!read()) show();
+    if (!read()) setTimeout(() => { if (!read()) show(); }, C.delay);   // nothing optional runs during the wait either
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
