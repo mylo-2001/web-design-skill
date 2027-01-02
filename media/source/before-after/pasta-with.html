@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonna Ida · Fresh pasta by weight, Leeds · Order for pick-up</title>
+<meta name="description" content="Take-away fresh pasta counter in Leeds. Six shapes and four sauces, sold by weight. Order for pick-up. We close when we sell out.">
+<meta property="og:title" content="Nonna Ida · Fresh pasta by weight, Leeds">
+<meta property="og:description" content="Six shapes, four sauces, sold by weight. Order for pick-up. When the trays are empty, we shut.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f0c74a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%239e2614'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0c74a'/%3E%3Ccircle cx='18' cy='15' r='4' fill='%23d8a92a'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Nonna Ida","servesCuisine":"Italian","address":{"@type":"PostalAddress","addressLocality":"Leeds","addressCountry":"GB"}}</script>
+<style>
+:root{
+  --semolina:#f0c74a; --flour:#fbf6e9; --wood:#d9b98a; --wood-edge:#8a6335;
+  --ink:#211a12; --soft:#46381f; --tomato:#9e2614; --tomato-dark:#7c1d0f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-bottom:110px}
+body{margin:0;background:var(--semolina);color:var(--ink);font:1.0625rem/1.5 var(--sans)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:var(--flour);padding:10px 14px;z-index:20}
+.skip:focus{top:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+
+.preview{background:var(--ink);color:var(--flour);font-size:.875rem;padding:8px 16px;text-align:center}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.brand{font-family:var(--serif);font-size:1.75rem;font-weight:700}
+nav{display:flex;gap:clamp(12px,3vw,28px)}
+nav a{padding:10px 0;text-underline-offset:5px}
+
+.intro{display:grid;gap:12px 48px;padding:clamp(24px,4vw,48px) 0 24px}
+h1{font-size:clamp(2.4rem,1rem + 5.4vw,5.2rem);letter-spacing:-.015em}
+.intro p{margin:0;max-width:34ch;font-size:1.15rem}
+@media(min-width:860px){.intro{grid-template-columns:1.6fr 1fr;align-items:end}}
+
+.counter{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+@media(min-width:980px){.counter{grid-template-columns:minmax(0,1fr) 300px}}
+
+.trays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);list-style:none;margin:0;padding:0}
+@media(min-width:700px){.trays{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:359px){.trays{grid-template-columns:minmax(0,1fr)}}
+.tray{display:flex;flex-direction:column;gap:8px}
+.board{background:var(--wood);border:7px solid var(--wood-edge);border-radius:6px;box-shadow:0 6px 0 rgba(33,26,18,.28)}
+.board svg{display:block;width:100%;height:auto;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 60%),var(--wood)}
+.piece{transition:opacity .22s ease-out,transform .22s ease-out;transform-box:fill-box;transform-origin:center}
+.piece.gone{opacity:0;transform:translateY(-14px) scale(.6)}
+.gone-mark{display:none}
+.tray.out .gone-mark{display:block}
+.tray h3{font-size:clamp(1.2rem,1rem + 1vw,1.6rem);margin-top:6px}
+.tray p{margin:0;font-size:.9375rem;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-variant-numeric:tabular-nums;font-size:.9375rem;margin-top:auto}
+.left{font-weight:700}
+.tray.out .left{color:var(--tomato)}
+.step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;border:2px solid var(--ink);border-radius:999px;background:var(--flour);overflow:hidden}
+.step button{height:46px;border:0;background:transparent;font-size:1.5rem;line-height:1}
+.step button:not(:disabled):hover{background:var(--ink);color:var(--flour)}
+.step button:not(:disabled):active{background:var(--tomato)}
+.step button:disabled{opacity:.3}
+.step button:focus-visible{outline-offset:-5px;border-radius:999px}
+.step output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.scale{display:none}
+@media(min-width:980px){.scale{display:block;position:sticky;top:20px;text-align:center}}
+.scale svg{width:100%;height:auto;display:block}
+.needle{transition:transform .28s cubic-bezier(.2,.9,.3,1.15);transform-origin:150px 150px}
+.total{font:700 2.4rem/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--tomato);color:#fff;border:2px solid var(--tomato);border-radius:999px;padding:13px 26px;font-weight:700;text-decoration:none;min-height:48px}
+.btn:hover{background:var(--tomato-dark);border-color:var(--tomato-dark)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{background:transparent;color:var(--soft);border-color:var(--soft)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--flour)}
+
+.feed{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:28px 0 0;padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.feed select{min-height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--flour);padding:0 10px}
+.feed small{flex-basis:100%;color:var(--soft)}
+
+section{padding-top:clamp(56px,8vw,96px)}
+h2{font-size:clamp(1.9rem,1.2rem + 2.6vw,3.2rem);margin-bottom:12px}
+.lede{max-width:56ch;margin:0 0 28px}
+.sauces{list-style:none;margin:0;padding:0;display:grid;gap:0 48px}
+@media(min-width:760px){.sauces{grid-template-columns:1fr 1fr}}
+.sauce{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 18px;padding:22px 0;border-top:1px solid var(--ink)}
+.sauce svg{width:76px;height:76px;grid-row:span 2}
+.sauce h3{font-size:1.4rem}
+.sauce p{margin:2px 0;font-size:.9375rem;color:var(--soft)}
+.sauce .step{max-width:230px}
+
+.slip{background:var(--flour);padding:clamp(20px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr);gap:36px;box-shadow:0 8px 0 rgba(33,26,18,.22)}
+@media(min-width:860px){.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lines{list-style:none;margin:0 0 12px;padding:0;font-variant-numeric:tabular-nums}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-bottom:1px dashed #9b8a68}
+.sum{display:flex;justify-content:space-between;font:700 1.5rem var(--serif);font-variant-numeric:tabular-nums}
+label{display:block;font-weight:700;margin-bottom:4px}
+.field{margin-bottom:16px}
+.field input,.field select,.field textarea{width:100%;background:#fff;border:2px solid var(--soft);border-radius:8px;padding:11px 12px;min-height:48px}
+.field [aria-invalid="true"]{border-color:var(--tomato)}
+.err{color:var(--tomato);font-size:.9375rem;margin:4px 0 0;font-weight:700}
+.hint{font-size:.9375rem;color:var(--soft);margin:4px 0 0}
+.result{margin-top:18px;padding:16px;border:2px solid var(--ink)}
+.result pre{white-space:pre-wrap;font:inherit;font-size:.9375rem;margin:10px 0}
+
+.rules{display:grid;gap:24px 48px;border-top:2px solid var(--ink);padding-top:24px}
+@media(min-width:760px){.rules{grid-template-columns:2fr 1fr 1fr}}
+.rules p{margin:0}
+.rules .big{font:700 clamp(1.5rem,1rem + 1.6vw,2.2rem)/1.2 var(--serif)}
+footer{margin-top:80px;background:var(--ink);color:var(--flour);padding:40px 0 120px}
+footer .wrap{display:grid;gap:24px}
+@media(min-width:760px){footer .wrap{grid-template-columns:repeat(3,1fr)}}
+footer h2{font-size:1.4rem;margin-bottom:6px}
+footer p{margin:0}
+footer :focus-visible{outline-color:var(--flour)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--flour);border-top:2px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-weight:700;font-variant-numeric:tabular-nums;z-index:10}
+@media(min-width:980px){.bar{display:none}footer{padding-bottom:40px}html{scroll-padding-bottom:0}}
+.closed{display:none;background:var(--tomato);color:#fff;padding:18px 20px;margin-bottom:24px;font:700 1.35rem/1.3 var(--serif)}
+body.soldout .closed{display:block}
+body.soldout .feed,body.soldout .bar{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(forced-colors:active){.board,.step,.btn,.slip{border:2px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the counter</a>
+<div class="preview" id="previewNote">Preview: recipes, prices, stock and pick-up times are samples, and orders are not sent yet.</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Nonna Ida</div>
+    <nav aria-label="Page">
+      <a href="#trays">Pasta</a>
+      <a href="#sauces">Sauces</a>
+      <a href="#order">Your order</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="intro">
+    <h1>When the trays are empty, we shut.</h1>
+    <p>Fresh pasta to take home, sold by weight at our counter in Leeds. Weigh out your order here and pick it up.</p>
+  </div>
+
+  <div class="closed" role="status">Sold out. The counter is closed and we are not taking any more orders today.</div>
+  <noscript><p><strong>Ordering needs JavaScript. Please turn it on, or order at the counter.</strong></p></noscript>
+
+  <div class="counter">
+    <div>
+      <h2 class="sr">Six pasta shapes</h2>
+      <ul class="trays" id="trays"></ul>
+      <div class="feed">
+        <label for="people">Not sure how much? Cooking for</label>
+        <select id="people">
+          <option value="1">1 person</option><option value="2" selected>2 people</option>
+          <option value="3">3 people</option><option value="4">4 people</option>
+          <option value="5">5 people</option><option value="6">6 people</option>
+        </select>
+        <button type="button" class="btn line" id="feed">Set the weights</button>
+        <small id="feedNote">Allow about 125 g of pasta and 100 g of sauce each. Pick a shape and a sauce first, or we will choose for you.</small>
+      </div>
+    </div>
+
+    <aside class="scale" aria-label="Your scale">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="146" fill="#9e2614"/>
+        <circle cx="150" cy="150" r="128" fill="#fbf6e9" stroke="#211a12" stroke-width="3"/>
+        <g id="ticks" stroke="#211a12" fill="#211a12" font-size="14" text-anchor="middle"></g>
+        <text x="150" y="208" text-anchor="middle" font-size="15" fill="#46381f">kilograms</text>
+        <g class="needle" id="needle"><path d="M146 165 L150 40 L154 165 Z" fill="#9e2614"/></g>
+        <circle cx="150" cy="150" r="11" fill="#211a12"/>
+      </svg>
+      <p class="total" id="scaleTotal">£0.00</p>
+      <p id="scaleWeight">Nothing on the scale</p>
+      <a class="btn" href="#order">Go to your order</a>
+    </aside>
+  </div>
+
+  <section id="sauces" aria-labelledby="saucesTitle">
+    <h2 id="saucesTitle">Four sauces, also by weight</h2>
+    <p class="lede">Take as much or as little as the pan needs. If you have an allergy, write it on your order and ask at the counter before you buy: the allergen list for these sample recipes has not been filled in.</p>
+    <ul class="sauces" id="sauceList"></ul>
+  </section>
+
+  <section id="order" aria-labelledby="orderTitle">
+    <h2 id="orderTitle">Your order, for pick-up</h2>
+    <div class="slip">
+      <div>
+        <p id="empty">Nothing weighed out yet. Use the <a href="#trays">plus buttons on the trays</a> to start.</p>
+        <ul class="lines" id="lines"></ul>
+        <p class="sum" id="sumRow" hidden><span>To pay</span><span id="sum"></span></p>
+        <p class="hint">Sample prices. Nothing is charged on this page.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="nameErr">
+          <p class="err" id="nameErr" hidden>Tell us the name to put on the parcel.</p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phoneErr">
+          <p class="err" id="phoneErr" hidden>Enter a phone number with at least 10 digits.</p>
+        </div>
+        <div class="field">
+          <label for="time">Pick-up time</label>
+          <select id="time" name="time" aria-describedby="timeErr"></select>
+          <p class="err" id="timeErr" hidden>That time has passed. Choose another.</p>
+        </div>
+        <div class="field">
+          <label for="note">Allergies or notes (optional)</label>
+          <textarea id="note" name="note" rows="2" maxlength="300"></textarea>
+        </div>
+        <button class="btn" id="send" type="submit" disabled>Check my order</button>
+        <div class="result" id="result" tabindex="-1" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="counterTitle">
+    <h2 id="counterTitle" class="sr">How the counter works</h2>
+    <div class="rules">
+      <p class="big">No closing time to promise. We close when the pasta is gone.</p>
+      <p><strong>By weight.</strong><br>Buy 150 g for yourself or a kilo for the table.</p>
+      <p><strong>Pick-up only here.</strong><br>Choose a time, then collect from the counter.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>Nonna Ida</h2><p>Take-away fresh pasta, Leeds</p></div>
+    <div><h2>Find us</h2><p>Street address to be added</p><p>Phone number to be added</p></div>
+    <div><h2>Opening</h2><p>Days and opening time to be added. Closed once sold out.</p></div>
+  </div>
+</footer>
+
+<div class="bar"><span id="barText">Nothing weighed yet</span><a class="btn" href="#order">Your order</a></div>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== SHOP SETTINGS: edit these before going live ===== */
+var CONFIG = {
+  orderEndpoint: "",   // URL that accepts a JSON POST of the order
+  orderEmail: "",      // or an email address (opens the customer's mail app)
+  firstSlot: "12:00",
+  lastSlot: "18:30",
+  slotMinutes: 15,
+  leadMinutes: 30
+};
+/* price: pence per 100 g. stock: grams left today (update daily; 0 = sold out) */
+var PASTA = [
+  {id:"tagliatelle", name:"Tagliatelle", note:"Flat egg ribbons. Good with ragù.", price:160, stock:2400},
+  {id:"pappardelle", name:"Pappardelle", note:"Wide ribbons for heavy sauces.", price:170, stock:1500},
+  {id:"rigatoni",    name:"Rigatoni",    note:"Ridged tubes that hold sauce inside.", price:140, stock:2000},
+  {id:"casarecce",   name:"Casarecce",   note:"Rolled twists. Pesto clings to them.", price:150, stock:900},
+  {id:"orecchiette", name:"Orecchiette", note:"Little ears, chewy in the middle.", price:150, stock:0},
+  {id:"ravioli",     name:"Ravioli",     note:"Ricotta and spinach parcels.", price:260, stock:1200}
+];
+var SAUCES = [
+  {id:"pomodoro", name:"Tomato and basil", note:"The plain one, and a good one.", price:110, stock:3000, colour:"#b5331b", bit:"#3f6b25"},
+  {id:"ragu",     name:"Beef ragù",        note:"Slow-cooked, thick.",           price:190, stock:2500, colour:"#7a2e17", bit:"#c9743f"},
+  {id:"pesto",    name:"Basil pesto",      note:"Stir in off the heat.",         price:220, stock:1000, colour:"#55772a", bit:"#d9d28a"},
+  {id:"burro",    name:"Sage butter",      note:"Made for ravioli.",             price:180, stock:800,  colour:"#e0a526", bit:"#5d7040"}
+];
+/* ====================================================== */
+
+var STEP = 50, MIN = 100;
+var $ = function(id){return document.getElementById(id)};
+var ALL = PASTA.concat(SAUCES);
+var basket = {}, sending = false;
+if (/[?&]soldout\b/.test(location.search)) ALL.forEach(function(i){i.stock = 0});
+var soldOut = PASTA.every(function(i){return i.stock < MIN});
+if (soldOut) document.body.classList.add("soldout");
+
+var money = function(p){return "£" + (p/100).toFixed(2)};
+var weight = function(g){return g >= 1000 ? (g/1000).toFixed(2).replace(/0$/,"") + " kg" : g + " g"};
+var cost = function(i){return Math.round(i.price * (basket[i.id]||0) / 100)};
+
+/* ---------- drawn pasta ---------- */
+var EGG = "#f3c343", DARK = "#8f6410", PALE = "#f8da7c";
+function p(d, fill, stroke, w){return '<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(w||1.5)+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+function ribbon(d, w){return p(d,"none",DARK,w+2.5) + p(d,"none",EGG,w)}
+var DRAW = {
+  tagliatelle:function(){return ribbon("M-22 2C-22-20 20-20 20 0S-12 20-14 2 12-13 12 2-2 12-6 3",4.5) + ribbon("M-18 12C-2 26 26 12 24-4",4.5)},
+  pappardelle:function(){return ribbon("M-23-8q8-10 15 0t15 0 15 0",9) + ribbon("M-23 9q8-10 15 0t15 0 15 0",9)},
+  rigatoni:function(){return p("M-18-10H16a5 10 0 0 1 0 20H-18Z",EGG,DARK) + p("M-16-4H16M-16 2H16M-16 7H14","none",DARK) + '<ellipse cx="-18" cy="0" rx="5" ry="10" fill="'+DARK+'" stroke="'+DARK+'"/>'},
+  casarecce:function(){return ribbon("M-19 5C-9-13 6 13 19-5",6) + ribbon("M-18 13C-8-3 8 20 20 3",4)},
+  orecchiette:function(){return '<ellipse rx="15" ry="13" fill="'+EGG+'" stroke="'+DARK+'" stroke-width="1.5"/><ellipse cx="2" cy="1" rx="8" ry="7" fill="#d9a62c"/>' + p("M-9-5q8-7 16-2","none",PALE,2.5)},
+  ravioli:function(){return '<rect x="-19" y="-19" width="38" height="38" rx="3" fill="'+EGG+'" stroke="'+DARK+'" stroke-width="3" stroke-dasharray="4 3"/><circle r="11" fill="'+PALE+'" stroke="'+DARK+'"/>'}
+};
+var PIECES = 12;
+function trayArt(id){
+  var s = '<svg viewBox="0 0 200 160" aria-hidden="true">';
+  var flour = "";
+  for (var f=0; f<60; f++) flour += '<circle cx="'+((f*73)%197+2)+'" cy="'+((f*47+f*f*3)%157+2)+'" r="'+(1+f%3*.6)+'"/>';
+  s += '<g fill="#fffaf0" opacity=".75">'+flour+'</g>';
+  s += '<g class="gone-mark"><path d="M30 120q40-30 70-5t72-40" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round" opacity=".8"/><text x="100" y="75" text-anchor="middle" font-size="26" font-weight="700" fill="#7c1d0f" font-family="Georgia,serif">Sold out</text></g>';
+  for (var n=0; n<PIECES; n++){
+    var x = 30 + (n%4)*47 + ((n*7)%5-2), y = 30 + Math.floor(n/4)*50 + ((n*11)%7-3);
+    var r = (n*53)%50 - 25;
+    s += '<g transform="translate('+x+' '+y+') rotate('+r+')"><g class="piece">'+DRAW[id]()+'</g></g>';
+  }
+  return s + '</svg>';
+}
+function sauceArt(s){
+  var bits = "";
+  for (var n=0;n<9;n++) bits += '<circle cx="'+(38+Math.cos(n*2.4)*(5+n*2))+'" cy="'+(38+Math.sin(n*2.4)*(5+n*2))+'" r="'+(2+n%3)+'" fill="'+s.bit+'"/>';
+  return '<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#fbf6e9" stroke="#211a12" stroke-width="2"/><circle cx="38" cy="38" r="29" fill="'+s.colour+'"/>'+bits+'</svg>';
+}
+function stepper(i){
+  return '<div class="step" role="group" aria-label="'+i.name+' weight">'
+    +'<button type="button" data-id="'+i.id+'" data-d="-1" aria-label="Less '+i.name+'">−</button>'
+    +'<output id="q-'+i.id+'">0 g</output>'
+    +'<button type="button" data-id="'+i.id+'" data-d="1" aria-label="More '+i.name+'">+</button></div>';
+}
+
+$("trays").innerHTML = PASTA.map(function(i){
+  return '<li class="tray" id="t-'+i.id+'"><div class="board">'+trayArt(i.id)+'</div><h3>'+i.name+'</h3><p>'+i.note+'</p>'
+    +'<div class="meta"><span>'+money(i.price)+' per 100 g</span><span class="left" id="l-'+i.id+'"></span></div>'+stepper(i)+'</li>';
+}).join("");
+$("sauceList").innerHTML = SAUCES.map(function(i){
+  return '<li class="sauce">'+sauceArt(i)+'<div><h3>'+i.name+'</h3><p>'+i.note+'</p><p>'+money(i.price)+' per 100 g · <strong id="l-'+i.id+'"></strong></p></div>'+stepper(i)+'</li>';
+}).join("");
+
+/* scale dial, 0 to 3 kg over 300 degrees */
+var ticks = "";
+for (var t=0;t<=30;t++){
+  var a = (t*10-150)*Math.PI/180, major = t%5===0, r1 = major?108:116;
+  ticks += '<line x1="'+(150+Math.sin(a)*r1)+'" y1="'+(150-Math.cos(a)*r1)+'" x2="'+(150+Math.sin(a)*122)+'" y2="'+(150-Math.cos(a)*122)+'" stroke-width="'+(major?3:1)+'"/>';
+  if (major) ticks += '<text stroke="none" x="'+(150+Math.sin(a)*92)+'" y="'+(155-Math.cos(a)*92)+'">'+(t/10)+'</text>';
+}
+$("ticks").innerHTML = ticks;
+
+function render(){
+  var grams = 0, total = 0, lines = "";
+  ALL.forEach(function(i){
+    var q = basket[i.id]||0, left = i.stock - q, out = i.stock < MIN;
+    $("q-"+i.id).textContent = weight(q);
+    $("l-"+i.id).textContent = out ? "Sold out" : left > 0 ? weight(left)+" left" : "All yours";
+    var btns = document.querySelectorAll('button[data-id="'+i.id+'"]');
+    /* keep keyboard focus when a button is about to be disabled */
+    var off = [q === 0, out || q >= i.stock || (PASTA.indexOf(i) < 0 && soldOut)];
+    btns.forEach(function(b,n){
+      if (off[n] && document.activeElement === b && !off[1-n]) btns[1-n].focus();
+      b.disabled = off[n];
+    });
+    var tray = $("t-"+i.id);
+    if (tray){
+      tray.classList.toggle("out", out);
+      var show = out || left <= 0 ? 0 : Math.max(1, Math.round(PIECES * left / i.stock));
+      tray.querySelectorAll(".piece").forEach(function(el,n){el.classList.toggle("gone", n >= show)});
+    }
+    if (q){
+      grams += q; total += cost(i);
+      lines += '<li><span>'+i.name+'</span><span>'+weight(q)+'</span><span>'+money(cost(i))+'</span></li>';
+    }
+  });
+  $("lines").innerHTML = lines;
+  $("empty").hidden = grams > 0;
+  $("sumRow").hidden = !grams;
+  $("sum").textContent = money(total);
+  $("scaleTotal").textContent = money(total);
+  $("scaleWeight").textContent = grams ? weight(grams)+" on the scale" : "Nothing on the scale";
+  $("barText").textContent = grams ? weight(grams)+" · "+money(total) : "Nothing weighed yet";
+  $("needle").style.transform = "rotate("+(Math.min(grams,3000)/10 - 150)+"deg)";
+  $("send").disabled = !grams || soldOut || sending;
+  if (!sending) $("send").textContent = CONFIG.orderEndpoint || CONFIG.orderEmail ? "Send my order" : "Check my order";
+  $("result").hidden = true;
+  return {grams:grams, total:total};
+}
+
+function say(msg){$("live").textContent = msg}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-id]");
+  if (!b) return;
+  var i = ALL.filter(function(x){return x.id === b.dataset.id})[0];
+  var q = basket[i.id]||0;
+  if (+b.dataset.d > 0) q = Math.min(i.stock, q ? q+STEP : MIN);
+  else q = q <= MIN ? 0 : q-STEP;
+  basket[i.id] = q;
+  var s = render();
+  say(i.name+" "+weight(q)+". Total "+money(s.total));
+});
+
+$("feed").addEventListener("click", function(){
+  var n = +$("people").value, msg = [];
+  [[PASTA,125],[SAUCES,100]].forEach(function(g){
+    var chosen = g[0].filter(function(i){return basket[i.id]});
+    if (!chosen.length) chosen = g[0].filter(function(i){return i.stock >= MIN}).slice(0,1);
+    if (!chosen.length) return;
+    var each = Math.max(MIN, Math.round(n*g[1]/chosen.length/STEP)*STEP);
+    chosen.forEach(function(i){
+      basket[i.id] = Math.min(i.stock, each);
+      msg.push(weight(basket[i.id])+" "+i.name.toLowerCase());
+    });
+  });
+  render();
+  $("feedNote").textContent = "Set: "+msg.join(", ")+". Adjust with the buttons.";
+  say($("feedNote").textContent);
+});
+
+/* ---------- pick-up times, Leeds time ---------- */
+var mins = function(s){var a=s.split(":");return a[0]*60 + +a[1]};
+var hhmm = function(m){return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)};
+function nowLeeds(){
+  var s = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  return mins(s);
+}
+function fillTimes(){
+  var keep = $("time").value, opts = "", earliest = nowLeeds() + CONFIG.leadMinutes;
+  for (var m=mins(CONFIG.firstSlot); m<=mins(CONFIG.lastSlot); m+=CONFIG.slotMinutes)
+    if (m >= earliest) opts += '<option value="'+hhmm(m)+'">Today, '+hhmm(m)+'</option>';
+  if (!opts) for (var k=mins(CONFIG.firstSlot); k<=mins(CONFIG.lastSlot); k+=CONFIG.slotMinutes)
+    opts += '<option value="tomorrow '+hhmm(k)+'">Tomorrow, '+hhmm(k)+'</option>';
+  $("time").innerHTML = opts;
+  if (keep) $("time").value = keep;
+  if ($("time").selectedIndex < 0) $("time").selectedIndex = 0;
+}
+$("time").addEventListener("focus", fillTimes);
+
+/* ---------- sending ---------- */
+function flag(id, bad){
+  $(id).setAttribute("aria-invalid", bad);
+  $(id+"Err").hidden = !bad;
+  return bad;
+}
+function show(title, body, text){
+  var box = $("result");
+  box.innerHTML = "<strong></strong><p></p>";
+  box.querySelector("strong").textContent = title;
+  box.querySelector("p").textContent = body;
+  if (text){
+    var pre = document.createElement("pre"); pre.textContent = text;
+    var copy = document.createElement("button");
+    copy.type = "button"; copy.className = "btn line"; copy.textContent = "Copy order";
+    copy.onclick = function(){
+      var fail = function(){copy.textContent = "Could not copy. Select the text above."};
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(text).then(function(){copy.textContent = "Copied"}, fail);
+    };
+    box.appendChild(pre); box.appendChild(copy);
+  }
+  box.hidden = false;
+  box.focus();
+}
+
+$("form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (sending) return;
+  var s = render();
+  if (!s.grams || soldOut) return;
+  var before = $("time").value;
+  fillTimes();
+  var bad = [
+    flag("name", !$("name").value.trim()),
+    flag("phone", $("phone").value.replace(/\D/g,"").length < 10),
+    flag("time", $("time").value !== before)
+  ];
+  var first = bad.indexOf(true);
+  if (first > -1){ $(["name","phone","time"][first]).focus(); return; }
+
+  var items = ALL.filter(function(i){return basket[i.id]});
+  var order = {name:$("name").value.trim(), phone:$("phone").value.trim(), pickup:$("time").value,
+    note:$("note").value.trim(), totalPence:s.total,
+    items:items.map(function(i){return {id:i.id, grams:basket[i.id], pence:cost(i)}})};
+  var text = "Nonna Ida order\n" + items.map(function(i){return weight(basket[i.id])+" "+i.name+"  "+money(cost(i))}).join("\n")
+    + "\nTotal "+money(s.total)+"\nPick-up: "+order.pickup+"\nName: "+order.name+"\nPhone: "+order.phone
+    + (order.note ? "\nNote: "+order.note : "");
+
+  if (CONFIG.orderEndpoint){
+    var send = $("send"); sending = true; send.disabled = true; send.textContent = "Sending…";
+    var ctl = new AbortController(), timer = setTimeout(function(){ctl.abort()}, 10000);
+    fetch(CONFIG.orderEndpoint, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(order), signal:ctl.signal})
+      .then(function(r){
+        if (!r.ok) throw new Error(r.status);
+        show("Order sent", "Collect at the counter: "+order.pickup+".", text);
+        send.textContent = "Sent";
+      })
+      .catch(function(){
+        show("We could not confirm your order", "Check your connection. Please contact the counter before trying again, so you are not booked twice.", text);
+        send.disabled = false; send.textContent = "Try again";
+      })
+      .then(function(){clearTimeout(timer); sending = false});
+  } else if (CONFIG.orderEmail){
+    location.href = "mailto:"+CONFIG.orderEmail+"?subject="+encodeURIComponent("Pick-up order, "+order.pickup)+"&body="+encodeURIComponent(text);
+    show("One more step", "Press send in your email app. Your order is not placed until we receive it.", text);
+  } else {
+    show("Not sent: this is a preview", "Online ordering is not connected yet. Here is your order, ready to copy.", text);
+  }
+});
+
+if (CONFIG.orderEndpoint || CONFIG.orderEmail){
+  $("previewNote").textContent = "Recipes, prices, stock and pick-up times shown are samples.";
+}
+fillTimes();
+render();
+})();
+</script>
+</body>
+</html>

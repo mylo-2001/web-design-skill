@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Choir, Galway: no auditions, come on a Tuesday</title>
+<meta name="description" content="An amateur choir of sixty singers in Galway. No auditions. Come to an open rehearsal on a Tuesday.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harbour Choir, Galway">
+<meta property="og:description" content="Sixty singers, no auditions. Come to an open rehearsal on a Tuesday.">
+<meta name="theme-color" content="#0d2436">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d2436'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffc83d'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":"Harbour Choir","description":"Amateur choir with sixty singers and no auditions.","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Galway","addressCountry":"IE"}}}
+</script>
+<style>
+:root{
+  --navy:#0d2436;
+  --navy-2:#17384f;
+  --paper:#f1f5f4;
+  --ink:#0d2436;
+  --muted:#46606f;
+  --line:#b9c9cc;
+  --buoy:#ffc83d;
+  --foam:#e4eef0;
+  --wrap:68rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:clamp(1rem,.95rem + .3vw,1.175rem);
+  line-height:1.55;
+}
+.wrap{width:min(100% - 2.5rem,var(--wrap));margin-inline:auto}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,1.2rem + 6.4vw,5.75rem);font-weight:800}
+h2{font-size:clamp(1.9rem,1.3rem + 2.6vw,3.25rem);font-weight:800}
+h3{font-size:1.2rem}
+p{margin:0;max-width:38em}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--buoy);color:var(--ink);padding:.75rem 1rem;z-index:5}
+.skip:focus{top:1rem}
+
+.stage{background:var(--navy);color:var(--foam)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
+.name{font-weight:800;font-size:1.15rem}
+.name span{display:block;font-weight:400;font-size:.85rem;opacity:.8}
+header a.go{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-underline-offset:.3em;text-decoration-thickness:2px;text-decoration-color:var(--buoy)}
+
+.hero{padding-block:clamp(1.5rem,4vw,3.5rem) 0}
+.hero p{margin-top:1.25rem;font-size:1.15em}
+
+.choir{display:block;width:100%;height:auto;max-height:70vh;margin-top:1.5rem}
+.singer{fill:#55798f;transition:fill .5s ease}
+.choir.together .singer{fill:var(--foam)}
+.you{fill:none;stroke:var(--buoy);stroke-width:3;stroke-dasharray:6 4}
+.choir.singing .you{fill:var(--buoy);stroke:none}
+.choir.singing .you-wrap{animation:wobble 1.3s ease-in-out infinite}
+.you-label{fill:var(--buoy);font-size:24px;font-weight:700}
+@keyframes wobble{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(-3px,-2px)}
+  55%{transform:translate(4px,1px)}
+  80%{transform:translate(-1px,3px)}
+}
+
+.console{border-top:1px solid #38586e;padding-block:1.5rem 2.5rem}
+.console h2{font-size:clamp(1.35rem,1.1rem + 1vw,1.9rem)}
+.buttons{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+button,.button{
+  font:inherit;font-weight:700;cursor:pointer;
+  min-height:48px;padding:.65rem 1.25rem;
+  border:2px solid currentColor;border-radius:4px;
+  background:transparent;color:inherit;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+}
+button:hover,.button:hover{background:rgba(127,160,180,.22)}
+button:active,.button:active{transform:translateY(1px)}
+button[aria-pressed="true"]{background:var(--buoy);border-color:var(--buoy);color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed;background:transparent}
+.status{margin-top:1rem;min-height:3.2em}
+.small{font-size:.85em;opacity:.85;margin-top:.5rem}
+
+section.block{padding-block:clamp(3.5rem,8vw,7rem)}
+.worries{margin:2.5rem 0 0;border-top:2px solid var(--ink)}
+.worries div{display:grid;gap:.4rem 2rem;padding-block:1.4rem;border-bottom:1px solid var(--line)}
+.worries dt{font-size:clamp(1.25rem,1.05rem + 1vw,1.75rem);font-weight:700;line-height:1.2}
+.worries dd{margin:0;color:var(--muted);max-width:32em}
+@media (min-width:48rem){.worries div{grid-template-columns:1fr 1fr;align-items:baseline}}
+
+.tuesday{background:var(--buoy);color:var(--ink)}
+.day{font-size:clamp(4rem,1rem + 15vw,12rem);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-top:.5rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.5rem 2rem;margin:2.5rem 0;padding-top:1.75rem;border-top:2px solid var(--ink)}
+.facts dt{font-weight:700}
+.facts dd{margin:.15rem 0 0;font-size:1.25em;overflow-wrap:anywhere}
+.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.primary:hover{background:var(--navy-2)}
+/* currentColor rings would vanish into the background on these three */
+.primary:focus-visible{outline-color:var(--ink)}
+button[aria-pressed="true"]:focus-visible,.skip:focus-visible{outline-color:var(--buoy)}
+
+footer{background:var(--navy);color:var(--foam)}
+.quay{display:block;width:100%;height:clamp(60px,10vw,120px);background:var(--buoy)}
+footer .wrap{padding-block:2rem 3rem}
+
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+@media (forced-colors:active){
+  .singer{fill:GrayText}
+  .choir.together .singer,.choir.singing .you{fill:CanvasText}
+  .you{stroke:CanvasText}
+  .you-label{fill:CanvasText}
+  button[aria-pressed="true"]{outline:4px double ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="stage">
+  <header class="wrap">
+    <div class="name">Harbour Choir <span>Galway</span></div>
+    <a class="go" href="#tuesday">Come on a Tuesday</a>
+  </header>
+</div>
+
+<main id="main">
+  <div class="stage">
+    <div class="wrap hero">
+      <h1>No audition.<br>Come and sing on Tuesday.</h1>
+      <p>We're an amateur choir in Galway, sixty singers strong. Nobody had to pass a test to get in, and neither will you. Come to an open rehearsal and see.</p>
+
+      <svg class="choir" id="choir" viewBox="70 80 860 430" role="img" aria-label="Sixty singers standing in four curved rows, with one empty place at the centre of the front row for you."></svg>
+
+      <div class="console">
+        <h2>Worried they'll hear you?</h2>
+        <p>Try it. First sing one wobbly note on your own. Then bring in the other sixty.</p>
+        <div class="buttons">
+          <button type="button" id="solo" aria-pressed="false">Play one wobbly voice</button>
+          <button type="button" id="all" aria-pressed="false">Add sixty singers</button>
+          <button type="button" id="stop" disabled>Stop</button>
+        </div>
+        <p class="status" id="status" role="status">The dashed figure is your place. Turn your sound on, not too loud.</p>
+        <p class="small">These sounds are made by your browser. They are not a recording of the choir.</p>
+        <noscript><p>The sound demonstration needs JavaScript. The invitation doesn't: come on a Tuesday.</p></noscript>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="worry-title">
+    <div class="wrap">
+      <h2 id="worry-title">Things people say before their first night</h2>
+      <dl class="worries">
+        <div>
+          <dt>“I'm not good enough.”</dt>
+          <dd>There's no audition, so there's no “enough” to reach. This is an amateur choir.</dd>
+        </div>
+        <div>
+          <dt>“I haven't sung since school.”</dt>
+          <dd>Then Tuesday is a good day to start again.</dd>
+        </div>
+        <div>
+          <dt>“I don't know if I'm an alto or a tenor.”</dt>
+          <dd>You don't need to know before you walk in. Ask when you get there.</dd>
+        </div>
+        <div>
+          <dt>“I only want to have a look.”</dt>
+          <dd>That's what an open rehearsal is for. Come, listen, and join in when you feel like it.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block tuesday" id="tuesday" aria-labelledby="tue-title">
+    <div class="wrap">
+      <h2 id="tue-title">Your first night</h2>
+      <p class="day" aria-hidden="true">Tuesday</p>
+      <dl class="facts">
+        <div><dt>Day</dt><dd>Tuesday, open rehearsal</dd></div>
+        <div><dt>Time</dt><dd data-fact="time">To be confirmed</dd></div>
+        <div><dt>Place</dt><dd data-fact="place">Galway, venue to be confirmed</dd></div>
+        <div><dt>Cost</dt><dd data-fact="cost">To be confirmed</dd></div>
+      </dl>
+      <div class="buttons">
+        <a class="button primary" id="email" hidden>Email us before you come</a>
+        <button type="button" class="primary" id="share">Send this to someone to come with</button>
+      </div>
+      <p class="status" id="share-status" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="quay" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g fill="#17384f">
+      <path d="M0 120V55l60-30 60 30v65zM240 120V48l55-28 55 28v72zM470 120V60l65-32 65 32v60zM720 120V45l55-27 55 27v75zM960 120V58l60-30 60 30v62z"/>
+    </g>
+    <g fill="#2f6f7e">
+      <path d="M120 120V40l60-30 60 30v80zM600 120V38l60-30 60 30v82zM1080 120V42l60-30 60 30v78z"/>
+    </g>
+    <g fill="#f1f5f4">
+      <path d="M350 120V35l60-28 60 28v85zM830 120V50l65-30 65 30v70z"/>
+    </g>
+    <path fill="#0d2436" d="M0 104q75-12 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V120H0z"/>
+  </svg>
+  <div class="wrap">
+    <p><strong>Harbour Choir, Galway.</strong> Amateur, sixty singers, no auditions.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Fill these in. Empty ones stay "To be confirmed". ---------- */
+  var DETAILS = {
+    time:  "",   // e.g. "7.30pm to 9.30pm"
+    place: "",   // room, building and street
+    cost:  "",   // e.g. "Free for your first night"
+    email: ""    // shows the email button when filled
+  };
+
+  ["time","place","cost"].forEach(function(key){
+    if (DETAILS[key]) document.querySelector('[data-fact="'+key+'"]').textContent = DETAILS[key];
+  });
+  if (DETAILS.email) {
+    var mail = document.getElementById("email");
+    mail.href = "mailto:" + DETAILS.email + "?subject=" + encodeURIComponent("Coming on Tuesday");
+    mail.hidden = false;
+  }
+
+  /* ---------- The choir: 61 places, one of them yours ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("choir");
+  function el(name, attrs, parent){
+    var node = document.createElementNS(NS, name);
+    for (var a in attrs) node.setAttribute(a, attrs[a]);
+    (parent || svg).appendChild(node);
+    return node;
+  }
+  function figure(x, y, cls, parent){
+    var g = el("g", {"class": cls, transform: "translate("+x.toFixed(1)+" "+y.toFixed(1)+")"}, parent);
+    el("circle", {cx:0, cy:-9, r:10}, g);
+    el("path", {d:"M-15 22C-15 -2 15 -2 15 22Z"}, g);
+  }
+  [[18,410],[16,330],[14,250],[13,170]].forEach(function(row){
+    var count = row[0], radius = row[1];
+    for (var i = 0; i < count; i++) {
+      if (radius === 170 && i === 6) continue;
+      var angle = (160 - i * 140 / (count - 1)) * Math.PI / 180;
+      figure(500 + radius * Math.cos(angle), 520 - radius * Math.sin(angle), "singer");
+    }
+  });
+  var wrap = el("g", {"class":"you-wrap"});
+  figure(500, 350, "you", wrap);
+  el("text", {x:500, y:415, "text-anchor":"middle", "class":"you-label"}).textContent = "you";
+
+  /* ---------- Sound ---------- */
+  var soloBtn = document.getElementById("solo");
+  var allBtn  = document.getElementById("all");
+  var stopBtn = document.getElementById("stop");
+  var status  = document.getElementById("status");
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, run = null, timer = null;
+
+  function say(text){ status.textContent = text; }
+
+  function show(solo, all){
+    svg.classList.toggle("singing", solo || all);
+    svg.classList.toggle("together", all);
+    soloBtn.setAttribute("aria-pressed", String(solo && !all));
+    allBtn.setAttribute("aria-pressed", String(all));
+    stopBtn.disabled = !(solo || all);
+  }
+
+  /* A shared "ah" vowel: three resonances plus a soft low body. */
+  function vowel(output){
+    var input = ctx.createGain();
+    [[700,6,1],[1150,8,.6],[2700,10,.25]].forEach(function(f){
+      var band = ctx.createBiquadFilter(), level = ctx.createGain();
+      band.type = "bandpass"; band.frequency.value = f[0]; band.Q.value = f[1];
+      level.gain.value = f[2];
+      input.connect(band); band.connect(level); level.connect(output);
+    });
+    var low = ctx.createBiquadFilter(), body = ctx.createGain();
+    low.type = "lowpass"; low.frequency.value = 500; body.gain.value = .35;
+    input.connect(low); low.connect(body); body.connect(output);
+    return input;
+  }
+
+  function voice(freq, level, fadeIn, delay){
+    var t = ctx.currentTime + delay;
+    var osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sawtooth"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(level, t + fadeIn);
+    osc.connect(gain); gain.connect(run.bus);
+    osc.start();
+    run.nodes.push(osc);
+    return osc;
+  }
+
+  function begin(){
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    var master = ctx.createGain(), limit = ctx.createDynamicsCompressor();
+    master.gain.value = .8;
+    master.connect(limit); limit.connect(ctx.destination);
+    run = {master: master, nodes: [], choir: false};
+    run.bus = vowel(master);
+
+    /* Your voice: a bit sharp, and it drifts. */
+    var you = voice(220, .16, .3, 0);
+    for (var s = 0; s < 80; s++) {
+      you.detune.setTargetAtTime(30 + (Math.random() - .5) * 120, ctx.currentTime + s * .28, .08);
+    }
+  }
+
+  function addChoir(){
+    var notes = [110, 165, 220, 277.18];
+    for (var i = 0; i < 60; i++) {
+      var osc = voice(notes[i % 4], .022, 1.2, Math.random() * .9);
+      osc.detune.value = (Math.random() - .5) * 24;
+      var lfo = ctx.createOscillator(), depth = ctx.createGain();
+      lfo.frequency.value = 4.5 + Math.random() * 1.8;
+      depth.gain.value = 6 + Math.random() * 10;
+      lfo.connect(depth); depth.connect(osc.detune);
+      lfo.start();
+      run.nodes.push(lfo);
+    }
+    run.choir = true;
+  }
+
+  function end(message){
+    clearTimeout(timer);
+    if (run) {
+      var old = run; run = null;
+      old.master.gain.setTargetAtTime(0, ctx.currentTime, .08);
+      old.nodes.forEach(function(n){ n.stop(ctx.currentTime + .5); });
+      setTimeout(function(){ old.master.disconnect(); }, 700);
+    }
+    show(false, false);
+    if (message) say(message);
+  }
+
+  function play(withChoir){
+    clearTimeout(timer);
+    if (run && run.choir && !withChoir) end();
+    if (AudioCtx) {
+      try {
+        if (!run) begin();
+        if (withChoir && !run.choir) addChoir();
+        say(withChoir
+          ? "Same wobbly voice, now with sixty around it. Can you still pick it out?"
+          : "That's one voice on its own. Every wobble shows.");
+      } catch (err) {
+        run = null;
+        say("The sound wouldn't start on this device. Picture it instead: one small voice among sixty.");
+      }
+    } else {
+      say("This browser can't play the sound. Picture it instead: one small voice among sixty.");
+    }
+    show(true, withChoir);
+    timer = setTimeout(function(){ end("That's the idea. Come and try it for real on a Tuesday."); }, 14000);
+  }
+
+  soloBtn.addEventListener("click", function(){ play(false); });
+  allBtn.addEventListener("click", function(){ play(true); });
+  stopBtn.addEventListener("click", function(){ end("Stopped. Your place is still there."); soloBtn.focus(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !stopBtn.disabled) end("Stopped. Your place is still there.");
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && !stopBtn.disabled) end("Stopped. Your place is still there.");
+  });
+
+  /* ---------- Share ---------- */
+  document.getElementById("share").addEventListener("click", function(){
+    var out = document.getElementById("share-status");
+    var text = "Harbour Choir in Galway: no auditions, open rehearsal on a Tuesday. Come with me?";
+    var url = /^https?:/.test(location.protocol) ? location.href.split("#")[0] : "";
+    var full = url ? text + " " + url : text;
+    function manual(){ out.textContent = "Copy this and send it: " + full; }
+    function copy(){
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(full).then(function(){
+        out.textContent = "Copied. Paste it into a message.";
+      }, manual);
+    }
+    if (navigator.share) {
+      var data = {title: "Harbour Choir", text: text};
+      if (url) data.url = url;
+      navigator.share(data).catch(function(err){ if (err.name !== "AbortError") copy(); });
+    } else {
+      copy();
+    }
+  });
+})();
+</script>
+</body>
+</html>

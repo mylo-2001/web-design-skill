@@ -4,7 +4,7 @@ description: "One coordinator and library for web design work: websites, landing
 license: "MIT; skills in companions/ keep their own licences, see THIRD-PARTY-NOTICES.md"
 metadata:
   author: mylo-2001
-  version: "1.48.0"
+  version: "1.49.0"
 ---
 
 # Agent Design
@@ -72,6 +72,13 @@ user to choose tokens, plugins or effects that the project itself can settle.
   background, one italic headline word, numbered 01/02/03 section labels, pills above the headline, three icon cards
   in a row, sparkle icons, made-up stats, everything fading on scroll). When a first result shows another default,
   name it and replace it.
+- **The substitute is a default too.** Measured on ten requests (January 2027): told to avoid cream, this skill gave nine
+  of ten businesses a washed-out grey-green ground (every channel between 220 and 246) and half of them Bahnschrift.
+  So before writing CSS, name the ground colour and the headline face with a reason found in this business: its material,
+  room, hour, package or sign. At least one large surface of the first screen carries a real colour (not near-white, not
+  near-black) unless the brand asks for white. Near-white grey, mint or blue as the page ground needs the same
+  justification as cream. Without web fonts choose among the faces really installed on Windows, Mac and phones by character
+  (wide, slab, old style, typewriter, rounded), or draw the headline as SVG; a condensed DIN face is not the answer to all.
 - Keep approved design systems and the existing technical architecture.
 - Weigh several creative directions, select the strongest suitable one, and build it.
 - Run the Anti-AI Design Inspector (R11) and the Quality Assurance Director (R12) before delivery; find weaknesses,

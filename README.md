@@ -6,6 +6,20 @@ open-source design skills in one tree.
 
 **[Try it live: thirty websites and 94 pages of effects](https://mylo-2001.github.io/web-design-skill/)**, nothing to download.
 
+## Start in one minute
+
+You need [Node.js](https://nodejs.org). Run this in a terminal, then start a new session:
+
+```
+npx skills add https://github.com/mylo-2001/web-design-skill --skill agent-design -a claude-code -a codex -g
+```
+
+And ask:
+
+> Use agent-design to build a website for my bakery.
+
+Other agents, one project only, or without npx: [all ways to install](#install).
+
 <p>
   <b>Works with</b><br>
   <img src="media/claude-code.svg" height="24" align="absmiddle" alt="">&nbsp;<a href="https://claude.com/product/claude-code"><b>Claude Code</b></a>
@@ -20,6 +34,64 @@ open-source design skills in one tree.
 
 *A page for an invented lamp, built with recipes from this skill: spotlight headline, dial, stacking cards, sticky list.
 [Open it live](https://mylo-2001.github.io/web-design-skill/media/source/film.html).*
+
+## The same request, without and with the skill
+
+Ten requests, each built once without and once with the skill. First result, nothing edited.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/museum-without.html"><img src="site/ba/museum-without.webp" width="100%" alt="Museum of keys, made without the skill"></a><br>Museum of keys, without</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/museum-with.html"><img src="site/ba/museum-with.webp" width="100%" alt="Museum of keys, made with the skill"></a><br>Museum of keys, with</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/tent-without.html"><img src="site/ba/tent-without.webp" width="100%" alt="Mountain tent, made without the skill"></a><br>Mountain tent, without</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/tent-with.html"><img src="site/ba/tent-with.webp" width="100%" alt="Mountain tent, made with the skill"></a><br>Mountain tent, with</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/pasta-without.html"><img src="site/ba/pasta-without.webp" width="100%" alt="Fresh pasta counter, made without the skill"></a><br>Fresh pasta counter, without</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/pasta-with.html"><img src="site/ba/pasta-with.webp" width="100%" alt="Fresh pasta counter, made with the skill"></a><br>Fresh pasta counter, with</td>
+</tr>
+</table>
+
+| Blind score, out of 10 | Without | With |
+|---|---|---|
+| Fits the request | 7.7 | 8.6 |
+| Looks made for this business | 5.0 | 8.6 |
+| Craft: type, spacing, finish | 5.9 | 7.4 |
+
+A second Claude model compared every pair without knowing which was which, twice with the order swapped, and chose the page
+made with the skill 20 times out of 20. A model is not a client: [see all ten pairs](https://mylo-2001.github.io/web-design-skill/#before) and judge for yourself.
+[Requests, scores, method, and what it showed us to fix](media/source/before-after/README.md).
+
+## Ten effects to start with
+
+Click a picture to open the page and play with it. Our own code, no library.
+
+<table>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#pool"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1435-poster.png"><img src="media/m-1435.webp" width="100%" alt="Headline on the pool floor"></picture></a><br>Headline on the pool floor</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#eyes"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1663-poster.png"><img src="media/m-1663.webp" width="100%" alt="Eyes in the letters"></picture></a><br>Eyes in the letters</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#torn"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1598-poster.png"><img src="media/m-1598.webp" width="100%" alt="Torn paper between two pages"></picture></a><br>Torn paper between two pages</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/night-radio-ten.html#strings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1643-poster.png"><img src="media/m-1643.webp" width="100%" alt="A headline on strings"></picture></a><br>A headline on strings</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#knot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1453-poster.png"><img src="media/m-1453.webp" width="100%" alt="A knot that ties itself"></picture></a><br>A knot that ties itself</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#figure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1409-poster.png"><img src="media/m-1409.webp" width="100%" alt="A figure of round dots"></picture></a><br>A figure of round dots</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/science-club-twelve.html#tunnel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1680-poster.png"><img src="media/m-1680.webp" width="100%" alt="A tunnel of pictures"></picture></a><br>A tunnel of pictures</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/moving-day-ten.html#sign"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1653-poster.png"><img src="media/m-1653.webp" width="100%" alt="A signpost as a menu"></picture></a><br>A signpost as a menu</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#shoe"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1311-poster.png"><img src="media/m-1311.webp" width="100%" alt="Build a shoe in midair"></picture></a><br>Build a shoe in midair</td>
+<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-things-ten.html#saw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1666-poster.png"><img src="media/m-1666.webp" width="100%" alt="A jigsaw you can solve"></picture></a><br>A jigsaw you can solve</td>
+</tr>
+</table>
+
+[All 94 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## 30 websites, one skill
 
@@ -36,7 +108,8 @@ open-source design skills in one tree.
 - [Dune Retreat](https://mylo-2001.github.io/web-design-skill/media/source/showcase/29-dune-retreat.html) · Desert hotel
 - [Second Sight](https://mylo-2001.github.io/web-design-skill/media/source/showcase/30-second-sight.html) · Creative direction
 
-These ten fictional sites share local CSS, JavaScript and AI-generated artwork. The original twenty appear in the film below.
+Each of these ten is built around an object from its own trade: a year of salt pans, a ticket printer, a plan with moving
+shade. The pictures are AI-generated. The first twenty appear in the film below.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="media/showcase-20-grid.jpg">
@@ -68,25 +141,9 @@ corrections in a file on your computer and uses them next time. These five inven
 
 [See all five, live](https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/five-hotels.html) · [How the engine works](skills/agent-design/references/creative-engine/guide.md)
 
-## The same request, without and with the skill
-
-<table>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/bike-without.html"><img src="site/ba/bike-without.webp" width="100%" alt="Bicycle shop without the skill: cream page, serif headline, a still wheel"></a><br>Bicycle shop, without</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/bike-with.html"><img src="site/ba/bike-with.webp" width="100%" alt="Bicycle shop with the skill: pale green page, tall narrow headline, a wheel that can be laced in three ways"></a><br>Bicycle shop, with agent-design</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/saas-without.html"><img src="site/ba/saas-without.webp" width="100%" alt="Invoice app without the skill: cream page, serif headline, a small list"></a><br>Invoice app, without</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/media/source/before-after/saas-with.html"><img src="site/ba/saas-with.webp" width="100%" alt="Invoice app with the skill: cool white page, heavy headline, the working app at full width"></a><br>Invoice app, with agent-design</td>
-</tr>
-</table>
-
-Left alone, the model gave two different businesses the same page: cream ground, serif headline, three equal cards or steps.
-One run each, first result, nothing edited. [The exact requests and how it was done](media/source/before-after/README.md).
-
 ## Install
 
-You need [Node.js](https://nodejs.org). Run this in a terminal:
+The command from the top:
 
 ```
 npx skills add https://github.com/mylo-2001/web-design-skill --skill agent-design -a claude-code -a codex -g
@@ -129,113 +186,6 @@ Ask for what you need and name the skill:
 > Use agent-design to review this landing page and fix what looks AI-made.
 
 In Claude Code you can also type `/agent-design`, in Codex `$agent-design`.
-
-## Effects you can try
-
-Click a picture to open the page and play with it. Our own code, no library.
-
-[Six interactive website sections](skills/agent-design/references/design-terms/effects-catalogue-lxii.md) — Portfolio, navigation, campaign formats, analytics, fragrance and responsive branding.
-
-<table>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/film-days-transitions-ten.html#torn"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1598-poster.png"><img src="media/m-1598.webp" width="100%" alt="Torn paper"></picture></a><br>Torn paper</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/abc-forty-two.html#switch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1478-poster.png"><img src="media/m-1478.webp" width="100%" alt="On and off"></picture></a><br>On and off</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/photo-lab-ten.html#melt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1460-poster.png"><img src="media/m-1460.webp" width="100%" alt="Two photos that melt together"></picture></a><br>Two photos that melt together</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/ice-cream-transitions-seven.html#rainbow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1470-poster.png"><img src="media/m-1470.webp" width="100%" alt="Rainbow wipe"></picture></a><br>Rainbow wipe</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#warm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1458-poster.png"><img src="media/m-1458.webp" width="100%" alt="A planet with lines of equal warmth"></picture></a><br>A planet with lines of equal warmth</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/sailing-school-ten.html#knot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1453-poster.png"><img src="media/m-1453.webp" width="100%" alt="A knot that ties itself"></picture></a><br>A knot that ties itself</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#pool"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1435-poster.png"><img src="media/m-1435.webp" width="100%" alt="Headline on the pool floor"></picture></a><br>Headline on the pool floor</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-hotel-ten.html#foil"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1442-poster.png"><img src="media/m-1442.webp" width="100%" alt="Number from foil balloons"></picture></a><br>Number from foil balloons</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#carriers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1419-poster.png"><img src="media/m-1419.webp" width="100%" alt="Headline brought by carriers"></picture></a><br>Headline brought by carriers</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/slow-post-ten.html#train"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1420-poster.png"><img src="media/m-1420.webp" width="100%" alt="Steps as a train"></picture></a><br>Steps as a train</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#reels"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1429-poster.png"><img src="media/m-1429.webp" width="100%" alt="Portfolio reels that align"></picture></a><br>Portfolio reels that align</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/studio-sections-six.html#directory"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1430-poster.png"><img src="media/m-1430.webp" width="100%" alt="A picture between menu words"></picture></a><br>A picture between menu words</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#japandi"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1415-poster.png"><img src="media/m-1415.webp" width="100%" alt="Japandi"></picture></a><br>Japandi</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/minimal-looks-five.html#label"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1417-poster.png"><img src="media/m-1417.webp" width="100%" alt="Utilitarian label"></picture></a><br>Utilitarian label</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#tiles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1404-poster.png"><img src="media/m-1404.webp" width="100%" alt="Tiles that make pictures"></picture></a><br>Tiles that make pictures</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/kite-shop-ten.html#figure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1409-poster.png"><img src="media/m-1409.webp" width="100%" alt="A figure of round dots"></picture></a><br>A figure of round dots</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#world"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1398-poster.png"><img src="media/m-1398.webp" width="100%" alt="A small drawn world"></picture></a><br>A small drawn world</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-endings-seven.html#beans"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1402-poster.png"><img src="media/m-1402.webp" width="100%" alt="Your cursor is a lamp"></picture></a><br>Your cursor is a lamp</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/controls-from-objects-twelve.html#claw"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1342-poster.png"><img src="media/m-1342.webp" width="100%" alt="Claw picker"></picture></a><br>Claw picker</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/lost-pages-six.html#cat"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1392-poster.png"><img src="media/m-1392.webp" width="100%" alt="It was the cat"></picture></a><br>It was the cat</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/charts-that-answer-ten.html#race"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1329-poster.png"><img src="media/m-1329.webp" width="100%" alt="Race through the years"></picture></a><br>Race through the years</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/galleries-and-scroll-ten.html#rail"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1368-poster.png"><img src="media/m-1368.webp" width="100%" alt="The clothes rail"></picture></a><br>The clothes rail</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#quarry"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1309-poster.png"><img src="media/m-1309.webp" width="100%" alt="The quarry comes alive"></picture></a><br>The quarry comes alive</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/interactive-3d-ten.html#shoe"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1311-poster.png"><img src="media/m-1311.webp" width="100%" alt="Build a shoe in midair"></picture></a><br>Build a shoe in midair</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/agent-worlds-ten.html#plan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1326-poster.png"><img src="media/m-1326.webp" width="100%" alt="Walk into a floor plan"></picture></a><br>Walk into a floor plan</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/render-words-twelve.html#12"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1308-poster.png"><img src="media/m-1308.webp" width="100%" alt="Colour grade"></picture></a><br>Colour grade</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#canopy"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1214-poster.png"><img src="media/m-1214.webp" width="100%" alt="Canopy city"></picture></a><br>Canopy city</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#seasons"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1215-poster.png"><img src="media/m-1215.webp" width="100%" alt="Season shift"></picture></a><br>Season shift</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#shoal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1216-poster.png"><img src="media/m-1216.webp" width="100%" alt="Shoal depth"></picture></a><br>Shoal depth</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/worlds-ten.html#farm"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1217-poster.png"><img src="media/m-1217.webp" width="100%" alt="Farm roads"></picture></a><br>Farm roads</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/navigations-five.html#n1166"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1166-poster.png"><img src="media/m-1166.webp" width="100%" alt="A bubble that becomes the second menu"></picture></a><br>A bubble that becomes the second menu</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wide"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1177-poster.png"><img src="media/m-1177.webp" width="100%" alt="Letters that make room"></picture></a><br>Letters that make room</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/page-transitions-seven.html#tea"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/tr-bend-poster.png"><img src="media/tr-bend.webp" width="100%" alt="Bending images"></picture></a><br>Bending images</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/accordions-five.html#pan"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ac-panels-poster.png"><img src="media/ac-panels.webp" width="100%" alt="Image panels"></picture></a><br>Image panels</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/footers-live-seven.html#f358"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/ft-letters-poster.png"><img src="media/ft-letters.webp" width="100%" alt="Letters that stretch"></picture></a><br>Letters that stretch</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scroll-fifteen.html#wall"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1180-poster.png"><img src="media/m-1180.webp" width="100%" alt="One tile, then fifteen"></picture></a><br>One tile, then fifteen</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#toys"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1139-poster.png"><img src="media/m-1139.webp" width="100%" alt="A ball, a top and a boat fly in an arc and drop into a basket"></picture></a><br>An arc into the basket</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/transitions-ten.html#post"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1143-poster.png"><img src="media/m-1143.webp" width="100%" alt="A postcard is sucked into its button and another comes out"></picture></a><br>A postcard sucked into its button</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#top"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1134-poster.png"><img src="media/m-1134.webp" width="100%" alt="The next section rises over northern lights as a soft curve that glows in their colour"></picture></a><br>An edge that glows like the photo</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/premium-details-five.html#nights"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1136-poster.png"><img src="media/m-1136.webp" width="100%" alt="Four big coloured panels come from left and right and pile up, slightly tilted"></picture></a><br>Panels that stack from both sides</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/scenes-nine.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1113-poster.png"><img src="media/m-1113.webp" width="100%" alt="The seeds of a dandelion swirl and settle as the word Meadow"></picture></a><br>Particles, light beams, coffee</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/plus-ten.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/p-burn-poster.png"><img src="media/p-burn.webp" width="100%" alt="A note on a dark desk catches fire"></picture></a><br>Paper that burns, fur, frost, sushi</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/own-heroes-text-buttons.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1096-poster.png"><img src="media/m-1096.webp" width="100%" alt="A billboard of slats turns to the next poster"></picture></a><br>Billboard, loom, tide, wax seal</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/small-motions-fifteen.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/small-water-poster.png"><img src="media/small-water.webp" width="100%" alt="A chart line, a dial, a switch and a badge"></picture></a><br>Fifteen small motions</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/own-navs-footers.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/m-1087-poster.png"><img src="media/m-1087.webp" width="100%" alt="Links float as buoys on moving water"></picture></a><br>Menus and footers of our own</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/object-sections-ten.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/o-lemons-poster.png"><img src="media/o-lemons.webp" width="100%" alt="Scrolling tears a bag of lemons"></picture></a><br>Sections with an object in them</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/product-stages/demos/colour-flood.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/shop-flood-poster.png"><img src="media/shop-flood.webp" width="100%" alt="A bottle before a huge word; each flavour floods the page"></picture></a><br>A shop page that changes flavour</td>
-<td width="50%"><a href="https://mylo-2001.github.io/web-design-skill/skills/agent-design/references/design-terms/demos/named-six.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/n-critters-poster.png"><img src="media/n-critters.webp" width="100%" alt="Six fuzzy critters drop into a footer"></picture></a><br>Fuzzy critters and glass folders</td>
-</tr>
-</table>
-
-[All 94 pages, live](https://mylo-2001.github.io/web-design-skill/#effects) · [Gallery with how each one is built](GALLERY.md) · [Seven film looks for video prompts](skills/agent-design/references/animation-styles/film-looks.md)
 
 ## What is inside
 
@@ -280,7 +230,7 @@ The agent reads `SKILL.md` first and opens a module or companion only when a ste
 - **Python 3** is needed only for the optional lookup script, which reads single entries by code.
 - **Google Stitch:** the Stitch skills need the Stitch MCP server and your own API key. See the
   [setup guide](https://github.com/google-labs-code/stitch-skills).
-- **Size:** about 63 MB on disk. Only the files a step needs are read.
+- **Size:** about 74 MB on disk. Only the files a step needs are read.
 - **Review before use:** some companions contain scripts. The skill tells the agent to ask before running one that installs
   software, uses an API key or sends files out.
 

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaak · Bicycle repair and hand-built wheels in Ghent</title>
+<meta name="description" content="Spaak is a two-mechanic bicycle shop in Ghent. Walk in during the morning, book a repair for the afternoon, or have a wheel built by hand.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spaak · Bicycle repair in Ghent">
+<meta property="og:description" content="Mornings: walk in. Afternoons: by booking. Wheels built by hand.">
+<meta name="theme-color" content="#e8552d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2315110e' stroke-width='4'/%3E%3Cpath d='M16 3v26M3 16h26M7 7l18 18M25 7L7 25' stroke='%2315110e' stroke-width='1.5'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BikeStore","name":"Spaak","description":"Bicycle repair and hand-built wheels.","address":{"@type":"PostalAddress","addressLocality":"Ghent","addressCountry":"BE"}}
+</script>
+<style>
+:root{
+  --enamel:#e8552d;      /* frame paint */
+  --ink:#15110e;         /* tyre rubber */
+  --chalk:#fff4e6;
+  --primer:#b7c9cf;      /* undercoat on a bare frame */
+  --brass:#f2b632;       /* spoke nipple */
+  --error:#8d1506;
+  --head:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:Verdana,"DejaVu Sans",system-ui,sans-serif;
+  --pad:clamp(1rem,5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:clamp(.95rem,.9rem + .2vw,1.05rem)/1.6 var(--body);color:var(--ink);background:var(--enamel);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,1.2rem + 3.6vw,4.2rem)}
+h2{font-size:clamp(1.9rem,1.2rem + 2.8vw,3.4rem);margin-bottom:1rem}
+h3{font-size:1.35rem}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:var(--chalk);padding:.6rem 1rem;z-index:9}
+.skip:focus{top:1rem}
+.wrap{padding-inline:var(--pad);max-width:1360px;margin-inline:auto}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:1.1rem;font-family:var(--head);font-weight:700}
+header nav{display:flex;gap:clamp(.9rem,3vw,2rem)}
+header nav a{text-underline-offset:.35em;padding-block:.5rem;text-decoration-thickness:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:3px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--chalk);font:700 1.1rem var(--head);text-decoration:none;cursor:pointer;transition:transform .12s ease-out,background-color .16s,color .16s}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:wait}
+@media(hover:hover){.btn:hover{background:var(--brass);color:var(--ink)}header nav a:hover{text-decoration-thickness:5px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding-bottom:3rem}
+.mark{width:100%;max-width:640px;display:block;fill:none;stroke:var(--ink);stroke-width:19;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.6rem}
+.hero p{max-width:34rem;margin:1.1rem 0 1.6rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.wheelbox{position:relative;width:100%;max-width:640px;justify-self:center;text-align:center}
+.wheel{width:100%;height:auto;display:block;touch-action:pan-y}
+.linkbtn{background:none;border:0;font:700 1rem var(--head);color:inherit;text-decoration:underline;text-underline-offset:.3em;cursor:pointer;min-height:44px;padding:0 .5rem}
+@media(min-width:900px){
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:calc(100svh - 80px)}
+  .wheelbox{max-width:none;width:118%;justify-self:start}
+}
+
+/* the day */
+.day{display:grid;background:var(--primer)}
+.half{padding:clamp(2.5rem,6vw,5rem) var(--pad)}
+.half.pm{background:var(--ink);color:var(--chalk)}
+.half .when{font:700 clamp(3rem,9vw,7rem)/1 var(--head);margin-bottom:.8rem}
+.half p{max-width:30rem;margin-top:.6rem}
+.half .btn{margin-top:1.4rem}
+.half.pm .btn{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.now{display:inline-block;margin-top:1rem;font-weight:700;border-bottom:4px solid currentColor}
+@media(min-width:780px){.day{grid-template-columns:1fr 1fr}}
+
+/* booking */
+.book{background:var(--chalk);padding-block:clamp(3rem,7vw,6rem)}
+.book>.wrap>p{max-width:38rem}
+form{margin-top:2rem;max-width:860px}
+fieldset{border:0;border-top:3px solid var(--ink);padding:1.2rem 0 1.8rem;min-width:0}
+legend{font:700 1.35rem var(--head);padding-right:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;padding-top:.4rem}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:block;min-height:46px;padding:.55rem 1rem;border:2px solid var(--ink);border-radius:99px;background:#fff}
+.chips input:checked+span{background:var(--ink);color:var(--chalk)}
+.chips input:focus-visible+span{outline:3px solid var(--enamel);outline-offset:3px}
+.chips input:disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sub{margin:1rem 0 .3rem;font-weight:700}
+.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700}
+input[type=text],textarea{font:inherit;font-size:1rem;width:100%;padding:.75rem;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+[aria-invalid=true]{border-color:var(--error)!important;border-width:3px!important}
+.err{color:var(--error);font-weight:700;font-size:.9rem;min-height:0}
+.note{font-size:.85rem;margin-top:.5rem}
+#result{margin-top:1.5rem;border:3px solid var(--ink);border-radius:12px;padding:1.3rem;background:var(--brass)}
+#result textarea{margin:.8rem 0;min-height:11rem}
+
+/* wheels */
+.wheels{background:var(--ink);color:var(--chalk);padding-block:clamp(3rem,7vw,6rem)}
+.wheels .wrap{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+.wheels p{max-width:34rem;margin-bottom:1rem}
+.wheels .chips span{background:transparent;border-color:var(--chalk)}
+.wheels .chips input:checked+span{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.wheels fieldset{border-color:var(--chalk);padding-bottom:1rem}
+.wheels .btn{background:var(--chalk);border-color:var(--chalk);color:var(--ink)}
+#laceText{min-height:5.5em}
+@media(min-width:900px){.wheels .wrap{grid-template-columns:1fr 1fr;align-items:center}}
+
+footer{padding-block:3rem;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+footer .mark{max-width:220px;margin:0}
+
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+
+<header class="wrap">
+  <span>Spaak, Ghent</span>
+  <nav aria-label="Main">
+    <a href="#day">When to come</a>
+    <a href="#wheels">Wheels</a>
+    <a href="#book">Book a repair</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="title">
+    <div>
+      <svg class="mark" viewBox="0 0 480 122" role="img" aria-label="Spaak">
+        <path id="markPath" d="M75 30C70 8 12 6 12 36C12 64 76 54 76 84C76 114 18 118 10 90M116 108V14H146C188 14 188 70 146 70H116M204 108L240 14L276 108M218 74H262M300 108L336 14L372 108M314 74H358M404 14V108M462 14L406 72M428 52L468 108"/>
+      </svg>
+      <h1 id="title">Flat tyre? Walk in this morning. Bigger job? Book an afternoon.</h1>
+      <p>Two mechanics repair bicycles in Ghent and build wheels by hand. Spaak is Dutch for spoke.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a repair</a>
+        <a class="btn alt" href="#wheels">Lace a wheel</a>
+      </div>
+    </div>
+    <div class="wheelbox">
+      <svg class="wheel" id="heroWheel" viewBox="-210 -210 420 420" aria-hidden="true"></svg>
+      <button type="button" class="linkbtn" id="pluck">Pluck a spoke</button>
+    </div>
+  </section>
+
+  <section class="day" id="day" aria-label="When to come">
+    <div class="half am">
+      <div class="when" aria-hidden="true">AM</div>
+      <h2>Mornings are for walk-ins</h2>
+      <p>No appointment. Roll the bike in: a puncture, a slack chain, a brake that rubs. If it needs more time than the morning has, we agree on an afternoon.</p>
+      <span class="now" id="nowAm" hidden>It is morning in Ghent right now</span>
+    </div>
+    <div class="half pm">
+      <div class="when" aria-hidden="true">PM</div>
+      <h2>Afternoons are booked</h2>
+      <p>A full service, a new drivetrain or a wheel rebuild gets its own slot, so a mechanic can stay with it.</p>
+      <span class="now" id="nowPm" hidden>It is afternoon in Ghent right now</span><br>
+      <a class="btn" href="#book">Pick an afternoon</a>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="bookTitle">
+    <div class="wrap">
+      <h2 id="bookTitle">Book a repair</h2>
+      <p>Say what is wrong and pick an afternoon. The price depends on the bike and the parts, so ask for it before any work starts.</p>
+      <noscript><p><strong>The booking form needs JavaScript. You can still walk in during the morning.</strong></p></noscript>
+
+      <form id="form" novalidate>
+        <fieldset aria-describedby="jobErr">
+          <legend>What needs doing?</legend>
+          <div class="chips" id="jobs"></div>
+          <p class="err" id="jobErr" role="alert"></p>
+        </fieldset>
+
+        <fieldset aria-describedby="slotErr">
+          <legend>When?</legend>
+          <p class="sub" id="dayLabel">Day</p>
+          <div class="chips" id="days" role="radiogroup" aria-labelledby="dayLabel"></div>
+          <p class="sub" id="timeLabel">Drop-off time</p>
+          <div class="chips" id="times" role="radiogroup" aria-labelledby="timeLabel"></div>
+          <p class="note">Sample days and times. The shop confirms the slot.</p>
+          <p class="err" id="slotErr" role="alert"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>You and your bike</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" autocomplete="name" aria-describedby="nameErr">
+              <span class="err" id="nameErr" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="contact">Phone or email</label>
+              <input type="text" id="contact" aria-describedby="contactErr">
+              <span class="err" id="contactErr" role="alert"></span>
+            </div>
+            <div class="field full">
+              <label for="bike">Bike (optional)</label>
+              <input type="text" id="bike" placeholder="e.g. black city bike, hub gears">
+            </div>
+            <div class="field full">
+              <label for="msg">Anything else (optional)</label>
+              <textarea id="msg" rows="4"></textarea>
+            </div>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit" id="send">Prepare my request</button>
+      </form>
+
+      <div id="result" role="status" tabindex="-1" hidden></div>
+    </div>
+  </section>
+
+  <section class="wheels" id="wheels" aria-labelledby="wheelTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="wheelTitle">Wheels, laced and tensioned by hand</h2>
+        <p>A wheel is a hub, a rim and spokes pulling against each other. Change the lacing and see what a builder decides before the first nipple goes on.</p>
+        <fieldset>
+          <legend>Spokes</legend>
+          <div class="chips" id="holes"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Crossings</legend>
+          <div class="chips" id="cross"></div>
+        </fieldset>
+        <p id="laceText" aria-live="polite"></p>
+        <button type="button" class="btn" id="askWheel">Ask about this wheel</button>
+      </div>
+      <svg class="wheel" id="buildWheel" viewBox="-210 -210 420 420" role="img"></svg>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <svg class="mark" viewBox="0 0 480 122" aria-hidden="true"><use href="#markPath"/></svg>
+  <div><h3>Spaak</h3><p>Bicycle repair and hand-built wheels<br>Ghent, Belgium</p></div>
+  <div><h3>Come by</h3><p>Mornings: walk in<br>Afternoons: <a href="#book">by booking</a></p></div>
+</footer>
+
+<script>
+"use strict";
+/* ───── Fill these in before launch ───── */
+const CONFIG = {
+  endpoint: "",   // URL that accepts a JSON POST with the booking
+  email: "",      // or the shop's email address (opens the visitor's mail app)
+  closedWeekdays: [0],                                   // sample: Sunday (0) closed
+  times: ["13:00","14:00","15:00","16:00","17:00"],      // sample drop-off times
+  daysAhead: 8
+};
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ───── Wheel: real cross lacing ─────
+   A spoke with x crossings leaves the hub x*720/n degrees away from its rim hole.
+   Rim holes alternate between the two flanges; on each flange spokes alternate direction. */
+function el(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e);
+  return e;
+}
+const pt = (r,a) => [r*Math.sin(a), -r*Math.cos(a)];
+
+function drawWheel(svg, n, x, c){
+  svg.textContent = "";
+  el("circle",{r:198,fill:"none",stroke:c.tyre,"stroke-width":20},svg);
+  el("circle",{r:178,fill:"none",stroke:c.rim,"stroke-width":13},svg);
+  const spokes = [];
+  for(const side of [1,0]){                 // far flange first
+    for(let i=side;i<n;i+=2){
+      const rimA = 2*Math.PI*i/n;
+      const dir = Math.floor(i/2)%2 ? -1 : 1;
+      const a = pt(34, rimA + dir*x*4*Math.PI/n), b = pt(172, rimA);
+      const line = el("path",{d:`M${a}L${b}`,fill:"none",stroke:c.spoke,"stroke-width":side?1.4:2.4,opacity:side?.6:1},svg);
+      el("circle",{cx:b[0],cy:b[1],r:3.4,fill:c.nipple},svg);
+      const hit = el("path",{d:`M${a}L${b}`,fill:"none",stroke:"transparent","stroke-width":9},svg);
+      const spoke = {a,b,line,hit,raf:0};
+      hit.addEventListener("pointerenter",()=>pluck(spoke,false));
+      hit.addEventListener("click",()=>pluck(spoke,true));
+      spokes.push(spoke);
+    }
+  }
+  el("circle",{r:43,fill:c.hub},svg);
+  el("circle",{r:14,fill:c.axle},svg);
+  for(let i=0;i<n;i++){
+    const p = pt(34, 2*Math.PI*i/n);
+    el("circle",{cx:p[0],cy:p[1],r:2.4,fill:c.axle},svg);
+  }
+  return spokes;
+}
+
+let audio;
+function ping(freq){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  audio = audio || new AC();
+  audio.resume();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = "triangle"; o.frequency.value = freq;
+  g.gain.setValueAtTime(.12,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+.7);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t+.7);
+}
+
+/* Sound only follows a click or key press, never a hover. */
+function pluck(s, sound){
+  const dx = s.b[0]-s.a[0], dy = s.b[1]-s.a[1], len = Math.hypot(dx,dy);
+  if(sound) ping(60000/len);
+  if(calm.matches) return;
+  cancelAnimationFrame(s.raf);
+  const mx=(s.a[0]+s.b[0])/2, my=(s.a[1]+s.b[1])/2, start=performance.now();
+  (function step(now){
+    const t = Math.max(0, now-start);
+    const amp = t>800 ? 0 : 14*Math.exp(-t/190)*Math.sin(t/14);
+    s.line.setAttribute("d",`M${s.a}Q${mx-dy/len*amp},${my+dx/len*amp} ${s.b}`);
+    if(t<=800) s.raf = requestAnimationFrame(step);
+  })(start);
+}
+
+const heroSpokes = drawWheel($("heroWheel"), 32, 3,
+  {tyre:"#15110e",rim:"#b7c9cf",spoke:"#15110e",nipple:"#f2b632",hub:"#15110e",axle:"#fff4e6"});
+let next = 0;
+$("pluck").addEventListener("click",()=>{ pluck(heroSpokes[next], true); next=(next+5)%heroSpokes.length; });
+
+/* ───── Chips (native radios) ───── */
+function chip(box, name, value, text, checked, disabled){
+  const label = document.createElement("label"), input = document.createElement("input"), span = document.createElement("span");
+  Object.assign(input,{type:"radio",name,value,checked:!!checked,disabled:!!disabled});
+  span.textContent = text;
+  label.append(input,span);
+  box.append(label);
+  return input;
+}
+const picked = name => document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+/* ───── Wheel builder ───── */
+const words = [
+  "Radial: spokes run straight from hub to rim. Light and clean to look at, but poor at passing on drive or disc-brake forces, and not every hub allows it.",
+  "One cross: a short spoke with a little angle. Seen on some front wheels.",
+  "Two cross: a common choice for lower spoke counts or large hubs.",
+  "Three cross: the classic lacing for daily and touring wheels. Spokes leave the hub at a wide angle and carry drive and braking well."
+];
+[24,28,32,36].forEach(v=>chip($("holes"),"holes",v,v,v===32));
+["Radial","1 cross","2 cross","3 cross"].forEach((t,i)=>chip($("cross"),"cross",i,t,i===3));
+function build(){
+  const n=+picked("holes"), x=+picked("cross");
+  drawWheel($("buildWheel"), n, x,
+    {tyre:"#4a423c",rim:"#b7c9cf",spoke:"#fff4e6",nipple:"#f2b632",hub:"#e8552d",axle:"#15110e"});
+  $("buildWheel").setAttribute("aria-label",`Wheel with ${n} spokes, ${x?x+" cross":"radial"} lacing`);
+  $("laceText").textContent = words[x];
+}
+$("holes").addEventListener("change",build);
+$("cross").addEventListener("change",build);
+build();
+
+/* ───── Booking ───── */
+const JOBS = ["Puncture or tyre","Brakes","Gears or chain","Full service","Wheel truing or rebuild","New hand-built wheel","Not sure"];
+JOBS.forEach(j=>chip($("jobs"),"job",j,j));
+
+function ghentNow(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Brussels",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`};
+}
+const now = ghentNow();
+$(now.time < "12:00" ? "nowAm" : "nowPm").hidden = !(now.time >= "08:00" && now.time < "18:00" && !CONFIG.closedWeekdays.includes(new Date(now.date+"T12:00Z").getUTCDay()));
+
+const dayFmt = new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+function fillDays(){
+  const d = new Date(now.date+"T12:00Z");
+  let added = 0;
+  for(let i=0; added<CONFIG.daysAhead && i<40; i++, d.setUTCDate(d.getUTCDate()+1)){
+    if(CONFIG.closedWeekdays.includes(d.getUTCDay())) continue;
+    const iso = d.toISOString().slice(0,10);
+    if(iso===now.date && !CONFIG.times.some(t=>t>now.time)) continue;
+    const input = chip($("days"),"day",iso,dayFmt.format(d),added===0);
+    input.dataset.label = dayFmt.format(d);
+    added++;
+  }
+}
+function fillTimes(){
+  const day = picked("day"), keep = picked("time");
+  $("times").textContent = "";
+  CONFIG.times.forEach(t=>{
+    const gone = day===now.date && t<=now.time;
+    chip($("times"),"time",t,t,t===keep && !gone,gone);
+  });
+}
+fillDays(); fillTimes();
+$("days").addEventListener("change",fillTimes);
+
+$("askWheel").addEventListener("click",()=>{
+  const x=+picked("cross");
+  document.querySelector('input[name="job"][value="New hand-built wheel"]').checked = true;
+  const line = `Wheel idea: ${picked("holes")} spokes, ${x?x+" cross":"radial"}.`;
+  const msg = $("msg");
+  msg.value = [msg.value.replace(/^Wheel idea:.*$/m,"").trim(), line].filter(Boolean).join("\n");
+  $("jobErr").textContent = "";
+  $("book").scrollIntoView();
+  document.querySelector('input[name="job"]:checked').focus({preventScroll:true});
+});
+
+function setError(errId, text, field){
+  $(errId).textContent = text;
+  if(field) field.setAttribute("aria-invalid", text ? "true" : "false");
+}
+function validate(){
+  const name=$("name"), contact=$("contact"), c=contact.value.trim();
+  const okContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) || (/^\+?[\d\s().\/-]+$/.test(c) && c.replace(/\D/g,"").length>=8);
+  setError("jobErr", picked("job") ? "" : "Choose what needs doing. “Not sure” is fine.");
+  setError("slotErr", picked("day") && picked("time") ? "" : "Choose a day and a drop-off time.");
+  setError("nameErr", name.value.trim() ? "" : "Add your name so we know whose bike it is.", name);
+  setError("contactErr", okContact ? "" : "Add a phone number or email address so the shop can confirm.", contact);
+  const first = !picked("job") ? document.querySelector('input[name="job"]')
+    : !(picked("day")&&picked("time")) ? document.querySelector('input[name="time"]:not(:disabled)')
+    : !name.value.trim() ? name : !okContact ? contact : null;
+  if(first) first.focus();
+  return !first;
+}
+$("form").addEventListener("input",e=>{
+  const t=e.target;
+  if(t.name==="job") setError("jobErr","");
+  if(t.name==="time") setError("slotErr","");
+  if(t.id==="name"||t.id==="contact") setError(t.id+"Err","",t);
+  $("result").hidden = true;   // an edited form makes the old summary stale
+});
+
+function showResult(title, text, summary){
+  const box = $("result");
+  box.textContent = "";
+  const h = document.createElement("h3"), p = document.createElement("p");
+  h.textContent = title; p.textContent = text;
+  box.append(h,p);
+  if(summary){
+    const area = document.createElement("textarea"), copy = document.createElement("button");
+    area.readOnly = true; area.value = summary; area.setAttribute("aria-label","Your booking request");
+    copy.type = "button"; copy.className = "btn"; copy.textContent = "Copy request";
+    copy.addEventListener("click", async()=>{
+      try{ await navigator.clipboard.writeText(summary); copy.textContent = "Copied"; }
+      catch{ area.select(); copy.textContent = "Selected, now copy it"; }
+    });
+    box.append(area,copy);
+  }
+  box.hidden = false;
+  box.focus();
+}
+
+$("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!validate()) return;
+  const day = document.querySelector('input[name="day"]:checked').dataset.label;
+  const data = {job:picked("job"), date:picked("day"), time:picked("time"), name:$("name").value.trim(),
+    contact:$("contact").value.trim(), bike:$("bike").value.trim(), note:$("msg").value.trim()};
+  const summary = `Repair request for Spaak\nJob: ${data.job}\nWhen: ${day} (${data.date}), ${data.time}\nName: ${data.name}\nContact: ${data.contact}` +
+    (data.bike?`\nBike: ${data.bike}`:"") + (data.note?`\nNote: ${data.note}`:"");
+
+  if(CONFIG.endpoint){
+    const send = $("send");
+    send.disabled = true; send.textContent = "Sending…";
+    try{
+      const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(10000)});
+      if(!r.ok) throw new Error(r.status);
+      showResult("Request sent", `The shop will confirm ${day} at ${data.time}. It is not booked until they do.`);
+    }catch{
+      showResult("The request did not go through", "Your details are still in the form. Try again, or copy the request and bring it in some morning.", summary);
+    }finally{
+      send.disabled = false; send.textContent = "Send request";
+    }
+  }else if(CONFIG.email){
+    showResult("Send the email to finish", "Your mail app should open. Nothing is booked until you send it and the shop replies.", summary);
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Repair request, "+day)}&body=${encodeURIComponent(summary)}`;
+  }else{
+    showResult("Not sent yet", "Online sending is not connected on this preview, so nothing is booked. Copy your request and bring it to the shop some morning.", summary);
+  }
+});
+if(CONFIG.endpoint) $("send").textContent = "Send request";
+</script>
+</body>
+</html>

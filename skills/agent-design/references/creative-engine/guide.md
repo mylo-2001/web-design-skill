@@ -63,7 +63,7 @@ sections by what they **do** ("price-by-weight"), not "section 2": the order is 
   so the picture check and your own eyes stay necessary.
 
 Picture check: `engine.py look a.png b.png` compares where a page is busy and where it is empty, without colours, also
-mirrored. On our 30 sites recoloured copies scored 90 to 100% and different sites at most 76%; the limit is 80%, and
+mirrored. On our 30 sites recoloured copies scored 90 to 100% and different sites at most 67%; the limit is 80%, and
 from 65% it says "close". Use first screens of the same width and height. Tried on those 30 at 1280 × 800 only.
 
 ## Learning

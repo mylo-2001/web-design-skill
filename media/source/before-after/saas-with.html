@@ -4,384 +4,358 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ledgerly: invoice reminders for freelancers</title>
-<meta name="description" content="Ledgerly chases unpaid invoices for freelancers. It sends polite reminders, then firmer ones, and shows who still owes what.">
+<meta name="description" content="Ledgerly chases unpaid invoices for freelancers. It sends polite reminders, then firmer ones, and shows who still owes what. Start a free trial.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ledgerly: invoice reminders for freelancers">
 <meta property="og:description" content="Polite reminders first, firmer ones later, and a clear list of who still owes what.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123d33'/%3E%3Cpath d='M10 7v18h13' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ledgerly","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Sends invoice reminders for freelancers and shows who still owes what."}</script>
+<meta name="theme-color" content="#eef3ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314231d'/%3E%3Cpath d='M9 7v18h15' fill='none' stroke='%23eef3ee' stroke-width='4'/%3E%3Cpath d='M14 12h10M14 18h10' stroke='%23ff8a80' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ledgerly","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Sends invoice payment reminders for freelancers and shows who still owes what."}</script>
 <style>
 :root{
-  --bg:#f3f6f5; --surface:#fff; --ink:#10231e; --muted:#4d625c; --line:#cfdad6;
-  --brand:#123d33; --on-brand:#fff; --band:#123d33; --on-band:#eef7f3; --band-muted:#b4cec5;
-  --late:#a62b1f; --warn:#8a5300; --ok:#17643f; --pick:#e3efe9; --focus:#1f5fd0;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0c1513; --surface:#14201d; --ink:#e8f1ee; --muted:#a3b8b1; --line:#2b3d38;
-    --brand:#8fd9bd; --on-brand:#08211a; --band:#173029; --on-band:#eef7f3; --band-muted:#b4cec5;
-    --late:#ff9d91; --warn:#f0bd68; --ok:#85d6a8; --pick:#1d332c; --focus:#8fb8ff;
-  }
+  --paper:#eef3ee; --sheet:#fff; --ink:#14231d; --muted:#47564f;
+  --rule:#b9cbc0; --control:#6b7f74; --pen:#1d3fbb; --pen-dark:#152e8c; --red:#b3261e; --green:#17643a;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+  --pad:clamp(1rem,4vw,3rem);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 var(--sans)}
-h1,h2,h3{line-height:1.08;letter-spacing:-.022em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.4rem,6.4vw,4.6rem);font-weight:750}
-h2{font-size:clamp(1.75rem,3.8vw,2.75rem);font-weight:720}
-h3{font-size:1.15rem;letter-spacing:-.01em}
-p{margin:0;text-wrap:pretty}
-a{color:inherit}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.skip{position:absolute;left:1rem;top:-5rem;background:var(--surface);padding:.6rem 1rem;z-index:5}
-.skip:focus{top:.5rem}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 var(--sans)}
+[hidden]{display:none!important}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.wrap{max-width:74rem;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--sheet);padding:.75rem 1rem;z-index:2}
+.skip:focus{top:1rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem}
-.logo{font-weight:780;font-size:1.3rem;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:.5rem;min-height:44px}
-.logo svg{width:28px;height:28px}
-nav{display:flex;align-items:center;gap:1.5rem}
-nav a.plain{text-decoration:none;color:var(--muted);padding-block:.6rem}
-nav a.plain:hover{color:var(--ink);text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.3rem;border:2px solid var(--brand);border-radius:6px;background:var(--brand);color:var(--on-brand);font:650 1rem var(--sans);text-decoration:none;cursor:pointer}
-.btn:hover{filter:brightness(1.18)}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.25rem}
+.brand{font:700 1.5rem var(--serif);color:var(--ink);text-decoration:none;border-bottom:4px double var(--red);line-height:1.2}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.6rem 1.25rem;border:2px solid var(--pen);border-radius:3px;background:var(--pen);color:#fff;font:600 1rem var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen-dark);border-color:var(--pen-dark)}
 .btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink);filter:none}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-@media (max-width:620px){nav a.plain{display:none}}
+.btn.small{min-height:2.75rem;padding:.35rem .9rem}
+.btn.quiet{background:transparent;color:var(--pen);border-color:var(--control)}
+.btn.quiet:hover{background:var(--sheet);border-color:var(--pen)}
 
-.intro{padding-block:clamp(2rem,6vw,4.5rem) 2.25rem;display:grid;gap:1.5rem;align-items:end}
-.intro p{font-size:1.2rem;color:var(--muted);max-width:34rem}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
-@media (min-width:900px){.intro{grid-template-columns:1.35fr 1fr;gap:3rem}}
+h1,h2{font-family:var(--serif);line-height:1.12;margin:0 0 1rem;text-wrap:balance}
+h1{font-size:clamp(2.35rem,1.4rem + 3.6vw,4.25rem)}
+h2{font-size:clamp(1.75rem,1.3rem + 1.8vw,2.75rem)}
+.lead{font-size:1.2rem;color:var(--muted);max-width:32rem;margin:0 0 1.75rem}
 
-/* product sample */
-.app{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 48px -32px rgb(8 40 30/.45);scroll-margin-top:1rem}
-.app-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;padding:1.25rem 1.25rem 1rem}
-.total{font-size:clamp(2rem,5vw,3rem);font-weight:760;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
-.label{color:var(--muted);font-size:.9rem}
-.sample{font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:.2rem .6rem}
-.aging{display:flex;height:10px;margin:0 1.25rem;background:var(--line);gap:2px}
-.aging span{transition:flex-grow .35s cubic-bezier(.23,1,.32,1);flex:0 1 0}
-.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;padding:.6rem 1.25rem 1.1rem;font-size:.85rem;color:var(--muted)}
-.legend i{display:inline-block;width:.65rem;height:.65rem;margin-right:.4rem}
-.s0{background:var(--ok)}.s1{background:var(--warn)}.s2{background:var(--late)}
-.cols{display:grid;border-top:1px solid var(--line)}
-@media (min-width:900px){.cols{grid-template-columns:1fr 1.05fr}}
-.cols>*{min-width:0}
-ul.rows{list-style:none;margin:0;padding:0}
-.row{width:100%;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-left:4px solid transparent;padding:.85rem 1.25rem .85rem 1rem;font:inherit;color:inherit;cursor:pointer}
-.row:hover{background:var(--pick)}
-.row[aria-pressed=true]{background:var(--pick);border-left-color:var(--brand)}
-.row b{font-weight:650}
-.amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
-.meta{font-size:.875rem;color:var(--muted)}
-.state{font-size:.875rem;text-align:right;font-weight:600}
-.t0{color:var(--ok)}.t1{color:var(--warn)}.t2{color:var(--late)}
-.row.paid b,.row.paid .amt{text-decoration:line-through;color:var(--muted)}
-.mail{padding:1.25rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.9rem}
-@media (min-width:900px){.mail{border-top:0;border-left:1px solid var(--line)}}
-.tones{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);padding:4px;border-radius:8px}
-.tones button{min-height:44px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:600 .95rem var(--sans);cursor:pointer}
-.tones button:hover{color:var(--ink)}
-.tones button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-.letter{flex:1;overflow-wrap:anywhere}
-.letter h3{margin:.25rem 0 .75rem}
-.letter p+p{margin-top:.75rem}
-.paid-row{display:flex;flex-wrap:wrap;gap:.6rem}
-.status{padding:.75rem 1.25rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);min-height:3rem}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem);align-items:start;padding-block:clamp(2rem,6vw,5rem)}
 
-section{padding-block:clamp(3.5rem,8vw,6.5rem);scroll-margin-top:1rem}
-.lead{color:var(--muted);max-width:36rem;margin-top:1rem}
-.schedule{list-style:none;padding:0;margin:2.5rem 0 0;border-top:2px solid var(--ink)}
-.schedule li{display:grid;gap:.35rem;padding-block:1.4rem;border-bottom:1px solid var(--line)}
-.schedule .when{font-weight:760;font-size:1.5rem;letter-spacing:-.02em}
-.schedule q{display:block;color:var(--muted)}
-@media (min-width:760px){
-  .schedule li{grid-template-columns:11rem 1fr 1.35fr;gap:2rem;align-items:baseline}
-  .schedule li:nth-child(2) h3{padding-left:1.5rem}
-  .schedule li:nth-child(3) h3{padding-left:3rem}
+/* the reminder letter */
+.letter{background:var(--sheet);border:1px solid var(--rule);box-shadow:8px 8px 0 #d3e0d7}
+.dial{padding:1rem 1.25rem .75rem;border-bottom:1px solid var(--rule)}
+.dial label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600}
+.dial output{font:700 1.5rem var(--mono);color:var(--red);white-space:nowrap}
+input[type=range]{width:100%;height:2.75rem;margin:0;accent-color:var(--red);cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.375rem}
+.steps button{min-height:2.75rem;background:transparent;border:1px solid var(--control);border-radius:3px;font:500 .875rem/1.2 var(--sans);color:var(--ink);cursor:pointer;padding:.25rem}
+.steps button:hover{background:var(--paper)}
+.steps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mail{padding:1.25rem;min-height:23rem}
+.meta{margin:0 0 1rem;font-size:.9375rem;color:var(--muted);border-bottom:1px dashed var(--rule);padding-bottom:.75rem;overflow-wrap:anywhere}
+.meta strong{color:var(--ink)}
+.mail p{margin:0 0 .85rem}
+#body{font-family:var(--serif)}
+.stamp{display:inline-block;margin-top:.25rem;padding:.2rem .75rem;border:3px double currentColor;font:700 1.125rem var(--mono);color:var(--green);transform:rotate(-3deg)}
+.stamp[data-tone="1"]{color:var(--pen)}
+.stamp[data-tone="2"],.stamp[data-tone="3"]{color:var(--red)}
+.stamp[data-tone="3"]{border-width:5px}
+.stamp.hit{animation:hit .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes hit{from{transform:rotate(-3deg) scale(1.35);opacity:.3}}
+.note{font-size:.875rem;color:var(--muted);margin:.9rem 0 0}
+
+/* the ledger */
+.book{background:var(--sheet);border-block:1px solid var(--rule);padding-block:clamp(3rem,7vw,5.5rem)}
+.totals{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin:1.5rem 0}
+.totals div{border-bottom:4px double var(--ink);padding-bottom:.25rem}
+.totals dt{color:var(--muted);font-size:.9375rem}
+.totals dd{margin:0;font:700 clamp(1.6rem,1.2rem + 2vw,2.5rem) var(--mono)}
+.totals .late dd{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--muted);font-size:.875rem;padding-bottom:.5rem}
+th,td{text-align:left;padding:.75rem .75rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+thead th{font-size:.875rem;color:var(--muted);border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600}
+tbody th small{display:block;font:400 .8125rem var(--mono);color:var(--muted)}
+.amt{text-align:right;font-family:var(--mono);border-inline:3px double #d9a5a1}
+.overdue{color:var(--red);font-weight:600}
+.actions{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}
+tr.paid th,tr.paid .amt,tr.paid .age{text-decoration:line-through;color:var(--muted)}
+tr.paid .state{color:var(--green);font-weight:700}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;padding-block:clamp(3rem,7vw,5.5rem)}
+.split h2{grid-column:1/-1;margin:0}
+.split h3{margin:0 0 .5rem;font-size:1.125rem;border-bottom:2px solid var(--ink);padding-bottom:.5rem}
+.split ul{list-style:none;margin:0;padding:0}
+.split li{padding:.65rem 0;border-bottom:1px solid var(--rule)}
+
+.trial{background:var(--ink);color:#fff;padding-block:clamp(3rem,7vw,5.5rem)}
+.trial p{color:#d3e0d7;max-width:34rem}
+.trial label{display:block;font-weight:600;margin:1.5rem 0 .4rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;max-width:36rem}
+.row input{flex:1 1 16rem;min-height:3rem;padding:.5rem .75rem;font:1rem var(--sans);border:2px solid #fff;border-radius:3px;min-width:0}
+.row input[aria-invalid=true]{border-color:#ff8a80}
+.trial :focus-visible{outline-color:#fff}
+.trial .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.trial .btn:hover{background:#d3e0d7;border-color:#d3e0d7}
+#formMsg{min-height:1.6em;margin:.75rem 0 0;color:#fff}
+footer{padding-block:1.5rem 2rem;font-size:.9375rem;color:var(--muted)}
+
+@media (max-width:56rem){
+  .hero,.split{grid-template-columns:minmax(0,1fr)}
+  .mail{min-height:26rem}
 }
-.band{background:var(--band);color:var(--on-band)}
-.split{display:grid;gap:2.5rem}
-@media (min-width:860px){.split{grid-template-columns:1fr 1fr;gap:5rem}}
-.band .lead{color:var(--band-muted)}
-dl{margin:0}
-dt{font-weight:700;font-size:1.15rem}
-dd{margin:.35rem 0 0;color:var(--band-muted)}
-dl div{padding-block:1.1rem;border-top:1px solid rgb(255 255 255/.2)}
-
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:650;padding-block:1.1rem;min-height:48px}
-details p{padding-bottom:1.2rem;color:var(--muted);max-width:40rem}
-
-form{margin-top:1.75rem;max-width:34rem}
-form label{display:block;font-weight:650;margin-bottom:.4rem}
-.field{display:flex;flex-wrap:wrap;gap:.6rem}
-input{flex:1 1 15rem;min-width:0;min-height:48px;padding:.6rem .85rem;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--muted);border-radius:6px}
-input[aria-invalid=true]{border-color:var(--late)}
-#msg{min-height:1.6em;margin-top:.6rem;font-weight:600}
-footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.9rem}
-noscript p{padding:1rem 1.25rem}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media (forced-colors:active){.aging span,.legend i{forced-color-adjust:none}.row[aria-pressed=true],.tones button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+@media (max-width:42rem){
+  table,tbody,caption{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+  tbody th,tbody td{border:0;padding:0}
+  tbody .amt{grid-column:2;grid-row:1;align-self:start;border:0}
+  .state,.age,td:last-child{grid-column:1/-1}
+  .actions{justify-content:flex-start;margin-top:.5rem}
+}
+@media (max-width:22rem){.steps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stamp.hit{animation:none}
+  .btn:active{transform:none}
+}
+@media (forced-colors:active){.steps button[aria-pressed=true]{outline:3px solid Highlight}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="wrap">
-  <a class="logo" href="#main">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#123d33"/><path d="M10 7v18h13" fill="none" stroke="#fff" stroke-width="4"/></svg>
-    Ledgerly
-  </a>
-  <nav aria-label="Main">
-    <a class="plain" href="#reminders">Reminders</a>
-    <a class="plain" href="#questions">Questions</a>
-    <a class="btn" href="#trial">Start free trial</a>
-  </nav>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#main">Ledgerly</a>
+    <a class="btn small" href="#trial">Start free trial</a>
+  </div>
 </header>
 
 <main id="main">
-  <div class="wrap">
-    <div class="intro">
-      <h1>You did the work. Ledgerly asks for the money.</h1>
-      <div>
-        <p>It chases your unpaid invoices with polite reminders, then firmer ones, and shows you who still owes what.</p>
-        <div class="actions">
-          <a class="btn" href="#trial">Start free trial</a>
-          <a class="btn ghost" href="#demo">Try the sample</a>
-        </div>
-      </div>
+  <div class="wrap hero">
+    <div>
+      <h1>You did the work. Stop asking twice.</h1>
+      <p class="lead">Ledgerly chases your unpaid invoices. It starts with a polite reminder, gets firmer as the days pass, and shows you who still owes what.</p>
+      <a class="btn" href="#trial">Start free trial</a>
     </div>
 
-    <div class="app" id="demo" role="region" aria-label="Interactive sample of Ledgerly">
-      <div class="app-head">
-        <div>
-          <div class="label">Still owed to you</div>
-          <div class="total" id="total">$7,370</div>
+    <section aria-labelledby="demoTitle" id="demo">
+      <h2 class="sr" id="demoTitle">See how a reminder changes as an invoice gets later</h2>
+      <div class="letter">
+        <div class="dial" id="dial" hidden>
+          <label for="days"><span>Days overdue</span> <output id="daysOut" for="days">3</output></label>
+          <input type="range" id="days" min="0" max="45" value="3">
+          <div class="steps" role="group" aria-label="Jump to a reminder">
+            <button type="button" data-day="3" aria-pressed="true">Friendly</button>
+            <button type="button" data-day="10" aria-pressed="false">Follow-up</button>
+            <button type="button" data-day="21" aria-pressed="false">Firm</button>
+            <button type="button" data-day="35" aria-pressed="false">Final</button>
+          </div>
         </div>
-        <span class="sample">Sample data. Nothing gets sent.</span>
-      </div>
-      <div class="aging" aria-hidden="true"><span class="s0"></span><span class="s1"></span><span class="s2"></span></div>
-      <div class="legend">
-        <span><i class="s0"></i>1–7 days late: <b id="b0"></b></span>
-        <span><i class="s1"></i>8–21 days: <b id="b1"></b></span>
-        <span><i class="s2"></i>22 days or more: <b id="b2"></b></span>
-      </div>
-      <noscript><p>Turn on JavaScript to try the sample. Ledgerly lists each unpaid invoice and shows the reminder that goes with it.</p></noscript>
-      <div class="cols">
-        <ul class="rows" id="rows" aria-label="Unpaid invoices"></ul>
         <div class="mail">
-          <div class="tones" role="group" aria-label="Reminder tone">
-            <button type="button" aria-pressed="false">Polite</button>
-            <button type="button" aria-pressed="false">Direct</button>
-            <button type="button" aria-pressed="false">Firm</button>
+          <p class="meta">To: <span id="to">Harbour Studio</span><br>Subject: <strong id="subject">A quick nudge about invoice INV-0042</strong></p>
+          <div id="body">
+            <p>Hi Harbour Studio,</p>
+            <p>I hope you're well. Invoice INV-0042 for $1,850.00 was due 3 days ago. It may just have slipped through.</p>
+            <p>Could you take a look when you have a moment? Thank you!</p>
           </div>
-          <div class="letter" id="letter"></div>
-          <div class="paid-row">
-            <button type="button" class="btn" id="pay">Mark as paid</button>
-            <button type="button" class="btn ghost" id="reset">Reset sample</button>
-          </div>
+          <span class="stamp" id="stamp" data-tone="0">Friendly</span>
         </div>
       </div>
-      <div class="status" id="status" role="status">Pick an invoice to see its reminder.</div>
+      <p class="note">Example invoice, wording and timing, made up to show the idea.</p>
+      <p class="sr" role="status" id="toneStatus"></p>
+    </section>
+  </div>
+
+  <section class="book" aria-labelledby="bookTitle">
+    <div class="wrap">
+      <h2 id="bookTitle">Who still owes you, on one page</h2>
+      <p class="lead">Every open invoice, how late it is, and which reminder it has reached. Try marking one as paid.</p>
+      <dl class="totals">
+        <div><dt>Still owed</dt><dd id="owed">$6,285.00</dd></div>
+        <div class="late"><dt>Of that, overdue</dt><dd id="late">$5,310.00</dd></div>
+      </dl>
+      <table>
+        <caption>Sample data. These clients and amounts are not real.</caption>
+        <thead><tr><th scope="col">Client</th><th scope="col" class="amt">Amount</th><th scope="col">Due</th><th scope="col">Reminder</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="rows">
+          <tr data-client="Northgate Café" data-inv="INV-0039" data-amt="640" data-days="35"><th scope="row">Northgate Café<small>INV-0039</small></th><td class="amt">$640.00</td><td class="age overdue">35 days late</td><td class="state">Final sent</td><td></td></tr>
+          <tr data-client="Harbour Studio" data-inv="INV-0042" data-amt="1850" data-days="21"><th scope="row">Harbour Studio<small>INV-0042</small></th><td class="amt">$1,850.00</td><td class="age overdue">21 days late</td><td class="state">Firm sent</td><td></td></tr>
+          <tr data-client="Pine &amp; Co" data-inv="INV-0044" data-amt="2400" data-days="10"><th scope="row">Pine &amp; Co<small>INV-0044</small></th><td class="amt">$2,400.00</td><td class="age overdue">10 days late</td><td class="state">Follow-up sent</td><td></td></tr>
+          <tr data-client="Mira Okafor" data-inv="INV-0045" data-amt="420" data-days="3"><th scope="row">Mira Okafor<small>INV-0045</small></th><td class="amt">$420.00</td><td class="age overdue">3 days late</td><td class="state">Friendly sent</td><td></td></tr>
+          <tr data-client="Juniper Labs" data-inv="INV-0046" data-amt="975" data-days="-6"><th scope="row">Juniper Labs<small>INV-0046</small></th><td class="amt">$975.00</td><td class="age">Due in 6 days</td><td class="state">None yet</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="sr" role="status" id="bookStatus"></p>
+    </div>
+  </section>
+
+  <div class="wrap split">
+    <h2>The awkward part is no longer yours</h2>
+    <div>
+      <h3>Chasing by hand</h3>
+      <ul>
+        <li>Check your bank, then your invoice folder</li>
+        <li>Work out how late each one is</li>
+        <li>Rewrite the same email, trying not to sound rude</li>
+        <li>Put it off until next week</li>
+      </ul>
+    </div>
+    <div>
+      <h3>With Ledgerly</h3>
+      <ul>
+        <li>See what is owed and who owes it</li>
+        <li>Polite reminders go out first</li>
+        <li>Firmer ones follow if the invoice stays unpaid</li>
+        <li>You get on with the next job</li>
+      </ul>
     </div>
   </div>
 
-  <section class="wrap" id="reminders" aria-labelledby="h-rem">
-    <h2 id="h-rem">Friendly first. Firmer if they stay quiet.</h2>
-    <p class="lead">Nobody wants to open with a threat, or send a fourth “just checking in”. Here is an example of how the tone steps up.</p>
-    <ol class="schedule">
-      <li>
-        <span class="when t0">3 days late</span>
-        <h3>A polite nudge</h3>
-        <q>Just a quick reminder that this one was due on Friday. Thanks!</q>
-      </li>
-      <li>
-        <span class="when t1">10 days late</span>
-        <h3>A direct follow-up</h3>
-        <q>This invoice is now 10 days overdue. Could you confirm when it will be paid?</q>
-      </li>
-      <li>
-        <span class="when t2">24 days late</span>
-        <h3>A firm request</h3>
-        <q>Payment is 24 days overdue. Please pay within 7 days of this message.</q>
-      </li>
-    </ol>
-  </section>
-
-  <section class="band" aria-labelledby="h-see">
-    <div class="wrap split">
-      <div>
-        <h2 id="h-see">Stop keeping it all in your head.</h2>
-        <p class="lead">One list answers the questions you would otherwise dig through your inbox and bank statement for.</p>
-      </div>
-      <dl>
-        <div><dt>Who owes you</dt><dd>Every unpaid invoice, by client.</dd></div>
-        <div><dt>How much</dt><dd>Each amount, and the total still outstanding.</dd></div>
-        <div><dt>How late</dt><dd>Days overdue, so you know which one needs attention first.</dd></div>
-      </dl>
+  <section class="trial" id="trial" aria-labelledby="trialTitle">
+    <div class="wrap">
+      <h2 id="trialTitle">Let the next reminder write itself</h2>
+      <p>Start a free trial and put your unpaid invoices where you can see them.</p>
+      <form id="form" method="post" action="" novalidate>
+        <label for="email">Your email</label>
+        <div class="row">
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="formMsg">
+          <button class="btn" type="submit">Start free trial</button>
+        </div>
+        <p id="formMsg" role="status"></p>
+        <noscript><p>Sign-up needs JavaScript in this preview.</p></noscript>
+      </form>
     </div>
-  </section>
-
-  <section class="wrap split" id="questions" aria-labelledby="h-q">
-    <h2 id="h-q">Before you hand over the chasing</h2>
-    <div>
-      <details>
-        <summary>Will it annoy my clients?</summary>
-        <p>The first reminders are polite and assume the invoice simply slipped through. The wording gets firmer only as it gets later.</p>
-      </details>
-      <details>
-        <summary>What happens when a client pays?</summary>
-        <p>Mark the invoice as paid and it leaves your outstanding total, with no more reminders for it.</p>
-      </details>
-      <details>
-        <summary>Is this debt collection?</summary>
-        <p>No. Ledgerly sends reminders and tracks what is owed. If a client still refuses to pay, you decide what to do next.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="wrap" id="trial" aria-labelledby="h-trial">
-    <h2 id="h-trial">Send the next reminder without writing it.</h2>
-    <p class="lead">Start your free trial with your email address.</p>
-    <form id="form" novalidate>
-      <label for="email">Email address</label>
-      <div class="field">
-        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="msg">
-        <button class="btn" type="submit" id="go">Start free trial</button>
-      </div>
-      <p id="msg" role="status"></p>
-    </form>
   </section>
 </main>
 
 <footer><div class="wrap">Ledgerly. Invoice reminders for freelancers.</div></footer>
 
 <script>
-(() => {
-  // Set to your signup endpoint. While empty, the form says that nothing was sent.
-  const SIGNUP_URL = "";
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n); };
+  var plural = function(n){ return n + (n === 1 ? " day" : " days"); };
 
-  const $ = id => document.getElementById(id);
-  const money = n => "$" + n.toLocaleString("en-US");
-  const seed = [
-    {client:"Northside Studio", contact:"Sam", no:"1042", amount:2400, days:24},
-    {client:"Harbor & Pine",    contact:"Alex", no:"1047", amount:3150, days:10},
-    {client:"Kestrel Films",    contact:"Jordan", no:"1051", amount:980,  days:16},
-    {client:"Maple Dental",     contact:"Robin", no:"1053", amount:840,  days:3}
+  var stages = [
+    {from:3, name:"Friendly", subject:"A quick nudge about invoice {inv}",
+     body:["Hi {client},","I hope you're well. Invoice {inv} for {amt} was due {days} ago. It may just have slipped through.","Could you take a look when you have a moment? Thank you!"]},
+    {from:10, name:"Follow-up", subject:"Following up: invoice {inv}",
+     body:["Hi {client},","I'm following up on invoice {inv} for {amt}, now {days} overdue.","Could you let me know the date you expect to pay it?"]},
+    {from:21, name:"Firm", subject:"Overdue: invoice {inv}, {amt}",
+     body:["Hi {client},","Invoice {inv} for {amt} is {days} overdue and I haven't received payment.","Please pay it within 7 days. If something is wrong with the invoice, tell me now so we can sort it out."]},
+    {from:35, name:"Final", subject:"Final reminder: invoice {inv}",
+     body:["{client},","This is a final reminder. Invoice {inv} for {amt} is {days} overdue, despite earlier messages.","Please pay in full within 7 days. After that I will pause further work and consider next steps to recover the amount."]}
   ];
-  const stage = d => d <= 7 ? 0 : d <= 21 ? 1 : 2;
-  const mails = [
-    i => ["Quick reminder: invoice " + i.no, "I hope you’re well. A quick reminder that invoice " + i.no + " for " + money(i.amount) + " was due " + i.days + " days ago. It may have slipped through, so here it is again.", "Thank you!"],
-    i => ["Invoice " + i.no + " is overdue", "Invoice " + i.no + " for " + money(i.amount) + " is now " + i.days + " days overdue. Could you confirm the date it will be paid?", "Thanks,"],
-    i => ["Payment required: invoice " + i.no, "Invoice " + i.no + " for " + money(i.amount) + " is " + i.days + " days overdue and remains unpaid despite earlier reminders. Please pay it within 7 days of this message.", "Regards,"]
-  ];
-
-  let list, sel, tone;
-  const toneButtons = [...document.querySelectorAll(".tones button")];
-
-  function el(tag, cls, text){
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
+  function stageFor(days){
+    var found = -1;
+    stages.forEach(function(s,i){ if(days >= s.from) found = i; });
+    return found;
   }
 
-  // Rows are built once per reset and updated in place, so keyboard focus is kept.
-  function build(){
-    $("rows").replaceChildren(...list.map((inv, n) => {
-      const li = el("li"), b = el("button", "row");
-      b.type = "button";
-      b.append(el("b", "", inv.client), el("span", "amt", money(inv.amount)),
-               el("span", "meta", "Invoice " + inv.no), el("span", "state"));
-      b.onclick = () => { sel = n; tone = stage(inv.days); render(); $("status").textContent = "Showing the reminder for " + inv.client + "."; };
-      li.append(b);
-      return li;
-    }));
-  }
+  /* reminder letter */
+  var inv = {client:"Harbour Studio", inv:"INV-0042", amt:1850};
+  var range = $("days"), stamp = $("stamp"), shown = 0;
+  var stepButtons = Array.prototype.slice.call(document.querySelectorAll(".steps button"));
 
   function render(){
-    const sums = [0,0,0];
-    document.querySelectorAll(".row").forEach((b, n) => {
-      const inv = list[n], s = b.querySelector(".state");
-      b.setAttribute("aria-pressed", n === sel);
-      b.classList.toggle("paid", !!inv.paid);
-      s.textContent = inv.paid ? "Paid" : inv.days + " days late";
-      s.className = "state t" + (inv.paid ? 0 : stage(inv.days));
-      if (!inv.paid) sums[stage(inv.days)] += inv.amount;
+    var d = Number(range.value), i = stageFor(d), s = stages[i];
+    var fill = function(t){
+      return t.replace(/\{client\}/g,inv.client).replace(/\{inv\}/g,inv.inv)
+              .replace(/\{amt\}/g,money(inv.amt)).replace(/\{days\}/g,plural(d));
+    };
+    $("daysOut").textContent = d;
+    range.setAttribute("aria-valuetext", plural(d) + ", " + (s ? s.name + " reminder" : "no reminder yet"));
+    $("to").textContent = inv.client;
+    $("subject").textContent = s ? fill(s.subject) : "Nothing to send yet";
+    $("body").replaceChildren.apply($("body"), (s ? s.body : ["In this example, the first reminder goes out on day 3. Until then your client has a little breathing room."]).map(function(t){
+      var p = document.createElement("p"); p.textContent = fill(t); return p;
+    }));
+    stamp.hidden = !s;
+    if(s){ stamp.textContent = s.name; stamp.dataset.tone = i; }
+    stepButtons.forEach(function(b,n){ b.setAttribute("aria-pressed", String(n === i)); });
+    if(i !== shown){
+      shown = i;
+      stamp.classList.remove("hit"); void stamp.offsetWidth; stamp.classList.add("hit");
+      $("toneStatus").textContent = s ? s.name + " reminder shown" : "No reminder yet";
+    }
+  }
+  $("dial").hidden = false;
+  range.addEventListener("input", render);
+  stepButtons.forEach(function(b){
+    b.addEventListener("click", function(){ range.value = b.dataset.day; render(); });
+  });
+
+  /* ledger */
+  var rows = Array.prototype.slice.call($("rows").rows);
+  function totals(){
+    var owed = 0, late = 0;
+    rows.forEach(function(r){
+      if(r.classList.contains("paid")) return;
+      owed += Number(r.dataset.amt);
+      if(Number(r.dataset.days) > 0) late += Number(r.dataset.amt);
     });
-    $("total").textContent = money(sums[0] + sums[1] + sums[2]);
-    document.querySelectorAll(".aging span").forEach((s, n) => s.style.flexGrow = sums[n]);
-    sums.forEach((v, n) => $("b" + n).textContent = money(v));
-
-    const inv = list[sel];
-    toneButtons.forEach((b, n) => { b.setAttribute("aria-pressed", !inv.paid && n === tone); b.disabled = !!inv.paid; });
-    $("pay").disabled = !!inv.paid;
-
-    const box = $("letter");
-    if (inv.paid){
-      const all = list.every(i => i.paid);
-      box.replaceChildren(
-        el("h3", "", all ? "Everyone has paid" : inv.client + " has paid"),
-        el("p", "", all ? "Nothing left to chase. Reset the sample to start again." : "No more reminders for invoice " + inv.no + "."));
-    } else {
-      const [subject, body, bye] = mails[tone](inv);
-      box.replaceChildren(
-        el("div", "label", "To " + inv.contact + " at " + inv.client),
-        el("h3", "", subject),
-        el("p", "", "Hi " + inv.contact + ","),
-        el("p", "", body),
-        el("p", "", bye));
+    $("owed").textContent = money(owed);
+    $("late").textContent = money(late);
+  }
+  function button(text, label){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn small quiet"; b.textContent = text;
+    b.setAttribute("aria-label", label);
+    return b;
+  }
+  rows.forEach(function(r){
+    var client = r.dataset.client, state = r.querySelector(".state"), original = state.textContent;
+    var box = document.createElement("div"); box.className = "actions";
+    var pay = button("Mark paid", "Mark paid: " + client);
+    pay.addEventListener("click", function(){
+      var paid = r.classList.toggle("paid");
+      state.textContent = paid ? "Paid, reminders stop" : original;
+      pay.textContent = paid ? "Undo" : "Mark paid";
+      pay.setAttribute("aria-label", (paid ? "Undo paid: " : "Mark paid: ") + client);
+      totals();
+      $("bookStatus").textContent = client + (paid ? " marked paid. " : " marked unpaid. ") + "Still owed " + $("owed").textContent;
+    });
+    if(stageFor(Number(r.dataset.days)) >= 0){
+      var see = button("See reminder", "See reminder for " + client);
+      see.addEventListener("click", function(){
+        inv = {client:client, inv:r.dataset.inv, amt:Number(r.dataset.amt)};
+        range.value = r.dataset.days; render();
+        $("demo").scrollIntoView({block:"nearest"});
+        range.focus({preventScroll:true});
+      });
+      box.appendChild(see);
     }
-  }
+    box.appendChild(pay);
+    r.cells[4].appendChild(box);
+  });
 
-  function reset(){
-    list = seed.map(i => ({...i}));
-    sel = 0; tone = stage(list[0].days);
-    build(); render();
-  }
-
-  toneButtons.forEach((b, n) => b.onclick = () => { tone = n; render(); $("status").textContent = b.textContent + " version shown."; });
-  $("pay").onclick = () => {
-    const inv = list[sel];
-    inv.paid = true; render();
-    $("status").textContent = money(inv.amount) + " from " + inv.client + " marked as paid. Total updated.";
-    const next = document.querySelector(".row:not(.paid)");
-    (next || $("reset")).focus({preventScroll:true});
-  };
-  $("reset").onclick = () => { reset(); $("status").textContent = "Sample reset."; };
-  reset();
-
-  const email = $("email"), msg = $("msg"), go = $("go");
-  function say(text, cls){ msg.textContent = text; msg.className = cls || ""; }
-  email.oninput = () => { email.removeAttribute("aria-invalid"); say(""); };
-  $("form").onsubmit = async e => {
-    e.preventDefault();
-    if (!email.value.trim() || !email.checkValidity()){
-      email.setAttribute("aria-invalid", "true");
-      say("Enter an email address like name@example.com.", "t2");
+  /* trial form: put the real sign-up address in the form's action attribute */
+  var form = $("form"), email = $("email"), msg = $("formMsg");
+  form.addEventListener("submit", function(e){
+    var value = email.value.trim(), ok = value !== "" && email.validity.valid;
+    email.setAttribute("aria-invalid", String(!ok));
+    if(!ok){
+      e.preventDefault();
+      msg.textContent = value ? "That email address looks incomplete. Check it and try again." : "Enter your email to start the trial.";
       email.focus();
-      return;
+    } else if(!form.getAttribute("action")){
+      e.preventDefault();
+      msg.textContent = "Sign-up isn't connected yet, so no account was created and your email was not sent anywhere.";
     }
-    if (!SIGNUP_URL){ say("Signup isn’t connected yet, so your address was not sent or saved.", "t1"); return; }
-    go.disabled = true; go.textContent = "Starting…";
-    try {
-      const r = await fetch(SIGNUP_URL, {method:"POST", body:new FormData(e.target), signal:AbortSignal.timeout(10000)});
-      if (!r.ok) throw new Error(r.status);
-      say("Thanks. Your trial request was received.", "t0");
-      e.target.reset();
-    } catch {
-      say("That didn’t go through. Check your connection and try again.", "t2");
-    }
-    go.disabled = false; go.textContent = "Start free trial";
-  };
+  });
+  email.addEventListener("input", function(){ email.removeAttribute("aria-invalid"); msg.textContent = ""; });
 })();
 </script>
 </body>

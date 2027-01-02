@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Choir, Galway | Come and sing on a Tuesday</title>
+<meta name="description" content="An amateur choir of sixty singers in Galway. No auditions. Come to an open rehearsal on a Tuesday.">
+<style>
+  :root {
+    --sea: #0f3d4c;
+    --deep: #082a36;
+    --foam: #f6f1e7;
+    --paper: #fffdf8;
+    --coral: #b8432f;
+    --sun: #f2b84b;
+    --ink: #1d2b30;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--foam); line-height: 1.65; font-size: 1.075rem; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; font-weight: normal; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; color: var(--sea); }
+  h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--paper); color: var(--ink); padding: .5rem 1rem; z-index: 2; }
+
+  header { background: linear-gradient(var(--deep), var(--sea)); color: var(--foam); position: relative; overflow: hidden; }
+  nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding-block: 1.25rem; }
+  .brand { font-family: var(--serif); font-size: 1.3rem; text-decoration: none; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+  nav ul a { text-decoration: none; font-size: .95rem; }
+  nav ul a:hover { text-decoration: underline; }
+  .hero { padding-block: 3.5rem 2rem; position: relative; z-index: 1; }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.25rem); max-width: 13ch; }
+  h1 em { color: var(--sun); }
+  .lead { max-width: 36rem; margin-block: 1.5rem 2rem; font-size: 1.2rem; }
+  .button { display: inline-block; background: var(--coral); color: #fff; padding: .85rem 1.5rem; border-radius: 99px; text-decoration: none; font-weight: 600; border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+  .button:hover { filter: brightness(1.1); }
+  .next { margin-top: 1.25rem; font-size: 1rem; }
+  .scene { display: block; width: 100%; height: clamp(120px, 22vw, 240px); }
+
+  section { padding-block: 4.5rem; }
+  .alt { background: var(--paper); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .card { background: var(--paper); border-top: 5px solid var(--sea); padding: 1.5rem; border-radius: 6px; box-shadow: 0 2px 12px rgb(8 42 54 / .08); }
+  .intro { max-width: 40rem; }
+
+  .parts { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.75rem 1rem; }
+  .parts button { background: var(--foam); border: 2px solid var(--sea); color: var(--sea); border-radius: 99px; padding: .7rem 1.4rem; font: 600 1rem var(--sans); cursor: pointer; }
+  .parts button[aria-pressed="true"] { background: var(--sea); color: #fff; }
+  #part-text { min-height: 3.5em; max-width: 38rem; }
+
+  details { background: var(--paper); border-radius: 6px; margin-top: .75rem; padding: 1rem 1.25rem; max-width: 46rem; }
+  summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; }
+  details p { margin-top: .6rem; }
+
+  .visit { background: var(--sea); color: var(--foam); }
+  .visit h2 { color: var(--foam); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .75rem 2rem; margin-block: 2rem; }
+  dt { font-weight: 700; color: var(--sun); }
+  .tbc { border-bottom: 2px dashed var(--sun); }
+
+  footer { background: var(--deep); color: var(--foam); padding-block: 2rem; font-size: .95rem; }
+
+  @media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: .15rem; } dd { margin-bottom: .8rem; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#">Harbour Choir</a>
+    <ul>
+      <li><a href="#night">A Tuesday night</a></li>
+      <li><a href="#part">Find your part</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="#visit">Come along</a></li>
+    </ul>
+  </nav>
+  <div class="wrap hero">
+    <h1>Come and sing <em>on a Tuesday.</em></h1>
+    <p class="lead">We're the Harbour Choir: sixty amateur singers in Galway. There are no auditions. Come to an open rehearsal and find out what your voice does in good company.</p>
+    <a class="button" href="#visit">Come to an open rehearsal</a>
+    <p class="next" id="next" hidden></p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="930" cy="120" r="55" fill="#f2b84b"/>
+    <g>
+      <path fill="#b8432f" d="M80 100h90v100H80z"/><path fill="#f2b84b" d="M170 120h80v80h-80z"/>
+      <path fill="#f6f1e7" d="M250 90h85v110h-85z"/><path fill="#5f97a3" d="M335 115h90v85h-90z"/>
+      <path fill="#d9775f" d="M425 100h80v100h-80z"/>
+      <path fill="#082a36" d="M75 102l50-35 50 35zM165 122l45-30 45 30zM245 92l48-35 47 35zM330 117l50-32 50 32zM420 102l45-30 45 30z"/>
+      <path stroke="#082a36" stroke-width="14" stroke-dasharray="14 16" d="M95 135h62M95 170h62M185 150h55M265 125h58M265 165h58M352 150h60M440 135h52M440 170h52"/>
+    </g>
+    <path fill="#f6f1e7" d="M690 70v112h-70z"/><path stroke="#f6f1e7" stroke-width="4" d="M694 60v130"/>
+    <path fill="#b8432f" d="M600 188h170l-25 25H625z"/>
+    <path fill="#2b6777" d="M0 196q75-18 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v44H0z"/>
+    <path fill="#f6f1e7" d="M0 222q75-18 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v18H0z"/>
+  </svg>
+</header>
+
+<main id="main">
+  <section id="night">
+    <div class="wrap">
+      <h2>Your first Tuesday</h2>
+      <p class="intro">You don't need to prepare anything. Here's how to think about the evening.</p>
+      <div class="grid">
+        <article class="card"><h3>Arrive</h3><p>Come in and say it's your first time. Sit wherever you like to begin with; you can try another section later.</p></article>
+        <article class="card"><h3>Warm up</h3><p>Everyone starts together with some stretching, breathing and easy scales. Nobody sings alone.</p></article>
+        <article class="card"><h3>Sing</h3><p>You'll join in with the songs we're working on. If you get lost, listen to the person beside you and hop back in.</p></article>
+        <article class="card"><h3>Head home</h3><p>There's nothing to sign on the night. If you enjoyed it, come back next Tuesday.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="part" class="alt">
+    <div class="wrap">
+      <h2>Find your part</h2>
+      <p class="intro">Not sure where you fit? Press a button to hear a comfortable middle note for each section, and hum along. This is only for fun. It isn't a test, and you don't have to know before you come.</p>
+      <div class="parts">
+        <button type="button" data-part="Soprano" data-freq="523.25" aria-pressed="false">Soprano</button>
+        <button type="button" data-part="Alto" data-freq="349.23" aria-pressed="false">Alto</button>
+        <button type="button" data-part="Tenor" data-freq="261.63" aria-pressed="false">Tenor</button>
+        <button type="button" data-part="Bass" data-freq="146.83" aria-pressed="false">Bass</button>
+      </div>
+      <p id="part-text" aria-live="polite">Turn your sound on, then pick one.</p>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Things people wonder</h2>
+      <details><summary>Do I have to audition?</summary><p>No. There are no auditions, on your first night or later.</p></details>
+      <details><summary>I can't read music. Is that a problem?</summary><p>Not at all. We're an amateur choir. You can learn by listening and repeating, and pick up the dots as you go if you like.</p></details>
+      <details><summary>I haven't sung since school.</summary><p>Then a Tuesday is a good time to start again. Your voice may take a few weeks to wake up, and that's normal.</p></details>
+      <details><summary>What if I'm not very good?</summary><p>In a choir of sixty, you're never on your own. You're welcome as you are.</p></details>
+      <details><summary>Can I bring a friend?</summary><p>Please do. Open rehearsals are a nice thing to try together.</p></details>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <h2>Come along on a Tuesday</h2>
+      <p class="intro">The best way to find out about the choir is to stand in the middle of it.</p>
+      <!-- BEFORE PUBLISHING: replace each "to be confirmed" below and remove class="tbc". -->
+      <dl>
+        <dt>Day</dt><dd>Tuesday (open rehearsal)</dd>
+        <dt>Time</dt><dd><span class="tbc">To be confirmed</span></dd>
+        <dt>Venue</dt><dd><span class="tbc">To be confirmed</span>, Galway</dd>
+        <dt>Cost</dt><dd><span class="tbc">To be confirmed</span></dd>
+        <dt>Contact</dt><dd><span class="tbc">To be confirmed</span></dd>
+        <dt>Bring</dt><dd>Yourself, and a bottle of water if you like</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Harbour Choir · Galway · Sixty voices, no auditions</div>
+</footer>
+
+<script>
+(function () {
+  // Next Tuesday, judged by the date in Ireland rather than on the visitor's device.
+  try {
+    var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Dublin", year: "numeric", month: "2-digit", day: "2-digit" })
+      .format(new Date()).split("-").map(Number);
+    var date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    date.setUTCDate(date.getUTCDate() + (2 - date.getUTCDay() + 7) % 7);
+    var label = date.toLocaleDateString("en-IE", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+    var next = document.getElementById("next");
+    next.textContent = "The next Tuesday is " + label + ". Check that we're rehearsing before you travel.";
+    next.hidden = false;
+  } catch (e) { /* The page reads fine without the date. */ }
+
+  var notes = {
+    Soprano: "Soprano: usually the highest part, and often the tune. If this note feels easy and bright, try sitting here.",
+    Alto: "Alto: the lower of the high voices, warm and full of lovely harmonies.",
+    Tenor: "Tenor: the higher of the low voices. If you like to soar a bit, this may be you.",
+    Bass: "Bass: the foundation. If your speaking voice is deep and this note sits comfortably, come on in."
+  };
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  var ctx, current;
+  var buttons = document.querySelectorAll(".parts button");
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+      document.getElementById("part-text").textContent = notes[button.dataset.part];
+      if (!AudioCtx) return;
+      ctx = ctx || new AudioCtx();
+      ctx.resume();
+      if (current) current.stop();
+      var osc = ctx.createOscillator(), gain = ctx.createGain(), now = ctx.currentTime;
+      osc.type = "triangle";
+      osc.frequency.value = Number(button.dataset.freq);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.2, now + 0.1);
+      gain.gain.linearRampToValueAtTime(0, now + 2);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 2);
+      current = osc;
+    });
+  });
+})();
+</script>
+</body>
+</html>

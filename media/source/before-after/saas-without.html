@@ -4,262 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ledgerly: invoice reminders for freelancers</title>
-<meta name="description" content="Ledgerly sends polite payment reminders, then firmer ones, and shows you who still owes what.">
+<meta name="description" content="Ledgerly follows up on unpaid invoices with polite reminders, then firmer ones, and shows who still owes you what.">
 <style>
-  :root{
-    --paper:#f6f3ea; --card:#fffdf7; --ink:#182a22; --soft:#56655d;
-    --line:#d8d3c3; --green:#1f6b4a; --green-dark:#154d35; --red:#a8362a; --amber:#8a5a00;
-    --serif:Georgia,"Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
-  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
-  h1{font-size:clamp(2.4rem,5.5vw,3.9rem);letter-spacing:-.02em}
-  h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:12px}
-  h3{font-size:1.3rem;margin-bottom:6px}
-  p.lead{color:var(--soft);font-size:1.15rem;max-width:36em}
-  a{color:var(--green)}
-  :focus-visible{outline:3px solid var(--green);outline-offset:3px}
-
-  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-  .logo{font:700 1.4rem var(--serif);color:var(--ink);text-decoration:none}
-  .logo span{color:var(--green)}
-  .btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:6px;
-    padding:12px 22px;font:600 1rem var(--sans);cursor:pointer;text-decoration:none}
-  .btn:hover{background:var(--green-dark)}
-
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  .hero{border:0;padding-top:40px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
-  .hero p.lead{margin:20px 0 28px}
-  .hero .alt{margin-left:18px}
-
-  .ledger{background:var(--card);border:1px solid var(--line);border-radius:10px;
-    box-shadow:0 18px 40px -24px rgba(24,42,34,.45);padding:22px}
-  .ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .total{font:2.2rem var(--serif);font-variant-numeric:tabular-nums}
-  .small{font-size:.85rem;color:var(--soft)}
-  ul.rows{list-style:none;margin-top:14px}
-  .rows li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;
-    padding:12px 0;border-top:1px solid var(--line)}
-  .rows .amt{font-variant-numeric:tabular-nums;font-weight:600}
-  .rows button{font:600 .8rem var(--sans);background:none;border:1px solid var(--line);
-    border-radius:5px;padding:5px 9px;cursor:pointer;color:var(--ink);min-width:88px}
-  .rows button:hover{border-color:var(--green)}
-  .rows li.paid .who,.rows li.paid .amt{text-decoration:line-through;opacity:.55}
-  .tag{display:block;font-size:.8rem;color:var(--soft)}
-  .tag.late{color:var(--red)} .tag.warn{color:var(--amber)}
-
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
-  .tabs button{background:none;border:1px solid var(--line);border-radius:30px;padding:9px 18px;
-    font:600 .95rem var(--sans);color:var(--ink);cursor:pointer}
-  .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .mail{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);
-    border-radius:8px;padding:24px;max-width:680px}
-  .mail[data-tone="1"]{border-left-color:var(--amber)}
-  .mail[data-tone="2"]{border-left-color:var(--red)}
-  .mail .subject{font-weight:700;margin-bottom:12px}
-  .mail .body{white-space:pre-line}
-
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px;list-style:none;counter-reset:s}
-  .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
-  .steps li::before{content:counter(s);font:2rem var(--serif);color:var(--green)}
-
-  details{border-bottom:1px solid var(--line);padding:16px 0;max-width:720px}
-  summary{cursor:pointer;font-weight:600}
-  details p{margin-top:8px;color:var(--soft)}
-
-  .trial{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:56px 24px;text-align:center;margin-bottom:48px}
-  .trial p{opacity:.85;margin-bottom:24px}
-  form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  input[type=email]{font:1rem var(--sans);padding:12px 14px;border-radius:6px;border:1px solid var(--line);width:min(340px,100%)}
-  .trial .btn{background:#d9f0a3;color:var(--ink)}
-  #status{margin:16px 0 0;min-height:1.6em}
-  footer{padding:0 0 32px;color:var(--soft);font-size:.9rem}
-
-  @media (max-width:820px){
-    .hero,.steps{grid-template-columns:1fr}
-    .hero .alt{display:block;margin:14px 0 0}
-  }
-  @media (max-width:440px){
-    .rows li{grid-template-columns:1fr auto}
-    .rows button{grid-column:2}
-  }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{
+  --paper:#f7f5ef; --card:#fffefb; --ink:#17231f; --muted:#55645e; --line:#dcd8cc;
+  --green:#14624a; --green-dark:#0d4735; --amber:#8a5a00; --amber-bg:#fbedc8;
+  --red:#a33224; --red-bg:#f8ded8; --ok-bg:#dcefe4;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:clamp(2.3rem,5.5vw,3.8rem)}
+h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:12px}
+h3{font-size:1.1rem;margin-bottom:6px}
+a{color:var(--green)}
+:focus-visible{outline:3px solid #d99a1b;outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.logo{font:700 1.4rem var(--serif);color:var(--ink);text-decoration:none}
+.logo span{color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:8px;padding:13px 22px;font:600 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--green-dark)}
+.btn.small{padding:8px 16px;font-size:.92rem}
+section{padding:72px 0}
+.hero{padding-top:40px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.lead{font-size:1.18rem;color:var(--muted);margin:20px 0 28px;max-width:32em}
+.sub{color:var(--muted);max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(23,35,31,.08)}
+.ledger{overflow:hidden}
+.ledger-top{padding:20px 22px;border-bottom:3px double var(--line)}
+.ledger-top small{color:var(--muted);display:block}
+.total{font:2.4rem var(--serif);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 4px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:5px 13px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+ul.rows{list-style:none;padding:0 22px 8px}
+.rows li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border:0}
+.rows small{display:block;color:var(--muted);font-size:.82rem}
+.amt{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.tag{font-size:.76rem;font-weight:600;border-radius:99px;padding:3px 10px;min-width:84px;text-align:center}
+.polite{background:var(--ok-bg);color:var(--green-dark)}
+.firm{background:var(--amber-bg);color:var(--amber)}
+.final{background:var(--red-bg);color:var(--red)}
+.note{font-size:.8rem;color:var(--muted);padding:0 22px 14px}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:32px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;cursor:pointer}
+.tab small{display:block;color:var(--muted);font-size:.84rem}
+.tab[aria-selected="true"]{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.mail{padding:26px;background:var(--paper)}
+.mail .subject{font-weight:700;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.mail p{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+.grid div{border-top:3px double var(--ink);padding-top:16px}
+.grid p{color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+.narrow{max-width:720px}
+.cta{background:var(--green-dark);color:#fff;text-align:center}
+.cta p{color:#cfe3da;margin-bottom:24px}
+form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input{flex:1 1 220px;border:0;border-radius:8px;padding:13px 14px;font:inherit}
+.cta .btn{background:#f4c95d;color:var(--ink)}
+.cta .btn:hover{background:#ffd978}
+#msg{min-height:1.6em;margin:14px 0 0;color:#fff}
+footer{padding-top:28px;padding-bottom:28px;color:var(--muted);font-size:.9rem}
+@media (max-width:820px){
+  .hero,.steps,.grid{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .hero{padding-top:24px}
+}
+@media (max-width:440px){
+  .rows li{grid-template-columns:1fr auto}
+  .rows .tag{grid-column:1/-1;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header class="wrap">
   <a class="logo" href="#">Ledger<span>ly</span></a>
-  <a class="btn" href="#trial">Start free trial</a>
+  <a class="btn small" href="#trial">Start free trial</a>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>You did the work. Stop chasing the money.</h1>
-      <p class="lead">Ledgerly sends polite payment reminders, follows up with firmer ones if they're ignored, and shows you exactly who still owes what.</p>
-      <a class="btn" href="#trial">Start free trial</a>
-      <a class="alt" href="#reminders">Read the reminders</a>
-    </div>
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>You did the work. Let Ledgerly ask for the money.</h1>
+    <p class="lead">Ledgerly follows up on your unpaid invoices with polite reminders, then firmer ones, and shows you exactly who still owes what.</p>
+    <a class="btn" href="#trial">Start free trial</a>
+    <p style="margin-top:14px"><a href="#reminders">See what your clients receive</a></p>
+  </div>
 
-    <div class="ledger">
-      <div class="ledger-head">
-        <div>
-          <div class="small">Still owed to you</div>
-          <div class="total" id="total" aria-live="polite">$6,130</div>
-        </div>
-        <div class="small">Sample data. Try marking one paid.</div>
+  <div class="card ledger">
+    <div class="ledger-top">
+      <small id="totalLabel">Total outstanding</small>
+      <div class="total" id="total" aria-live="polite">$7,020</div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter invoices by reminder stage">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="polite" aria-pressed="false">Polite</button>
+      <button class="chip" type="button" data-f="firm" aria-pressed="false">Firm</button>
+      <button class="chip" type="button" data-f="final" aria-pressed="false">Final</button>
+    </div>
+    <ul class="rows">
+      <li data-s="final" data-a="3200"><div>Northwind Studio<small>#1038 · 34 days overdue</small></div><span class="tag final">Final notice</span><span class="amt">$3,200</span></li>
+      <li data-s="firm" data-a="1850"><div>Harbor &amp; Pine<small>#1041 · 16 days overdue</small></div><span class="tag firm">Firm</span><span class="amt">$1,850</span></li>
+      <li data-s="polite" data-a="1250"><div>Juniper Café<small>#1044 · 4 days overdue</small></div><span class="tag polite">Polite</span><span class="amt">$1,250</span></li>
+      <li data-s="polite" data-a="720"><div>M. Okafor<small>#1045 · 2 days overdue</small></div><span class="tag polite">Polite</span><span class="amt">$720</span></li>
+    </ul>
+    <p class="note">Example data.</p>
+  </div>
+</section>
+
+<section class="band" id="reminders">
+  <div class="wrap">
+    <h2>Polite first. Firmer if they stay quiet.</h2>
+    <p class="sub">Each stage has its own tone, so you never have to work out how to word the awkward email. Pick a stage to read a sample.</p>
+    <div class="steps">
+      <div class="tabs" role="tablist" aria-label="Reminder stages" aria-orientation="vertical">
+        <button class="tab" role="tab" type="button" id="t0" aria-controls="mail" aria-selected="true"><strong>1. Polite nudge</strong><small>Just past the due date</small></button>
+        <button class="tab" role="tab" type="button" id="t1" aria-controls="mail" aria-selected="false" tabindex="-1"><strong>2. Firm follow-up</strong><small>A couple of weeks late</small></button>
+        <button class="tab" role="tab" type="button" id="t2" aria-controls="mail" aria-selected="false" tabindex="-1"><strong>3. Final notice</strong><small>A month or more late</small></button>
       </div>
-      <ul class="rows" id="rows">
-        <li data-amount="3200">
-          <div class="who">Northside Studio<span class="tag late">31 days late · final notice sent</span></div>
-          <span class="amt">$3,200</span>
-          <button type="button" aria-pressed="false">Mark paid</button>
-        </li>
-        <li data-amount="1850">
-          <div class="who">Harbor &amp; Pine<span class="tag warn">12 days late · firm reminder sent</span></div>
-          <span class="amt">$1,850</span>
-          <button type="button" aria-pressed="false">Mark paid</button>
-        </li>
-        <li data-amount="1080">
-          <div class="who">Juniper Café<span class="tag">Due in 3 days · friendly heads-up sent</span></div>
-          <span class="amt">$1,080</span>
-          <button type="button" aria-pressed="false">Mark paid</button>
-        </li>
-      </ul>
+      <div class="card mail" id="mail" role="tabpanel" aria-labelledby="t0" tabindex="0">
+        <div class="subject" id="subject">Subject: A quick reminder about invoice #1044</div>
+        <div id="body">
+          <p>Hi Sam,</p>
+          <p>I hope your week is going well. Invoice #1044 for $1,250 was due a few days ago, and I wanted to make sure it didn't slip through the cracks.</p>
+          <p>If it's already on its way, thank you, and please ignore this.</p>
+          <p>Best,<br>Alex</p>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="reminders">
-    <h2>Polite first. Firmer when it counts.</h2>
-    <p class="lead">You shouldn't have to work out how to ask for your own money at 11pm. Here is how the tone changes as an invoice gets older.</p>
-    <div class="tabs" role="tablist" aria-label="Reminder stage">
-      <button type="button" role="tab" id="tab0" aria-controls="mail" aria-selected="true">Friendly nudge</button>
-      <button type="button" role="tab" id="tab1" aria-controls="mail" aria-selected="false" tabindex="-1">Firm reminder</button>
-      <button type="button" role="tab" id="tab2" aria-controls="mail" aria-selected="false" tabindex="-1">Final notice</button>
-    </div>
-    <article class="mail" id="mail" role="tabpanel" aria-labelledby="tab0" data-tone="0" tabindex="0">
-      <p class="small" id="when">Example: 1 day after the due date</p>
-      <p class="subject" id="subject">Quick reminder: invoice #104</p>
-      <p class="body" id="body">Hi Sam,
+<section class="wrap">
+  <h2>Less chasing, more working</h2>
+  <div class="grid">
+    <div><h3>Reminders that follow up</h3><p>Ledgerly keeps at it when an invoice goes unanswered, so following up doesn't depend on you remembering.</p></div>
+    <div><h3>A tone that fits the delay</h3><p>A client who is two days late gets a friendly nudge. One who is a month late gets a clear, direct message.</p></div>
+    <div><h3>One list of who owes what</h3><p>See every open invoice, how late it is and which reminder stage it has reached, without digging through your inbox.</p></div>
+  </div>
+</section>
 
-Just a friendly note that invoice #104 for $1,850 was due yesterday. If it's already on its way, please ignore this.
+<section class="wrap narrow">
+  <h2>Fair questions</h2>
+  <details><summary>Will reminders annoy my clients?</summary><p>The first reminder is written as a friendly check-in that assumes an honest oversight. The wording only gets firmer if the invoice stays unpaid.</p></details>
+  <details><summary>Is Ledgerly a debt collection agency?</summary><p>No. Ledgerly helps you send your own reminders. It doesn't collect debts for you or give legal advice.</p></details>
+  <details><summary>Who is it for?</summary><p>Freelancers who send invoices and would rather not spend their evenings asking to be paid.</p></details>
+</section>
 
-Thanks so much,
-Alex</p>
-    </article>
-  </section>
-
-  <section>
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><h3>Add your invoice</h3><p>Enter the client, the amount and the due date.</p></li>
-      <li><h3>Ledgerly follows up</h3><p>Reminders start politely and get firmer while the invoice stays unpaid.</p></li>
-      <li><h3>See who owes what</h3><p>One list shows every open balance and how late it is. Mark an invoice paid and it drops off your total.</p></li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Fair questions</h2>
-    <details>
-      <summary>Will reminders annoy my good clients?</summary>
-      <p>The first message is written for someone who simply forgot. The firmer wording is only for invoices that stay unpaid.</p>
-    </details>
-    <details>
-      <summary>What if a client has already paid?</summary>
-      <p>Mark the invoice paid and it leaves your list of money owed, so there's nothing left to chase.</p>
-    </details>
-    <details>
-      <summary>Is Ledgerly a debt collection agency?</summary>
-      <p>No. Ledgerly helps you send reminders about your own invoices. It doesn't collect debts for you or give legal advice.</p>
-    </details>
-  </section>
-
-  <section class="trial" id="trial">
-    <h2>Start your free trial</h2>
-    <p>Put your open invoices in one place and let the follow-ups begin.</p>
+<section class="cta" id="trial">
+  <div class="wrap">
+    <h2>Stop writing "just checking in"</h2>
+    <p>Start your free trial of Ledgerly.</p>
     <form id="signup">
-      <label for="email" hidden>Email address</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <button class="btn" type="submit">Start free trial</button>
     </form>
-    <p id="status" role="status"></p>
-  </section>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
 </main>
 
-<footer class="wrap">© <span id="year">2026</span> Ledgerly</footer>
+<footer class="wrap">© <span id="year">2027</span> Ledgerly</footer>
 
 <script>
-  // Set this to your real sign-up page. The email is passed as ?email=
-  const SIGNUP_URL = "";
+// Set this to your real signup page. The email is passed as ?email=...
+const SIGNUP_URL = "";
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 
-  // Sample ledger
-  const rows = [...document.querySelectorAll("#rows li")];
-  rows.forEach(row => {
-    const button = row.querySelector("button");
-    button.addEventListener("click", () => {
-      const paid = row.classList.toggle("paid");
-      button.textContent = paid ? "Undo" : "Mark paid";
-      button.setAttribute("aria-pressed", paid);
-      const owed = rows.filter(r => !r.classList.contains("paid"))
-                       .reduce((sum, r) => sum + Number(r.dataset.amount), 0);
-      document.getElementById("total").textContent = "$" + owed.toLocaleString("en-US");
-    });
+// Ledger filter
+$$(".chip").forEach(chip => chip.addEventListener("click", () => {
+  const f = chip.dataset.f;
+  let sum = 0;
+  $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+  $$(".rows li").forEach(li => {
+    li.hidden = f !== "all" && li.dataset.s !== f;
+    li.style.display = li.hidden ? "none" : "";
+    if (!li.hidden) sum += Number(li.dataset.a);
   });
+  $("#total").textContent = "$" + sum.toLocaleString("en-US");
+  $("#totalLabel").textContent = f === "all" ? "Total outstanding" : "Outstanding at this stage";
+}));
 
-  // Reminder tabs
-  const mails = [
-    ["Example: 1 day after the due date", "Quick reminder: invoice #104",
-     "Hi Sam,\n\nJust a friendly note that invoice #104 for $1,850 was due yesterday. If it's already on its way, please ignore this.\n\nThanks so much,\nAlex"],
-    ["Example: 10 days after the due date", "Overdue: invoice #104 ($1,850)",
-     "Hi Sam,\n\nInvoice #104 for $1,850 is now 10 days overdue. Please arrange payment this week, or reply with the date I can expect it.\n\nThank you,\nAlex"],
-    ["Example: 30 days after the due date", "Final notice: invoice #104",
-     "Sam,\n\nInvoice #104 for $1,850 is 30 days overdue and I haven't received payment. Please pay within 7 days. After that I will pause further work and consider my next steps.\n\nAlex"]
-  ];
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  function select(i) {
-    tabs.forEach((t, n) => {
-      t.setAttribute("aria-selected", n === i);
-      t.tabIndex = n === i ? 0 : -1;
-    });
-    const [when, subject, body] = mails[i];
-    document.getElementById("when").textContent = when;
-    document.getElementById("subject").textContent = subject;
-    document.getElementById("body").textContent = body;
-    const panel = document.getElementById("mail");
-    panel.dataset.tone = i;
-    panel.setAttribute("aria-labelledby", "tab" + i);
-  }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(i));
-    tab.addEventListener("keydown", e => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      const next = (i + step + tabs.length) % tabs.length;
-      select(next);
-      tabs[next].focus();
-    });
-  });
-
-  // Trial form
-  document.getElementById("signup").addEventListener("submit", e => {
+// Sample reminders
+const mails = [
+  { subject: $("#subject").textContent, body: $("#body").innerHTML },
+  { subject: "Subject: Invoice #1041 is now overdue",
+    body: "<p>Hi Dana,</p><p>Invoice #1041 for $1,850 is now 16 days past due and I haven't received payment or heard from you.</p><p>Please pay it within 7 days, or reply today with the date I can expect it.</p><p>Thanks,<br>Alex</p>" },
+  { subject: "Subject: Final notice for invoice #1038",
+    body: "<p>Hi Chris,</p><p>Invoice #1038 for $3,200 is 34 days overdue, despite earlier reminders.</p><p>Please pay the full amount within 7 days. If I don't receive it, I will pause further work and consider my options for recovering the balance.</p><p>Regards,<br>Alex</p>" }
+];
+const tabs = $$(".tab");
+function select(i) {
+  tabs.forEach((t, n) => { t.setAttribute("aria-selected", n === i); t.tabIndex = n === i ? 0 : -1; });
+  $("#subject").textContent = mails[i].subject;
+  $("#body").innerHTML = mails[i].body;
+  $("#mail").setAttribute("aria-labelledby", "t" + i);
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => select(i));
+  tab.addEventListener("keydown", e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
     e.preventDefault();
-    const email = document.getElementById("email").value;
-    if (SIGNUP_URL) {
-      const url = new URL(SIGNUP_URL, location.href);
-      url.searchParams.set("email", email);
-      location.assign(url);
-    } else {
-      document.getElementById("status").textContent =
-        "Sign-up isn't open yet, so your email has not been saved.";
-    }
+    const next = (i + step + tabs.length) % tabs.length;
+    select(next);
+    tabs[next].focus();
   });
+});
+
+// Trial signup
+$("#signup").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!SIGNUP_URL) {
+    $("#msg").textContent = "Signups aren't open yet. Your email has not been saved.";
+    return;
+  }
+  const url = new URL(SIGNUP_URL, location.href);
+  url.searchParams.set("email", $("#email").value);
+  location.assign(url);
+});
+
+$("#year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>

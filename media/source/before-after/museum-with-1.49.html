@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Keys, Lille: plan your visit</title>
+<meta name="description" content="A small museum in Lille with 4,000 keys and locks. Open Thursday to Sunday. Pick a day and a time for your visit.">
+<meta property="og:title" content="Museum of Keys, Lille">
+<meta property="og:description" content="4,000 keys and locks. Open Thursday to Sunday.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#8e3524">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238e3524'/%3E%3Cg fill='none' stroke='%23e3b24a' stroke-width='3'%3E%3Ccircle cx='10' cy='16' r='5'/%3E%3Cpath d='M15 16h13M22 16v6M27 16v5'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Museum","name":"Museum of Keys","description":"A small museum with 4,000 keys and locks.","address":{"@type":"PostalAddress","addressLocality":"Lille","addressCountry":"FR"}}
+</script>
+<style>
+:root{
+  --brick:#8e3524; --brick-deep:#6f271a; --brass:#e3b24a; --iron:#1f1a17;
+  --chalk:#f8efe2; --steel:#c9c4bc;
+  --slab:Rockwell,"Rockwell Nova","Roboto Slab","Sitka Heading","DejaVu Serif",Georgia,serif;
+  --text:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--brick);color:var(--chalk);font:1.0625rem/1.55 var(--text)}
+h1,h2,h3{font-family:var(--slab);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 2rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--chalk);color:var(--iron);padding:.75rem 1rem;z-index:5}
+:focus-visible{outline:3px solid var(--chalk);outline-offset:3px}
+.board :focus-visible{outline-color:var(--iron)}
+
+header{border-bottom:2px solid rgba(248,239,226,.35)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem;padding:.6rem 0}
+.mark{font:700 1.15rem var(--slab);text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav{display:flex;gap:1.25rem}
+nav a{min-height:44px;display:flex;align-items:center;text-underline-offset:.3em}
+
+.intro{display:grid;gap:1rem;padding:clamp(1.75rem,5vw,3.5rem) 0 2rem}
+h1{font-size:clamp(2.3rem,1rem + 5.4vw,5.25rem);max-width:15ch}
+.intro p{max-width:48ch;font-size:1.15rem}
+.planner{display:grid;gap:1.5rem;padding-bottom:4rem;align-items:start}
+@media(min-width:940px){
+  .planner{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem}
+  .result{position:sticky;top:1rem}
+}
+
+.board{background:var(--brass);color:var(--iron);padding:clamp(1rem,3vw,2rem);border-radius:4px}
+.board h2{font-size:1.6rem;margin-bottom:1.25rem}
+fieldset{border:0;padding:0;margin:0 0 1.75rem;min-width:0}
+legend{font:700 1.05rem var(--slab);padding:0;margin-bottom:.6rem}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.cal .head{text-align:center;font-weight:700;border-bottom:2px solid var(--iron)}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--iron);border-radius:3px;line-height:1.15;text-align:center;padding:.25rem;font-variant-numeric:tabular-nums}
+.opt b{font:700 1.25rem var(--slab)}
+.opt small{font-size:.8rem}
+.opt input:hover:not(:disabled)+span{background:#eec56b}
+.opt input:checked+span{background:var(--iron);color:var(--chalk)}
+.opt input:focus-visible+span{outline:3px solid var(--iron);outline-offset:3px}
+.opt input:disabled{cursor:not-allowed}
+.opt input:disabled+span{border-style:dashed;opacity:.5;text-decoration:line-through}
+
+/* time slots hang like key tags */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.6rem}
+.slots .opt span{border-radius:28px 28px 4px 4px;min-height:74px;padding-top:1.25rem}
+.slots .opt span::before{content:"";position:absolute;top:9px;width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
+.note{font-size:.92rem;margin-top:.6rem}
+
+.stepper{display:flex;align-items:center;gap:.5rem}
+button,.btn{font:700 1rem var(--text);min-height:48px;border-radius:3px;border:2px solid currentColor;background:transparent;color:inherit;padding:.5rem 1.1rem;cursor:pointer}
+.stepper button{width:48px;padding:0;font-size:1.5rem}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stepper output{min-width:7.5rem;text-align:center;font-weight:700}
+
+.lockbox{background:var(--iron);border-radius:4px;padding:1rem}
+.lockbox svg{display:block;width:100%;height:auto}
+.state{font:700 1.05rem var(--slab);color:var(--brass);min-height:1.6em;margin-top:.5rem}
+.ticket{padding:1.25rem 0 0}
+.ticket h3{font-size:clamp(1.4rem,1rem + 1.6vw,2.1rem)}
+.ticket .code{margin-top:.5rem;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.primary{background:var(--chalk);color:var(--iron);border-color:var(--chalk)}
+.primary:hover:not(:disabled){background:var(--brass);border-color:var(--brass)}
+.warn{margin-top:1rem;border-left:4px solid var(--brass);padding-left:.9rem;font-size:.97rem}
+
+.collection{background:var(--iron);padding:clamp(3rem,8vw,6rem) 0}
+.collection h2{font-size:clamp(3.5rem,14vw,10rem);color:var(--brass);font-variant-numeric:tabular-nums}
+.collection h2 span{display:block;font-size:clamp(1.4rem,3.5vw,2.4rem);color:var(--chalk)}
+.collection p{max-width:52ch;margin-top:1rem;color:var(--steel)}
+#wall{display:block;width:100%;margin-top:2.5rem}
+
+.visit{padding:clamp(3rem,8vw,6rem) 0}
+.visit h2{font-size:clamp(2rem,5vw,3.5rem)}
+.week{list-style:none;margin:2rem 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:10px solid var(--iron)}
+.week li{text-align:center;padding-top:.4rem;font-weight:700}
+.week svg{display:block;margin:0 auto .35rem;width:min(44px,90%);height:96px}
+.week small{display:block;font-weight:400;font-size:.8rem}
+dl{display:grid;gap:1.5rem;margin:0}
+@media(min-width:700px){dl{grid-template-columns:repeat(3,1fr)}}
+dt{font:700 1.2rem var(--slab);border-top:2px solid rgba(248,239,226,.4);padding-top:.75rem}
+dd{margin:.4rem 0 0}
+footer{background:var(--brick-deep);padding:2rem 0;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active{transform:none!important}}
+@media(forced-colors:active){.opt input:checked+span{outline:4px solid Highlight}}
+</style>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to choosing a time</a>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Museum of Keys, Lille</a>
+    <nav aria-label="Main">
+      <a href="#plan">Pick a time</a>
+      <a href="#collection">Collection</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="intro">
+      <h1>4,000 keys and locks. Cut one for your visit.</h1>
+      <p>A small museum in Lille, open Thursday to Sunday. Choose your day and time, and watch the key for it take shape.</p>
+    </div>
+
+    <div class="planner" id="plan">
+      <form class="board" id="form">
+        <h2>Pick your time</h2>
+        <noscript><p>Choosing a time needs JavaScript. The museum is open Thursday to Sunday.</p></noscript>
+        <fieldset>
+          <legend>Day</legend>
+          <div class="cal" id="days">
+            <div class="head">Thu</div><div class="head">Fri</div><div class="head">Sat</div><div class="head">Sun</div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Arrival time</legend>
+          <div class="slots" id="slots"></div>
+          <p class="note">Sample times for this preview. The museum's real hours still need to be added.</p>
+        </fieldset>
+        <fieldset style="margin-bottom:0">
+          <legend>Visitors</legend>
+          <div class="stepper">
+            <button type="button" id="less" aria-label="One visitor fewer">−</button>
+            <output id="count" aria-live="polite">2 visitors</output>
+            <button type="button" id="more" aria-label="One visitor more">+</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="result" aria-labelledby="summary">
+        <div class="lockbox">
+          <svg id="lock" viewBox="-150 0 730 232" role="img" aria-label="Cross-section of a pin lock. When the key for your visit is fully in, all six pins line up and the lock can turn.">
+            <rect x="200" y="6" width="360" height="92" fill="#6d665e"/>
+            <rect x="200" y="102" width="360" height="114" fill="#8a6a2c"/>
+            <rect x="200" y="148" width="352" height="54" fill="#33291b"/>
+            <g id="chambers"></g>
+            <path id="key" fill="#e3b24a" stroke="#f8efe2" stroke-width="1.5"/>
+            <g id="pins"></g>
+            <line id="shear" x1="200" y1="100" x2="560" y2="100" stroke="#f8efe2" stroke-width="2" stroke-dasharray="6 6"/>
+          </svg>
+          <p class="state" id="state" role="status">Choose a day and a time to cut your key.</p>
+        </div>
+        <div class="ticket">
+          <h3 id="summary" aria-live="polite">Your visit is not chosen yet</h3>
+          <p class="code" id="code">Six pins, six cuts. Each choice changes the shape.</p>
+          <div class="actions">
+            <button type="button" class="primary" id="ics" disabled>Add to my calendar</button>
+            <button type="button" id="copy" disabled>Copy details</button>
+          </div>
+          <p class="note" id="feedback" role="status"></p>
+          <p class="warn"><strong>This does not reserve a place yet.</strong> Online booking is not connected. Your choice stays on your device and nothing is sent to the museum.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="collection" id="collection">
+    <div class="wrap">
+      <h2>4,000<span>keys and locks in one small museum</span></h2>
+      <p>Below is one drawing for each piece, so you can see how many that is. The shapes are illustrations, not portraits of objects in the collection.</p>
+      <canvas id="wall" role="img" aria-label="A wall of 4,000 small drawings of keys and padlocks."></canvas>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <h2>Open four days a week</h2>
+      <ul class="week" id="week"></ul>
+      <dl>
+        <div><dt>When</dt><dd>Thursday, Friday, Saturday and Sunday. Closed Monday to Wednesday. Public holiday opening is still to be confirmed.</dd></div>
+        <div><dt>Where</dt><dd>Lille, France. The street address is still to be added.</dd></div>
+        <div><dt>Tickets and access</dt><dd>Prices and step-free access details are still to be added.</dd></div>
+      </dl>
+      <div class="actions" style="margin-top:2rem"><a class="btn primary" href="#plan" style="display:inline-flex;align-items:center;text-decoration:none">Pick a time</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Museum of Keys, Lille. Open Thursday to Sunday.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg";
+var TIMES=["10:30","11:30","14:00","15:00","16:00"]; // sample data: replace with real slots
+var reduce=matchMedia("(prefers-reduced-motion: reduce)");
+var choice={day:null,time:null,people:2};
+
+/* ---------- dates, always in Lille time ---------- */
+function parisParts(d){
+  var o={};
+  new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+    .formatToParts(d).forEach(function(p){o[p.type]=+p.value});
+  return o;
+}
+var now=parisParts(new Date());
+var today=new Date(Date.UTC(now.year,now.month-1,now.day,12));
+var nowMin=now.hour*60+now.minute;
+function mins(t){return +t.slice(0,2)*60 + +t.slice(3)}
+function iso(d){return d.toISOString().slice(0,10)}
+function fmt(d,o){o.timeZone="UTC";return new Intl.DateTimeFormat("en-GB",o).format(d)}
+function isPast(d,t){return d<today || (iso(d)===iso(today) && mins(t)<=nowMin)}
+
+/* ---------- controls ---------- */
+function radio(name,value,html,label,disabled){
+  var l=document.createElement("label");l.className="opt";
+  l.innerHTML='<input type="radio" name="'+name+'" value="'+value+'"'+(disabled?" disabled":"")+'><span aria-hidden="true">'+html+"</span>";
+  l.firstChild.setAttribute("aria-label",label);
+  return l;
+}
+var start=new Date(today);
+var wd=today.getUTCDay(); // 0 Sunday, 4 Thursday
+start.setUTCDate(start.getUTCDate() + (wd===0?-3 : wd>=4?4-wd : 4-wd));
+for(var w=0;w<4;w++)for(var k=0;k<4;k++){
+  var d=new Date(start);d.setUTCDate(d.getUTCDate()+w*7+k);
+  var off=isPast(d,TIMES[TIMES.length-1]);
+  $("days").appendChild(radio("day",iso(d),"<b>"+d.getUTCDate()+"</b><small>"+fmt(d,{month:"short"})+"</small>",
+    fmt(d,{weekday:"long",day:"numeric",month:"long"})+(off?", no longer available":""),off));
+}
+TIMES.forEach(function(t){$("slots").appendChild(radio("time",t,"<b>"+t+"</b>",t,false))});
+
+function people(){return choice.people+(choice.people===1?" visitor":" visitors")}
+function setPeople(n){
+  choice.people=Math.max(1,Math.min(8,n));
+  $("count").textContent=people();
+  $("less").disabled=choice.people===1;
+  $("more").disabled=choice.people===8;
+  update();
+}
+$("less").onclick=function(){setPeople(choice.people-1)};
+$("more").onclick=function(){setPeople(choice.people+1)};
+$("form").addEventListener("submit",function(e){e.preventDefault()});
+$("form").addEventListener("change",function(e){
+  var i=e.target;
+  if(i.name==="day"){
+    choice.day=new Date(i.value+"T12:00:00Z");
+    document.querySelectorAll('input[name="time"]').forEach(function(r){
+      r.disabled=isPast(choice.day,r.value);
+      r.setAttribute("aria-label",r.value+(r.disabled?", already passed":""));
+      if(r.disabled&&r.checked){r.checked=false;choice.time=null}
+    });
+  }
+  if(i.name==="time")choice.time=i.value;
+  update();
+});
+
+/* ---------- the lock ---------- */
+var XS=[230,284,338,392,446,500], OUT=-200;
+var depths=[2,2,2,2,2,2], offset=OUT, raf=0, visible=true, pending=null;
+var pinEls=XS.map(function(x){
+  function el(parent,tag,attrs){var e=document.createElementNS(NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);parent.appendChild(e);return e}
+  el($("chambers"),"rect",{x:x-13,y:10,width:26,height:188,fill:"#1f1a17"});
+  return {
+    spring:el($("pins"),"path",{fill:"none",stroke:"#c9c4bc","stroke-width":2.5}),
+    driver:el($("pins"),"rect",{x:x-11,width:22,height:34,rx:2,fill:"#c9c4bc"}),
+    pin:el($("pins"),"path",{fill:"#c4533a"})
+  };
+});
+function cutY(i){return 164+depths[i]*6}
+function profile(){
+  var p=[[190,156],[212,156]];
+  XS.forEach(function(x,i){p.push([x-8,cutY(i)],[x+8,cutY(i)])});
+  p.push([518,160],[544,182]);
+  return p;
+}
+function surface(p,x){
+  if(x<p[0][0]||x>p[p.length-1][0])return 196;
+  for(var i=1;i<p.length;i++)if(x<=p[i][0]){
+    var a=p[i-1],b=p[i];return Math.min(196,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]||1));
+  }
+  return 196;
+}
+function draw(){
+  var p=profile();
+  var blade="M190 156"+p.slice(1).map(function(q){return "L"+q[0]+" "+q[1]}).join("")+"L524 200L190 200Z";
+  var bow="M190 150H174C166 128 146 118 122 118C88 118 64 144 64 176S88 234 122 228C148 228 168 216 174 204H190Z"+
+          "M104 154a22 22 0 1 0 .1 0Z";
+  $("key").setAttribute("d",blade+bow);
+  $("key").setAttribute("fill-rule","evenodd");
+  $("key").setAttribute("transform","translate("+offset+" 0)");
+  XS.forEach(function(x,i){
+    var tip=surface(p,x-offset), top=tip-(cutY(i)-100), e=pinEls[i];
+    e.pin.setAttribute("d","M"+(x-11)+" "+top+"H"+(x+11)+"V"+(tip-9)+"L"+x+" "+tip+"L"+(x-11)+" "+(tip-9)+"Z");
+    e.driver.setAttribute("y",top-34);
+    var end=top-34, s="M"+x+" 10";
+    for(var n=1;n<=7;n++)s+="L"+(x+(n===7?0:n%2?8:-8))+" "+(10+(end-10)*n/7);
+    e.spring.setAttribute("d",s);
+  });
+}
+function slide(to,ms,done){
+  cancelAnimationFrame(raf);
+  var from=offset, t0=null;
+  raf=requestAnimationFrame(function step(ts){
+    if(t0===null)t0=ts;
+    var t=Math.min(1,(ts-t0)/ms), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    offset=from+(to-from)*e;draw();
+    if(t<1)raf=requestAnimationFrame(step);else if(done)done();
+  });
+}
+function opened(){
+  $("state").textContent="All six pins are level. Your key fits.";
+  $("shear").setAttribute("stroke","#e3b24a");$("shear").setAttribute("stroke-width","5");$("shear").removeAttribute("stroke-dasharray");
+}
+function cut(next){
+  $("shear").setAttribute("stroke","#f8efe2");$("shear").setAttribute("stroke-width","2");$("shear").setAttribute("stroke-dasharray","6 6");
+  if(reduce.matches){cancelAnimationFrame(raf);depths=next;offset=0;draw();opened();return}
+  if(!visible){pending=next;$("state").textContent="Your key is ready to be cut.";return} // plays when the lock scrolls into view
+  $("state").textContent="Cutting your key…";
+  slide(OUT,offset===OUT?1:260,function(){depths=next;draw();slide(0,1100,opened)});
+}
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){
+    visible=es[0].isIntersecting;
+    if(visible&&pending){var n=pending;pending=null;cut(n)}
+  },{threshold:.5}).observe($("lock"));
+}
+
+/* ---------- summary ---------- */
+function update(){
+  var ready=!!(choice.day&&choice.time);
+  $("ics").disabled=$("copy").disabled=!ready;
+  $("feedback").textContent="";
+  if(!ready){
+    $("summary").textContent=choice.day?"Now choose an arrival time":choice.time?"Now choose a day":"Your visit is not chosen yet";
+    cancelAnimationFrame(raf);pending=null;offset=OUT;draw();
+    $("state").textContent="Choose a day and a time to cut your key.";
+    $("code").textContent="Six pins, six cuts. Each choice changes the shape.";
+    return;
+  }
+  var d=choice.day, n=d.getUTCDate();
+  var next=[(d.getUTCDay()+1)%5, n%5, Math.floor(n/5)%5, d.getUTCMonth()%5, TIMES.indexOf(choice.time), (choice.people-1)%5];
+  $("summary").textContent=fmt(d,{weekday:"long",day:"numeric",month:"long"})+" at "+choice.time+", "+people();
+  $("code").textContent="Key cut "+next.map(function(v){return v+1}).join(" · ");
+  cut(next);
+}
+function details(){return "Museum of Keys, Lille: "+$("summary").textContent+". Not a reservation."}
+
+$("copy").onclick=function(){
+  function ok(){$("feedback").textContent="Copied."}
+  function no(){$("feedback").textContent="Copying was blocked. You can write down: "+details()}
+  if(navigator.clipboard)navigator.clipboard.writeText(details()).then(ok,no);else no();
+};
+$("ics").onclick=function(){
+  var wanted=Date.parse(iso(choice.day)+"T"+choice.time+":00Z");
+  var p=parisParts(new Date(wanted));
+  var utc=new Date(wanted-(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-wanted));
+  function stamp(x){return x.toISOString().replace(/[-:]|\.\d{3}/g,"")}
+  var text=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Museum of Keys//Visit//EN","BEGIN:VEVENT",
+    "UID:"+stamp(utc)+"-visit@museum-of-keys","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(utc),"DURATION:PT1H",
+    "SUMMARY:Visit to the Museum of Keys (not reserved)","LOCATION:Lille\\, France",
+    "DESCRIPTION:"+choice.people+" visitor(s). This is a personal reminder and not a reservation.",
+    "END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/calendar"}));
+  a.download="museum-of-keys-"+iso(choice.day)+".ics";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  $("feedback").textContent="Calendar file saved, with one hour set aside. Open it to add the reminder.";
+};
+
+/* ---------- the week on hooks ---------- */
+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(n,i){
+  var open=i>=3, li=document.createElement("li");
+  li.innerHTML='<svg viewBox="0 0 44 96" aria-hidden="true" fill="none" stroke-width="4"><path d="M22 0v12a6 6 0 1 0 8 4" stroke="#1f1a17"/>'+
+    (open?'<g stroke="#e3b24a"><circle cx="22" cy="32" r="12"/><path d="M22 44v46M22 72h11M22 82h8M22 90h11"/></g>':"")+
+    "</svg>"+n+"<small>"+(open?"Open":"Closed")+"</small>";
+  $("week").appendChild(li);
+});
+
+/* ---------- 4,000 pieces ---------- */
+var wall=$("wall"), lastW=0;
+function drawWall(){
+  var W=wall.clientWidth;if(!W||W===lastW)return;lastW=W;
+  var cw=W<600?7.5:11, ch=cw*2.2, cols=Math.floor(W/cw), H=Math.ceil(4000/cols)*ch, r=Math.min(2,devicePixelRatio||1);
+  wall.width=W*r;wall.height=H*r;wall.style.height=H+"px";
+  var c=wall.getContext("2d");c.scale(r*W/(cols*cw),r);c.lineWidth=cw<9?.9:1.2;
+  var seed=59000;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var tones=["#e3b24a","#c9c4bc","#a9822f","#8f8981","#c4533a"];
+  for(var i=0;i<4000;i++){
+    var x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*ch+2, s=cw*.32;
+    c.strokeStyle=tones[Math.floor(rnd()*tones.length)];c.beginPath();
+    if(rnd()<.12){ // padlock
+      c.rect(x-s,y+ch*.36,s*2,ch*.34);
+      c.moveTo(x-s*.65,y+ch*.36);c.arc(x,y+ch*.28,s*.65,Math.PI,0);c.lineTo(x+s*.65,y+ch*.36);
+    }else{
+      var shape=rnd(), end=y+ch*(.68+rnd()*.2);
+      if(shape<.6)c.arc(x,y+s,s,0,7);else if(shape<.8)c.rect(x-s,y,s*2,s*2);
+      else{c.moveTo(x,y);c.lineTo(x+s,y+s);c.lineTo(x,y+s*2);c.lineTo(x-s,y+s);c.closePath()}
+      c.moveTo(x,y+s*2);c.lineTo(x,end);c.lineTo(x+s,end);
+      c.moveTo(x,end-3-rnd()*2);c.lineTo(x+s*(.4+rnd()*.7),end-3-rnd());
+    }
+    c.stroke();
+  }
+}
+var timer;addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(drawWall,150)});
+
+setPeople(2);drawWall();draw();
+})();
+</script>
+</body>
+</html>

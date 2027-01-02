@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dormi: sleep planning for shift workers</title>
+<meta name="description" content="Dormi is a phone app that helps shift workers plan their sleep around changing shifts. Try a week of your roster, then install it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dormi: your shifts move, your sleep plan moves with them">
+<meta property="og:description" content="A phone app that helps shift workers plan sleep around changing shifts.">
+<meta name="theme-color" content="#e8eef0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101a2e'/%3E%3Crect x='5' y='9' width='15' height='5' fill='%23f0a51c'/%3E%3Crect x='12' y='18' width='15' height='5' fill='%238d9dff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Dormi","applicationCategory":"HealthApplication","description":"A phone app that helps shift workers plan their sleep around changing shifts."}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e8eef0; --surface:#fbfdfd; --ink:#101a2e; --muted:#4a566b; --line:#c3cfd4;
+  --sleep:#3446b8; --shift:#f0a51c; --action:#101a2e; --on-action:#ffffff; --focus:#3446b8; --warn:#9a2f12;
+  --cond:"Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1220;--surface:#141c2e;--ink:#e6ecf5;--muted:#a3afc4;--line:#2c3850;
+    --sleep:#8d9dff;--shift:#f0a51c;--action:#d9f24a;--on-action:#101a2e;--focus:#d9f24a;--warn:#ffab8f}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 var(--body)}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--surface);padding:.75rem 1rem;z-index:20}
+.skip:focus{top:1rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}
+.logo{font:700 1.6rem/1 var(--cond);letter-spacing:.01em;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.3rem;border:2px solid var(--action);border-radius:6px;background:var(--action);color:var(--on-action);font:600 1rem/1.2 var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.18)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--surface);filter:none}
+h1,h2,h3{font-family:var(--cond);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,1.4rem + 5.4vw,5.25rem);max-width:15ch}
+h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.2rem)}
+h3{font-size:1.4rem}
+p{margin:.6rem 0;max-width:62ch}
+.intro{display:grid;gap:1rem 3rem;padding-block:1.5rem 2rem}
+.intro p{font-size:1.15rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+@media(min-width:900px){.intro{grid-template-columns:3fr 2fr;align-items:end}}
+
+.planner{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(.9rem,3vw,2rem)}
+.tools{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:end;justify-content:space-between;margin-bottom:1.25rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{min-height:44px;padding:.4rem .9rem;border:1px solid var(--muted);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.settings{display:flex;flex-wrap:wrap;gap:.75rem}
+label{font-size:.85rem;color:var(--muted);display:grid;gap:.15rem}
+select{min-height:44px;padding:.3rem .5rem;border:1px solid var(--muted);border-radius:6px;background:var(--surface);color:var(--ink);font:600 1rem var(--body)}
+.row{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.15rem .75rem;align-items:center;padding-block:.35rem;border-top:1px solid var(--line)}
+.day{display:flex;align-items:center;gap:.4rem}
+.day b{font:700 1.05rem var(--cond);width:2.4rem}
+.day select{width:5.1rem;font-size:.9rem;padding-inline:.15rem}
+.track{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.block{position:absolute;top:3px;bottom:3px;border-radius:3px;transition:left .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),opacity .2s}
+.shift{background:var(--shift)}
+.sleep{background:var(--sleep)}
+.nap{background:repeating-linear-gradient(135deg,var(--sleep) 0 4px,transparent 4px 7px);box-shadow:inset 0 0 0 2px var(--sleep)}
+.times{grid-column:2;margin:0;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;max-width:none}
+.times strong{color:var(--warn)}
+.axis{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.75rem;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.axis div{display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.9rem}
+.legend span{display:inline-block;width:1.4rem;height:.8rem;border-radius:2px;margin-right:.4rem;vertical-align:-1px}
+.note{font-size:.85rem;color:var(--muted);margin-top:.75rem;max-width:80ch}
+@media(max-width:520px){
+  .row,.axis{grid-template-columns:minmax(0,1fr)}
+  .axis>span{display:none}
+  .times{grid-column:1}
+}
+
+section.block-s{padding-block:clamp(3.5rem,9vw,7rem) 0}
+.switches{list-style:none;padding:0;margin:2rem 0 0;border-bottom:1px solid var(--line)}
+.switches li{display:grid;gap:.5rem 2rem;padding-block:1.5rem;border-top:1px solid var(--line);align-items:center}
+.switches p{margin:0}
+@media(min-width:800px){.switches li{grid-template-columns:14rem 1fr auto}}
+.switches .chip{justify-self:start}
+.how{display:grid;gap:2.5rem;margin-top:2rem}
+@media(min-width:800px){.how{grid-template-columns:1fr 1fr;gap:5rem}}
+.how dl{margin:0}
+.how dt{font:700 1.35rem/1.2 var(--cond);margin-top:1.5rem}
+.how dt:first-child{margin-top:0}
+.how dd{margin:.3rem 0 0;color:var(--muted)}
+.install{margin-top:clamp(3.5rem,9vw,7rem);background:#101a2e;color:#fff;padding-block:clamp(3rem,8vw,6rem)}
+.install .btn{background:#d9f24a;border-color:#d9f24a;color:#101a2e}
+.install :focus-visible{outline-color:#d9f24a}
+.install p{color:#c5cfe2}
+footer{padding-block:2rem 6rem;font-size:.9rem;color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);z-index:10}
+.dock .btn{width:100%}
+.dock[hidden]{display:none}
+@media(min-width:700px){.dock{display:none}footer{padding-bottom:2rem}}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);max-width:min(26rem,100% - 2rem);padding:1.5rem}
+dialog::backdrop{background:rgb(5 9 18/.65)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.block{transition:none}}
+@media(forced-colors:active){.block{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="#main">Dormi</a>
+  <a class="btn" href="#install">Get the app</a>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro" id="hero">
+      <h1>Your shifts move. Plan your sleep around them.</h1>
+      <div>
+        <p>Dormi is a phone app for people who work earlies, lates and nights. Try it on a week below.</p>
+        <div class="actions">
+          <a class="btn" href="#install">Install Dormi</a>
+          <a class="btn ghost" href="#planner">Set my week</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="planner" id="planner">
+      <h2 class="sr">Try a week</h2>
+      <div class="tools">
+        <div class="presets" role="group" aria-label="Example weeks">
+          <button class="chip" type="button" data-preset="NNNOOEE">Nights to earlies</button>
+          <button class="chip" type="button" data-preset="EELLNNO">Forward rotation</button>
+          <button class="chip" type="button" data-preset="LELEOOL">Late then early</button>
+        </div>
+        <div class="settings">
+          <label>Commute each way
+            <select id="commute"><option value="0.25">15 min</option><option value="0.5" selected>30 min</option><option value="1">1 hour</option><option value="1.5">1.5 hours</option></select>
+          </label>
+          <label>Sleep I aim for
+            <select id="length"><option value="6.5">6.5 hours</option><option value="7.5" selected>7.5 hours</option><option value="8.5">8.5 hours</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="axis" aria-hidden="true"><span></span><div><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
+      <div id="week"></div>
+      <ul class="legend">
+        <li><span class="shift"></span>Shift</li>
+        <li><span class="sleep"></span>Sleep</li>
+        <li><span class="nap"></span>Nap before a first night</li>
+      </ul>
+      <p class="sr" id="status" role="status"></p>
+      <noscript><p>The week planner needs JavaScript.</p></noscript>
+      <p class="note">This is a simplified web example, not the app and not medical advice. It assumes earlies 06:00–14:00, lates 14:00–22:00 and nights 22:00–06:00, and treats the week as repeating. If you struggle to sleep or feel unsafe driving or working, speak to a doctor.</p>
+    </div>
+
+    <section class="block-s" aria-labelledby="sw">
+      <h2 id="sw">The changes that catch you out</h2>
+      <ul class="switches">
+        <li><h3>Your first night</h3><p>You wake in the morning and are due to work until the next one. The example adds a short nap before you leave.</p><button class="chip" type="button" data-load="OONNNOO">Show this week</button></li>
+        <li><h3>Coming off nights</h3><p>Sleep all day and bedtime is hard to reach. The example keeps the first sleep short, then puts you to bed that evening.</p><button class="chip" type="button" data-load="NNNOOOO">Show this week</button></li>
+        <li><h3>Late, then early</h3><p>The gap can be too small for the sleep you want. The example says how much actually fits.</p><button class="chip" type="button" data-load="OLEOOOO">Show this week</button></li>
+      </ul>
+    </section>
+
+    <section class="block-s" aria-labelledby="how">
+      <h2 id="how">On your phone</h2>
+      <div class="how">
+        <p>A roster on the fridge tells you when to work. It says nothing about when to sleep. Dormi is for that second part.</p>
+        <dl>
+          <dt>Put in your shifts</dt><dd>Start from the week you actually have, however irregular.</dd>
+          <dt>See where sleep fits</dt><dd>Look at sleep and work side by side before the week starts.</dd>
+          <dt>Change it when work does</dt><dd>Swapped a shift or picked up an extra one? Plan around the new week.</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <section class="install" id="install" aria-labelledby="in">
+    <div class="wrap">
+      <h2 id="in">Install Dormi before your next rota change</h2>
+      <p>Choose your phone.</p>
+      <div class="actions">
+        <a class="btn" href="#install" data-store="ios">Get it for iPhone</a>
+        <a class="btn" href="#install" data-store="android">Get it for Android</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Dormi. Sleep planning for shift workers. This page does not give medical advice. For health concerns, speak to a doctor.</footer>
+
+<div class="dock" id="dock"><a class="btn" href="#install">Install Dormi</a></div>
+
+<dialog id="nolink" aria-labelledby="nl">
+  <h3 id="nl">Store link not added yet</h3>
+  <p>This page is not connected to the app store listing yet, so nothing can be installed from here.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+(function(){
+  // Put the real store listing addresses here before publishing.
+  var STORE = { ios: "", android: "" };
+
+  var DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var NAMES = { O:"Off", E:"Early", L:"Late", N:"Night" };
+  var HOURS = { E:[6,14], L:[14,22], N:[22,30] };
+  var roster = "NNNOOEE".split("");
+
+  var week = document.getElementById("week");
+  var commute = document.getElementById("commute");
+  var length = document.getElementById("length");
+  var rows = DAYS.map(function(day, i){
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = '<div class="day"><b>' + day + '</b><select aria-label="Shift on ' + day + '">' +
+      Object.keys(NAMES).map(function(k){ return '<option value="' + k + '">' + NAMES[k] + '</option>'; }).join("") +
+      '</select></div><div class="track" aria-hidden="true"></div><p class="times"></p>';
+    week.appendChild(row);
+    var select = row.querySelector("select");
+    select.addEventListener("change", function(){ roster[i] = select.value; render(true); });
+    return { select: select, track: row.querySelector(".track"), times: row.querySelector(".times"), pool: {} };
+  });
+
+  function clock(h){
+    var m = Math.round((((h % 24) + 24) % 24) * 60) % 1440;
+    return String(Math.floor(m / 60)).padStart(2,"0") + ":" + String(m % 60).padStart(2,"0");
+  }
+  function hours(h){ return String(Math.round(h * 4) / 4) + " h"; }
+
+  // Times are hours counted from Monday 00:00.
+  function plan(c, len){
+    var blocks = [], warnings = DAYS.map(function(){ return []; });
+    function add(day, type, start, end){ if (end > start) blocks.push({ day:day, type:type, start:start, end:end }); }
+    roster.forEach(function(today, d){
+      var prev = roster[(d + 6) % 7], next = roster[(d + 1) % 7], base = d * 24;
+      if (HOURS[today]) add(d, "shift", base + HOURS[today][0], base + HOURS[today][1]);
+
+      if (prev === "N") {
+        var start = base + 6 + c + 0.5;
+        var wanted = today === "N" ? len : today === "O" ? 4.5 : len;
+        var end = start + wanted;
+        if (HOURS[today] && today !== "N") end = Math.min(end, base + HOURS[today][0] - c - 0.75);
+        add(d, "sleep", start, end);
+        if (today === "E") warnings[d].push("A night runs straight into an early. There is no room to sleep; check this rota.");
+        else if (today === "L" && end - start < len) warnings[d].push("Only " + hours(end - start) + " of sleep fits before this late.");
+      }
+
+      if (today === "N") {
+        if (prev !== "N") { var napEnd = base + 22 - c - 1; add(d, "nap", napEnd - 1.5, napEnd); }
+        return;
+      }
+
+      var earliest = HOURS[today] ? base + HOURS[today][1] + c + 1 : base + 20;
+      var bed, wake;
+      if (next === "E") {
+        wake = base + 30 - c - 0.75;
+        bed = Math.max(wake - len, earliest);
+        if (wake - bed < len - 0.01) warnings[d].push("Quick turnaround: only " + hours(wake - bed) + " of sleep fits tonight.");
+      } else {
+        bed = Math.max(base + (next === "N" ? 24 : 23), earliest);
+        wake = bed + len;
+      }
+      add(d, "sleep", bed, wake);
+    });
+    return { blocks: blocks, warnings: warnings };
+  }
+
+  function render(announce){
+    var result = plan(Number(commute.value), Number(length.value));
+    var counts = rows.map(function(){ return {}; });
+    var used = [];
+    result.blocks.forEach(function(b){
+      // Split at midnight so each piece sits on its own day.
+      var s = b.start;
+      while (s < b.end - 0.001) {
+        var dayIndex = Math.floor(s / 24), e = Math.min(b.end, (dayIndex + 1) * 24);
+        var r = dayIndex % 7, n = counts[r][b.type] = (counts[r][b.type] || 0) + 1;
+        var key = b.type + n, el = rows[r].pool[key];
+        if (!el) {
+          el = rows[r].pool[key] = document.createElement("i");
+          el.className = "block " + b.type;
+          rows[r].track.appendChild(el);
+        }
+        el.style.left = ((s - dayIndex * 24) / 24 * 100) + "%";
+        el.style.width = ((e - s) / 24 * 100) + "%";
+        el.style.opacity = 1;
+        used.push(el);
+        s = e;
+      }
+    });
+    rows.forEach(function(row, d){
+      Object.keys(row.pool).forEach(function(k){
+        var el = row.pool[k];
+        if (used.indexOf(el) < 0) { el.style.opacity = 0; el.style.width = "0%"; }
+      });
+      row.select.value = roster[d];
+      var parts = result.blocks.filter(function(b){ return Math.floor(b.start / 24) % 7 === d && b.type !== "shift"; })
+        .sort(function(a,b){ return a.start - b.start; })
+        .map(function(b){ return (b.type === "nap" ? "Nap " : "Sleep ") + clock(b.start) + "–" + clock(b.end); });
+      row.times.textContent = parts.join(" · ") || (roster[d] === "N" ? "Sleep after this shift, shown on " + DAYS[(d + 1) % 7] : "No sleep window");
+      result.warnings[d].forEach(function(w){
+        var s = document.createElement("strong");
+        s.textContent = " " + w;
+        row.times.appendChild(s);
+      });
+    });
+    var current = roster.join("");
+    document.querySelectorAll("[data-preset]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", String(btn.dataset.preset === current));
+    });
+    if (announce) {
+      var count = result.warnings.filter(function(w){ return w.length; }).length;
+      document.getElementById("status").textContent = "Week updated. " + (count ? count + " day(s) with a warning." : "No warnings.");
+    }
+  }
+
+  document.querySelectorAll("[data-preset],[data-load]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      roster = (btn.dataset.preset || btn.dataset.load).split("");
+      render(true);
+      if (btn.dataset.load) document.getElementById("planner").scrollIntoView();
+    });
+  });
+  commute.addEventListener("change", function(){ render(true); });
+  length.addEventListener("change", function(){ render(true); });
+
+  var dialog = document.getElementById("nolink");
+  document.querySelectorAll("[data-store]").forEach(function(a){
+    var url = STORE[a.dataset.store];
+    if (url) { a.href = url; return; }
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      if (dialog.showModal) dialog.showModal(); else alert("Store link not added yet.");
+    });
+  });
+
+  // Hide the phone install bar while an install button is already on screen.
+  if ("IntersectionObserver" in window) {
+    var visible = new Set(), dock = document.getElementById("dock");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+      dock.hidden = visible.size > 0;
+    });
+    io.observe(document.querySelector("#hero .actions"));
+    io.observe(document.getElementById("install"));
+  }
+
+  render(false);
+})();
+</script>
+</body>
+</html>

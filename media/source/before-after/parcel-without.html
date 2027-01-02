@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackyard: know where every pallet is, and which to pick next</title>
+<meta name="description" content="Stackyard shows small warehouses where every pallet is and which one to pick next. Book a demo.">
+<style>
+:root{--ink:#17211d;--muted:#56635d;--paper:#f4f2ec;--card:#fff;--line:#d9d5c8;--green:#1f4d3a;--yellow:#ffc629;--red:#b3401f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route{animation:none!important}}
+body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,6vw,4rem);max-width:15ch}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p.lead{font-size:1.2rem;color:var(--muted);max-width:56ch}
+a{color:var(--green)}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.logo i{width:22px;height:22px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 8px)}
+.btn{display:inline-block;font:inherit;font-weight:700;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:11px 20px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#ffd559}
+.btn.small{padding:6px 14px;font-size:.95rem}
+:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
+.hero{padding-top:40px;padding-bottom:32px}
+.hero p{margin:18px 0 24px}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+.demo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-bottom:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+svg{display:block;width:100%;height:auto}
+.slot{cursor:pointer}
+.slot .bg{fill:#ebe8de;stroke:#bdb8a8}
+.slot:hover .bg{stroke:var(--ink);stroke-width:2}
+.slot.target .bg{fill:var(--yellow);stroke:var(--ink);stroke-width:3}
+.slot.sel .bg{stroke:#1769d1;stroke-width:4}
+.pl{fill:var(--green)}
+.route{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:10 7;animation:march 1s linear infinite;pointer-events:none}
+@keyframes march{to{stroke-dashoffset:-17}}
+svg text{font:700 14px system-ui,sans-serif;fill:var(--muted)}
+.label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.code{font:800 2rem/1.1 ui-monospace,Consolas,monospace;margin:4px 0}
+.next .btn{width:100%;margin:12px 0}
+ol{list-style:none;font-size:.92rem}
+ol li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+ol li.done{text-decoration:line-through;color:#8a928e}
+ol li.now{font-weight:700}
+.info{margin-top:10px;font-size:.95rem;min-height:3.2em}
+.note{font-size:.85rem;color:var(--muted);margin-bottom:64px}
+section{padding-top:56px;padding-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.grid .panel{border-top:5px solid var(--green)}
+.dark{background:var(--green);color:#fff}
+.dark .num{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:4px;padding:2px 12px;margin-bottom:10px}
+details{border-top:1px solid var(--line);padding:14px 0;max-width:70ch}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:8px;color:var(--muted)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:5px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid #9a9f97;border-radius:6px;background:#fff;color:var(--ink)}
+#status{font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+@media (max-width:820px){.demo,.grid,.book{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header class="wrap">
+  <div class="logo"><i aria-hidden="true"></i>Stackyard</div>
+  <a class="btn small" href="#book">Book a demo</a>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <h1>Every pallet, found. The next pick, decided.</h1>
+    <p class="lead">Stackyard gives small warehouses a live map of their racking and tells the driver which pallet to take next. No more walking the aisles to look for it.</p>
+    <a class="btn" href="#book">Book a demo</a>
+  </div>
+
+  <div class="demo">
+    <div class="panel">
+      <div class="label">Floor map: tap any bay to see what's in it</div>
+      <svg id="map" viewBox="0 0 620 400" role="group" aria-label="Warehouse floor map with four racks of eight bays"></svg>
+      <div class="info" id="info" aria-live="polite">Each green bar is a pallet. The yellow bay holds your next pick.</div>
+    </div>
+    <div class="panel next">
+      <div class="label">Pick next</div>
+      <div aria-live="polite">
+        <div class="code" id="loc"></div>
+        <div id="what"></div>
+      </div>
+      <button class="btn" id="pick" type="button">Mark as picked</button>
+      <div class="label">Today's loads</div>
+      <ol id="queue"></ol>
+    </div>
+  </div>
+  <p class="note">Interactive illustration with made-up stock. Here the earliest truck goes first, using the oldest matching pallet.</p>
+</div>
+
+<section class="wrap">
+  <h2>Built for the warehouse that runs on memory</h2>
+  <p class="lead">If finding stock depends on who's on shift, a shared map helps.</p>
+  <div class="grid">
+    <div class="panel"><h3>See where it is</h3><p>Search a product or pallet ID and get the rack, bay and level. New starters can find stock without asking around.</p></div>
+    <div class="panel"><h3>Know what's next</h3><p>The pick list is ordered by when each truck leaves, so the driver isn't left to work out priorities.</p></div>
+    <div class="panel"><h3>Move old stock first</h3><p>When several pallets match, Stackyard points to the one that has been waiting longest.</p></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>How a day goes</h2>
+    <div class="grid" style="color:var(--ink)">
+      <div class="panel"><span class="num" style="background:var(--yellow);font-weight:800;padding:2px 12px">1</span><h3>Put away</h3><p>A pallet arrives. Record what it is and which slot it went into.</p></div>
+      <div class="panel"><span class="num" style="background:var(--yellow);font-weight:800;padding:2px 12px">2</span><h3>Pick</h3><p>The driver sees one clear instruction: this pallet, this slot, this truck.</p></div>
+      <div class="panel"><span class="num" style="background:var(--yellow);font-weight:800;padding:2px 12px">3</span><h3>Confirm</h3><p>Mark it picked. The map updates and the next job appears.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>What to bring to the demo</h2>
+  <details open><summary>A rough idea of your layout</summary><p>How many racks or floor lanes you have, and how you label them today. A photo or a sketch is plenty.</p></details>
+  <details><summary>A sample of your stock list</summary><p>A spreadsheet export is a good start. Remove anything confidential first.</p></details>
+  <details><summary>Your awkward cases</summary><p>Mixed pallets, floor stacking, expiry dates, rush orders. Ask us to show how each one would work for you before you decide.</p></details>
+</section>
+
+<section id="book" class="wrap">
+  <div class="book">
+    <div>
+      <h2>Book a demo</h2>
+      <p class="lead">Tell us a little about your warehouse and when suits you. We'll walk through Stackyard using a layout like yours.</p>
+    </div>
+    <form id="form" class="panel">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company<input name="company" autocomplete="organization" required></label>
+      <label>Pallet positions (roughly)
+        <select name="size"><option>Under 200</option><option>200 to 1,000</option><option>1,000 to 5,000</option><option>Over 5,000</option><option>Not sure</option></select>
+      </label>
+      <label>Preferred day<input name="date" type="date" id="date"></label>
+      <label>Anything we should know? (optional)<textarea name="notes" rows="3"></textarea></label>
+      <button class="btn" type="submit">Request my demo</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Stackyard · Pallet location and picking for small warehouses</div></footer>
+
+<script>
+// SET THIS to the URL that should receive demo requests (a JSON POST).
+const FORM_ENDPOINT = "";
+
+const NS = "http://www.w3.org/2000/svg";
+const map = document.getElementById("map");
+const $ = id => document.getElementById(id);
+const products = ["Bottled water", "Paper towels", "Garden soil", "Pet food", "Paint tins"];
+const rows = "ABCD";
+
+// Made-up, repeatable stock
+const pallets = [];
+rows.split("").forEach((row, r) => {
+  for (let bay = 1; bay <= 8; bay++) {
+    const count = (r * 5 + bay * 3) % 4;
+    for (let level = 1; level <= count; level++) {
+      const n = pallets.length;
+      pallets.push({ id: "P-" + (1041 + n), row, bay, level, product: products[(n * 3 + r) % 5], days: 2 + (n * 17) % 41 });
+    }
+  }
+});
+
+const loads = [
+  ["09:30", "Pet food"], ["09:30", "Bottled water"], ["11:00", "Garden soil"],
+  ["13:15", "Paper towels"], ["15:00", "Paint tins"], ["16:30", "Pet food"]
+];
+let step = 0, selected = null;
+
+const code = p => p.row + "-" + String(p.bay).padStart(2, "0") + "-" + p.level;
+const bayX = bay => 40 + (bay - 1) * 72;
+const rowY = row => 20 + rows.indexOf(row) * 90;
+
+function el(tag, attrs, parent = map) {
+  const node = document.createElementNS(NS, tag);
+  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  parent.appendChild(node);
+  return node;
+}
+
+const slots = {};
+rows.split("").forEach(row => {
+  el("text", { x: 14, y: rowY(row) + 29 }).textContent = row;
+  for (let bay = 1; bay <= 8; bay++) {
+    const key = row + bay;
+    const g = el("g", { class: "slot", tabindex: 0, role: "button" });
+    el("rect", { class: "bg", x: bayX(bay), y: rowY(row), width: 64, height: 48, rx: 4 }, g);
+    slots[key] = g;
+    const show = () => { selected = key; render(); };
+    g.addEventListener("click", show);
+    g.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); }
+    });
+  }
+});
+el("rect", { x: 4, y: 372, width: 90, height: 26, rx: 4, fill: "#17211d" });
+el("text", { x: 27, y: 390, style: "fill:#fff" }).textContent = "DOCK";
+const route = el("path", { class: "route" });
+
+const nextPallet = () => step < loads.length
+  ? pallets.filter(p => p.product === loads[step][1]).sort((a, b) => b.days - a.days)[0]
+  : null;
+
+function render() {
+  const target = nextPallet();
+  for (const key in slots) {
+    const g = slots[key], row = key[0], bay = +key.slice(1);
+    const here = pallets.filter(p => p.row === row && p.bay === bay);
+    g.querySelectorAll(".pl").forEach(n => n.remove());
+    here.forEach(p => el("rect", { class: "pl", x: bayX(bay) + 10, y: rowY(row) + 48 - p.level * 13, width: 44, height: 9, rx: 1 }, g));
+    g.classList.toggle("target", !!target && target.row === row && target.bay === bay);
+    g.classList.toggle("sel", selected === key);
+    g.setAttribute("aria-label", "Rack " + row + " bay " + bay + ", " + here.length + " pallets");
+  }
+
+  if (selected) {
+    const here = pallets.filter(p => p.row + p.bay === selected);
+    $("info").textContent = "Rack " + selected[0] + ", bay " + selected.slice(1) + ": " +
+      (here.length ? here.map(p => "level " + p.level + " " + p.product + " (" + p.id + ")").join("; ") : "empty");
+  }
+
+  if (target) {
+    const x = bayX(target.bay) + 32, y = rowY(target.row) + 68;
+    route.setAttribute("d", `M26 372V${y}H${x}V${y - 20}`);
+    $("loc").textContent = code(target);
+    $("what").textContent = `${target.product} · ${target.id} · in stock ${target.days} days · ${loads[step][0]} truck`;
+  } else {
+    route.setAttribute("d", "");
+    $("loc").textContent = "All done";
+    $("what").textContent = "Every load on today's list has been picked.";
+  }
+  $("pick").textContent = target ? "Mark as picked" : "Start again";
+
+  $("queue").innerHTML = loads.map(([time, product], i) =>
+    `<li class="${i < step ? "done" : i === step ? "now" : ""}"><span>${product}</span><span>${time}</span></li>`).join("");
+}
+
+const original = pallets.slice();
+$("pick").addEventListener("click", () => {
+  const target = nextPallet();
+  if (target) {
+    pallets.splice(pallets.indexOf(target), 1);
+    step++;
+  } else {
+    pallets.splice(0, pallets.length, ...original);
+    step = 0;
+  }
+  render();
+});
+render();
+
+const now = new Date();
+$("date").min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, status = $("status"), button = form.querySelector("button");
+  if (!FORM_ENDPOINT) {
+    status.style.color = "var(--red)";
+    status.textContent = "Online booking isn't connected yet, so your request has not been sent.";
+    return;
+  }
+  button.disabled = true;
+  status.style.color = "";
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    status.textContent = "Thanks. Your demo request has been sent.";
+  } catch {
+    status.style.color = "var(--red)";
+    status.textContent = "That didn't send. Please try again in a moment.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>

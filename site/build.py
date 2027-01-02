@@ -25,16 +25,16 @@ SITES = [l.split('|') for l in '''01-eshop|Oriel|Candle shop|#ece7df|#17140f|#17
 18-ev|Varn|Electric car|#111316|#e7ebef|#36b6ff|#06121b
 19-bakery|Pistache & Rose|Patisserie|#f7d9df|#3d2218|#3d2218|#fff6ee
 20-nonprofit|Hundred Hills|Tree planting|#f6f3ea|#1d4a2f|#1d4a2f|#f6f3ea
-21-aegean-salt|Aegean Salt|Greek salt pans|#f6f5eb|#103f76|#103f76|#f6f5eb
+21-aegean-salt|Aegean Salt|Greek salt pans|#f3f7f6|#0d3550|#0d3550|#f3f7f6
 22-maison-numero|Maison Numéro|Fine fragrance|#350811|#ffe1c4|#ffe1c4|#350811
-23-atelier-thread|Atelier Thread|Knitwear studio|#ede6d7|#371211|#371211|#ede6d7
+23-atelier-thread|Atelier Thread|Knitwear studio|#d9e0e6|#2b0f12|#2b0f12|#d9e0e6
 24-observatory|Observatory 1894|Astronomy museum|#091d38|#ffebc5|#ffebc5|#091d38
-25-ink-reserve|Ink Reserve|Collectors’ editions|#062721|#f1dfab|#f1dfab|#062721
-26-paper-stories|Paper Stories|Picture theatre|#ffe7bb|#452118|#452118|#ffe7bb
-27-midnight-diner|Midnight Diner|Late-night kitchen|#ffcf51|#441516|#441516|#ffcf51
-28-motion-archive|Motion Archive|Animation studio|#201c24|#ffecd0|#ffecd0|#201c24
-29-dune-retreat|Dune Retreat|Desert hotel|#f6ebd9|#4b281b|#4b281b|#f6ebd9
-30-second-sight|Second Sight|Creative direction|#1228a1|#fffada|#fffada|#1228a1'''.split('\n')]
+25-ink-reserve|Ink Reserve|Collectors’ editions|#062721|#d3e6d6|#d3e6d6|#062721
+26-paper-stories|Paper Stories|Picture theatre|#6f190e|#ffe7bb|#ffe7bb|#6f190e
+27-midnight-diner|Midnight Diner|Late-night kitchen|#171041|#ffe9a8|#ffe9a8|#171041
+28-motion-archive|Motion Archive|Animation studio|#c9c4ce|#201c24|#201c24|#c9c4ce
+29-dune-retreat|Dune Retreat|Desert hotel|#eab98a|#40190c|#40190c|#eab98a
+30-second-sight|Second Sight|Creative direction|#1228a1|#ffffff|#ffe600|#0c1560'''.split('\n')]
 START = 2
 DEMOS = [
  ('Twelve scenes for a science club', [

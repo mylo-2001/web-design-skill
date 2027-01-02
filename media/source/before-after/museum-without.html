@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Keys, Lille · Plan your visit</title>
+<meta name="description" content="4,000 keys and locks in Lille. Open Thursday to Sunday. Pick a time slot for your visit.">
+<style>
+:root{
+  --ink:#1c2326; --iron:#263236; --paper:#f3eee3; --card:#fbf8f1;
+  --brass:#b98a34; --brass-light:#e2bd6e; --rust:#8c3b22; --muted:#5d6663; --line:#d8cfbc;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0 0 .6em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;z-index:9}
+
+header{background:var(--iron);color:var(--paper);overflow:hidden}
+nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.brand{font:600 1.2rem var(--serif);text-decoration:none}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--brass-light)}
+header :focus-visible{outline-color:var(--brass-light)}
+.hero{padding:3.5rem 0 1rem;text-align:center}
+.hero h1{font-size:clamp(2.6rem,8vw,5.4rem);margin-bottom:.35em}
+.hero p{max-width:34rem;margin:0 auto 1.8rem;color:#d9d6cc}
+.btn{display:inline-block;background:var(--brass-light);color:var(--ink);border:0;border-radius:3px;padding:.85rem 1.5rem;font:600 1rem var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:#f0d18a}
+.open-note{display:block;margin-top:1rem;font-size:.9rem;color:var(--brass-light)}
+.rack{display:block;width:100%;height:auto;max-height:260px;margin-top:2.5rem;color:var(--brass)}
+.hang{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+section{padding:4.5rem 0}
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.lead{max-width:38rem;margin:0 0 2.5rem}
+.case{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--brass);padding:1.6rem}
+.case svg{width:72px;height:72px;color:var(--iron);margin-bottom:1rem}
+.case h3{font-size:1.35rem}
+.case p{margin:0;color:var(--muted)}
+
+.plan{background:#e9e2d2}
+dl{margin:0}
+dt{font:600 1.15rem var(--serif);margin-top:1.2rem}
+dt:first-child{margin-top:0}
+dd{margin:.2rem 0 0}
+
+form{background:var(--card);border:1px solid var(--line);padding:clamp(1.2rem,4vw,2.5rem)}
+fieldset{border:0;padding:0;margin:0 0 2rem;min-width:0}
+legend{font:600 1.3rem var(--serif);margin-bottom:.8rem;padding:0}
+.choices{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:block;height:100%;text-align:center;padding:.6rem .3rem;border:1px solid var(--line);border-radius:3px;background:#fff;line-height:1.3}
+.choice small{display:block;color:var(--muted)}
+.choice input:checked+span{background:var(--iron);border-color:var(--iron);color:#fff}
+.choice input:checked+span small{color:var(--brass-light)}
+.choice input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
+.choice input:disabled{cursor:not-allowed}
+.choice input:disabled+span{opacity:.45;text-decoration:line-through}
+.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label.f{display:block;font-weight:600;font-size:.95rem}
+label.f input,label.f select{display:block;width:100%;margin-top:.3rem;padding:.7rem;font:inherit;border:1px solid #a9a18f;border-radius:3px;background:#fff;color:var(--ink)}
+.total{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:1.5rem}
+.total p{margin:0}
+.error{color:var(--rust);font-weight:600;min-height:1.6em;margin:.5rem 0 0}
+#ticket{background:var(--card);border:2px dashed var(--brass);padding:2rem}
+#ticket[hidden],form[hidden]{display:none}
+.warn{border-left:4px solid var(--rust);padding-left:1rem}
+
+footer{background:var(--iron);color:#d9d6cc;padding:2.5rem 0;font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hang{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#visit">Skip to booking</a>
+
+<!-- Key shapes, reused below -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="k1" viewBox="0 0 40 140">
+      <g fill="none" stroke="currentColor" stroke-width="5"><circle cx="20" cy="22" r="16"/><path d="M20 38V134M20 112h14M20 128h11"/><path d="M12 48h16"/></g>
+    </symbol>
+    <symbol id="k2" viewBox="0 0 40 140">
+      <g fill="none" stroke="currentColor" stroke-width="5"><path d="M20 4 36 22 20 40 4 22Z"/><circle cx="20" cy="22" r="4"/><path d="M20 40v94M20 104h15v12h-8v8h8v10H20"/></g>
+    </symbol>
+    <symbol id="k3" viewBox="0 0 40 140">
+      <g fill="none" stroke="currentColor" stroke-width="5"><circle cx="12" cy="18" r="9"/><circle cx="28" cy="18" r="9"/><circle cx="20" cy="32" r="9"/><path d="M20 41v93M20 120h13v14"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#">Museum of Keys · Lille</a>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#plan">Plan</a></li>
+      <li><a href="#visit">Book</a></li>
+    </ul>
+  </nav>
+  <div class="hero wrap">
+    <h1>4,000 keys.<br>And the locks they opened.</h1>
+    <p>A small museum in Lille about how people have kept things shut, and got them open again.</p>
+    <a class="btn" href="#visit">Choose a time slot</a>
+    <span class="open-note">Open Thursday to Sunday</span>
+  </div>
+  <svg class="rack" viewBox="0 0 900 180" aria-hidden="true">
+    <path d="M0 12H900" stroke="currentColor" stroke-width="6"/>
+    <g id="rack"></g>
+  </svg>
+</header>
+
+<main>
+<section id="collection">
+  <div class="wrap">
+    <h2>In the cases</h2>
+    <p class="lead">Keys small enough for a jewellery box and keys as long as your forearm. Look closely: the differences are in the teeth.</p>
+    <div class="grid">
+      <article class="case">
+        <svg viewBox="0 0 40 140" aria-hidden="true"><use href="#k1"/></svg>
+        <h3>Keys</h3>
+        <p>Plain working keys beside ornate ones, where the bow was made to be seen hanging from a belt.</p>
+      </article>
+      <article class="case">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M22 36V24a18 18 0 0 1 36 0v12"/><rect x="12" y="36" width="56" height="40" rx="5"/><path d="M40 50v14"/><circle cx="40" cy="50" r="5"/></g></svg>
+        <h3>Locks</h3>
+        <p>Padlocks, door locks and chest locks. The mechanism is the part you normally never see.</p>
+      </article>
+      <article class="case">
+        <svg viewBox="0 0 40 140" aria-hidden="true"><use href="#k2"/></svg>
+        <h3>One question</h3>
+        <p>Pick any key and try to guess what it opened: a cellar, a cupboard, a city gate, a diary.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="plan">
+  <div class="wrap">
+    <h2>Plan your visit</h2>
+    <div class="grid">
+      <dl>
+        <dt>Opening days</dt><dd>Thursday, Friday, Saturday, Sunday<br>Closed Monday to Wednesday</dd>
+        <dt>Entry times</dt><dd id="hours"></dd>
+        <dt>How long to allow</dt><dd>About an hour</dd>
+      </dl>
+      <dl>
+        <dt>Admission</dt><dd id="prices"></dd>
+        <dt>Finding us</dt><dd>Lille, France. <span id="address"></span><br>Lille Flandres and Lille Europe are the city's main railway stations.</dd>
+        <dt>Access needs</dt><dd>Please contact the museum before your visit to check step-free access.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2>Pick your time</h2>
+    <p class="lead">Choose a day, a time and how many of you are coming.</p>
+
+    <form id="booking" novalidate>
+      <fieldset>
+        <legend>1. Day</legend>
+        <div class="choices" id="days"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Time</legend>
+        <div class="choices" id="slots"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Your group</legend>
+        <div class="fields">
+          <label class="f">Adults<select id="adults"></select></label>
+          <label class="f">Children<select id="children"></select></label>
+          <label class="f">Name<input id="name" autocomplete="name" required></label>
+          <label class="f">Email<input id="email" type="email" autocomplete="email" required></label>
+        </div>
+      </fieldset>
+      <div class="total">
+        <p id="summary" aria-live="polite"></p>
+        <button class="btn" type="submit">Review my visit</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+
+    <div id="ticket" hidden tabindex="-1">
+      <h3>Your chosen visit</h3>
+      <p id="ticketText"></p>
+      <p class="warn"><strong>This is not a confirmed booking.</strong> Online reservations are not connected yet, so nothing has been sent or saved.</p>
+      <button class="btn" type="button" id="again">Change my choice</button>
+    </div>
+    <noscript><p>Choosing a time slot needs JavaScript. The museum is open Thursday to Sunday.</p></noscript>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Museum of Keys, Lille · Open Thursday to Sunday</div>
+</footer>
+
+<script>
+// EDIT ME: sample values. Replace with the museum's real details before publishing.
+const CONFIG = {
+  times: ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00"],
+  adult: 7,              // euros
+  child: 4,              // euros
+  address: "Street address to be added.",
+  closedDates: []        // e.g. ["2027-05-01"]
+};
+
+const $ = id => document.getElementById(id);
+const euro = n => "€" + n;
+
+$("hours").textContent = "Every hour from " + CONFIG.times[0] + " to " + CONFIG.times.at(-1) + ", with a break at 13:00";
+$("prices").textContent = "Adults " + euro(CONFIG.adult) + " · Children " + euro(CONFIG.child);
+$("address").textContent = CONFIG.address;
+
+// Hanging keys in the header
+$("rack").innerHTML = Array.from({length: 17}, (_, i) => {
+  const x = 20 + i * 52, drop = 24 + (i * 7 % 4) * 6, h = 100 + (i * 5 % 3) * 14;
+  return `<g class="hang" style="animation-delay:-${(i * 1.3 % 5).toFixed(1)}s">
+    <path d="M${x + 14} 12V${drop + 4}" stroke="currentColor" stroke-width="2"/>
+    <use href="#k${i * 2 % 3 + 1}" x="${x}" y="${drop}" width="28" height="${h}"/></g>`;
+}).join("");
+
+// "Now" in Lille, whatever the visitor's own time zone
+function lilleNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
+}
+const isPast = (date, time) => {
+  const now = lilleNow();
+  return date < now.date || (date === now.date && time <= now.time);
+};
+const format = (iso, opts) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...opts }).format(new Date(iso + "T12:00Z"));
+
+function openDays(count) {
+  const days = [], d = new Date(lilleNow().date + "T12:00Z");
+  for (let i = 0; days.length < count && i < 120; i++, d.setUTCDate(d.getUTCDate() + 1)) {
+    const iso = d.toISOString().slice(0, 10);
+    const open = [0, 4, 5, 6].includes(d.getUTCDay()) && !CONFIG.closedDates.includes(iso);
+    if (open && CONFIG.times.some(t => !isPast(iso, t))) days.push(iso);
+  }
+  return days;
+}
+
+const choice = (name, value, html) =>
+  `<label class="choice"><input type="radio" name="${name}" value="${value}"><span>${html}</span></label>`;
+const picked = name => document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+$("days").innerHTML = openDays(12).map(iso => choice("day", iso,
+  `<small>${format(iso, {weekday: "short"})}</small>${format(iso, {day: "numeric", month: "short"})}`)).join("");
+
+function renderSlots() {
+  const day = picked("day"), previous = picked("time");
+  $("slots").innerHTML = CONFIG.times.map(t => choice("time", t, t)).join("");
+  document.querySelectorAll('input[name="time"]').forEach(input => {
+    input.disabled = isPast(day, input.value);
+    input.checked = !input.disabled && input.value === previous;
+  });
+}
+
+const options = (from, to) => Array.from({length: to - from + 1}, (_, i) => `<option>${from + i}</option>`).join("");
+$("adults").innerHTML = options(0, 8);
+$("adults").value = 1;
+$("children").innerHTML = options(0, 8);
+
+function describe() {
+  const a = +$("adults").value, c = +$("children").value, day = picked("day"), time = picked("time");
+  const when = day ? format(day, {weekday: "long", day: "numeric", month: "long", year: "numeric"}) : "Choose a day";
+  return `${when}${time ? " at " + time : ", then a time"} · ${a} adult${a === 1 ? "" : "s"}, ${c} child${c === 1 ? "" : "ren"} · ${euro(a * CONFIG.adult + c * CONFIG.child)}`;
+}
+const update = () => { $("summary").textContent = describe(); $("error").textContent = ""; };
+
+const first = document.querySelector('input[name="day"]');
+if (first) first.checked = true;
+renderSlots();
+update();
+
+$("booking").addEventListener("change", e => {
+  if (e.target.name === "day") renderSlots();
+  update();
+});
+
+$("booking").addEventListener("submit", e => {
+  e.preventDefault();
+  const fail = (msg, el) => { $("error").textContent = msg; el?.focus(); };
+  const day = picked("day"), time = picked("time");
+  if (!day) return fail("Please choose a day.", first);
+  if (!time) return fail("Please choose a time.", document.querySelector('input[name="time"]:not(:disabled)'));
+  if (isPast(day, time)) { renderSlots(); update(); return fail("That time has just passed. Please choose another."); }
+  if (+$("adults").value === 0) return fail("At least one adult is needed.", $("adults"));
+  if (!$("name").value.trim()) return fail("Please enter your name.", $("name"));
+  if (!$("email").value || !$("email").checkValidity()) return fail("Please enter a valid email address.", $("email"));
+
+  $("ticketText").textContent = `${$("name").value.trim()}: ${describe()}`;
+  $("booking").hidden = true;
+  $("ticket").hidden = false;
+  $("ticket").focus();
+});
+
+$("again").addEventListener("click", () => {
+  $("ticket").hidden = true;
+  $("booking").hidden = false;
+  document.querySelector('input[name="day"]:checked')?.focus();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonna Ida · Fresh pasta to take away, Leeds</title>
+<meta name="description" content="Fresh pasta counter in Leeds. Six shapes, four sauces, sold by weight. Order for pick-up. We close when we sell out.">
+<style>
+:root{
+  --flour:#f7f1e3;
+  --paper:#fffcf4;
+  --yolk:#f2b532;
+  --tomato:#b3321f;
+  --basil:#23432f;
+  --ink:#231b14;
+  --soft:#6a5d4f;
+  --line:#dccfb4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--flour);color:var(--ink);font:1.0625rem/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:700}
+h3{font-size:1.35rem}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:9}
+
+/* header */
+header{background:var(--tomato);color:var(--paper)}
+header :focus-visible,.board :focus-visible{outline-color:var(--yolk)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;flex-wrap:wrap}
+.brand{font:italic 700 1.5rem var(--serif);text-decoration:none}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;border-bottom:2px solid transparent}
+nav ul a:hover{border-color:var(--yolk)}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:3rem;align-items:center;padding:2.5rem 0 4.5rem}
+h1{font-size:clamp(3.4rem,11vw,7.5rem);font-style:italic;letter-spacing:-.02em;line-height:.92}
+.lede{font-size:clamp(1.15rem,2.2vw,1.4rem);max-width:30ch;margin:1.4rem 0 2rem}
+.btn{display:inline-block;background:var(--yolk);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:.75rem 1.6rem;font:700 1.05rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.board{background:var(--basil);border:10px solid #8a5a2e;border-radius:6px;padding:1.4rem 1.5rem;box-shadow:0 18px 40px -18px #000a;transform:rotate(1.2deg)}
+.board h2{font-size:1.6rem;font-style:italic}
+.status{margin:.3rem 0 1rem;color:var(--yolk);font-weight:700}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed #ffffff40;padding:.28rem 0}
+.board li.out span{text-decoration:line-through;opacity:.55}
+.board li.out b{color:#ffb4a6}
+.scallop{height:18px;background:radial-gradient(circle at 12px 0,var(--tomato) 12px,transparent 13px) 0 0/24px 18px repeat-x}
+
+/* sections */
+section{padding:4rem 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.head p{margin:0;color:var(--soft);max-width:42ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem;list-style:none;padding:0;margin:0}
+.grid.sauces{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;gap:.6rem;position:relative}
+.item.picked{border-color:var(--ink);box-shadow:5px 5px 0 var(--yolk)}
+.item svg{width:100%;height:110px}
+.item p{margin:0;color:var(--soft)}
+.item .meta{font-size:.92rem}
+.price{font:700 1.15rem var(--serif);color:var(--tomato);margin-top:auto!important;padding-top:.4rem}
+.item.out svg,.item.out h3,.item.out p{opacity:.4}
+.stamp{display:none;position:absolute;top:1.6rem;right:1rem;transform:rotate(9deg);border:3px solid var(--tomato);color:var(--tomato);background:var(--paper);padding:.1rem .6rem;font:700 1rem var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.item.out .stamp{display:block}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-radius:999px;padding:3px}
+.stepper button{width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font:700 1.4rem/1 var(--sans);cursor:pointer}
+.stepper button:disabled{background:var(--line);cursor:not-allowed}
+.stepper output{font-weight:700;font-variant-numeric:tabular-nums}
+.swatch{height:14px;border-radius:99px}
+.saucebg{background:#efe5cd}
+
+.how{background:var(--yolk)}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;padding:0;margin:2rem 0 0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;border-top:3px solid var(--ink);padding-top:.8rem}
+.how li::before{content:counter(s);font:italic 700 2.6rem var(--serif);display:block}
+.how p{margin:.4rem 0 0}
+
+/* order */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+fieldset{border:0;padding:0;margin:0}
+label{display:block;font-weight:700;margin:1.1rem 0 .3rem}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:.65rem .8rem}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.order .btn{margin-top:1.5rem}
+.error{color:var(--tomato);font-weight:700;min-height:1.5em;margin:.8rem 0 0}
+.ticket{background:var(--paper);padding:1.6rem 1.5rem 2rem;box-shadow:0 14px 34px -20px #0009;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.95rem;position:sticky;top:1rem}
+.ticket h3{text-align:center;font-style:italic;font-size:1.6rem}
+.ticket ul{list-style:none;padding:0;margin:1rem 0;border-block:2px dashed var(--line)}
+.ticket li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0}
+.total{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:700}
+.serves{color:var(--soft);margin:.6rem 0 0}
+#done{display:none;margin-top:1.5rem;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:1.25rem}
+#done pre{white-space:pre-wrap;font-size:.9rem}
+
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+.visit p{margin:.5rem 0}
+footer{background:var(--ink);color:var(--flour);padding:2rem 0 6rem}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--ink);color:var(--paper);display:none;justify-content:space-between;align-items:center;padding:.7rem 1.25rem;gap:1rem;z-index:5}
+.bar .btn{box-shadow:none;padding:.45rem 1.2rem}
+@media (max-width:820px){
+  .hero,.order{grid-template-columns:1fr}
+  .hero{padding-top:1rem;gap:2.5rem}
+  .ticket{position:static}
+  .bar.on{display:flex}
+  nav ul{gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#pasta">Skip to the pasta</a>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#">Nonna Ida</a>
+      <ul>
+        <li><a href="#pasta">Pasta</a></li>
+        <li><a href="#sauces">Sauces</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Nonna<br>Ida</h1>
+        <p class="lede">Fresh pasta to take home, from our counter in Leeds. Sold by weight. When it’s gone, we close.</p>
+        <a class="btn" href="#pasta">Order for pick-up</a>
+      </div>
+      <div class="board">
+        <h2 id="boardTitle">The board</h2>
+        <p class="status" id="status" role="status">Six shapes, four sauces.</p>
+        <ul id="board"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="scallop" aria-hidden="true"></div>
+
+<noscript><p class="wrap"><b>Ordering needs JavaScript. Please switch it on, or come to the counter.</b></p></noscript>
+
+<main>
+  <section id="pasta">
+    <div class="wrap">
+      <div class="head">
+        <h2>Six shapes</h2>
+        <p>Add by the 100 g. A hungry adult usually wants about 125 g of fresh pasta.</p>
+      </div>
+      <ul class="grid" id="pastaList"></ul>
+    </div>
+  </section>
+
+  <section id="sauces" class="saucebg">
+    <div class="wrap">
+      <div class="head">
+        <h2>Four sauces</h2>
+        <p>Also by weight. About 120 g coats one person’s pasta nicely.</p>
+      </div>
+      <ul class="grid sauces" id="sauceList"></ul>
+      <p class="meta"><small>Allergens shown are a guide. Everything is made in one kitchen, so please tell us about any allergy before you order.</small></p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol>
+        <li><h3>Weigh it up</h3><p>Pick your shapes and sauces and how much of each. The ticket adds it up as you go.</p></li>
+        <li><h3>Pick a time</h3><p>Choose a pick-up slot. Pay at the counter when you collect.</p></li>
+        <li><h3>Cook it tonight</h3><p>Big pot, salted water. Fresh pasta cooks in minutes, so taste early.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="head"><h2>Your order</h2></div>
+      <div class="order">
+        <form id="form" novalidate>
+          <fieldset>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required maxlength="60">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20">
+            <label for="slot">Pick-up time</label>
+            <select id="slot" name="slot" required></select>
+            <label for="notes">Allergies or notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="300"></textarea>
+          </fieldset>
+          <button class="btn" type="submit" id="submit">Place order</button>
+          <p class="error" id="error" role="alert"></p>
+          <div id="done" tabindex="-1">
+            <h3 id="doneTitle"></h3>
+            <p id="doneText"></p>
+            <pre id="doneOrder"></pre>
+          </div>
+        </form>
+        <aside class="ticket" aria-label="Order ticket">
+          <h3>Nonna Ida</h3>
+          <ul id="lines"></ul>
+          <div class="total"><span>Total</span><span id="total">£0.00</span></div>
+          <p class="serves" id="serves"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="saucebg">
+    <div class="wrap visit">
+      <div><h2>Find us</h2><p id="address"></p><p id="contact"></p></div>
+      <div><h3>Opening hours</h3><div id="hours"></div><p><b>Or until we sell out</b>, whichever comes first.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span class="brand">Nonna Ida</span><br>Fresh pasta counter, Leeds.</div></footer>
+
+<div class="bar" id="bar"><span id="barTotal"></span><a class="btn" href="#order">Check out</a></div>
+
+<script>
+/* ============ SHOP SETTINGS: edit this block ============ */
+const SHOP = {
+  address: "",          // e.g. "12 Example Street, Leeds LS1 0AA"
+  phone: "",            // shown under "Find us"
+  orderEndpoint: "",    // URL that accepts a JSON POST (form service or your own server)
+  orderEmail: "",       // used if there is no endpoint: opens the customer's email app
+  // 0 = Sunday ... 6 = Saturday. Remove a day to close it.
+  hours: { 2:["11:00","19:00"], 3:["11:00","19:00"], 4:["11:00","19:00"], 5:["11:00","19:00"], 6:["10:00","17:00"] },
+  closedDates: [],      // holidays, e.g. ["2027-12-25"]
+  leadMinutes: 30,
+  // Sold out today? Put today's date and the ids, e.g.
+  // { date:"2027-01-02", ids:["ravioli","pesto"] }   or ids:["all"]
+  // The date means yesterday's sell-outs clear themselves.
+  soldOut: { date:"", ids:[] }
+};
+// Prices are per 100 g, in pence.
+const PASTA = [
+  {id:"tagliatelle", name:"Tagliatelle", price:140, text:"Egg ribbons, made for ragù.", allergens:"wheat, egg"},
+  {id:"pappardelle", name:"Pappardelle", price:140, text:"Wide and silky. Holds anything heavy.", allergens:"wheat, egg"},
+  {id:"rigatoni",    name:"Rigatoni",    price:130, text:"Ridged tubes that fill up with sauce.", allergens:"wheat"},
+  {id:"casarecce",   name:"Casarecce",   price:130, text:"Rolled twists with a groove for pesto.", allergens:"wheat"},
+  {id:"orecchiette", name:"Orecchiette", price:130, text:"Little ears, thumbed one by one.", allergens:"wheat"},
+  {id:"ravioli",     name:"Ravioli",     price:220, text:"Filled with ricotta and spinach.", allergens:"wheat, egg, milk"}
+];
+const SAUCES = [
+  {id:"ragu",     name:"Ragù",           price:180, colour:"#7d2a17", text:"Beef and pork, cooked slowly with wine.", allergens:"celery, milk, sulphites"},
+  {id:"pomodoro", name:"Pomodoro",       price:110, colour:"#cf3b21", text:"Tomato, garlic, basil. Nothing else needed.", allergens:"please ask at the counter"},
+  {id:"pesto",    name:"Pesto",          price:200, colour:"#4f7a2a", text:"Basil, pine nuts, Parmesan, olive oil.", allergens:"milk, pine nuts"},
+  {id:"salvia",   name:"Burro e salvia", price:160, colour:"#d9a326", text:"Brown butter and sage.", allergens:"milk"}
+];
+/* ======================================================= */
+
+const STEP = 100, MAX = 3000;
+const ALL = [...PASTA, ...SAUCES];
+const qty = Object.fromEntries(ALL.map(i => [i.id, 0]));
+const $ = id => document.getElementById(id);
+const money = p => "£" + (p/100).toFixed(2);
+const weight = g => g >= 1000 ? (g/1000) + " kg" : g + " g";
+const el = (tag, text, cls) => { const e = document.createElement(tag); if(text!=null) e.textContent = text; if(cls) e.className = cls; return e; };
+
+/* Drawings */
+const svg = body => `<svg viewBox="0 0 160 100" aria-hidden="true" fill="#f4c95d" stroke="#8a5a16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const nest = w => {
+  const d = "M30 60C30 20 120 18 128 48S70 92 48 66 70 28 100 40 112 74 80 72 52 50 78 46s34 12 16 18";
+  return `<path d="${d}" fill="none" stroke="#8a5a16" stroke-width="${w+4}"/><path d="${d}" fill="none" stroke="#f4c95d" stroke-width="${w}"/>`;
+};
+const tube = (x,y,a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-28-15L22-15 32 15-18 15Z"/><path d="M-16-15L-6 15M-3-15L7 15M10-15L20 15" fill="none"/></g>`;
+const twist = (x,y,a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-34 4C-20-18 0 14 34-8 38 4 30 10 22 12 0 20-16-6-30 16Z"/><path d="M-30 8C-14-10 4 14 30-3" fill="none"/></g>`;
+const ear = (x,y) => `<g transform="translate(${x} ${y})"><ellipse rx="23" ry="19"/><ellipse rx="12" ry="9" cy="2" fill="#dca737"/></g>`;
+const parcel = (x,y,a) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-27" y="-27" width="54" height="54" rx="3" stroke-dasharray="6 3"/><rect x="-15" y="-15" width="30" height="30" rx="13" fill="#eab945"/></g>`;
+const ART = {
+  tagliatelle: svg(nest(6)),
+  pappardelle: svg(nest(13)),
+  rigatoni: svg(tube(46,40,-18)+tube(112,38,24)+tube(80,72,-4)),
+  casarecce: svg(twist(52,32,-20)+twist(108,50,35)+twist(60,74,8)),
+  orecchiette: svg(ear(42,38)+ear(92,30)+ear(68,70)+ear(120,66)),
+  ravioli: svg(parcel(52,50,-10)+parcel(110,48,12))
+};
+
+function buildCard(item, isSauce){
+  const li = el("li", null, "item");
+  li.id = "item-" + item.id;
+  if(isSauce){ const s = el("div",null,"swatch"); s.style.background = item.colour; li.append(s); }
+  else li.insertAdjacentHTML("beforeend", ART[item.id]);
+  li.append(el("span","Sold out","stamp"), el("h3",item.name), el("p",item.text),
+            el("p","Contains: " + item.allergens,"meta"), el("p",money(item.price) + " per 100 g","price"));
+  const step = el("div",null,"stepper");
+  const out = el("output","0 g");
+  const button = (label, delta, verb) => {
+    const b = el("button",label);
+    b.type = "button";
+    b.setAttribute("aria-label", `${verb} 100 g of ${item.name}`);
+    b.dataset.delta = delta;
+    b.onclick = () => { qty[item.id] = Math.min(MAX, Math.max(0, qty[item.id] + delta)); $("done").style.display = "none"; update(); };
+    return b;
+  };
+  step.append(button("−",-STEP,"Remove"), out, button("+",STEP,"Add"));
+  li.append(step);
+  return li;
+}
+
+/* Time, always in Leeds regardless of where the visitor's device is set */
+function leedsNow(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return { date:`${p.year}-${p.month}-${p.day}`, mins:+p.hour*60 + +p.minute };
+}
+const toMins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const toTime = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+const asDate = iso => new Date(iso + "T12:00:00Z");
+const dayName = iso => asDate(iso).toLocaleDateString("en-GB",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});
+const soldToday = () => SHOP.soldOut.date === leedsNow().date ? SHOP.soldOut.ids : [];
+
+/* The first day with pick-up slots left. A sold-out shop skips today. */
+function nextService(){
+  const now = leedsNow();
+  for(let i=0;i<21;i++){
+    const d = asDate(now.date); d.setUTCDate(d.getUTCDate()+i);
+    const date = d.toISOString().slice(0,10);
+    const h = SHOP.hours[d.getUTCDay()];
+    if(!h || SHOP.closedDates.includes(date)) continue;
+    if(i===0 && soldToday().includes("all")) continue;
+    let from = toMins(h[0]) + 15;
+    if(i===0) from = Math.max(from, Math.ceil((now.mins + SHOP.leadMinutes)/15)*15);
+    const slots = [];
+    for(let m=from; m<=toMins(h[1])-15; m+=15) slots.push(toTime(m));
+    if(slots.length) return { date, slots, today:i===0 };
+  }
+  return null;
+}
+
+let service = null;
+function refresh(){
+  service = nextService();
+  const sold = soldToday();
+  const now = leedsNow();
+  const hours = SHOP.hours[asDate(now.date).getUTCDay()];
+  const openDay = hours && !SHOP.closedDates.includes(now.date);
+  const open = openDay && !sold.includes("all") && now.mins >= toMins(hours[0]) && now.mins < toMins(hours[1]);
+
+  let status;
+  if(sold.includes("all")) status = "Sold out today. The shutter’s down.";
+  else if(open) status = `Open now, until ${hours[1]} or sold out.`;
+  else if(openDay && now.mins < toMins(hours[0])) status = `Opens today at ${hours[0]}.`;
+  else status = "Closed just now.";
+  if($("status").textContent !== status) $("status").textContent = status;
+  $("boardTitle").textContent = service && !service.today ? "Next up" : "Today’s board";
+
+  /* Today's sell-outs only block orders being collected today */
+  const blocked = id => !!service && service.today && sold.includes(id);
+  $("board").replaceChildren(...ALL.map(i => {
+    const out = sold.includes(i.id) || sold.includes("all");
+    const li = el("li",null,out?"out":"");
+    li.append(el("span",i.name), el("b", out ? "Sold out" : money(i.price)+" / 100 g"));
+    return li;
+  }));
+  ALL.forEach(i => {
+    if(blocked(i.id)) qty[i.id] = 0;
+    $("item-"+i.id).classList.toggle("out", blocked(i.id));
+  });
+
+  const select = $("slot"), keep = select.value;
+  const options = [new Option(service ? "Choose a time" : "No pick-up times available", "")];
+  if(service) service.slots.forEach(t => options.push(new Option(`${service.today?"Today":dayName(service.date)}, ${t}`, service.date+" "+t)));
+  /* Only rebuild when the list changes, so an open menu is not disturbed */
+  if([...select.options].map(o=>o.value).join() !== options.map(o=>o.value).join()){
+    select.replaceChildren(...options);
+    if(options.some(o => o.value===keep)) select.value = keep;
+  }
+  $("submit").disabled = !service;
+  update();
+}
+
+const basket = () => ALL.filter(i => qty[i.id] > 0).map(i => ({ id:i.id, name:i.name, grams:qty[i.id], pence:i.price*qty[i.id]/100 }));
+
+function update(){
+  ALL.forEach(i => {
+    const card = $("item-"+i.id), out = card.classList.contains("out");
+    card.classList.toggle("picked", qty[i.id]>0);
+    card.querySelector("output").textContent = weight(qty[i.id]);
+    card.querySelectorAll("button").forEach(b => {
+      b.disabled = out || (+b.dataset.delta<0 ? qty[i.id]===0 : qty[i.id]>=MAX);
+    });
+  });
+  const items = basket();
+  const total = items.reduce((s,i)=>s+i.pence,0);
+  $("lines").replaceChildren(...(items.length ? items.map(i => {
+    const li = el("li"); li.append(el("span",`${i.name}, ${weight(i.grams)}`), el("span",money(i.pence))); return li;
+  }) : [el("li","Nothing on the scales yet.")]));
+  $("total").textContent = money(total);
+  const pastaGrams = PASTA.reduce((s,i)=>s+qty[i.id],0);
+  const feeds = Math.floor(pastaGrams/125);
+  $("serves").textContent = pastaGrams ? (feeds ? `Enough pasta for about ${feeds} ${feeds===1?"person":"people"}.` : "A small helping for one.") : "";
+  $("bar").classList.toggle("on", items.length>0);
+  $("barTotal").textContent = "Your order: " + money(total);
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("done").style.display = "none";
+  $("error").textContent = "";
+  const chosen = $("slot").value;
+  refresh(); // the clock may have moved on since the page loaded
+  const items = basket();
+  const name = $("name").value.trim(), phone = $("phone").value.trim();
+  const fail = (msg, id) => { $("error").textContent = msg; if(id) $(id).focus(); };
+  if(!items.length) return fail("Add some pasta or sauce first.");
+  if(!name) return fail("Tell us your name.","name");
+  if(phone.replace(/\D/g,"").length < 10) return fail("Enter a full phone number, so we can reach you.","phone");
+  if(!chosen || $("slot").value !== chosen) return fail("Choose a pick-up time.","slot");
+
+  const order = { name, phone, pickup:chosen, notes:$("notes").value.trim(), items, totalPence:items.reduce((s,i)=>s+i.pence,0) };
+  const text = [
+    `Pick-up: ${dayName(chosen.slice(0,10))} at ${chosen.slice(11)}`,
+    `Name: ${name}`, `Phone: ${phone}`, "",
+    ...items.map(i => `${weight(i.grams)} ${i.name}  ${money(i.pence)}`), "",
+    `Total (pay at counter): ${money(order.totalPence)}`,
+    order.notes ? `Notes: ${order.notes}` : ""
+  ].join("\n").trim();
+  const show = (title, msg) => {
+    $("doneTitle").textContent = title; $("doneText").textContent = msg; $("doneOrder").textContent = text;
+    $("done").style.display = "block"; $("done").focus();
+  };
+
+  if(SHOP.orderEndpoint){
+    $("submit").disabled = true;
+    try{
+      const res = await fetch(SHOP.orderEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(order)});
+      if(!res.ok) throw new Error(res.status);
+      show("Order sent","Thank you. Keep a note of the details below.");
+      ALL.forEach(i => qty[i.id]=0); update();
+    }catch(err){
+      fail("That didn’t send. Please try again, or contact the shop.");
+    }
+    $("submit").disabled = false;
+  } else if(SHOP.orderEmail){
+    location.href = `mailto:${SHOP.orderEmail}?subject=${encodeURIComponent("Pick-up order: "+name)}&body=${encodeURIComponent(text)}`;
+    show("One more step","Press send in your email app. Your order isn’t confirmed until we reply. If no email opened, copy the details below to " + SHOP.orderEmail + ".");
+  } else {
+    show("Not sent yet","Online ordering isn’t switched on, so the shop has not received this. Please show or read it to us at the counter.");
+  }
+});
+
+/* Start */
+$("pastaList").append(...PASTA.map(i => buildCard(i,false)));
+$("sauceList").append(...SAUCES.map(i => buildCard(i,true)));
+$("address").textContent = SHOP.address || "Our counter is in Leeds. Street address coming soon.";
+$("contact").textContent = SHOP.phone ? "Phone: " + SHOP.phone : "";
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+$("hours").append(...[1,2,3,4,5,6,0].map(d => el("p", `${DAYS[d]}: ${SHOP.hours[d] ? SHOP.hours[d].join(" to ") : "closed"}`)));
+refresh();
+setInterval(refresh, 60000);
+</script>
+</body>
+</html>

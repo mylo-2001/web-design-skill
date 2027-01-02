@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandt &amp; Yilmaz · Notaries in Hamburg</title>
+<meta name="description" content="Notary office in Hamburg for buying a home, wills and founding a company. See which papers to bring and ask for an appointment.">
+<style>
+:root{--ink:#16232e;--muted:#566573;--paper:#f7f4ee;--card:#fff;--line:#ddd6c8;--navy:#14344f;--seal:#8c2f2a;--soft:#ece7dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;font-weight:600;margin:0 0 .6em}
+h1{font-size:clamp(2rem,5.5vw,3.3rem)}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem)}
+h3{font-size:1.2rem}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:20}
+:focus-visible{outline:3px solid #c98a1b;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:center;justify-content:space-between;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font-family:Georgia,serif;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--seal)}
+nav{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.95rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+section{padding:3.5rem 0}
+.hero{background:var(--navy);color:#fff;padding:4.5rem 0}
+.hero p{max-width:38rem;font-size:1.15rem;color:#dbe5ee}
+.btn{display:inline-block;font:inherit;font-weight:600;cursor:pointer;padding:.7rem 1.3rem;border-radius:4px;border:2px solid var(--seal);background:var(--seal);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--seal);border-radius:6px;padding:1.4rem}
+.card p{color:var(--muted)}
+.alt{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tabs button{font:inherit;cursor:pointer;padding:.55rem 1.1rem;border:1px solid var(--navy);border-radius:99px;background:transparent;color:var(--navy)}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.6rem;margin-bottom:1rem}
+.panel[hidden]{display:none}
+.panel h4{margin:1.4rem 0 .3rem;font-size:1rem}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-bottom:1px solid var(--soft)}
+.check label{display:flex;gap:.8rem;padding:.55rem 0;cursor:pointer}
+.check input{flex:none;width:1.15rem;height:1.15rem;margin:.25rem 0 0;accent-color:var(--seal)}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.de{color:var(--muted);font-style:italic}
+.note{background:var(--soft);border-left:4px solid var(--navy);padding:.8rem 1rem;margin:1.2rem 0 0;font-size:.95rem}
+.count{color:var(--muted);font-size:.9rem}
+ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ol.steps li{counter-increment:s;border-top:2px solid var(--navy);padding-top:.8rem}
+ol.steps li::before{content:counter(s);font:600 1.8rem Georgia,serif;color:var(--seal);display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1.1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.full{grid-column:1/-1}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:.6rem .7rem;border:1px solid #9a9588;border-radius:4px;background:#fff;color:var(--ink)}
+.consent{display:flex;gap:.7rem;font-size:.95rem}
+#result{margin-top:1.5rem}
+#result textarea{font-size:.95rem}
+.ph{background:#fdf0b8;color:#4a3b00;padding:0 .25em;border-radius:3px}
+footer{background:#0f2233;color:#cbd6e0;padding:2.5rem 0;font-size:.95rem}
+footer a{color:#fff}footer h3{color:#fff}
+footer details{background:transparent;border-color:#33495c;margin-top:.6rem}
+@media(max-width:600px){form{grid-template-columns:1fr}header{position:static}html{scroll-padding-top:0}}
+@media print{
+ header,.hero,footer,.tabs,#services,#process,#questions,#appointment,.btn{display:none!important}
+ body{background:#fff;font-size:12pt}section{padding:0}.alt{background:#fff}
+ .panel{border:0;padding:0}
+ .check input:checked+span{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top">Brandt <span>&amp;</span> Yilmaz · Notaries</a>
+  <nav aria-label="Main">
+   <a href="#services">Services</a>
+   <a href="#papers">What to bring</a>
+   <a href="#process">How it works</a>
+   <a href="#questions">Questions</a>
+   <a href="#appointment">Appointment</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+ <div class="wrap">
+  <h1>Notaries in Hamburg for the decisions that last</h1>
+  <p>Buying a home, making a will, founding a company. We draft the documents, explain them in plain words and make sure both sides understand what they are signing.</p>
+  <div class="actions">
+   <a class="btn" href="#appointment">Ask for an appointment</a>
+   <a class="btn ghost" href="#papers">See which papers to bring</a>
+  </div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="wrap">
+  <h2>How we can help</h2>
+  <div class="grid">
+   <article class="card">
+    <h3>Buying a home</h3>
+    <p>A contract to buy land, a house or a flat in Germany is only valid if a notary records it. We draft it, arrange the land registry entries and see that the price is paid only when your position is secured.</p>
+    <a href="#papers" data-open="home">Papers for a purchase →</a>
+   </article>
+   <article class="card">
+    <h3>Wills and inheritance</h3>
+    <p>We help you say clearly who receives what, and register your will so that it is found. A notarial will often spares your heirs from applying for a certificate of inheritance.</p>
+    <a href="#papers" data-open="will">Papers for a will →</a>
+   </article>
+   <article class="card">
+    <h3>Founding a company</h3>
+    <p>GmbH or UG: we prepare the articles, certify the formation and file it with the commercial register at the Hamburg local court.</p>
+    <a href="#papers" data-open="company">Papers for a company →</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="papers" class="alt">
+ <div class="wrap">
+  <h2>What to bring</h2>
+  <p>Choose your matter and tick off what you have. If something is missing, ask for the appointment anyway and we will tell you how to get it. Ticks are not saved when you close the page.</p>
+  <div class="tabs" role="tablist" aria-label="Type of matter" hidden>
+   <button role="tab" id="tab-home" aria-controls="p-home" data-key="home">Buying a home</button>
+   <button role="tab" id="tab-will" aria-controls="p-will" data-key="will">Will</button>
+   <button role="tab" id="tab-company" aria-controls="p-company" data-key="company">Founding a company</button>
+  </div>
+
+  <div class="panel" id="p-home" role="tabpanel" aria-labelledby="tab-home">
+   <h3>Buying a home</h3>
+   <h4>From each buyer and seller</h4>
+   <ul class="check">
+    <li><label><input type="checkbox"><span>Valid identity card or passport <span class="de">(Personalausweis, Reisepass)</span>. A driving licence is not enough.</span></label></li>
+    <li><label><input type="checkbox"><span>Tax identification number <span class="de">(Steuer-Identifikationsnummer)</span></span></label></li>
+    <li><label><input type="checkbox"><span>Address, date of birth and marital status; any marriage contract</span></label></li>
+   </ul>
+   <h4>About the property and the deal</h4>
+   <ul class="check">
+    <li><label><input type="checkbox"><span>Address and, if you have it, a land register extract <span class="de">(Grundbuchauszug)</span></span></label></li>
+    <li><label><input type="checkbox"><span>Agreed price, payment date, handover date and any furniture or fittings included</span></label></li>
+    <li><label><input type="checkbox"><span>For a flat: declaration of division <span class="de">(Teilungserklärung)</span> and name of the property manager</span></label></li>
+    <li><label><input type="checkbox"><span>Energy certificate <span class="de">(Energieausweis)</span></span></label></li>
+    <li><label><input type="checkbox"><span>If the property is let: the tenancy agreement</span></label></li>
+    <li><label><input type="checkbox"><span>If you borrow: your bank's name and its land charge form <span class="de">(Grundschuldbestellungsformular)</span></span></label></li>
+   </ul>
+   <p class="note"><strong>Time to read:</strong> if you buy as a private person from a business, you should normally have the draft contract two weeks before signing.</p>
+  </div>
+
+  <div class="panel" id="p-will" role="tabpanel" aria-labelledby="tab-will">
+   <h3>Making a will</h3>
+   <ul class="check">
+    <li><label><input type="checkbox"><span>Valid identity card or passport</span></label></li>
+    <li><label><input type="checkbox"><span>Birth certificate <span class="de">(Geburtsurkunde)</span>, needed to register the will</span></label></li>
+    <li><label><input type="checkbox"><span>Names, dates of birth and addresses of your family and of anyone you want to provide for</span></label></li>
+    <li><label><input type="checkbox"><span>Marriage or civil partnership certificate, marriage contract or divorce decree, if any</span></label></li>
+    <li><label><input type="checkbox"><span>Earlier wills or inheritance contracts</span></label></li>
+    <li><label><input type="checkbox"><span>A short list of what you own and owe, with approximate values (property, accounts, company shares, loans)</span></label></li>
+    <li><label><input type="checkbox"><span>Nationalities, and any home or assets abroad</span></label></li>
+    <li><label><input type="checkbox"><span>Notes on your wishes: heirs, specific gifts, guardian for children, executor</span></label></li>
+   </ul>
+   <p class="note">You do not need finished wording. Telling us what worries you is a good start.</p>
+  </div>
+
+  <div class="panel" id="p-company" role="tabpanel" aria-labelledby="tab-company">
+   <h3>Founding a company</h3>
+   <ul class="check">
+    <li><label><input type="checkbox"><span>Valid identity card or passport of every shareholder and managing director</span></label></li>
+    <li><label><input type="checkbox"><span>Proposed company name, ideally checked in advance with the Hamburg Chamber of Commerce <span class="de">(Handelskammer)</span></span></label></li>
+    <li><label><input type="checkbox"><span>Registered seat, business address and purpose of the company</span></label></li>
+    <li><label><input type="checkbox"><span>Share capital and who takes which shares</span></label></li>
+    <li><label><input type="checkbox"><span>Who will be managing director, and whether each may act alone</span></label></li>
+    <li><label><input type="checkbox"><span>If a company is a shareholder: its current register extract and proof of who may sign for it</span></label></li>
+    <li><label><input type="checkbox"><span>Draft articles or a shareholders' agreement, if you already have one</span></label></li>
+    <li><label><input type="checkbox"><span>If you contribute objects instead of money (GmbH only): proof of their value</span></label></li>
+   </ul>
+   <p class="note"><strong>Capital:</strong> a GmbH needs at least €25,000, normally with at least €12,500 paid in before registration. A UG can start from €1, paid in full, in money only. Some formations can also be done by video link; ask us.</p>
+  </div>
+
+  <p class="note"><strong>Not confident in German?</strong> Tell us when you book. An interpreter may be required and has to be arranged in advance.</p>
+  <div class="actions">
+   <span class="count" id="count" aria-live="polite"></span>
+   <button type="button" class="btn ghost" id="print" hidden>Print this checklist</button>
+  </div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+   <li><h3>Ask</h3>Tell us your matter and when you are free.</li>
+   <li><h3>Prepare</h3>Send us the details. We prepare a draft for you to read.</li>
+   <li><h3>Meet</h3>The notary reads the document aloud, explains it and answers questions. Then you sign.</li>
+   <li><h3>Completion</h3>We file with the land register, commercial register or register of wills, as your matter requires.</li>
+  </ol>
+ </div>
+</section>
+
+<section id="questions" class="alt">
+ <div class="wrap">
+  <h2>Common questions</h2>
+  <details><summary>What does a notary cost?</summary><p>Fees are set by law, the Court and Notary Costs Act (GNotKG), and mostly depend on the value of the matter. Every notary in Germany charges the same statutory fee. We are happy to give you an estimate beforehand. Court and register fees and taxes come on top; for a home purchase in Hamburg, that includes real estate transfer tax.</p></details>
+  <details><summary>Is the notary on my side or the other side?</summary><p>Neither. A notary is an independent holder of a public office and advises all parties impartially.</p></details>
+  <details><summary>Can I write a will without a notary?</summary><p>Yes. A will written entirely by hand, dated and signed, can be valid. A notarial will gives you legal advice, clear wording and safe custody.</p></details>
+  <details><summary>Can someone sign for me?</summary><p>Sometimes, with a power of attorney in the right form or later approval. Wills must be made in person. Ask us before the appointment.</p></details>
+ </div>
+</section>
+
+<section id="appointment">
+ <div class="wrap">
+  <h2>Ask for an appointment</h2>
+  <p>Fill in the form to create an email to our office. <strong>Nothing is sent until you send that email yourself.</strong> Please do not attach identity documents or describe confidential details yet.</p>
+  <noscript><p class="note">The form needs JavaScript. Please email <span class="ph">appointments@example.com</span> or call <span class="ph">040 000 000 00</span>.</p></noscript>
+  <form id="form" hidden>
+   <div class="field"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" required></div>
+   <div class="field"><label for="matter">Matter</label>
+    <select id="matter" required>
+     <option value="">Please choose</option>
+     <option value="home">Buying a home</option>
+     <option value="will">Will</option>
+     <option value="company">Founding a company</option>
+     <option value="other">Something else</option>
+    </select></div>
+   <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" required></div>
+   <div class="field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" autocomplete="tel"></div>
+   <div class="field"><label for="times">Days and times that suit you</label><input type="text" id="times" placeholder="e.g. Tuesday or Thursday afternoons"></div>
+   <div class="field"><label for="lang">Language for the appointment</label><input type="text" id="lang" placeholder="German, English, Turkish …"></div>
+   <div class="field full"><label for="msg">Anything else (optional)</label><textarea id="msg" rows="4" maxlength="800"></textarea></div>
+   <label class="consent full"><input type="checkbox" required><span>I agree that the office may use these details to arrange an appointment.</span></label>
+   <div class="full"><button class="btn" type="submit">Create email request</button></div>
+  </form>
+  <div id="result" hidden>
+   <h3 tabindex="-1" id="result-title">Your request is ready, but not yet sent</h3>
+   <p><a class="btn" id="mailto" href="#">Open in your email program</a></p>
+   <p>If nothing opens, copy the text below and send it to <span class="ph" id="addr"></span>.</p>
+   <label for="text">Text of your request</label>
+   <textarea id="text" rows="11" readonly style="width:100%"></textarea>
+   <p><button type="button" class="btn ghost" id="copy">Copy text</button> <span id="copied" aria-live="polite"></span></p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="grid">
+   <div><h3>Office</h3><span class="ph">Street and number</span><br><span class="ph">Postcode</span> Hamburg</div>
+   <div><h3>Contact</h3>Phone: <span class="ph">040 000 000 00</span><br>Email: <span class="ph">appointments@example.com</span></div>
+   <div><h3>Office hours</h3><span class="ph">Monday to Friday, times to be confirmed</span></div>
+  </div>
+  <details><summary>Legal notice (Impressum)</summary>
+   <p><span class="ph">To be completed by the office: full names of the notaries, address, contact details, official title and the state that conferred it, supervisory authority (President of the Regional Court), Chamber of Notaries, professional rules and where to read them, VAT ID.</span></p>
+  </details>
+  <details><summary>Privacy (Datenschutz)</summary>
+   <p>This page sets no cookies, uses no tracking and loads nothing from other servers. The form only prepares an email on your device.</p>
+   <p><span class="ph">To be completed by the office: controller, data protection officer, hosting provider and server logs, handling of emails, retention periods and your rights.</span></p>
+  </details>
+  <p>The information on this page is general and does not replace advice on your case.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ // Change the office's address for appointment requests here (also in the footer and noscript text).
+ var OFFICE_EMAIL = "appointments@example.com";
+ var $ = function(id){ return document.getElementById(id); };
+ var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+ var current = "home";
+
+ function count(){
+  var boxes = document.querySelectorAll("#p-" + current + " .check input");
+  var done = document.querySelectorAll("#p-" + current + " .check input:checked");
+  $("count").textContent = done.length + " of " + boxes.length + " ticked";
+ }
+ function show(key){
+  current = key;
+  tabs.forEach(function(t){
+   var on = t.dataset.key === key;
+   t.setAttribute("aria-selected", on);
+   t.tabIndex = on ? 0 : -1;
+   $("p-" + t.dataset.key).hidden = !on;
+  });
+  count();
+ }
+ tabs.forEach(function(t,i){
+  t.addEventListener("click", function(){ show(t.dataset.key); $("matter").value = t.dataset.key; });
+  t.addEventListener("keydown", function(e){
+   var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+   if(!step) return;
+   e.preventDefault();
+   var next = tabs[(i + step + tabs.length) % tabs.length];
+   next.focus(); next.click();
+  });
+ });
+ document.querySelectorAll("[data-open]").forEach(function(a){
+  a.addEventListener("click", function(){ show(a.dataset.open); $("matter").value = a.dataset.open; });
+ });
+ document.querySelector(".tabs").hidden = false;
+ $("print").hidden = false;
+ $("print").addEventListener("click", function(){ window.print(); });
+ $("papers").addEventListener("change", count);
+ show(current);
+
+ var form = $("form");
+ form.hidden = false;
+ $("addr").textContent = OFFICE_EMAIL;
+ form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var matter = $("matter").options[$("matter").selectedIndex].text;
+  var subject = "Appointment request: " + matter;
+  var body = [
+   "Dear Brandt & Yilmaz team,", "",
+   "I would like to ask for an appointment.", "",
+   "Name: " + $("name").value,
+   "Matter: " + matter,
+   "Email: " + $("email").value,
+   "Phone: " + ($("phone").value || "-"),
+   "Suitable times: " + ($("times").value || "-"),
+   "Language: " + ($("lang").value || "-"),
+   "Message: " + ($("msg").value || "-"), "",
+   "Kind regards"
+  ].join("\r\n");
+  $("mailto").href = "mailto:" + OFFICE_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  $("text").value = "Subject: " + subject + "\n\n" + body;
+  $("copied").textContent = "";
+  $("result").hidden = false;
+  $("result-title").focus();
+ });
+ // Hide an outdated request as soon as the form is edited again.
+ form.addEventListener("input", function(){ $("result").hidden = true; });
+ $("copy").addEventListener("click", function(){
+  function fallback(){ $("text").select(); $("copied").textContent = "Text selected. Press Ctrl+C or Cmd+C."; }
+  if(!navigator.clipboard) return fallback();
+  navigator.clipboard.writeText($("text").value).then(function(){ $("copied").textContent = "Copied."; }, fallback);
+ });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skarn 2 · Two-person mountain tent · €520</title>
+<meta name="description" content="Skarn 2: a two-person mountain tent. 1.9 kg, three colours, repair service for life. €520.">
+<style>
+:root{
+  --paper:#f3f1ec;--card:#fbfaf7;--ink:#17201f;--muted:#55605e;--line:#d9d5cb;
+  --fly:#d9622b;--fly-dark:#a8461a;--fly-light:#ee8148;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0 0 .5em}
+h1{font-size:clamp(2.8rem,6vw,4.4rem);margin-bottom:.2em}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+h3{font-size:1.15rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:.28em;text-decoration:none}
+.basket-btn{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px}
+.count{display:inline-block;min-width:1.6em;margin-left:6px;border-radius:99px;background:var(--ink);color:#fff;font-size:.8rem;text-align:center}
+
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;padding-block:32px 72px;align-items:start}
+.stage{position:sticky;top:20px;border-radius:var(--r);overflow:hidden;background:#c9dbe2}
+.stage svg{display:block;width:100%;height:auto}
+.sky{transition:fill .6s}
+.fly{fill:var(--fly);transition:fill .35s}
+.fly-d{fill:var(--fly-dark);transition:fill .35s}
+.fly-l{fill:var(--fly-light);transition:fill .35s}
+.night-only{opacity:0;transition:opacity .6s}
+.stage.night .night-only{opacity:1}
+.stage.night .sky{fill:#17243a}
+.stage.night .land{filter:brightness(.5)}
+.time{position:absolute;right:12px;top:12px;background:#fffc;color:#17201f;border:0;border-radius:99px;padding:6px 14px;font-size:.88rem}
+.caption{position:absolute;left:14px;bottom:10px;color:#fff;font-size:.8rem;text-shadow:0 1px 4px #000a}
+
+.lede{font-size:1.2rem;color:var(--muted)}
+.price{font-size:2rem;font-weight:750;margin:20px 0}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+legend span{font-weight:400;color:var(--muted)}
+.swatches{display:flex;gap:14px}
+.swatches label{cursor:pointer}
+.swatches input{position:absolute;opacity:0}
+.swatches i{display:block;width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.swatches input:checked+i{box-shadow:0 0 0 3px var(--ink)}
+.swatches input:focus-visible+i{outline:3px solid var(--ink);outline-offset:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.add{width:100%;border:0;border-radius:var(--r);background:var(--ink);color:#fff;padding:17px;font-weight:700;font-size:1.08rem;transition:transform .12s,background .2s}
+.add:hover{background:#2c3a38}
+.add:active{transform:scale(.98)}
+.facts{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.facts li{padding:14px 6px;text-align:center;font-size:.85rem;color:var(--muted)}
+.facts li+li{border-left:1px solid var(--line)}
+.facts b{display:block;color:var(--ink);font-size:1.25rem}
+
+section.band{padding-block:80px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.big{font-size:clamp(3.4rem,8vw,5.5rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.seg{display:flex;gap:8px;margin-bottom:24px}
+.seg button{flex:1;border:1px solid var(--line);background:none;border-radius:99px;padding:8px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dark{background:#17201f;color:#f3f1ec;border:0}
+.dark p,.dark li{color:#c3ccc9}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid #ffffff33;padding-top:18px}
+.steps li::before{content:counter(s);font-weight:800;font-size:1.6rem;color:var(--fly-light)}
+.steps h3{color:#fff;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--fly-dark)}
+.range-label{display:flex;justify-content:space-between;font-weight:600;margin-top:14px}
+.close-cta{text-align:center}
+.close-cta .add{max-width:420px}
+footer{border-top:1px solid var(--line);padding:28px 0 110px;color:var(--muted);font-size:.9rem}
+
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);transform:translateY(105%);transition:transform .25s;visibility:hidden;z-index:5}
+.bar.show{transform:none;visibility:visible}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.bar .add{width:auto;padding:12px 24px}
+.bar small{display:block;color:var(--muted)}
+
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0b1211aa}
+.drawer{display:flex;flex-direction:column;height:100%;padding:24px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:1.5rem;margin:0}
+.link{background:none;border:0;text-decoration:underline;padding:4px}
+.items{flex:1;overflow:auto;list-style:none;padding:0;margin:20px 0}
+.items li{display:grid;grid-template-columns:48px 1fr auto;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}
+.chip{width:48px;height:48px;border-radius:10px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;line-height:1}
+.total{display:flex;justify-content:space-between;font-weight:750;font-size:1.25rem;margin-bottom:14px}
+.note{font-size:.9rem;color:var(--muted);min-height:1.5em;margin:10px 0 0}
+
+@media (max-width:860px){
+  .hero,.two,.steps{grid-template-columns:1fr}
+  .hero{gap:28px;padding-top:16px}
+  .stage{position:relative;top:0}
+  .two{gap:32px}
+  section.band{padding-block:56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">SKARN</a>
+    <button class="basket-btn" data-open aria-haspopup="dialog">Basket<span class="count" data-count>0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 800 640" role="img" aria-labelledby="art-title">
+        <title id="art-title">Illustration of the Skarn 2 pitched below a mountain ridge</title>
+        <rect class="sky" width="800" height="640" fill="#c9dbe2"/>
+        <g class="night-only" fill="#fff">
+          <circle cx="90" cy="80" r="2"/><circle cx="190" cy="150" r="1.5"/><circle cx="300" cy="60" r="2"/><circle cx="430" cy="120" r="1.5"/><circle cx="520" cy="50" r="2"/><circle cx="610" cy="160" r="1.5"/><circle cx="720" cy="90" r="2"/><circle cx="380" cy="190" r="1"/><circle cx="60" cy="210" r="1"/>
+        </g>
+        <g class="land">
+          <path d="M0 390 130 215 205 290 345 120 470 285 560 210 800 400V640H0Z" fill="#8da4ab"/>
+          <path d="M345 120 296 180 330 170 350 200 372 168 398 190ZM130 215 100 256 128 246 150 265 164 249ZM560 210 527 238 556 235 575 252 598 240Z" fill="#f7f9f8"/>
+          <path d="M0 440 180 330 320 420 520 340 800 455V640H0Z" fill="#566c68"/>
+          <path d="M0 480Q220 425 430 470T800 462V640H0Z" fill="#38473d"/>
+        </g>
+        <ellipse cx="405" cy="540" rx="295" ry="24" fill="#0004"/>
+        <g stroke="#e8e4da" stroke-width="2" fill="none">
+          <path d="M215 425 85 552M560 418 722 545M330 362 250 565"/>
+        </g>
+        <path class="fly" d="M130 535C165 420 245 350 350 345C480 340 590 420 665 535Z"/>
+        <path class="fly-l" d="M130 535C165 420 245 350 350 345C300 385 265 455 252 535Z"/>
+        <path class="fly-d" d="M470 370C560 405 620 465 665 535H540C535 470 510 410 470 370Z"/>
+        <path d="M285 535C295 465 325 410 372 388C420 415 455 470 468 535Z" fill="#232b2b"/>
+        <path class="night-only" d="M285 535C295 465 325 410 372 388C420 415 455 470 468 535Z" fill="#ffd27a"/>
+        <path class="fly-d" d="M372 388C350 430 335 480 332 535H285C295 465 325 410 372 388Z"/>
+        <path d="M130 535C165 420 245 350 350 345C480 340 590 420 665 535M252 535C265 455 300 385 350 345" fill="none" stroke="#0005" stroke-width="3"/>
+        <path d="M130 535H665" stroke="#1b2221" stroke-width="5"/>
+        <path d="M85 552l-8 12M722 545l9 12M250 565l-5 13" stroke="#e8e4da" stroke-width="4"/>
+      </svg>
+      <button class="time" id="time" aria-pressed="false">See it at night</button>
+      <span class="caption">Illustration</span>
+    </div>
+
+    <div id="buy">
+      <h1>Skarn 2</h1>
+      <p class="lede">A mountain tent for two that weighs 1.9&nbsp;kg, with repair service for life. Carry it up, sleep high, and keep it going trip after trip.</p>
+      <div class="price">€520</div>
+      <fieldset>
+        <legend>Colour: <span data-colour-name>Ember</span></legend>
+        <div class="swatches" id="swatches">
+          <label><input type="radio" name="colour" value="ember" checked><i style="--c:#d9622b"></i><span class="sr">Ember</span></label>
+          <label><input type="radio" name="colour" value="lichen"><i style="--c:#7d8f45"></i><span class="sr">Lichen</span></label>
+          <label><input type="radio" name="colour" value="glacier"><i style="--c:#3f7891"></i><span class="sr">Glacier</span></label>
+        </div>
+      </fieldset>
+      <button class="add" id="main-add" data-add>Add to basket · €520</button>
+      <ul class="facts">
+        <li><b>2</b>people</li>
+        <li><b>1.9 kg</b>total weight</li>
+        <li><b>Lifetime</b>repair service</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Share the tent. Share the load.</h2>
+        <p>Split the Skarn 2 between two packs and each of you carries about 950&nbsp;g of shelter. That is less than a litre of water in its bottle.</p>
+        <p>On a long climb, the weight you leave off your back is energy you still have at the top.</p>
+      </div>
+      <div class="panel">
+        <div class="seg" role="group" aria-label="Who is carrying the tent">
+          <button data-people="1" aria-pressed="false">I carry it all</button>
+          <button data-people="2" aria-pressed="true">We split it</button>
+        </div>
+        <div aria-live="polite">
+          <div class="big" id="load">950 g</div>
+          <div id="load-note">in each pack</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2>Torn is not the end.</h2>
+      <p style="max-width:56ch">Mountains are hard on kit. A crampon catches the fabric, a pole takes a bad gust, a zip gives up. The Skarn 2 comes with repair service for life, so damage means a repair before it means a new tent.</p>
+      <ol class="steps">
+        <li><h3>Use it properly</h3><p>Pitch it on the rough ground and the high ledges it was bought for.</p></li>
+        <li><h3>Something breaks</h3><p>Get in touch and tell us what happened.</p></li>
+        <li><h3>We repair it</h3><p>Your tent goes back into your pack, ready for the next trip.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>€520, spread over the nights you sleep in it.</h2>
+        <p>A tent you can have repaired is one you can plan to keep. Set how often you head out and for how long you expect to use it.</p>
+      </div>
+      <div class="panel">
+        <div aria-live="polite">
+          <div class="big" id="per-night">€5.20</div>
+          <div>per night in the tent, for <span id="per-person">€2.60</span> each if you split the cost</div>
+        </div>
+        <label class="range-label" for="nights"><span>Nights a year</span><span id="nights-out">10</span></label>
+        <input type="range" id="nights" min="2" max="60" value="10">
+        <label class="range-label" for="years"><span>Years of use</span><span id="years-out">10</span></label>
+        <input type="range" id="years" min="1" max="20" value="10">
+        <p class="note">Purchase price only, based on your own estimate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close-cta">
+    <div class="wrap">
+      <h2>Your next high camp, 1.9&nbsp;kg away.</h2>
+      <p>Skarn 2 in <span data-colour-name>Ember</span>, with repair service for life.</p>
+      <button class="add" data-add>Add to basket · €520</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Skarn 2 · Two-person mountain tent</div></footer>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div><strong>Skarn 2 · €520</strong><small data-colour-name>Ember</small></div>
+    <button class="add" data-add>Add to basket</button>
+  </div>
+</div>
+
+<dialog id="basket" aria-labelledby="basket-title">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2 id="basket-title">Your basket</h2>
+      <button class="link" id="close">Close</button>
+    </div>
+    <ul class="items" id="items"></ul>
+    <div class="total"><span>Total</span><span id="total">€0</span></div>
+    <button class="add" id="checkout">Go to checkout</button>
+    <p class="note" id="checkout-note" role="status"></p>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const PRICE = 520, KEY = "skarn2-basket";
+  const colours = {
+    ember:   {name:"Ember",   base:"#d9622b", dark:"#a8461a", light:"#ee8148"},
+    lichen:  {name:"Lichen",  base:"#7d8f45", dark:"#596830", light:"#98aa5c"},
+    glacier: {name:"Glacier", base:"#3f7891", dark:"#2a566a", light:"#5a95ae"}
+  };
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+  const euro = (n, d = 0) => "€" + n.toLocaleString("en-IE", {minimumFractionDigits:d, maximumFractionDigits:d});
+
+  let colour = "ember";
+  let basket = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    for (const id in colours) {
+      if (Number.isInteger(saved[id]) && saved[id] > 0) basket[id] = Math.min(saved[id], 9);
+    }
+  } catch (e) {}
+
+  function setColour(id) {
+    colour = id;
+    const c = colours[id], root = document.documentElement.style;
+    root.setProperty("--fly", c.base);
+    root.setProperty("--fly-dark", c.dark);
+    root.setProperty("--fly-light", c.light);
+    $$("[data-colour-name]").forEach(el => el.textContent = c.name);
+  }
+  $("#swatches").addEventListener("change", e => setColour(e.target.value));
+  // Browsers may restore the checked radio after a reload
+  addEventListener("pageshow", () => setColour($("#swatches input:checked").value));
+
+  function render() {
+    let count = 0, html = "";
+    for (const [id, q] of Object.entries(basket)) {
+      const c = colours[id];
+      count += q;
+      html += `<li>
+        <span class="chip" style="background:${c.base}"></span>
+        <div><strong>Skarn 2</strong><br>${c.name}
+          <div class="qty">
+            <button data-id="${id}" data-step="-1" aria-label="One fewer ${c.name}">−</button>
+            <span>${q}</span>
+            <button data-id="${id}" data-step="1" aria-label="One more ${c.name}" ${q >= 9 ? "disabled" : ""}>+</button>
+          </div>
+        </div>
+        <strong>${euro(q * PRICE)}</strong></li>`;
+    }
+    $("#items").innerHTML = html || "<li style='display:block'>Your basket is empty.</li>";
+    $("[data-count]").textContent = count;
+    $("#total").textContent = euro(count * PRICE);
+    $("#checkout").hidden = !count;
+    $("#checkout-note").textContent = "";
+    try { localStorage.setItem(KEY, JSON.stringify(basket)); } catch (e) {}
+  }
+
+  const dialog = $("#basket");
+  $$("[data-add]").forEach(b => b.addEventListener("click", () => {
+    basket[colour] = Math.min((basket[colour] || 0) + 1, 9);
+    render();
+    dialog.showModal();
+  }));
+  $("[data-open]").addEventListener("click", () => dialog.showModal());
+  $("#close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+
+  $("#items").addEventListener("click", e => {
+    const b = e.target.closest("[data-step]");
+    if (!b) return;
+    const {id, step} = b.dataset;
+    basket[id] = Math.min(basket[id] + Number(step), 9);
+    if (basket[id] <= 0) delete basket[id];
+    render();
+    ($(`#items [data-id="${id}"][data-step="${step}"]:not(:disabled)`) || $("#close")).focus();
+  });
+
+  // Connect this to the shop's real checkout
+  $("#checkout").addEventListener("click", () => {
+    $("#checkout-note").textContent = "Checkout is not connected yet. No order has been placed.";
+  });
+
+  $("#time").addEventListener("click", e => {
+    const night = $("#stage").classList.toggle("night");
+    e.target.textContent = night ? "See it by day" : "See it at night";
+    e.target.setAttribute("aria-pressed", night);
+  });
+
+  $$("[data-people]").forEach(b => b.addEventListener("click", () => {
+    const split = b.dataset.people === "2";
+    $$("[data-people]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#load").textContent = split ? "950 g" : "1.9 kg";
+    $("#load-note").textContent = split ? "in each pack" : "in your pack";
+  }));
+
+  function cost() {
+    const nights = +$("#nights").value, years = +$("#years").value;
+    const each = PRICE / (nights * years);
+    $("#nights-out").textContent = nights;
+    $("#years-out").textContent = years;
+    $("#per-night").textContent = euro(each, 2);
+    $("#per-person").textContent = euro(each / 2, 2);
+  }
+  $("#nights").addEventListener("input", cost);
+  $("#years").addEventListener("input", cost);
+
+  // Sticky buy bar appears once the main button has scrolled out of view
+  function bar() {
+    $("#bar").classList.toggle("show", $("#main-add").getBoundingClientRect().bottom < 0);
+  }
+  addEventListener("scroll", bar, {passive:true});
+  addEventListener("resize", bar);
+
+  render(); cost(); bar();
+})();
+</script>
+</body>
+</html>

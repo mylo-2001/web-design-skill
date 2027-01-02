@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackyard: find every pallet, pick the right one next</title>
+<meta name="description" content="Stackyard shows small warehouses where every pallet is and which one to pick next. Try the sample rack, then book a demo.">
+<meta property="og:title" content="Stackyard: find every pallet, pick the right one next">
+<meta property="og:description" content="Software for small warehouses: where every pallet is, and which one to pick next.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#123f8c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Cpath d='M5 8h22v12H5zM5 23h5v4H5zm8.5 0h5v4h-5zM22 23h5v4h-5z' fill='%23101418'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Stackyard","applicationCategory":"BusinessApplication","description":"Shows small warehouses where every pallet is and which one to pick next."}</script>
+<style>
+:root{
+  --blue:#123f8c; --blue-deep:#0b2a63; --orange:#ff7a1a; --yellow:#ffd21f;
+  --ink:#101418; --paper:#fff; --concrete:#d6d5cf; --soft:#c9d7f5; --err:#a3140b;
+  --display:"Arial Black","Segoe UI Black","Helvetica Neue",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --label:Consolas,"SF Mono",Menlo,"Roboto Mono",monospace;
+  --pad:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:400 1.0625rem/1.55 var(--body);color:var(--ink);background:var(--blue)}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.04;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,4.4rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.9rem)}
+h3{font-size:1.15rem;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.light :focus-visible,.ticket :focus-visible{outline-color:var(--blue)}
+.skip{position:absolute;left:8px;top:-80px;background:var(--yellow);color:var(--ink);padding:10px 14px;z-index:5}
+.skip:focus{top:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:3px;
+  font:700 1rem var(--body);cursor:pointer;text-decoration:none;background:var(--yellow);color:var(--ink);
+  box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .12s ease-out,box-shadow .12s ease-out,background .12s}
+.btn:hover{background:#ffe060}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:#2b333c}
+
+header{color:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font:900 1.25rem var(--display);text-decoration:none}
+.brand svg{width:34px;height:34px}
+header .btn{min-height:44px;padding:8px 16px}
+
+/* first screen */
+.hero{color:var(--paper);padding-bottom:clamp(40px,6vw,80px)}
+.intro{display:grid;gap:20px;padding-block:clamp(12px,3vw,36px) 28px}
+.intro p{color:var(--soft);max-width:44ch;font-size:1.15rem}
+.intro .btn{margin-top:18px}
+@media(min-width:900px){.intro{grid-template-columns:1.5fr 1fr;align-items:end;gap:48px}}
+
+.bench{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.bench{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
+
+.racks{min-width:0}
+.aisle{margin-bottom:18px}
+.aisle-name{font:700 .85rem var(--label);color:var(--soft);margin-bottom:6px}
+.rack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;border-inline:5px solid #6d94e0;background:var(--blue-deep)}
+.cell{position:relative;min-height:72px;display:flex;align-items:flex-end;justify-content:center;padding:6px 4px 0;
+  border-bottom:7px solid var(--orange);border-right:2px solid #6d94e0}
+.cell:nth-child(6n){border-right:0}
+.pallet{position:relative;width:100%;max-width:96px;height:58px;padding:0 0 9px;border:0;background:none;cursor:pointer;color:var(--ink);
+  transition:transform .15s ease-out,opacity .2s}
+.pallet .load{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:var(--c);border-radius:2px 2px 0 0;
+  font:700 .82rem/1.15 var(--label)}
+.pallet .load small{font-size:.68rem;font-weight:400}
+.pallet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
+  background:linear-gradient(90deg,#b98a4e 0 18%,transparent 18% 41%,#b98a4e 41% 59%,transparent 59% 82%,#b98a4e 82%);border-top:3px solid #b98a4e}
+.pallet:hover{transform:translateY(-3px)}
+.pallet.dim{opacity:.28}
+.pallet[aria-pressed="true"] .load{box-shadow:0 0 0 3px var(--paper)}
+.pallet.next{opacity:1}
+.pallet.next .load{box-shadow:0 0 0 4px var(--yellow),0 0 0 7px var(--ink)}
+.pallet.next::before{content:"NEXT";position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:2;
+  background:var(--yellow);font:700 .65rem var(--label);padding:1px 5px}
+.pallet.leaving{transform:translateY(22px) scale(1.12);opacity:0;transition:transform .4s cubic-bezier(.3,0,.6,1),opacity .4s ease-in}
+.empty-slot{font:400 .68rem var(--label);color:#8fa9dd;padding-bottom:6px}
+.plan{display:block;width:100%;height:auto;background:#7d8087;border-radius:3px}
+.plan text{font:700 13px var(--label);fill:var(--ink)}
+.note{font-size:.85rem;color:var(--soft);margin-top:10px}
+
+.ticket{background:var(--paper);color:var(--ink);border-radius:4px;padding:20px;min-width:0}
+.ticket fieldset{border:0;padding:0;margin:0 0 18px}
+.ticket legend{font-weight:700;padding:0;margin-bottom:8px}
+.orders{display:grid;gap:6px}
+.orders button{display:flex;justify-content:space-between;gap:12px;text-align:left;min-height:46px;padding:10px 12px;border:2px solid var(--concrete);
+  background:var(--paper);border-radius:3px;cursor:pointer;font:400 .98rem var(--body);color:var(--ink)}
+.orders button:hover{border-color:var(--blue)}
+.orders button[aria-pressed="true"]{border-color:var(--ink);background:var(--yellow);font-weight:700}
+.result{border-top:3px dashed var(--ink);padding-top:16px}
+.code{font:700 clamp(2.4rem,6vw,3.2rem)/1 var(--label);margin:4px 0 6px}
+.why{margin:10px 0 16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.linkbtn{min-height:44px;background:none;border:0;padding:8px 4px;font:400 .95rem var(--body);text-decoration:underline;cursor:pointer;color:var(--ink)}
+.inspect{margin-top:14px;font-size:.92rem;padding:10px 12px;background:#eef0f3;border-radius:3px;min-height:68px}
+
+section.light{background:var(--paper);padding-block:clamp(56px,8vw,104px)}
+.split{display:grid;gap:36px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1.4fr;gap:72px}}
+.shift{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.shift li{display:grid;gap:4px;padding:22px 0;border-bottom:1px solid #9a9a94}
+@media(min-width:600px){.shift li{grid-template-columns:190px 1fr;gap:24px}}
+
+.rule{background:var(--yellow);padding-block:clamp(48px,7vw,88px)}
+.rule p{max-width:58ch;margin-top:16px;font-size:1.15rem}
+.stripe{height:18px;background:repeating-linear-gradient(-45deg,var(--ink) 0 18px,var(--yellow) 18px 36px)}
+
+.book{background:var(--orange);padding-block:clamp(56px,8vw,104px)}
+.book :focus-visible{outline-color:var(--ink)}
+.book .lead{margin-top:16px;max-width:40ch}
+.book ul{padding-left:20px;max-width:42ch}
+.book li{margin-bottom:8px}
+form{background:var(--paper);padding:clamp(18px,3vw,32px);border-radius:4px;display:grid;gap:16px;min-width:0}
+.two{display:grid;gap:16px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:.95rem;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;font:400 1rem var(--body);border:2px solid #6b7078;border-radius:3px;background:var(--paper);color:var(--ink)}
+textarea{resize:vertical;min-height:90px}
+[aria-invalid="true"]{border-color:var(--err)}
+.err{color:var(--err);font-size:.88rem;margin-top:4px;min-height:1.2em}
+.status:empty{display:none}
+.status{border-left:6px solid var(--ink);background:#eef0f3;padding:12px 14px}
+.status.bad{border-color:var(--err)}
+.status pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 .85rem var(--label);margin:10px 0}
+
+footer{background:var(--ink);color:var(--concrete);padding-block:32px;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#main">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#ffd21f"/><path d="M5 8h22v12H5zM5 23h5v4H5zm8.5 0h5v4h-5zM22 23h5v4h-5z" fill="#101418"/></svg>
+      Stackyard
+    </a>
+    <a class="btn" href="#book">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Every pallet has a place. Know which to pick next.</h1>
+      <div>
+        <p>Stackyard shows small warehouses where each pallet is sitting and which one should leave first. Try it on the sample rack below.</p>
+        <a class="btn" href="#book">Book a demo</a>
+      </div>
+    </div>
+
+    <div class="bench">
+      <div class="racks">
+        <div id="racks"></div>
+        <svg class="plan" id="plan" viewBox="0 0 600 170" role="img" aria-labelledby="planTitle">
+          <title id="planTitle">Floor plan with the walk from the dock to the next pallet</title>
+        </svg>
+        <p class="note">Interactive illustration with made-up stock and distances. It is not live data or a screenshot of the product.</p>
+        <noscript><p class="note">The sample rack needs JavaScript.</p></noscript>
+      </div>
+
+      <div class="ticket">
+        <fieldset>
+          <legend>Choose an order to pick</legend>
+          <div class="orders" id="orders"></div>
+        </fieldset>
+        <div class="result">
+          <div aria-live="polite">
+            <p id="kicker">Pick next</p>
+            <p class="code" id="code">--</p>
+            <p id="what"></p>
+            <p class="why" id="why"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn dark" id="pick">Mark as picked</button>
+            <button type="button" class="linkbtn" id="reset">Reset sample</button>
+          </div>
+          <p class="inspect" id="inspect" aria-live="polite">Select any pallet in the rack to see what is on it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe" aria-hidden="true"></div>
+<section class="rule">
+  <div class="wrap">
+    <h2>The nearest pallet is often the wrong one.</h2>
+    <p>Grab whatever is closest and older stock stays at the back until it is a problem. In the sample above, the rule is simple: the earliest best-before date goes first, and if two pallets share a date, the shorter walk wins. In your demo, tell us the rule your floor actually follows.</p>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap split">
+    <h2>One answer to "where is it?", all through the shift</h2>
+    <ul class="shift">
+      <li><h3>Goods come in</h3><p>Each pallet gets a position, so it is not just "somewhere near the back".</p></li>
+      <li><h3>An order drops</h3><p>The picker sees which pallet to take and where it stands, without asking the one person who remembers.</p></li>
+      <li><h3>Someone calls</h3><p>Look up a product and see every pallet of it, by aisle, bay and level.</p></li>
+      <li><h3>A new starter</h3><p>They can follow a position code like B-04-2 on their first day, before they know the building.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bookTitle">
+  <div class="wrap split">
+    <div>
+      <h2 id="bookTitle">Book a demo</h2>
+      <p class="lead">Bring your own floor to the conversation. It helps to have:</p>
+      <ul>
+        <li>A rough count of your pallet positions</li>
+        <li>How you record locations today: spreadsheet, whiteboard, memory or another system</li>
+        <li>One pick that went wrong recently</li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+        <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+      </div>
+      <div class="two">
+        <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required aria-describedby="company-err"><p class="err" id="company-err"></p></div>
+        <div><label for="size">Pallet positions</label>
+          <select id="size" name="size"><option>Not sure</option><option>Under 100</option><option>100 to 500</option><option>501 to 2,000</option><option>Over 2,000</option></select></div>
+      </div>
+      <div><label for="notes">When suits you? (optional)</label><textarea id="notes" name="notes"></textarea></div>
+      <button class="btn dark" id="send" type="submit">Request my demo</button>
+      <div class="status" id="status" role="status" tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Stackyard: pallet locations and pick order for small warehouses.</p><a href="#main">Back to top</a></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // Set this to the URL that receives demo requests (accepts a JSON POST).
+  var FORM_ENDPOINT = "";
+
+  var products = {
+    TOM:{name:"Tinned tomatoes",c:"#ff8f7a"},
+    OIL:{name:"Olive oil",c:"#b9e06a"},
+    PAS:{name:"Dry pasta",c:"#ffd98a"},
+    RIC:{name:"Rice",c:"#e9ecf2"}
+  };
+  // position (aisle-bay-level), product, best-before (ISO)
+  var stock = [
+    ["A-01-1","TOM","2027-09-30"],["A-02-3","PAS","2027-11-15"],["A-03-2","OIL","2027-08-01"],["A-04-1","RIC","2028-02-10"],
+    ["A-05-2","TOM","2027-05-14"],["A-06-1","PAS","2027-07-20"],["A-01-2","RIC","2027-12-05"],["A-04-3","OIL","2027-04-18"],
+    ["B-01-1","PAS","2027-07-20"],["B-02-2","OIL","2027-10-12"],["B-03-1","RIC","2027-12-05"],["B-04-2","TOM","2027-03-22"],
+    ["B-05-3","PAS","2028-01-08"],["B-06-2","TOM","2027-05-14"],["B-02-1","TOM","2027-11-02"],["B-05-1","OIL","2027-06-30"]
+  ];
+  var orders = [{p:"TOM",n:3},{p:"OIL",n:2},{p:"PAS",n:2}];
+  var picked, done, current, selected, busy = false;
+
+  var $ = function(id){return document.getElementById(id)};
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fmt = function(iso){return new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
+  var parts = function(pos){var s=pos.split("-");return {a:s[0],bay:+s[1],level:+s[2]}};
+  // sample walk in metres from the dock (left end, between the aisles)
+  var walk = function(pos){var q=parts(pos);return 3+q.bay*3+(q.level-1)};
+  var find = function(pos){return stock.filter(function(s){return s[0]===pos})[0]};
+
+  function candidates(p){
+    return stock.filter(function(s){return s[1]===p && !picked[s[0]]})
+      .sort(function(x,y){return x[2]<y[2]?-1:x[2]>y[2]?1:walk(x[0])-walk(y[0])});
+  }
+  function reason(list){
+    var first=list[0];
+    if(list.length===1) return "It is the only pallet of this product left.";
+    var tied=list.filter(function(s){return s[2]===first[2]});
+    if(tied.length>1) return "Same best-before as "+tied[1][0]+", and it is the shorter walk.";
+    var near=list.slice().sort(function(x,y){return walk(x[0])-walk(y[0])})[0];
+    if(near!==first) return near[0]+" is closer, but "+first[0]+" has the earlier date.";
+    return "Earliest date of "+list.length+" matching pallets, and also the closest.";
+  }
+
+  function buildRacks(){
+    var html="";
+    ["A","B"].forEach(function(a){
+      html+='<div class="aisle"><p class="aisle-name">Aisle '+a+'</p><div class="rack" role="group" aria-label="Aisle '+a+'">';
+      [3,2,1].forEach(function(level){
+        for(var bay=1;bay<=6;bay++){
+          var pos=a+"-0"+bay+"-"+level, s=find(pos);
+          html+='<div class="cell">';
+          if(s && !picked[pos]){
+            html+='<button type="button" class="pallet" data-pos="'+pos+'" style="--c:'+products[s[1]].c+'" aria-pressed="false" aria-label="'+
+              pos+", "+products[s[1]].name+", best before "+fmt(s[2])+'"><span class="load">'+s[1]+'<small>'+bay+"-"+level+'</small></span></button>';
+          } else html+='<span class="empty-slot" aria-hidden="true">'+bay+"-"+level+'</span>';
+          html+='</div>';
+        }
+      });
+      html+='</div></div>';
+    });
+    $("racks").innerHTML=html;
+  }
+
+  function drawPlan(){
+    var svg='<title id="planTitle">'+(current?"Floor plan: walk from the dock to "+current[0]:"Floor plan of the two aisles and the dock")+'</title>';
+    ["A","B"].forEach(function(a,i){
+      var y=i?118:18;
+      svg+='<text x="14" y="'+(y+22)+'">'+a+'</text>';
+      for(var b=1;b<=6;b++){
+        var hit=current && current[0].indexOf(a+"-0"+b)===0, x=40+b*76;
+        svg+='<rect x="'+x+'" y="'+y+'" width="70" height="34" fill="'+(hit?"#ffd21f":"#d6d5cf")+'"/><text x="'+(x+28)+'" y="'+(y+22)+'">'+b+'</text>';
+      }
+    });
+    svg+='<rect x="8" y="65" width="64" height="40" fill="#101418"/><text x="23" y="90" style="fill:#fff">DOCK</text>';
+    if(current){
+      var q=parts(current[0]), cx=40+q.bay*76+35, end=q.a==="A"?56:114;
+      svg+='<path d="M72 85H'+cx+'V'+end+'" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linejoin="round"/><circle cx="'+cx+'" cy="'+end+'" r="8" fill="#ffd21f" stroke="#101418" stroke-width="3"/>';
+    }
+    $("plan").innerHTML=svg;
+  }
+
+  function render(){
+    var order=orders[current_order], list=candidates(order.p), complete=done[current_order]>=order.n;
+    current = complete ? null : list[0] || null;
+    buildRacks();
+    Array.prototype.forEach.call(document.querySelectorAll(".pallet"),function(el){
+      var s=find(el.dataset.pos);
+      if(s[1]!==order.p) el.classList.add("dim");
+      if(current && s[0]===current[0]) el.classList.add("next");
+      if(s[0]===selected) el.setAttribute("aria-pressed","true");
+    });
+    Array.prototype.forEach.call($("orders").children,function(b,i){
+      b.setAttribute("aria-pressed",String(i===current_order));
+      b.lastChild.textContent=done[i]+" of "+orders[i].n+" picked";
+    });
+    if(current){
+      $("kicker").textContent="Pick next";
+      $("code").textContent=current[0];
+      $("what").textContent=products[order.p].name+", best before "+fmt(current[2])+". About "+walk(current[0])+" m from the dock.";
+      $("why").textContent=reason(list);
+    } else {
+      $("kicker").textContent=complete?"Order complete":"Out of stock";
+      $("code").textContent="Done";
+      $("what").textContent=complete?"All "+order.n+" pallets of "+products[order.p].name.toLowerCase()+" are picked.":"No pallets of this product are left.";
+      $("why").textContent="Choose another order or reset the sample.";
+    }
+    $("pick").disabled=!current;
+    drawPlan();
+  }
+
+  var current_order = 0;
+  function reset(){picked={};done=orders.map(function(){return 0});selected=null;
+    $("inspect").textContent="Select any pallet in the rack to see what is on it.";render()}
+
+  orders.forEach(function(o,i){
+    var b=document.createElement("button");
+    b.type="button";
+    b.innerHTML="<span>"+o.n+" × "+products[o.p].name+"</span><span></span>";
+    b.addEventListener("click",function(){if(busy)return;current_order=i;render()});
+    $("orders").appendChild(b);
+  });
+
+  $("racks").addEventListener("click",function(e){
+    var el=e.target.closest(".pallet"); if(!el||busy) return;
+    var s=find(el.dataset.pos);
+    selected=s[0];
+    Array.prototype.forEach.call(document.querySelectorAll(".pallet"),function(p){p.setAttribute("aria-pressed",String(p===el))});
+    $("inspect").textContent=s[0]+": "+products[s[1]].name+", best before "+fmt(s[2])+". Aisle "+parts(s[0]).a+", bay "+parts(s[0]).bay+", level "+parts(s[0]).level+".";
+  });
+
+  $("pick").addEventListener("click",function(){
+    if(!current||busy) return;
+    var pos=current[0], el=document.querySelector('[data-pos="'+pos+'"]');
+    var finish=function(){picked[pos]=true;done[current_order]++;busy=false;
+      if(selected===pos){selected=null;$("inspect").textContent=pos+" is now empty."}
+      render();
+      if($("pick").disabled) $("reset").focus();
+    };
+    if(reduce.matches){finish();return}
+    busy=true; el.classList.add("leaving"); setTimeout(finish,420);
+  });
+  $("reset").addEventListener("click",function(){if(!busy)reset()});
+  reset();
+
+  /* demo request form */
+  var form=$("form"), status=$("status"), send=$("send");
+  var messages={name:"Enter your name.",email:"Enter an email address like name@company.com.",company:"Enter your company name."};
+  function check(id){
+    var el=$(id), v=el.value.trim();
+    var ok=id==="email"?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):v.length>0;
+    el.setAttribute("aria-invalid",String(!ok));
+    $(id+"-err").textContent=ok?"":messages[id];
+    return ok;
+  }
+  Object.keys(messages).forEach(function(id){
+    $(id).addEventListener("input",function(){if($(id).getAttribute("aria-invalid")==="true")check(id)});
+  });
+  function say(text,bad){status.textContent=text;status.className="status"+(bad?" bad":"")}
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var bad=Object.keys(messages).filter(function(id){return !check(id)});
+    if(bad.length){say("",false);$(bad[0]).focus();return}
+    var data={};new FormData(form).forEach(function(v,k){data[k]=v});
+
+    if(!FORM_ENDPOINT){
+      say("Nothing has been sent. This page is not connected to a booking inbox yet. Your request is below so you can copy it.",true);
+      var pre=document.createElement("pre");
+      pre.textContent="Demo request for Stackyard\nName: "+data.name+"\nEmail: "+data.email+"\nCompany: "+data.company+"\nPallet positions: "+data.size+"\nPreferred time: "+(data.notes||"not given");
+      status.appendChild(pre);status.focus();return;
+    }
+    send.disabled=true;send.textContent="Sending…";say("",false);
+    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+      .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();say("Request sent. We will reply by email to arrange a time.");})
+      .catch(function(){say("Your request did not go through. Your details are still here, so please try again.",true)})
+      .then(function(){send.disabled=false;send.textContent="Request my demo";status.focus()});
+  });
+})();
+</script>
+</body>
+</html>
